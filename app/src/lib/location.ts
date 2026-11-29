@@ -21,7 +21,11 @@ export async function currentLocation(): Promise<GeoLocation | null> {
   if (!granted) return null;
   const pos = await position();
   if (!pos) return null;
-  const { latitude: lat, longitude: lng } = pos.coords;
+  return describeLocation(pos.coords.latitude, pos.coords.longitude);
+}
+
+/** Address and city for a point, e.g. after the user moves the map pin. */
+export async function describeLocation(lat: number, lng: number): Promise<GeoLocation> {
   const [place] = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng }).catch(() => []);
   const address = place?.formattedAddress
     ?? [place?.name, place?.street, place?.district, place?.city].filter(Boolean).join(", ");

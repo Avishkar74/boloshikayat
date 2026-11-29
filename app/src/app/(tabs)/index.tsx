@@ -1,6 +1,7 @@
 import { PORTALS, portalForLocation, type GeoLocation, type InputMode, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { File } from "expo-file-system";
+import { router } from "expo-router";
 import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,12 +10,14 @@ import {
   type ScrollViewInstance,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { currentLanguage, setLanguage } from "../i18n";
-import { converse, saveAndConfirm, type SaveResult, type Turn } from "../lib/api";
-import { currentLocation } from "../lib/location";
-import { RECORDING_MIME, RECORDING_OPTIONS } from "../lib/recorder";
-import { supabase } from "../lib/supabase";
-import { colors, radius, space, type } from "../theme";
+import { currentLanguage, setLanguage } from "../../i18n";
+import { converse, saveAndConfirm, type SaveResult, type Turn } from "../../lib/api";
+import { MapPicker } from "../../components/MapPicker";
+import { PhotoPicker } from "../../components/PhotoPicker";
+import { currentLocation, describeLocation } from "../../lib/location";
+import { RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
+import { supabase } from "../../lib/supabase";
+import { colors, radius, space, type } from "../../theme";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -27,6 +30,7 @@ export default function Home() {
   const [pending, setPending] = useState<StructuredComplaint | null>(null);
   const [location, setLocation] = useState<GeoLocation | null>(null);
   const [result, setResult] = useState<SaveResult | null>(null);
+  const [photos, setPhotos] = useState<string[]>([]);
   const recorder = useAudioRecorder(RECORDING_OPTIONS);
   const { isRecording } = useAudioRecorderState(recorder);
   const scroll = useRef<ScrollViewInstance>(null);
@@ -86,7 +90,7 @@ export default function Home() {
     setBusy(true);
     setError(null);
     try {
-      setResult(await saveAndConfirm({ complaint: pending, location, language: lang, turns }));
+      setResult(await saveAndConfirm({ complaint: pending, location, language: lang, turns, photoUris: photos }));
     } catch {
       setError(t("home.error"));
     } finally {
@@ -101,13 +105,13 @@ export default function Home() {
   }
 
   function reset() {
-    setTurns([]); setPending(null); setResult(null); setError(null);
+    setTurns([]); setPending(null); setResult(null); setError(null); setPhotos([]);
   }
 
   if (result) return <Done result={result} onNew={reset} />;
 
   return (
-    <SafeAreaView style={styles.screen}>
+    <SafeAreaView style={styles.screen} edges={["top"]}>
       <View style={styles.header}>
         <Text style={styles.title}>{t("app.name")}</Text>
         <View style={styles.langRow}>
@@ -129,7 +133,10 @@ export default function Home() {
             </View>
           ))}
           {busy && <ActivityIndicator style={{ marginTop: space.md }} color={colors.primary} />}
-          {pending && <ReadBack complaint={pending} location={location} busy={busy} onConfirm={onConfirm} />}
+          {pending && (
+            <ReadBack complaint={pending} location={location} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={setPhotos}
+              onMovePin={(lat, lng) => describeLocation(lat, lng).then(setLocation)} />
+          )}
           {error && <Text style={styles.error}>{error}</Text>}
         </ScrollView>
 
@@ -171,20 +178,28 @@ function MicButton({ recording, disabled, onPress, label }: { recording: boolean
   );
 }
 
-function ReadBack({ complaint: c, location, busy, onConfirm }: {
+function ReadBack({ complaint: c, location, busy, onConfirm, photos, onPhotos, onMovePin }: {
   complaint: StructuredComplaint; location: GeoLocation | null; busy: boolean; onConfirm: () => void;
+  photos: string[]; onPhotos: (uris: string[]) => void; onMovePin: (lat: number, lng: number) => void;
 }) {
   const { t } = useTranslation();
   const portal = location ? portalForLocation(location) : null;
   const anonymousBlocked = c.anonymousRequested && portal !== null && !PORTALS[portal].anonymousAllowed;
+  const anonymousOk = c.anonymousRequested && portal !== null && PORTALS[portal].anonymousAllowed;
   return (
     <View style={styles.card}>
       <Text style={styles.cardTitle}>{t("readback.title")}</Text>
       <Row label={t("readback.category")} value={`${t(`category.${c.category}`)} · ${c.summary}`} />
       <Row label={t("readback.location")} value={location?.address || c.locationText || t("readback.noLocation")} />
+      {location && <MapPicker lat={location.lat} lng={location.lng} onMove={onMovePin} />}
+      {location && <Text style={styles.hint}>{t("readback.movePin")}</Text>}
       <Row label={t("readback.severity")} value={t(`severity.${c.severity}`)} />
       <Row label={t("readback.portal")} value={portal ? t(`portal.${portal}`) : t("done.unsupportedTitle")} />
+      <Row label={t("readback.description")} value={c.description} />
+      <Text style={[styles.rowLabel, { marginTop: space.md }]}>{t("photo.title")}</Text>
+      <PhotoPicker uris={photos} onChange={onPhotos} />
       {anonymousBlocked && <Text style={styles.warning}>{t("readback.anonymousNotAllowed")}</Text>}
+      {anonymousOk && <Text style={styles.hint}>{t("readback.anonymous")}</Text>}
       <Pressable onPress={onConfirm} disabled={busy} style={[styles.confirm, busy && { opacity: 0.5 }]} accessibilityRole="button">
         <Text style={styles.confirmText}>{busy ? t("readback.saving") : t("readback.confirm")}</Text>
       </Pressable>
@@ -205,7 +220,7 @@ function Done({ result, onNew }: { result: SaveResult; onNew: () => void }) {
   const { t } = useTranslation();
   const ok = result.portal !== null;
   return (
-    <SafeAreaView style={[styles.screen, { justifyContent: "center", padding: space.xl }]}>
+    <SafeAreaView style={[styles.screen, { justifyContent: "center", padding: space.xl }]} edges={["top"]}>
       <View style={[styles.doneBadge, { backgroundColor: ok ? colors.successBg : colors.surface, borderColor: ok ? colors.successBg : colors.secondary }]}>
         <Text style={[styles.doneIcon, { color: ok ? colors.onSuccess : colors.secondary }]}>{ok ? "✓" : "!"}</Text>
       </View>
@@ -213,8 +228,14 @@ function Done({ result, onNew }: { result: SaveResult; onNew: () => void }) {
       <Text style={styles.doneBody}>
         {ok ? t("done.body", { portal: t(`portal.${result.portal}`) }) : t("done.unsupportedBody")}
       </Text>
-      <Pressable onPress={onNew} style={[styles.confirm, { marginTop: space.xxl }]} accessibilityRole="button">
-        <Text style={styles.confirmText}>{t("home.newComplaint")}</Text>
+      {ok && (
+        <Pressable onPress={() => router.push(`/complaint/${result.complaintId}`)} style={[styles.confirm, { marginTop: space.xxl }]}
+          accessibilityRole="button">
+          <Text style={styles.confirmText}>{t("done.viewProgress")}</Text>
+        </Pressable>
+      )}
+      <Pressable onPress={onNew} style={[styles.secondaryButton, { marginTop: ok ? space.md : space.xxl }]} accessibilityRole="button">
+        <Text style={styles.secondaryButtonText}>{t("home.newComplaint")}</Text>
       </Pressable>
     </SafeAreaView>
   );
@@ -222,6 +243,9 @@ function Done({ result, onNew }: { result: SaveResult; onNew: () => void }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
+  hint: { color: colors.muted, fontSize: type.small, marginTop: space.xs },
+  secondaryButton: { minHeight: 52, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
+  secondaryButtonText: { color: colors.primary, fontSize: type.body, fontWeight: "700" },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.lg, paddingVertical: space.md },
   title: { fontSize: type.title, fontWeight: "700", color: colors.primary },
   langRow: { flexDirection: "row", gap: space.xs },
