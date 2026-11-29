@@ -1,0 +1,1379 @@
+{
+  "recordedAt": "2026-11-29T08:57:28.579Z",
+  "url": "https://ipgrs.karnataka.gov.in/Citizens/GrievanceSelfService",
+  "districts": [
+    {
+      "value": "1",
+      "text": "ಬಾಗಲಕೋಟೆ / BAGALKOTE"
+    },
+    {
+      "value": "2",
+      "text": "ಬಳ್ಳಾರಿ / BALLARI"
+    },
+    {
+      "value": "3",
+      "text": "ಬೆಳಗಾವಿ / BELAGAVI"
+    },
+    {
+      "value": "4",
+      "text": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ / BENGALURU RURAL"
+    },
+    {
+      "value": "24",
+      "text": "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ / BENGALURU SOUTH"
+    },
+    {
+      "value": "5",
+      "text": "ಬೆಂಗಳೂರು / BENGALURU URBAN"
+    },
+    {
+      "value": "6",
+      "text": "ಬೀದರ್‌ / BIDAR"
+    },
+    {
+      "value": "7",
+      "text": "ಚಾಮರಾಜನಗರ / CHAMARAJANAGARA"
+    },
+    {
+      "value": "8",
+      "text": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ / CHIKKABALLAPURA"
+    },
+    {
+      "value": "9",
+      "text": "ಚಿಕ್ಕಮಗಳೂರು / CHIKKAMAGALURU"
+    },
+    {
+      "value": "10",
+      "text": "ಚಿತ್ರದುರ್ಗ / CHITRADURGA"
+    },
+    {
+      "value": "11",
+      "text": "ದಕ್ಷಿಣ ಕನ್ನಡ / DAKSHINA KANNADA"
+    },
+    {
+      "value": "12",
+      "text": "ದಾವಣಗೆರೆ / DAVANGERE"
+    },
+    {
+      "value": "13",
+      "text": "ಧಾರವಾಡ / DHARWAD"
+    },
+    {
+      "value": "14",
+      "text": "ಗದಗ / GADAG"
+    },
+    {
+      "value": "15",
+      "text": "ಹಾಸನ / HASSAN"
+    },
+    {
+      "value": "16",
+      "text": "ಹಾವೇರಿ / HAVERI"
+    },
+    {
+      "value": "17",
+      "text": "ಕಲಬುರಗಿ / KALABURAGI"
+    },
+    {
+      "value": "18",
+      "text": "ಕೊಡಗು / KODAGU"
+    },
+    {
+      "value": "19",
+      "text": "ಕೋಲಾರ / KOLAR"
+    },
+    {
+      "value": "20",
+      "text": "ಕೊಪ್ಪಳ / KOPPAL"
+    },
+    {
+      "value": "21",
+      "text": "ಮಂಡ್ಯ / MANDYA"
+    },
+    {
+      "value": "22",
+      "text": "ಮೈಸೂರು / MYSURU"
+    },
+    {
+      "value": "23",
+      "text": "ರಾಯಚೂರು / RAICHUR"
+    },
+    {
+      "value": "25",
+      "text": "ಶಿವಮೊಗ್ಗ / SHIVAMOGGA"
+    },
+    {
+      "value": "26",
+      "text": "ತುಮಕೂರು / TUMAKURU"
+    },
+    {
+      "value": "27",
+      "text": "ಉಡುಪಿ / UDUPI"
+    },
+    {
+      "value": "28",
+      "text": "ಉತ್ತರ ಕನ್ನಡ / UTTARA KANNADA"
+    },
+    {
+      "value": "31",
+      "text": "ವಿಜಯನಗರ / VIJAYANAGAR"
+    },
+    {
+      "value": "29",
+      "text": "ವಿಜಯಾಪುರ / VIJAYAPURA"
+    },
+    {
+      "value": "30",
+      "text": "ಯಾದಗಿರಿ / YADGIR"
+    }
+  ],
+  "taluks": [
+    {
+      "value": "67",
+      "text": "ಆನೇಕಲ್/Anekal"
+    },
+    {
+      "value": "29",
+      "text": "ಬೆ೦ಗಳೂರು - ಉತ್ತರ/Bengaluru North"
+    },
+    {
+      "value": "148",
+      "text": "ಬೆ೦ಗಳೂರು - ದಕ್ಷಿಣ/Bengaluru South"
+    },
+    {
+      "value": "11",
+      "text": "ಬೆ೦ಗಳೂರು - ಪೂರ್ವ/Bengaluru East"
+    },
+    {
+      "value": "180",
+      "text": "ಯಲಹಂಕ/YELAHANKA"
+    }
+  ],
+  "afterStep1": "2Grievance Classificationಕುಂದುಕೊರತೆ ವರ್ಗೀಕರಣ",
+  "paths": {
+    "pothole": {
+      "lineDepartments": [
+        {
+          "value": "56",
+          "text": "ಅರಣ್ಯ, ಪರಿಸರ ಮತ್ತು ಜೀವಿಶಾಸ್ತ್ರ ಇಲಾಖೆ/Forest,Ecology and Environment Department"
+        },
+        {
+          "value": "66",
+          "text": "ಅಲ್ಪ ಸಂಖ್ಯಾತರ ಕಲ್ಯಾಣ, ಹಜ್‌ & ಔಕಾಫ್‌ (ವಕ್ಛ್)‌ ಇಲಾಖೆ/Minorites Welfare Department"
+        },
+        {
+          "value": "58",
+          "text": "ಆರ್ಥಿಕ ಇಲಾಖೆ/Finance Department"
+        },
+        {
+          "value": "57",
+          "text": "ಆರೋಗ್ಯ ಮತ್ತು ಕುಟುಂಬ ಕಲ್ಯಾಣ ಇಲಾಖೆ/Health and Family Welfare Department"
+        },
+        {
+          "value": "55",
+          "text": "ಆಹಾರ, ನಾಗರೀಕ ಸರಬರಾಜು & ಗ್ರಾಹಕರ ವ್ಯವಹಾರಗಳ ಇಲಾಖೆ/Food and Civil Supplies Department"
+        },
+        {
+          "value": "51",
+          "text": "ಇಂಧನ ಇಲಾಖೆ/Energy Department"
+        },
+        {
+          "value": "59",
+          "text": "ಉನ್ನತ ಶಿಕ್ಷಣ ಇಲಾಖೆ/Higher Education Department"
+        },
+        {
+          "value": "60",
+          "text": "ಒಳಾಡಳಿತ ಇಲಾಖೆ/Home Department"
+        },
+        {
+          "value": "42",
+          "text": "ಕಂದಾಯ ಇಲಾಖೆ/Revenue Department"
+        },
+        {
+          "value": "65",
+          "text": "ಕನ್ನಡ ಮತ್ತು ಸಂಸ್ಕೃತಿ ಇಲಾಖೆ/Kannada and Culture Department"
+        },
+        {
+          "value": "88",
+          "text": "ಕಾನೂನು ಇಲಾಖೆ/Law Department"
+        },
+        {
+          "value": "52",
+          "text": "ಕಾರ್ಮಿಕ ಇಲಾಖೆ/Labour Department"
+        },
+        {
+          "value": "46",
+          "text": "ಕೃಷಿ ಇಲಾಖೆ/Agriculture Department"
+        },
+        {
+          "value": "69",
+          "text": "ಕೌಶಲ್ಯ ಅಭಿವೃದ್ಧಿ, ಉದ್ಯಮ ಶೀಲತೆ ಮತ್ತು ಜೀವನೋಪಾಯ ಇಲಾಖೆ/Skill Development, Entrepreneurship and Livelihood Department"
+        },
+        {
+          "value": "44",
+          "text": "ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಪಂಚಾಯತ್ ರಾಜ್ ಇಲಾಖೆ/Rural Development and Panchayath Raj Department"
+        },
+        {
+          "value": "72",
+          "text": "ಜಲ ಸಂಪನ್ಮೂಲ ಇಲಾಖೆ/Water Resources Department"
+        },
+        {
+          "value": "61",
+          "text": "ತೋಟಗಾರಿಕೆ ಮತ್ತು ರೇಷ್ಮೆ ಇಲಾಖೆ/Horticulture and Sericulture Department"
+        },
+        {
+          "value": "43",
+          "text": "ನಗರಾಭಿವೃದ್ಧಿ ಇಲಾಖೆ/Urban Development Department"
+        },
+        {
+          "value": "78",
+          "text": "ಪ್ರಜಾ ಸೇವಾ ಇಲಾಖೆ/Praja Seva Department"
+        },
+        {
+          "value": "70",
+          "text": "ಪ್ರವಾಸೋದ್ಯಮ ಇಲಾಖೆ/Tourism Department"
+        },
+        {
+          "value": "89",
+          "text": "ಪರಿಶಿಷ್ಟ ವರ್ಗಗಳ ಕಲ್ಯಾಣ ಇಲಾಖೆ/Scheduled Tribes Welfare Department"
+        },
+        {
+          "value": "54",
+          "text": "ಪಶುಸಂಗೋಪನೆ ಮತ್ತು ಮೀನುಗಾರಿಕೆ ಇಲಾಖೆ/Animal Husbandary and Fisheries Department"
+        },
+        {
+          "value": "73",
+          "text": "ಮಹಿಳೆಯರ & ಮಕ್ಕಳ ಅಭಿವೃದ್ಧಿ, ವಿಶೇಷ ಚೇತನರ & ಹಿರಿಯ ನಾಗರೀಕರ ಸಬಲೀಕರಣ ಇಲಾಖೆ/Department of Women & Child Development, Empowerment of Persons with Disabilities & Senior Citizens"
+        },
+        {
+          "value": "64",
+          "text": "ಮೂಲಸೌಲಭ್ಯ ಅಭಿವೃದ್ಧಿ, ಬಂದರು ಮತ್ತು ಒಳನಾಡು ಜಲಸಾರಿಗೆ ಇಲಾಖೆ/Department of Infrastructure Development, Ports and Inland Water Transport"
+        },
+        {
+          "value": "53",
+          "text": "ಯುವ ಸಬಲೀಕರಣ ಮತ್ತು ಕ್ರೀಡಾ ಇಲಾಖೆ/Youth Empowerment and Sports Department"
+        },
+        {
+          "value": "68",
+          "text": "ಲೋಕೋಪಯೋಗಿ ಇಲಾಖೆ/Public Works Department"
+        },
+        {
+          "value": "50",
+          "text": "ವಿದ್ಯುನ್ಮಾನ ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ ಹಾಗೂ ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಇಲಾಖೆ/Department of Electronics Information Technology Biotechnology and Science and Technology"
+        },
+        {
+          "value": "62",
+          "text": "ವಸತಿ ಇಲಾಖೆ/Housing Department"
+        },
+        {
+          "value": "47",
+          "text": "ವಾಣಿಜ್ಯ ಮತ್ತು ಕೈಗಾರಿಕೆಗಳ ಇಲಾಖೆ/Commerce and Industries Department"
+        },
+        {
+          "value": "63",
+          "text": "ವಾರ್ತಾ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಸಂಪರ್ಕ ಇಲಾಖೆ/Information and PR Department"
+        },
+        {
+          "value": "75",
+          "text": "ವೈದ್ಯಕೀಯ ಶಿಕ್ಷಣ ಇಲಾಖೆ/Medical Education Department"
+        },
+        {
+          "value": "67",
+          "text": "ಶಾಲಾ ಶಿಕ್ಷಣ ಮತ್ತು ಸಾಕ್ಷರತಾ ಇಲಾಖೆ/Department of School Education and Literacy"
+        },
+        {
+          "value": "85",
+          "text": "ಸಂಸಧೀಯ ವ್ಯವಹಾರಗಳು ಮತ್ತು ಶಾಸನ ರಚನೆ ಇಲಾಖೆ/Department of Parliamentary Affairs and Law(DPAL)"
+        },
+        {
+          "value": "82",
+          "text": "ಸಣ್ಣ ನೀರಾವರಿ ಇಲಾಖೆ/Minor Irrigation Department"
+        },
+        {
+          "value": "74",
+          "text": "ಸಿಬ್ಬಂದಿ ಮತ್ತು ಆಡಳಿತ ಸುಧಾರಣೆ (ಇ-ಆಡಳಿತ) ಇಲಾಖೆ/DPAR(E-Gov)"
+        },
+        {
+          "value": "79",
+          "text": "ಸಿಬ್ಬಂದಿ ಮತ್ತು ಆಡಳಿತ ಸುಧಾರಣೆ/Department of Personnel and Administrative Services (DPAR)"
+        },
+        {
+          "value": "2",
+          "text": "ಸಮಾಜ ಕಲ್ಯಾಣ ಇಲಾಖೆ/Department of Social Welfare"
+        },
+        {
+          "value": "48",
+          "text": "ಸಹಕಾರ ಇಲಾಖೆ/Department of Cooperation"
+        },
+        {
+          "value": "71",
+          "text": "ಸಾರಿಗೆ ಇಲಾಖೆ/Transport Department"
+        },
+        {
+          "value": "1",
+          "text": "ಹಿಂದುಳಿದ ವರ್ಗಗಳ ಕಲ್ಯಾಣ ಇಲಾಖೆ/Backward Classes Welfare Department"
+        }
+      ],
+      "services": [
+        {
+          "value": "968",
+          "text": "ಬಾಗಲಕೋಟೆ ಪಟ್ಟಣ ಅಭಿವೃದ್ಧಿ ಮಂಡಳಿ / Bagalkot Town Development Board"
+        },
+        {
+          "value": "801",
+          "text": "ಬೆಂಗಳೂರು ಅಭಿವೃದ್ಧಿ ಪ್ರಾಧಿಕಾರ (ಬಿಡಿಎ) / Bangalore Development Authority (BDA)"
+        },
+        {
+          "value": "796",
+          "text": "ಬೆಂಗಳೂರು ಮೆಟ್ರೋ ರೈಲು ನಿಗಮ ನಿಯಮಿತ (BMRCL) / Bangalore Metro Rail Corporation Limited (BMRCL)"
+        },
+        {
+          "value": "800",
+          "text": "ಬೆಂಗಳೂರು ಮಹಾನಗರ ಪ್ರದೇಶ ಅಭಿವೃದ್ಧಿ ಪ್ರಾಧಿಕಾರ (BMRDA) / Bangalore Metropolitan Region Development Authority (BMRDA)"
+        },
+        {
+          "value": "795",
+          "text": "ಬೆಂಗಳೂರು ನೀರು ಸರಬರಾಜು ಮತ್ತು ಒಳಚರಂಡಿ ಮಂಡಳಿ (BWSSB) / Bangalore Water Supply and Sewerage Board (BWSSB)"
+        },
+        {
+          "value": "797",
+          "text": "ಪೌರಾಡಳಿತ ನಿರ್ದೇಶನಾಲಯ (ಡಿಎಂಎ) / Directorate of Municipal Administration (DMA)"
+        },
+        {
+          "value": "798",
+          "text": "ನಗರ ಮತ್ತು ಗ್ರಾಮಾಂತರ ಯೋಜನಾ ನಿರ್ದೇಶನಾಲಯ (DTCP) / Directorate of Town and Country Planning (DTCP)"
+        },
+        {
+          "value": "799",
+          "text": "ನಗರ ಭೂ ಸಾರಿಗೆ ನಿರ್ದೇಶನಾಲಯ / DIRECTORATE OF URBAN LAND TRANSPORT"
+        },
+        {
+          "value": "697",
+          "text": "ಗ್ರೇಟರ್ ಬೆಂಗಳೂರು ಪ್ರಾಧಿಕಾರ / Greater Bengaluru Authority (GBA)"
+        },
+        {
+          "value": "909",
+          "text": "ಕರ್ನಾಟಕ ನಗರ ಮೂಲಸೌಕರ್ಯ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ಹಣಕಾಸು ನಿಗಮ ನಿಯಮಿತ (KUIDFC) / Karnataka Urban Infrastructure Development and Finance Corporation (KUIDFC)"
+        },
+        {
+          "value": "861",
+          "text": "ಕರ್ನಾಟಕ ನಗರ ನೀರು ಸರಬರಾಜು ಮತ್ತು ಒಳಚರಂಡಿ ಮಂಡಳಿ / Karnataka Urban Water Supply & Drainage Board (KUWSDB)"
+        },
+        {
+          "value": "1014",
+          "text": "ಮೈಸೂರು ನಗರಾಭಿವೃದ್ದಿ ಪ್ರಾಧಿಕಾರ / Mysore Urban Development Authority(MUDA)"
+        }
+      ],
+      "grievances": [
+        {
+          "value": "3829",
+          "text": "ಒಂಟಿ ಮನೆ ಯೋಜನೆ / Onti Mane Scheme"
+        },
+        {
+          "value": "4474",
+          "text": "ರಸ್ತೆಗಳನ್ನು ಒದಗಿಸುವುದು-1 / Providing Roads-1"
+        },
+        {
+          "value": "4475",
+          "text": "ರಸ್ತೆಗಳನ್ನು ಒದಗಿಸುವುದು-2 / Providing Roads-2"
+        },
+        {
+          "value": "4476",
+          "text": "ರಸ್ತೆಗಳನ್ನು ಒದಗಿಸುವುದು-3 / Providing Roads-3"
+        },
+        {
+          "value": "4477",
+          "text": "ರಸ್ತೆಗಳನ್ನು ಒದಗಿಸುವುದು-4 / Providing Roads-4"
+        },
+        {
+          "value": "4478",
+          "text": "ರಸ್ತೆಗಳನ್ನು ಒದಗಿಸುವುದು-5 / Providing Roads-5"
+        },
+        {
+          "value": "4479",
+          "text": "ಜನನ ಮತ್ತು ಮರಣ ಪ್ರಮಾಣಪತ್ರದ ಅವಕಾಶ-28 / Provision for Birth & Death Certificate-28"
+        },
+        {
+          "value": "4480",
+          "text": "ಜನನ ಮತ್ತು ಮರಣ ಪ್ರಮಾಣಪತ್ರದ ಅವಕಾಶ-29 / Provision for Birth & Death Certificate-29"
+        },
+        {
+          "value": "4481",
+          "text": "ಜನನ ಮತ್ತು ಮರಣ ಪ್ರಮಾಣಪತ್ರದ ಅವಕಾಶ-30 / Provision for Birth & Death Certificate-30"
+        },
+        {
+          "value": "4482",
+          "text": "ಜನನ ಮತ್ತು ಮರಣ ಪ್ರಮಾಣಪತ್ರದ ಅವಕಾಶ-31 / Provision for Birth & Death Certificate-31"
+        },
+        {
+          "value": "4483",
+          "text": "ಜನನ ಮತ್ತು ಮರಣ ಪ್ರಮಾಣಪತ್ರದ ಅವಕಾಶ-32 / Provision for Birth & Death Certificate-32"
+        },
+        {
+          "value": "4484",
+          "text": "ಕಟ್ಟಡ ನಕ್ಷೆ ಮಂಜೂರಾತಿಯ ಅವಕಾಶ-10 / Provision for Building Plan Approval-10"
+        },
+        {
+          "value": "4485",
+          "text": "ಕಟ್ಟಡ ನಕ್ಷೆ ಮಂಜೂರಾತಿಯ ಅವಕಾಶ-11 / Provision for Building Plan Approval-11"
+        },
+        {
+          "value": "4486",
+          "text": "ಕಟ್ಟಡ ನಕ್ಷೆ ಮಂಜೂರಾತಿಯ ಅವಕಾಶ-12 / Provision for Building Plan Approval-12"
+        },
+        {
+          "value": "4487",
+          "text": "ಕಟ್ಟಡ ನಕ್ಷೆ ಮಂಜೂರಾತಿಯ ಅವಕಾಶ-6 / Provision for Building Plan Approval-6"
+        },
+        {
+          "value": "4488",
+          "text": "ಕಟ್ಟಡ ನಕ್ಷೆ ಮಂಜೂರಾತಿಯ ಅವಕಾಶ-7 / Provision for Building Plan Approval-7"
+        },
+        {
+          "value": "4489",
+          "text": "ಕಟ್ಟಡ ನಕ್ಷೆ ಮಂಜೂರಾತಿಯ ಅವಕಾಶ-8 / Provision for Building Plan Approval-8"
+        },
+        {
+          "value": "4490",
+          "text": "ಕಟ್ಟಡ ನಕ್ಷೆ ಮಂಜೂರಾತಿಯ ಅವಕಾಶ-9 / Provision for Building Plan Approval-9"
+        },
+        {
+          "value": "4491",
+          "text": "ಖಾತಾ ಪ್ರಮಾಣಪತ್ರದ ಅವಕಾಶ-26 / Provision for Khatha Certificate-26"
+        },
+        {
+          "value": "4492",
+          "text": "ಖಾತಾ ಪ್ರಮಾಣಪತ್ರದ ಅವಕಾಶ-27 / Provision for Khatha Certificate-27"
+        },
+        {
+          "value": "4493",
+          "text": "ಖಾತಾ ಪ್ರಮಾಣಪತ್ರದ ಅವಕಾಶ-28 / Provision for Khatha Certificate-28"
+        },
+        {
+          "value": "4494",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-13 / Provision for Property Tax-13"
+        },
+        {
+          "value": "4495",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-14 / Provision for Property Tax-14"
+        },
+        {
+          "value": "4496",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-15 / Provision for Property Tax-15"
+        },
+        {
+          "value": "4497",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-16 / Provision for Property Tax-16"
+        },
+        {
+          "value": "4498",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-17 / Provision for Property Tax-17"
+        },
+        {
+          "value": "4499",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-18 / Provision for Property Tax-18"
+        },
+        {
+          "value": "4500",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-19 / Provision for Property Tax-19"
+        },
+        {
+          "value": "4501",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-20 / Provision for Property Tax-20"
+        },
+        {
+          "value": "4502",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-21 / Provision for Property Tax-21"
+        },
+        {
+          "value": "4503",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-22 / Provision for Property Tax-22"
+        },
+        {
+          "value": "4504",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-23 / Provision for Property Tax-23"
+        },
+        {
+          "value": "4505",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-24 / Provision for Property Tax-24"
+        },
+        {
+          "value": "4506",
+          "text": "ಆಸ್ತಿತೆರಿಗೆ ಅವಕಾಶ-25 / Provision for Property Tax-25"
+        },
+        {
+          "value": "4507",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-33 / Provision of Trade License-33"
+        },
+        {
+          "value": "4508",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-34 / Provision of Trade License-34"
+        },
+        {
+          "value": "4509",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-35 / Provision of Trade License-35"
+        },
+        {
+          "value": "4510",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-36 / Provision of Trade License-36"
+        },
+        {
+          "value": "4511",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-37 / Provision of Trade License-37"
+        },
+        {
+          "value": "4512",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-38 / Provision of Trade License-38"
+        },
+        {
+          "value": "4513",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-39 / Provision of Trade License-39"
+        },
+        {
+          "value": "4514",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-40 / Provision of Trade License-40"
+        },
+        {
+          "value": "4515",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-41 / Provision of Trade License-41"
+        },
+        {
+          "value": "4516",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-42 / Provision of Trade License-42"
+        },
+        {
+          "value": "4517",
+          "text": "ವ್ಯಾಪಾರ ಪರವಾನಿಗೆಯ ಅವಕಾಶ-43 / Provision of Trade License-43"
+        },
+        {
+          "value": "4520",
+          "text": "ಪ್ರಾಣಿ ನಿಯಂತ್ರಣ / Animal Control.."
+        },
+        {
+          "value": "4521",
+          "text": "ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ / Voter ID.."
+        },
+        {
+          "value": "5364",
+          "text": "ಇ-ಖಾತಾ / e-khata"
+        }
+      ],
+      "officerStuck": true,
+      "grievanceCategories": [
+        {
+          "value": "",
+          "text": "-- Select Nature of Grievance --"
+        },
+        {
+          "value": "12421",
+          "text": "ರಸ್ತೆ ಲಭ್ಯವಿದ್ದು, ಒಡೆದಿದೆ ಅಥವಾ ಸರಿಯಾಗಿ ನಿರ್ವಹಣೆ ಮಾಡಿಲ್ಲ-4 / Road available, however broken or not maintained properly-4"
+        }
+      ],
+      "officers": [
+        {
+          "value": "",
+          "text": "-- Select Officer --"
+        },
+        {
+          "value": "44594",
+          "text": "Assistant Executive Engineer-BBMP -100-Basaveshwaranagar-Bengaluru Urban"
+        },
+        {
+          "value": "44595",
+          "text": "Assistant Executive Engineer-BBMP -101-Kamakshipalya-Bengaluru Urban"
+        },
+        {
+          "value": "44596",
+          "text": "Assistant Executive Engineer-BBMP -102-Vrushabavathinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44597",
+          "text": "Assistant Executive Engineer-BBMP -103-Kaveripura-Bengaluru Urban"
+        },
+        {
+          "value": "44598",
+          "text": "Assistant Executive Engineer-BBMP -104-Govindrajnagar-Bengaluru Urban"
+        },
+        {
+          "value": "44599",
+          "text": "Assistant Executive Engineer-BBMP -105-Agrahara Dasarahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44600",
+          "text": "Assistant Executive Engineer-BBMP -106-Dr Rajkumar-Bengaluru Urban"
+        },
+        {
+          "value": "44601",
+          "text": "Assistant Executive Engineer-BBMP -107-Shivanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44602",
+          "text": "Assistant Executive Engineer-BBMP -108-Sriramamandira-Bengaluru Urban"
+        },
+        {
+          "value": "44603",
+          "text": "Assistant Executive Engineer-BBMP -109-Chickpet-Bengaluru Urban"
+        },
+        {
+          "value": "44604",
+          "text": "Assistant Executive Engineer-BBMP -10-Dodda Bommasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44605",
+          "text": "Assistant Executive Engineer-BBMP -110-Sampangi Ramnagar-Bengaluru Urban"
+        },
+        {
+          "value": "44606",
+          "text": "Assistant Executive Engineer-BBMP -111-Shanthalanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44607",
+          "text": "Assistant Executive Engineer-BBMP -112-Domluru-Bengaluru Urban"
+        },
+        {
+          "value": "44608",
+          "text": "Assistant Executive Engineer-BBMP -113-Konena Agrahara-Bengaluru Urban"
+        },
+        {
+          "value": "44609",
+          "text": "Assistant Executive Engineer-BBMP -114-Agram-Bengaluru Urban"
+        },
+        {
+          "value": "44610",
+          "text": "Assistant Executive Engineer-BBMP -115-Vannarapet-Bengaluru Urban"
+        },
+        {
+          "value": "44611",
+          "text": "Assistant Executive Engineer-BBMP -116-Neelasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44612",
+          "text": "Assistant Executive Engineer-BBMP -117-Shanthinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44613",
+          "text": "Assistant Executive Engineer-BBMP -118-Sudamanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44614",
+          "text": "Assistant Executive Engineer-BBMP -119-Dharmaraya Temple-Bengaluru Urban"
+        },
+        {
+          "value": "44615",
+          "text": "Assistant Executive Engineer-BBMP -11-Kuvempunagar-Bengaluru Urban"
+        },
+        {
+          "value": "44616",
+          "text": "Assistant Executive Engineer-BBMP -12 - Shettyhalli-Bengaluru Urban"
+        },
+        {
+          "value": "44617",
+          "text": "Assistant Executive Engineer-BBMP -120-Cottonpet-Bengaluru Urban"
+        },
+        {
+          "value": "44618",
+          "text": "Assistant Executive Engineer-BBMP -121-Binnypet-Bengaluru Urban"
+        },
+        {
+          "value": "44619",
+          "text": "Assistant Executive Engineer-BBMP -122-Kempapura agrahara-Bengaluru Urban"
+        },
+        {
+          "value": "44620",
+          "text": "Assistant Executive Engineer-BBMP -123-Vijayanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44621",
+          "text": "Assistant Executive Engineer-BBMP -124-Hosahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44622",
+          "text": "Assistant Executive Engineer-BBMP -125-Marenahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44623",
+          "text": "Assistant Executive Engineer-BBMP -126-Maruthi Mandira-Bengaluru Urban"
+        },
+        {
+          "value": "44624",
+          "text": "Assistant Executive Engineer-BBMP -127-Moodalapalya-Bengaluru Urban"
+        },
+        {
+          "value": "44625",
+          "text": "Assistant Executive Engineer-BBMP -128-Nagarbhavi-Bengaluru Urban"
+        },
+        {
+          "value": "44626",
+          "text": "Assistant Executive Engineer-BBMP -129-Jnanabharathi-Bengaluru Urban"
+        },
+        {
+          "value": "44627",
+          "text": "Assistant Executive Engineer-BBMP -13 - Mallasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44628",
+          "text": "Assistant Executive Engineer-BBMP -130-Ullalu-Bengaluru Urban"
+        },
+        {
+          "value": "44629",
+          "text": "Assistant Executive Engineer-BBMP -131-Nayanadanahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44630",
+          "text": "Assistant Executive Engineer-BBMP -132-Athiguppe-Bengaluru Urban"
+        },
+        {
+          "value": "44631",
+          "text": "Assistant Executive Engineer-BBMP -133-Hampinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44632",
+          "text": "Assistant Executive Engineer-BBMP -134-Bapuji nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44633",
+          "text": "Assistant Executive Engineer-BBMP -135-Padarayanapura-Bengaluru Urban"
+        },
+        {
+          "value": "44634",
+          "text": "Assistant Executive Engineer-BBMP -136-Jagajivanaram Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44635",
+          "text": "Assistant Executive Engineer-BBMP -137-Rayapuram-Bengaluru Urban"
+        },
+        {
+          "value": "44636",
+          "text": "Assistant Executive Engineer-BBMP -138-Cheluvadipalya-Bengaluru Urban"
+        },
+        {
+          "value": "44637",
+          "text": "Assistant Executive Engineer-BBMP -139-K R Market-Bengaluru Urban"
+        },
+        {
+          "value": "44638",
+          "text": "Assistant Executive Engineer-BBMP -14 - Bagalagunte-Bengaluru Urban"
+        },
+        {
+          "value": "44639",
+          "text": "Assistant Executive Engineer-BBMP -140-Chamarajpete-Bengaluru Urban"
+        },
+        {
+          "value": "44640",
+          "text": "Assistant Executive Engineer-BBMP -141-Azadnagar-Bengaluru Urban"
+        },
+        {
+          "value": "44641",
+          "text": "Assistant Executive Engineer-BBMP -142-Sunkenahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44642",
+          "text": "Assistant Executive Engineer-BBMP -143-V.V.Puram-Bengaluru Urban"
+        },
+        {
+          "value": "44643",
+          "text": "Assistant Executive Engineer-BBMP -144-Siddapura-Bengaluru Urban"
+        },
+        {
+          "value": "44644",
+          "text": "Assistant Executive Engineer-BBMP -145-Hombegowdanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44645",
+          "text": "Assistant Executive Engineer-BBMP -146-Lakkasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44646",
+          "text": "Assistant Executive Engineer-BBMP -147-Adigodi-Bengaluru Urban"
+        },
+        {
+          "value": "44647",
+          "text": "Assistant Executive Engineer-BBMP -148-Ejipura-Bengaluru Urban"
+        },
+        {
+          "value": "44648",
+          "text": "Assistant Executive Engineer-BBMP -149-Varthuru-Bengaluru Urban"
+        },
+        {
+          "value": "44649",
+          "text": "Assistant Executive Engineer-BBMP -15 - T. Dasarahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44650",
+          "text": "Assistant Executive Engineer-BBMP -150-Bellandur-Bengaluru Urban"
+        },
+        {
+          "value": "44651",
+          "text": "Assistant Executive Engineer-BBMP -151-Koramangala-Bengaluru Urban"
+        },
+        {
+          "value": "44652",
+          "text": "Assistant Executive Engineer-BBMP -152-Suddagunte Palya-Bengaluru Urban"
+        },
+        {
+          "value": "44653",
+          "text": "Assistant Executive Engineer-BBMP -153-Jayanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44654",
+          "text": "Assistant Executive Engineer-BBMP -154-Basavagudi-Bengaluru Urban"
+        },
+        {
+          "value": "44655",
+          "text": "Assistant Executive Engineer-BBMP -155-Hanumantha nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44656",
+          "text": "Assistant Executive Engineer-BBMP -156-Shrinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44657",
+          "text": "Assistant Executive Engineer-BBMP -157-Gali anjaneyya Temple-Bengaluru Urban"
+        },
+        {
+          "value": "44658",
+          "text": "Assistant Executive Engineer-BBMP -158-Deepanjali nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44659",
+          "text": "Assistant Executive Engineer-BBMP -159-Kengeri-Bengaluru Urban"
+        },
+        {
+          "value": "44660",
+          "text": "Assistant Executive Engineer-BBMP -160-Rajarajeshwari Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44661",
+          "text": "Assistant Executive Engineer-BBMP -161-Hosakerehalli-Bengaluru Urban"
+        },
+        {
+          "value": "44662",
+          "text": "Assistant Executive Engineer-BBMP -162-Girinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44663",
+          "text": "Assistant Executive Engineer-BBMP -163-Kathriguppe-Bengaluru Urban"
+        },
+        {
+          "value": "44664",
+          "text": "Assistant Executive Engineer-BBMP -164-Vidhyapetha-Bengaluru Urban"
+        },
+        {
+          "value": "44665",
+          "text": "Assistant Executive Engineer-BBMP -165-Ganesha mandira-Bengaluru Urban"
+        },
+        {
+          "value": "44666",
+          "text": "Assistant Executive Engineer-BBMP -166-Karisandra-Bengaluru Urban"
+        },
+        {
+          "value": "44667",
+          "text": "Assistant Executive Engineer-BBMP -167-Yadiyuru-Bengaluru Urban"
+        },
+        {
+          "value": "44668",
+          "text": "Assistant Executive Engineer-BBMP -168-Pattabhirama Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44669",
+          "text": "Assistant Executive Engineer-BBMP -169-Byarasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44670",
+          "text": "Assistant Executive Engineer-BBMP -16-Jalahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44671",
+          "text": "Assistant Executive Engineer-BBMP -170-Jayanagar East-Bengaluru Urban"
+        },
+        {
+          "value": "44672",
+          "text": "Assistant Executive Engineer-BBMP -171-Gurappanma palya-Bengaluru Urban"
+        },
+        {
+          "value": "44673",
+          "text": "Assistant Executive Engineer-BBMP -172-Madivala-Bengaluru Urban"
+        },
+        {
+          "value": "44674",
+          "text": "Assistant Executive Engineer-BBMP -173-Jakkasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44675",
+          "text": "Assistant Executive Engineer-BBMP -174-HSR Layout-Bengaluru Urban"
+        },
+        {
+          "value": "44676",
+          "text": "Assistant Executive Engineer-BBMP -175-Bommanahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44677",
+          "text": "Assistant Executive Engineer-BBMP -176-B.T.M Layout-Bengaluru Urban"
+        },
+        {
+          "value": "44678",
+          "text": "Assistant Executive Engineer-BBMP -177-J.P.nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44679",
+          "text": "Assistant Executive Engineer-BBMP -178-Saarakki-Bengaluru Urban"
+        },
+        {
+          "value": "44680",
+          "text": "Assistant Executive Engineer-BBMP -179-Shakambari nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44681",
+          "text": "Assistant Executive Engineer-BBMP -17-J P Park-Bengaluru Urban"
+        },
+        {
+          "value": "44682",
+          "text": "Assistant Executive Engineer-BBMP -180-Banashankari Temple-Bengaluru Urban"
+        },
+        {
+          "value": "44683",
+          "text": "Assistant Executive Engineer-BBMP -181-Kaumara swamy Layout-Bengaluru Urban"
+        },
+        {
+          "value": "44684",
+          "text": "Assistant Executive Engineer-BBMP -182-Padmanabhanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44685",
+          "text": "Assistant Executive Engineer-BBMP -183-Chikkala sandra-Bengaluru Urban"
+        },
+        {
+          "value": "44686",
+          "text": "Assistant Executive Engineer-BBMP -184-Uttarahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44687",
+          "text": "Assistant Executive Engineer-BBMP -185-Yelachenahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44688",
+          "text": "Assistant Executive Engineer-BBMP -186-Jaraganahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44689",
+          "text": "Assistant Executive Engineer-BBMP -187-Puttenahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44690",
+          "text": "Assistant Executive Engineer-BBMP -188-Bilekahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44691",
+          "text": "Assistant Executive Engineer-BBMP -189-Hongasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44692",
+          "text": "Assistant Executive Engineer-BBMP -18-Radhakrishna Temple-Bengaluru Urban"
+        },
+        {
+          "value": "44693",
+          "text": "Assistant Executive Engineer-BBMP -190-Mangammanapalya-Bengaluru Urban"
+        },
+        {
+          "value": "44694",
+          "text": "Assistant Executive Engineer-BBMP -191-Singasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44695",
+          "text": "Assistant Executive Engineer-BBMP -192-Begur-Bengaluru Urban"
+        },
+        {
+          "value": "44696",
+          "text": "Assistant Executive Engineer-BBMP -193-Arakere-Bengaluru Urban"
+        },
+        {
+          "value": "44697",
+          "text": "Assistant Executive Engineer-BBMP -194-Gottigere-Bengaluru Urban"
+        },
+        {
+          "value": "44698",
+          "text": "Assistant Executive Engineer-BBMP -195-Konanakunte-Bengaluru Urban"
+        },
+        {
+          "value": "44699",
+          "text": "Assistant Executive Engineer-BBMP -196-Anjanapura-Bengaluru Urban"
+        },
+        {
+          "value": "44700",
+          "text": "Assistant Executive Engineer-BBMP -197-Vasanthapura-Bengaluru Urban"
+        },
+        {
+          "value": "44701",
+          "text": "Assistant Executive Engineer-BBMP -198-Hemmigepura-Bengaluru Urban"
+        },
+        {
+          "value": "44702",
+          "text": "Assistant Executive Engineer-BBMP -19-Sanjay Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44703",
+          "text": "Assistant Executive Engineer-BBMP -1-Kempegowda-Bengaluru Urban"
+        },
+        {
+          "value": "44704",
+          "text": "Assistant Executive Engineer-BBMP -20-Ganga Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44705",
+          "text": "Assistant Executive Engineer-BBMP -21-Hebbal-Bengaluru Urban"
+        },
+        {
+          "value": "44706",
+          "text": "Assistant Executive Engineer-BBMP -22-Vishwanath Nagenahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44707",
+          "text": "Assistant Executive Engineer-BBMP -23-Nagavara-Bengaluru Urban"
+        },
+        {
+          "value": "44708",
+          "text": "Assistant Executive Engineer-BBMP -24-HBR Layout-Bengaluru Urban"
+        },
+        {
+          "value": "44709",
+          "text": "Assistant Executive Engineer-BBMP -25-Horamavu-Bengaluru Urban"
+        },
+        {
+          "value": "44710",
+          "text": "Assistant Executive Engineer-BBMP -26-Ramamurthy Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44711",
+          "text": "Assistant Executive Engineer-BBMP -27-Banaswadi-Bengaluru Urban"
+        },
+        {
+          "value": "44712",
+          "text": "Assistant Executive Engineer-BBMP -28-kammanahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44713",
+          "text": "Assistant Executive Engineer-BBMP -29-Karcharakanahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44714",
+          "text": "Assistant Executive Engineer-BBMP -2-Chowdeshwari-Bengaluru Urban"
+        },
+        {
+          "value": "44715",
+          "text": "Assistant Executive Engineer-BBMP -30-Kadugondanahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44716",
+          "text": "Assistant Executive Engineer-BBMP -31-Kushalnagar-Bengaluru Urban"
+        },
+        {
+          "value": "44717",
+          "text": "Assistant Executive Engineer-BBMP -32-Kavalbyrasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44718",
+          "text": "Assistant Executive Engineer-BBMP -33-Manorayan Palya-Bengaluru Urban"
+        },
+        {
+          "value": "44719",
+          "text": "Assistant Executive Engineer-BBMP -34-Gangena Halli-Bengaluru Urban"
+        },
+        {
+          "value": "44720",
+          "text": "Assistant Executive Engineer-BBMP -35-Aramanenagar-Bengaluru Urban"
+        },
+        {
+          "value": "44721",
+          "text": "Assistant Executive Engineer-BBMP -36-Mathikere-Bengaluru Urban"
+        },
+        {
+          "value": "44722",
+          "text": "Assistant Executive Engineer-BBMP -37-Yeshwanthpura-Bengaluru Urban"
+        },
+        {
+          "value": "44723",
+          "text": "Assistant Executive Engineer-BBMP -38-HMT-Bengaluru Urban"
+        },
+        {
+          "value": "44724",
+          "text": "Assistant Executive Engineer-BBMP -39 - Chokkasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44725",
+          "text": "Assistant Executive Engineer-BBMP -3-Attur-Bengaluru Urban"
+        },
+        {
+          "value": "44726",
+          "text": "Assistant Executive Engineer-BBMP -40-Doddabidarakallu-Bengaluru Urban"
+        },
+        {
+          "value": "44727",
+          "text": "Assistant Executive Engineer-BBMP -41- Peenya Industrial Area-Bengaluru Urban"
+        },
+        {
+          "value": "44728",
+          "text": "Assistant Executive Engineer-BBMP -42-Lakshmidevinagara-Bengaluru Urban"
+        },
+        {
+          "value": "44729",
+          "text": "Assistant Executive Engineer-BBMP -43-Nandini Layout-Bengaluru Urban"
+        },
+        {
+          "value": "44730",
+          "text": "Assistant Executive Engineer-BBMP -44-Marappana Palya-Bengaluru Urban"
+        },
+        {
+          "value": "44731",
+          "text": "Assistant Executive Engineer-BBMP -45-Malleshwaram-Bengaluru Urban"
+        },
+        {
+          "value": "44732",
+          "text": "Assistant Executive Engineer-BBMP -46-Jayachamarajendra Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44733",
+          "text": "Assistant Executive Engineer-BBMP -47-Devarajeevanahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44734",
+          "text": "Assistant Executive Engineer-BBMP -48-Muneshwara Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44735",
+          "text": "Assistant Executive Engineer-BBMP -49-Lingarajapuram-Bengaluru Urban"
+        },
+        {
+          "value": "44736",
+          "text": "Assistant Executive Engineer-BBMP -4-Yelahanka New Town-Bengaluru Urban"
+        },
+        {
+          "value": "44737",
+          "text": "Assistant Executive Engineer-BBMP -50-Benigana Halli-Bengaluru Urban"
+        },
+        {
+          "value": "44738",
+          "text": "Assistant Executive Engineer-BBMP -51-Vijnanapura-Bengaluru Urban"
+        },
+        {
+          "value": "44739",
+          "text": "Assistant Executive Engineer-BBMP -52-K.R.Pura-Bengaluru Urban"
+        },
+        {
+          "value": "44740",
+          "text": "Assistant Executive Engineer-BBMP -53-Basavanapura-Bengaluru Urban"
+        },
+        {
+          "value": "44741",
+          "text": "Assistant Executive Engineer-BBMP -54-Hoodi-Bengaluru Urban"
+        },
+        {
+          "value": "44742",
+          "text": "Assistant Executive Engineer-BBMP -55-Devasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44743",
+          "text": "Assistant Executive Engineer-BBMP -56-A.Narayanapura-Bengaluru Urban"
+        },
+        {
+          "value": "44744",
+          "text": "Assistant Executive Engineer-BBMP -57-C.V. Raman Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44745",
+          "text": "Assistant Executive Engineer-BBMP -58-New Thippasandra-Bengaluru Urban"
+        },
+        {
+          "value": "44746",
+          "text": "Assistant Executive Engineer-BBMP -59-Maruthi SevaNagar-Bengaluru Urban"
+        },
+        {
+          "value": "44747",
+          "text": "Assistant Executive Engineer-BBMP -5-Jakkuru-Bengaluru Urban"
+        },
+        {
+          "value": "44748",
+          "text": "Assistant Executive Engineer-BBMP -60-Sagayapuram-Bengaluru Urban"
+        },
+        {
+          "value": "44749",
+          "text": "Assistant Executive Engineer-BBMP -61-S.K. Garden-Bengaluru Urban"
+        },
+        {
+          "value": "44750",
+          "text": "Assistant Executive Engineer-BBMP -62-Ramaswamypalya-Bengaluru Urban"
+        },
+        {
+          "value": "44751",
+          "text": "Assistant Executive Engineer-BBMP -63-Jayamahal-Bengaluru Urban"
+        },
+        {
+          "value": "44752",
+          "text": "Assistant Executive Engineer-BBMP -64-Rajmahal Guttahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44753",
+          "text": "Assistant Executive Engineer-BBMP -65-Kadu Malleshwara-Bengaluru Urban"
+        },
+        {
+          "value": "44754",
+          "text": "Assistant Executive Engineer-BBMP -66-Subramanyanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44755",
+          "text": "Assistant Executive Engineer-BBMP -67-Nagpura-Bengaluru Urban"
+        },
+        {
+          "value": "44756",
+          "text": "Assistant Executive Engineer-BBMP -68-Mahalakshmipuram-Bengaluru Urban"
+        },
+        {
+          "value": "44757",
+          "text": "Assistant Executive Engineer-BBMP -69-Laggere-Bengaluru Urban"
+        },
+        {
+          "value": "44758",
+          "text": "Assistant Executive Engineer-BBMP -6-Thanisandra-Bengaluru Urban"
+        },
+        {
+          "value": "44759",
+          "text": "Assistant Executive Engineer-BBMP -70 - Rajagopalanagara-Bengaluru Urban"
+        },
+        {
+          "value": "44760",
+          "text": "Assistant Executive Engineer-BBMP -71- Hegganahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44761",
+          "text": "Assistant Executive Engineer-BBMP -72-Herohalli-Bengaluru Urban"
+        },
+        {
+          "value": "44762",
+          "text": "Assistant Executive Engineer-BBMP -73-Kottigepalya-Bengaluru Urban"
+        },
+        {
+          "value": "44763",
+          "text": "Assistant Executive Engineer-BBMP -74-Shakthi Ganapathinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44764",
+          "text": "Assistant Executive Engineer-BBMP -75-Shankarmutt-Bengaluru Urban"
+        },
+        {
+          "value": "44765",
+          "text": "Assistant Executive Engineer-BBMP -76-Gayathrinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44766",
+          "text": "Assistant Executive Engineer-BBMP -77-Dattatreya Temple-Bengaluru Urban"
+        },
+        {
+          "value": "44767",
+          "text": "Assistant Executive Engineer-BBMP -78-Pulikeshi Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44768",
+          "text": "Assistant Executive Engineer-BBMP -79-Sarvgna Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44769",
+          "text": "Assistant Executive Engineer-BBMP -7-Bytarayanapura-Bengaluru Urban"
+        },
+        {
+          "value": "44770",
+          "text": "Assistant Executive Engineer-BBMP -80-Hoysala Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44771",
+          "text": "Assistant Executive Engineer-BBMP -81-Vignananagara-Bengaluru Urban"
+        },
+        {
+          "value": "44772",
+          "text": "Assistant Executive Engineer-BBMP -82-Garudacharpalya-Bengaluru Urban"
+        },
+        {
+          "value": "44773",
+          "text": "Assistant Executive Engineer-BBMP -83-Kadugodi-Bengaluru Urban"
+        },
+        {
+          "value": "44774",
+          "text": "Assistant Executive Engineer-BBMP -84-Hagaduru-Bengaluru Urban"
+        },
+        {
+          "value": "44775",
+          "text": "Assistant Executive Engineer-BBMP -85-Doddanekundi-Bengaluru Urban"
+        },
+        {
+          "value": "44776",
+          "text": "Assistant Executive Engineer-BBMP -86-Marathahalli-Bengaluru Urban"
+        },
+        {
+          "value": "44777",
+          "text": "Assistant Executive Engineer-BBMP -87-HAL Airport-Bengaluru Urban"
+        },
+        {
+          "value": "44778",
+          "text": "Assistant Executive Engineer-BBMP -88-J.B. Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44779",
+          "text": "Assistant Executive Engineer-BBMP -89-Jougupalya-Bengaluru Urban"
+        },
+        {
+          "value": "44780",
+          "text": "Assistant Executive Engineer-BBMP -8-Kodigehalli-Bengaluru Urban"
+        },
+        {
+          "value": "44781",
+          "text": "Assistant Executive Engineer-BBMP -90-Halsoor-Bengaluru Urban"
+        },
+        {
+          "value": "44782",
+          "text": "Assistant Executive Engineer-BBMP -91-Bharathi Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44783",
+          "text": "Assistant Executive Engineer-BBMP -92-Shivaji Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44784",
+          "text": "Assistant Executive Engineer-BBMP -93-Vasanth Nagar-Bengaluru Urban"
+        },
+        {
+          "value": "44785",
+          "text": "Assistant Executive Engineer-BBMP -94-Gandhinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44786",
+          "text": "Assistant Executive Engineer-BBMP -95-Subhashnagar-Bengaluru Urban"
+        },
+        {
+          "value": "44787",
+          "text": "Assistant Executive Engineer-BBMP -96-Okalipuram-Bengaluru Urban"
+        },
+        {
+          "value": "44788",
+          "text": "Assistant Executive Engineer-BBMP -97-Dayanandanagar-Bengaluru Urban"
+        },
+        {
+          "value": "44789",
+          "text": "Assistant Executive Engineer-BBMP -98-Prakashnagar-Bengaluru Urban"
+        },
+        {
+          "value": "44790",
+          "text": "Assistant Executive Engineer-BBMP -99-Rajajinagar-Bengaluru Urban"
+        },
+        {
+          "value": "44791",
+          "text": "Assistant Executive Engineer-BBMP -9-Vidyaranyapura-Bengaluru Urban"
+        }
+      ],
+      "officer": {
+        "value": "44607",
+        "text": "Assistant Executive Engineer-BBMP -112-Domluru-Bengaluru Urban"
+      }
+    }
+  },
+  "afterStep2": "3Complainant Detailsನಾಗರಿಕ ವಿವರಗಳು",
+  "visibleErrors": [],
+  "step3Visible": true
+}

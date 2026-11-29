@@ -3,10 +3,10 @@
 // Re-enabling a portal is one flag here plus `portals.enabled` in the database.
 
 export const PORTALS = {
-  karnataka_ipgrs: { name: "Karnataka iPGRS", enabled: true, anonymousAllowed: false, needsAccount: false },
+  karnataka_ipgrs: { name: "Karnataka iPGRS", enabled: true, anonymousAllowed: true, needsAccount: false }, // verified 29 Nov 2026 (step 3 Yes/No)
   pune_pmc: { name: "Pune PMC", enabled: false, anonymousAllowed: false, needsAccount: true },
 } as const;
-// shortcut: anonymousAllowed is false until Appendix A verifies each portal's option.
+// shortcut: Pune PMC anonymousAllowed stays false until its form is verified.
 export type PortalId = keyof typeof PORTALS;
 
 const enabled = (p: PortalId | undefined): PortalId | null => (p && PORTALS[p].enabled ? p : null);
