@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { chromium, type Browser } from "playwright";
 import { IpgrsFiler } from "../src/portals/ipgrs/filer.ts";
 import { pickOfficer } from "../src/portals/ipgrs/form.ts";
-import type { ClaimedComplaint } from "../src/types.ts";
+import type { Citizen, ClaimedComplaint } from "../src/types.ts";
 
 // Runs the real filer in Chromium against worker/fixtures/ipgrs (offline: all network is blocked).
 
@@ -60,4 +60,40 @@ test("pickOfficer matches whole ward names only, longest first", () => {
   assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "Domlurux layout"), null);
   // geocoders write "Domlur", the portal "Domluru"
   assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "Domlur I Stage, Domlur, Bengaluru")?.value, "2");
+});
+
+test("step 3: asks once for what is missing, fills the details, takes a practice OTP, never submits", { timeout: 120_000 }, async () => {
+  const asked: string[][] = [];
+  let otpAsked = false;
+  const citizen: Citizen = {
+    profile: { full_name: "प्रिया शर्मा", mobile: "9876543210", language: "hi" },
+    answers: {},
+    practiceOtp: true,
+    async ask(specs) {
+      asked.push(specs.map((s) => s.field));
+      assert.deepEqual(specs.find((s) => s.field === "gender")?.options?.map((o) => o.label), ["MALE", "FEMALE", "OTHER"]);
+      return { full_name_english: "Priya Sharma", gender: "2", father_spouse_name: "Ravi Sharma" };
+    },
+    async askOtp() { otpAsked = true; return "12345"; },
+  };
+  const result = await new IpgrsFiler(browser).dryRun(pothole, async () => {}, citizen);
+  assert.ok(result.ok, `stopped: ${!result.ok && result.reason}`);
+  // a Devanagari profile name is asked for again in English letters; the mobile is already known
+  assert.deepEqual(asked, [["full_name_english", "gender", "father_spouse_name"]]);
+  assert.ok(otpAsked);
+  assert.deepEqual([result.filled.name, result.filled.mobile, result.filled.gender, result.filled.fatherSpouse],
+    ["Priya Sharma", "9876543210", "2", "Ravi Sharma"]);
+});
+
+test("step 3: earlier answers are reused, so nothing is asked", { timeout: 120_000 }, async () => {
+  const citizen: Citizen = {
+    profile: { full_name: "Priya Sharma", mobile: "9876543210", language: "en" },
+    answers: { gender: "2", father_spouse_name: "Ravi Sharma" },
+    practiceOtp: false,
+    ask: async () => assert.fail("nothing should be asked"),
+    askOtp: async () => assert.fail("no OTP in this run"),
+  };
+  const result = await new IpgrsFiler(browser).dryRun(pothole, async () => {}, citizen);
+  assert.ok(result.ok);
+  assert.equal(result.filled.fatherSpouse, "Ravi Sharma");
 });

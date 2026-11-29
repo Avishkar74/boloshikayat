@@ -15,6 +15,8 @@ COPY shared/src shared/src
 COPY worker/src worker/src
 COPY worker/scripts worker/scripts
 COPY worker/fixtures worker/fixtures
+# Push notification text comes from the app's translations.
+COPY app/src/i18n/*.json app/src/i18n/
 
 USER pwuser
 WORKDIR /repo/worker
