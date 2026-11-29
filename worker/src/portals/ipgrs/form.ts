@@ -1,0 +1,92 @@
+import type { Category } from "@bolo/shared";
+
+// Karnataka iPGRS self-service grievance form (https://ipgrs.karnataka.gov.in/Citizens/GrievanceSelfService),
+// as recorded on 29 Nov 2026 into worker/fixtures/ipgrs/. See TRD Appendix A.
+
+export const IPGRS_URL = "https://ipgrs.karnataka.gov.in/Citizens/GrievanceSelfService";
+
+export const IPGRS_SELECTORS = {
+  languageToggle: "#chnageLan",
+  currentStep: ".pgrs-step-item.is-current",
+  next: ".pgrs-next",
+  // Step 1: grievance and location
+  description: "#grevience_description",
+  photo: "#fileUpload",
+  district: "#District",
+  taluk: "#Taluk",
+  village: "#PgrsForVillage",
+  pincode: "#pincode",
+  address: "#Address",
+  // Step 2: classification (each select loads the next over AJAX)
+  aiApply: "#gsAiApply",
+  department: "#dept_id",
+  lineDepartment: "#category_id",
+  service: "#sub_categ1_id",
+  grievance: "#sub_categ2_id",
+  grievanceCategory: "#sub_categ3_id",
+  grievanceSubCategory: "#sub_categ4_id",
+  officer: "#OfficerPostId",
+  // Step 3: citizen details. The worker stops before touching these (mobile OTP gate).
+  mobile: "#UserMobileNumber",
+} as const;
+
+// The form enforces both a 2000-character limit (maxlength) and a 250-word limit (its own validation message).
+export const IPGRS_LIMITS = { descriptionMaxChars: 2000, descriptionMinWords: 25, descriptionMaxWords: 250, addressMaxChars: 200 } as const;
+
+export const BENGALURU_URBAN_DISTRICT = "5";
+
+// shortcut: Bengaluru Urban taluks by nearest centre point (approximate); replace with taluk boundaries if
+// complaints near a border land in the wrong taluk. Ids from GET /PgrsTaluk/5.
+export const BENGALURU_URBAN_TALUKS: { id: string; name: string; lat: number; lng: number }[] = [
+  { id: "11", name: "Bengaluru East", lat: 12.99, lng: 77.70 },
+  { id: "29", name: "Bengaluru North", lat: 13.05, lng: 77.55 },
+  { id: "148", name: "Bengaluru South", lat: 12.90, lng: 77.57 },
+  { id: "180", name: "Yelahanka", lat: 13.10, lng: 77.59 },
+  { id: "67", name: "Anekal", lat: 12.71, lng: 77.69 },
+];
+
+export function nearestTaluk(lat: number, lng: number): string {
+  const d = (t: { lat: number; lng: number }) => (t.lat - lat) ** 2 + ((t.lng - lng) * Math.cos((lat * Math.PI) / 180)) ** 2;
+  return [...BENGALURU_URBAN_TALUKS].sort((a, b) => d(a) - d(b))[0]!.id;
+}
+
+type Path = {
+  department: string; lineDepartment: string; service: string; grievance: string; grievanceCategory: string; officerRole: string;
+};
+
+export type Option = { value: string; text: string };
+
+// GBA paths require an officer, listed per BBMP ward: "<Role>-BBMP -<ward no>-<ward name>-Bengaluru Urban".
+// The ward is taken only from a ward name that appears in the complaint's own address or location text;
+// with no match the worker stops at step 2 instead of guessing a ward.
+export function pickOfficer(options: Option[], role: string, placeText: string): Option | null {
+  const place = ` ${placeText.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
+  const candidates = options.filter((o) => o.value && o.text.toLowerCase().startsWith(role.toLowerCase()));
+  const ward = (o: Option) => o.text.split("-").slice(-2, -1)[0]?.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ") ?? "";
+  // Longest ward name first, so "HAL Airport" wins over a shorter name inside it.
+  return candidates
+    .filter((o) => ward(o).length > 2 && place.includes(` ${ward(o)} `))
+    .sort((a, b) => ward(b).length - ward(a).length)[0] ?? null;
+}
+
+// Our category -> iPGRS classification. null means no verified mapping on the portal yet (TODO in Appendix A):
+// the worker then stops at step 2 and reports it, rather than guessing or taking the portal's suggestion,
+// which sent a Bengaluru pothole to BDA in testing.
+export const IPGRS_CLASSIFICATION: Record<Category, Path | null> = {
+  // Urban Development > Greater Bengaluru Authority (GBA) > Providing Roads-4 > Facing issues pertaining to road
+  // connectivity-4 > "Road available, however broken or not maintained properly-4". Found by walking the GBA
+  // catalogue on 29 Nov 2026 (the "-1..-5" suffixes number different road problems). No level-4 options.
+  pothole: {
+    department: "43", lineDepartment: "697", service: "4477", grievance: "7531", grievanceCategory: "12421",
+    officerRole: "Assistant Executive Engineer",
+  },
+  // TODO(appendix-a): BWSSB > Water Pipeline Issues > Water Pipeline Damaged (43/795/4227/6751) has no
+  // level-3 options, which the form requires, so it cannot pass step 2 yet.
+  water_supply: null,
+  garbage: null, // TODO(appendix-a): GBA has no solid-waste grievance in the catalogue
+  streetlight: null, // TODO(appendix-a): only BDA-layout streetlights exist (801/4580); not for city streets
+  drainage: null, // TODO(appendix-a): only BDA-layout drains exist (801/4579)
+  sewage: null, // TODO(appendix-a)
+  illegal_dumping: null, // TODO(appendix-a)
+  other: null,
+};

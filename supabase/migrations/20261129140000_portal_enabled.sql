@@ -24,3 +24,6 @@ begin
   insert into public.filing_jobs (complaint_id) values (c.id) returning id into job_id;
   return job_id;
 end $$;
+
+-- iPGRS offers its own anonymous option in step 3 (verified against the live form, 29 Nov 2026).
+update public.portals set anonymous_allowed = true where id = 'karnataka_ipgrs';
