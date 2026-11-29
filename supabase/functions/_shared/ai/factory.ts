@@ -1,0 +1,41 @@
+import { GeminiChatModel, GeminiTranscriber } from "./gemini.ts";
+import { OpenAIChatModel, OpenAITranscriber } from "./openai.ts";
+import type { JsonChatModel, Transcriber } from "./ports.ts";
+
+// Picks providers from configuration (TRD 6: "swap by configuration, not code changes").
+// Adding a provider means adding an adapter and one entry here; nothing else changes.
+
+export type Env = (name: string) => string | undefined;
+
+function required(env: Env, name: string): string {
+  const value = env(name);
+  if (!value) throw new Error(`${name} is not set`);
+  return value;
+}
+
+export function createChatModel(env: Env): JsonChatModel {
+  const provider = env("LLM_PROVIDER") ?? "gemini";
+  switch (provider) {
+    case "gemini":
+      return new GeminiChatModel({ apiKey: required(env, "GEMINI_API_KEY"), model: env("GEMINI_MODEL") ?? "gemini-3.5-flash" });
+    case "openai":
+      return new OpenAIChatModel({ apiKey: required(env, "OPENAI_API_KEY"), model: env("OPENAI_MODEL") ?? "gpt-5-mini" });
+    default:
+      throw new Error(`unknown LLM_PROVIDER: ${provider}`);
+  }
+}
+
+export function createTranscriber(env: Env): Transcriber {
+  const provider = env("STT_PROVIDER") ?? env("LLM_PROVIDER") ?? "gemini";
+  switch (provider) {
+    case "gemini":
+      return new GeminiTranscriber({
+        apiKey: required(env, "GEMINI_API_KEY"),
+        model: env("GEMINI_STT_MODEL") ?? env("GEMINI_MODEL") ?? "gemini-3.5-flash",
+      });
+    case "openai":
+      return new OpenAITranscriber({ apiKey: required(env, "OPENAI_API_KEY"), model: env("OPENAI_STT_MODEL") ?? "gpt-4o-mini-transcribe" });
+    default:
+      throw new Error(`unknown STT_PROVIDER: ${provider}`);
+  }
+}

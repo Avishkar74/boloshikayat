@@ -25,13 +25,16 @@ export const ConverseRequest = z.object({
 });
 export type ConverseRequest = z.infer<typeof ConverseRequest>;
 
-// What the LLM must return on every turn.
-export const AgentTurn = z.object({
-  transcript: z.string(), // what the user said (echo of text in text mode)
+// What the LLM must return on every turn, whichever provider is behind it.
+export const LlmTurn = z.object({
   reply: z.string().min(1).max(1000), // in the user's language
   ready: z.boolean(), // true when the complaint is complete enough for the read-back
   complaint: StructuredComplaint.nullable(),
 });
+export type LlmTurn = z.infer<typeof LlmTurn>;
+
+// What the agent returns: the LLM turn plus what the user said (STT output, or the typed text).
+export const AgentTurn = LlmTurn.extend({ transcript: z.string() });
 export type AgentTurn = z.infer<typeof AgentTurn>;
 
 export type ConverseResponse = AgentTurn & { mode: InputMode };
