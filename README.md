@@ -1,56 +1,131 @@
-# Bolo Shikayat
+<div align="center">
 
-Speak a civic problem once; an agent files it on the official government portal in your name.
-Android-first Expo app, Supabase backend, Playwright filing worker.
+# Bolo Shikayat · बोलो शिकायत
 
-Docs: [PRD](docs/PRD.md) (what) and [TRD](docs/TRD.md) (how: decision log in section 14, iPGRS form in Appendix A).
+**Speak a civic problem once. An agent prepares it on the official government portal for you.**
 
-**Demo scope.** Complaints in Bengaluru go to Karnataka iPGRS; everywhere else shows "not supported yet".
-Filing is a **dry run**: the worker fills the iPGRS form against recorded fixtures, screenshots it and stops
-before the mobile OTP step. Nothing is ever submitted to the portal.
+[![CI](https://github.com/Avishkar74/boloshikayat/actions/workflows/ci.yml/badge.svg)](https://github.com/Avishkar74/boloshikayat/actions/workflows/ci.yml)
+![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-000?logo=expo)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%7C%20Edge%20Functions-3ECF8E?logo=supabase&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-filing%20worker-2EAD33?logo=playwright&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-everywhere-3178C6?logo=typescript&logoColor=white)
 
-## Layout
+[Architecture](docs/ARCHITECTURE.md) · [How the agent works](docs/AGENT.md) · [Development](docs/DEVELOPMENT.md) · [PRD](docs/PRD.md) · [TRD](docs/TRD.md)
+
+</div>
+
+---
+
+Reporting a pothole in India means finding the right portal, filling a long English form, choosing the
+right department out of hundreds, and passing an OTP. Most people give up.
+
+With Bolo Shikayat a citizen **speaks or types the problem in English or Hindi**, confirms a short
+read-back, and closes the app. An LLM turns their words into a structured complaint; a background worker
+then fills the official **Karnataka iPGRS** grievance form, choosing the department and ward officer
+itself, and shows every step it took.
+
+> **Demo safety:** filing is a **dry run**. The worker fills the form against a recorded copy of the
+> portal with all network blocked, and stops before the mobile OTP step. Nothing is ever submitted to a
+> government portal.
+
+## Screenshots
+
+| Talk in Hinglish | Read-back with map pin | Done, close the app |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/01-conversation.png" width="240" alt="Conversation"> | <img src="docs/screenshots/02-readback-map.png" width="240" alt="Read-back card with map"> | <img src="docs/screenshots/03-done.png" width="240" alt="Done screen"> |
+| **Live progress and retry** | **A real failure, explained** | **My complaints** |
+| <img src="docs/screenshots/04-live-progress.png" width="240" alt="Live progress"> | <img src="docs/screenshots/05-failed-retry.png" width="240" alt="Failed with Try again"> | <img src="docs/screenshots/06-my-complaints.png" width="240" alt="My complaints"> |
+| **Settings in Hindi** | **The filled portal form, stopped at the OTP gate** | |
+| <img src="docs/screenshots/07-settings-hindi.png" width="240" alt="Settings in Hindi"> | <img src="docs/screenshots/08-portal-otp-gate.png" width="360" alt="iPGRS form filled by the worker"> | |
+
+*All screenshots are from the Android emulator running this repository. The first one includes two voice
+clips the emulator's simulated microphone turned into "00:01" and "&lt;noise&gt;"; the agent asked again.*
+
+## How it works
+
+```mermaid
+flowchart LR
+    U(["Citizen"]) -- "voice or text" --> A["Expo app"]
+    A -- "one turn" --> F["Edge Function<br/>converse"]
+    F -- "speech to text,<br/>JSON reply" --> L["LLM<br/>(Gemini / OpenAI)"]
+    A -- "confirm" --> D[("Postgres<br/>job queue + state machine")]
+    W["Filing worker<br/>Playwright"] -- "claim job,<br/>write steps" --> D
+    W -- "fills, stops at OTP" --> P["iPGRS form<br/>(recorded)"]
+    D -- "Realtime" --> A
+```
+
+1. **Understand.** The `converse` Edge Function transcribes voice, sends the conversation to the LLM with a
+   strict JSON schema, validates the answer, and shapes the description to the portal's rules. The citizen
+   sees and confirms the exact text that will be filed.
+2. **Route.** The app takes a GPS fix, lets the citizen adjust a map pin, and routes Bengaluru to
+   Karnataka iPGRS.
+3. **Act.** Confirm queues a job in Postgres. The worker claims it (`FOR UPDATE SKIP LOCKED`), fills steps
+   1 and 2 of the portal form in a real browser, stops at step 3, and uploads a screenshot.
+4. **Show.** Every action is a row in an event log that streams to the phone over Realtime, in the user's
+   language.
+
+Read [How the agent works](docs/AGENT.md) for the system prompt, the output schema, the agent's tools and
+how the two halves coordinate, and [Architecture](docs/ARCHITECTURE.md) for data flow, the state machine,
+the security model and deployment.
+
+## Features
+
+- Voice **or** text on every turn, English and Hindi UI, Hinglish understood; voice replies spoken on-device
+- Structured complaint with category, urgency, summary and a portal-ready description
+- GPS location with a draggable map pin (OpenStreetMap, no API key), photos from camera or gallery
+- Dry-run filing on Karnataka iPGRS: classification, district, taluk, ward officer, stopped at the OTP gate
+- My complaints with live progress, the filled-form screenshot, plain-language failure reasons, Try again
+- Settings: language, profile, permission status, delete my data
+- Security in the database: row-level security, a state-machine trigger, a scoped worker role
+- LLM providers behind interfaces: Gemini today, OpenAI by changing one variable
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Mobile | Expo SDK 58, React Native 0.88, TypeScript, Expo Router, react-i18next, Leaflet in a WebView |
+| Backend | Supabase: Postgres 17, Auth, Storage, Realtime, Edge Functions (Deno) |
+| AI | Google Gemini (`gemini-3.5-flash-lite`) for speech-to-text and structuring; OpenAI adapter ready |
+| Filing worker | Node.js 24, Playwright (Chromium), Docker |
+| Shared contract | TypeScript + zod, used by the app, the function and the worker |
+| Quality | node:test, pgTAP, GitHub Actions, Conventional Commits |
+
+## Quick start
+
+Needs Node 24, Docker, the Supabase CLI 2.106 and, for the app, the Android SDK.
+
+```powershell
+npm install
+supabase start
+copy supabase\functions\.env.example supabase\functions\.env   # add GEMINI_API_KEY
+npm run functions:serve
+npm test; npm run typecheck; supabase test db
+```
+
+Run the worker and build the app with the steps in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Repository
 
 | Path | What |
 | --- | --- |
-| `app/` | Expo (React Native, TypeScript) app: report by voice or text, map pin, photos, My complaints, settings |
-| `supabase/` | Postgres migrations, RLS, pgTAP tests, the `converse` Edge Function (Gemini or OpenAI) |
-| `worker/` | Playwright filing worker, iPGRS fixtures and the recorder that made them |
-| `shared/` | Complaint schema, state machine, step codes, routing, iPGRS description rules |
-| `docs/` | PRD and TRD |
+| [`app/`](app) | Expo app |
+| [`shared/`](shared) | Complaint schema, state machine, step codes, routing, iPGRS text rules |
+| [`supabase/`](supabase) | Migrations, RLS, pgTAP tests, the `converse` Edge Function |
+| [`worker/`](worker) | Filing worker, iPGRS fixtures and the recorder that made them |
+| [`docs/`](docs) | PRD, TRD, architecture, agent, development, screenshots |
 
-## Local setup
+## Project status
 
-Needs Node 24, Docker and the Supabase CLI 2.106.
+| Area | Status |
+| --- | --- |
+| Conversation agent (voice and text, en/hi, schema-validated, Gemini/OpenAI ports) | Done |
+| App: Report, read-back, map pin, photos, My complaints, detail, settings, Hindi | Done, verified on the emulator |
+| Database: schema, RLS, state machine, job queue, worker role, delete my data | Done, 14 pgTAP tests |
+| Filing worker: iPGRS dry run to the OTP gate, Docker image | Done (pothole category) |
+| CI: typecheck, 42 unit tests, pgTAP, worker image | Green |
+| Hosted Supabase (Mumbai): schema and `converse` deployed | Needs anonymous sign-in and the Gemini secret |
+| Google Maps with address search, push notifications, phone OTP onboarding, more iPGRS categories | Next |
 
-```sh
-npm install
-supabase start                                              # Postgres, Auth, Storage, Realtime in Docker
-cp supabase/functions/.env.example supabase/functions/.env  # add GEMINI_API_KEY
-npm run functions:serve                                     # Edge Functions on :54321/functions/v1
-npm test && npm run typecheck && npm run db:test
-```
+## License
 
-Filing worker (needs a `filing_worker` token, see [worker/.env.example](worker/.env.example)):
-
-```sh
-cp worker/.env.example worker/.env
-SUPABASE_JWT_SECRET=<from `supabase status`> node worker/scripts/mint-worker-token.ts   # paste into WORKER_JWT
-npx --workspace worker playwright install chromium
-npm start --workspace worker        # or: docker compose up worker
-```
-
-The app needs a custom development build (not Expo Go), see [app/README.md](app/README.md).
-
-## Hosted (Supabase project `bolo-shikayat`, ap-south-1)
-
-Schema and the `converse` function are deployed. Two dashboard settings complete it:
-Authentication → allow anonymous sign-ins (the MVP user), and Edge Functions → Secrets → `GEMINI_API_KEY`.
-The worker uses a token minted with the project's legacy JWT secret.
-
-## Workflow
-
-- `main` is always releasable; work on `feat/`, `fix/`, `docs/`, `chore/`, `ci/` branches and merge after checks pass.
-- Commits follow Conventional Commits.
-- Database changes only through `supabase/migrations/`.
-- CI (GitHub Actions): typecheck, unit tests (shared, functions, worker with Chromium, app i18n), pgTAP, worker Docker image.
+Not chosen yet.
