@@ -20,6 +20,28 @@ Decisions from 29 November 2026 that this TRD adds or changes:
 Confirmed later on 29 November 2026: onboarding OTP uses Firebase Phone Authentication; automated email uses Resend; every stack choice is justified in section 12; development is phased in section 13 (MVP first: an agent that takes voice or text input and fills forms, with the complete UI but onboarding skipped; CAPTCHA solving and OTP handling in the last phase). This supersedes the earlier plan to build agent CAPTCHA solving in the initial build.  
 Out of scope for the initial build: iOS, the user-handover CAPTCHA flow (deferred, see section 7.4), and any externally generated UI. The team designs and builds the app UI itself.
 
+Decided in the planning review on 29 November 2026 (these supersede anything else in this document or the PRD; full log in section 14):
+
+* MVP filing is a **dry run** on both portals: the worker fills the full form, takes a screenshot and stops before submit. Real submit comes in Phase 2 or later, only for a genuine complaint under the real user's identity and only after an explicit in-app confirmation.  
+* Pune PMC account creation moves into Phase 1, because the dry run needs a logged-in session.  
+* The worker is built and tested against saved HTML copies of both portal forms, never the live sites. Dry run is the default mode; real filings are capped at genuine problems.  
+* The shared contract (complaint schema, state machine, step codes, tables and RLS) is written before any feature code, in `shared/` and `supabase/migrations/`.  
+* App to worker transport is a `filing_jobs` table the worker polls. A portal OTP travels backend to worker over a direct channel and is never written to the database. The browser stays open while a job waits. The worker authenticates with a scoped key from its environment.  
+* For the hackathon the worker runs on a developer laptop in India.  
+* Routing: Bengaluru goes to Karnataka iPGRS, Pune goes to Pune PMC; anywhere else shows "not supported here yet" and keeps the complaint as Drafted.  
+* MVP languages are English and Hindi. "Other" shows "coming soon" and falls back to English.  
+* TTS is on-device only in the MVP; `converse` returns text. Server TTS with Sarvam is Phase 2.  
+* Progress steps, notifications and emails are stored as step codes with parameters and rendered in the user's language.  
+* No ward lookup: a complaint stores latitude, longitude and the reverse-geocoded address.  
+* SMS autofill needs a native module, so the app uses a custom EAS development build from day one, not Expo Go.  
+* Portal passwords are encrypted with Supabase Vault envelope encryption (Phase 2).  
+* The anonymous development user is linked to the Firebase-verified identity when onboarding is turned on.  
+* For the demo, Resend's free tier sends only to the team's own address; the sender domain is verified before production.  
+* CAPTCHA: the agent solves it in the last development phase; the user-handover flow is the pre-production swap.  
+* Milestones: MVP on 29 November 2026; submission pieces (public repo, walkthrough video, deck) by the night of 30 November 2026.
+
+Note on the user stories below: they are copied from the PRD. Story 4 (the user solves the CAPTCHA) describes the pre-production flow, not the initial build, and every "filed" outcome in the MVP is a dry run that stops before submit.
+
 ## 1.1 User stories
 
 # These stories follow one citizen from the Play Store to a filed complaint they can see in the app. Each gives the goal, the steps and what the user sees on screen, so they can be used to build and test the screens. Names and places are examples. Karnataka iPGRS and Pune PMC are the two portals verified end-to-end; other portals behave the same way once added.
@@ -131,7 +153,7 @@ Out of scope for the initial build: iOS, the user-handover CAPTCHA flow (deferre
 The system has four parts:
 
 * Expo app (React Native, TypeScript) on the user's Android phone: onboarding, voice and text conversation, confirm and read-back, notifications, My complaints, profile and settings. The phone never holds a portal session.  
-* Supabase: Postgres for data, Auth for user accounts and phone OTP, Storage for complaint photos, Realtime for live progress to the app. Row-level security restricts every user to their own rows.  
+* Supabase: Postgres for data, Auth for user accounts (anonymous sign-in in the MVP; the phone OTP itself is Firebase, section 5.2), Storage for complaint photos, Realtime for live progress to the app. Row-level security restricts every user to their own rows.  
 * Supabase Edge Functions (TypeScript): the backend API. Holds all provider API keys, calls the LLM/STT/TTS providers, sends push notifications and emails.  
 * Filing worker (Node.js \+ Playwright): one isolated browser session per complaint, fills and submits the official portal form, pauses for portal OTPs, solves CAPTCHAs on its own in the initial build, hosted in India.
 
@@ -148,7 +170,8 @@ End-to-end flow: the user speaks or types the problem; the app sends audio or te
 * Speech-to-text: provider adapter. Development uses Gemini (free tier, audio input); production uses Sarvam Saaras v4; Deepgram is the fallback.  
 * LLM: Gemini free tier in development, OpenAI API in production, behind the same provider adapter. Output validated against a fixed JSON schema on every call.  
 * Text-to-speech: on-device Android TTS in development; Sarvam Bulbul in production.  
-* Filing worker: Node.js Playwright worker driving an isolated browser per complaint, hosted in India (Browserbase where its region fits, otherwise a worker in an India region).  
+* Filing worker: Node.js Playwright worker driving an isolated browser per complaint, hosted in India. Hackathon: Docker on a developer laptop in India; production host revisited later.  
+* Delivery: one Git repository, GitHub Actions CI, Docker for the worker and the local Supabase stack, EAS for Android builds. See section 15.  
 * Maps: Google Maps SDK and geocoding, key restricted to the app's package name.  
 * Credential store: portal usernames and passwords encrypted with a key held outside the database; shown to the user only inside the app.
 
@@ -157,7 +180,7 @@ End-to-end flow: the user speaks or types the problem; the app sends audio or te
 ## 4.1 Onboarding flow (in order)
 
 * 1\. Welcome screen: app name, one-line promise, Continue.  
-* 2\. Language picker: English, Hindi, and the launch set of regional languages (Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia), plus an Other option for any further language. The chosen language applies immediately to all UI text, drives TTS and STT, and is stored on the profile. For a language without a full UI translation, UI text falls back to English while the conversation still uses the chosen language.  
+* 2\. Language picker: English, Hindi, and the launch set of regional languages (Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia), plus an Other option for any further language. The chosen language applies immediately to all UI text, drives TTS and STT, and is stored on the profile. For a language without a full UI translation, UI text falls back to English while the conversation still uses the chosen language. MVP: only English and Hindi are selectable; the regional languages and Other show "coming soon" and fall back to English.  
 * 3\. App demo: after language selection and before any personal details, show a short demo of the app in the chosen language. A scripted walkthrough (carousel or autoplayed mock flow) of reporting a problem, confirming the read-back, and receiving the filed notification, with a Skip button. No account or personal data is asked for before the demo.  
 * 4\. Phone number and OTP verification: the user enters their mobile number and the app verifies it with its own OTP (section 5.2). This is the app's own verification, unrelated to portal OTPs during filing.  
 * 5\. Profile details: full name, email, city (pre-filled from GPS where possible, editable).  
@@ -180,7 +203,8 @@ End-to-end flow: the user speaks or types the problem; the app sends audio or te
 
 ## 4.4 Complaint flow screens (build targets from the PRD)
 
-* Location: GPS auto-fill, small map with an adjustable pin, reverse-geocoded address.  
+* Location: GPS auto-fill, small map with an adjustable pin, reverse-geocoded address. No ward lookup: the complaint stores latitude, longitude and the address.  
+* Unsupported location: if the city is not Bengaluru or Pune, the app shows "not supported here yet" and keeps the complaint as Drafted.  
 * Photo upload UI: Add photo with camera or gallery (expo-image-picker), thumbnail preview, retake and remove. Uploaded to Supabase Storage and attached to the portal form where the portal accepts one. Photo UI appears wherever a complaint can carry a photo.  
 * Read-back card: category, location, description, photo, department (editable), and the portal name; TTS reads it aloud in the preferred language; an explicit Confirm before anything is filed.  
 * Live progress: while the app is open, a live text feed of agent steps over Supabase Realtime (opening the portal, filling your details, submitting, waiting for OTP).  
@@ -210,7 +234,12 @@ End-to-end flow: the user speaks or types the problem; the app sends audio or te
 * complaints: category, summary, description, location (pin and address), photo path, department, target portal, state (Drafted, Filing, Needs you, Filed, Failed), ticket number, timestamps.  
 * complaint\_steps: one row per activity-log and live-feed step per complaint, in plain language.  
 * portal\_accounts: portal, username, encrypted password, one per user per portal, reused for later complaints.  
-* portals: registry of supported portals with per-portal script version and test status. A portal is added only after a real test filing.
+* portals: registry of supported portals with per-portal script version and test status. A portal is added only after a real test filing.  
+* conversation\_messages: the chat history of a complaint draft, one row per user or agent message, with its mode (voice or text) and language.  
+* push\_tokens: the Expo push tokens of each user's devices.  
+* filing\_jobs: the queue the worker polls. One row per filing attempt, with its mode (dry run or submit), status, attempt count, lease and last error. The worker claims a job with `FOR UPDATE SKIP LOCKED` so two workers never take the same job.
+
+The exact columns, constraints and row-level security policies are in `supabase/migrations/`. The complaint JSON schema, the state machine and the step codes are in `shared/src/` and are the single source of truth for the app, the Edge Functions and the worker.
 
 ## 5.2 Auth and onboarding OTP
 
@@ -218,7 +247,7 @@ Onboarding verifies the user's mobile number with the app's own OTP before any c
 
 ## 5.3 Edge Functions
 
-* converse: accepts audio or text plus conversation state; returns the agent's next message as text and audio, in the user's preferred language.  
+* converse: accepts audio or text plus conversation state; returns the agent's next message as text in the user's preferred language. In the MVP the app speaks voice replies with on-device TTS; server-side audio with Sarvam Bulbul is Phase 2.  
 * structureComplaint: turns the confirmed conversation into the fixed-schema structured complaint.  
 * enqueueFiling / workerCallback: hands confirmed complaints to the filing worker and receives its state updates.  
 * notify: sends push notifications through Expo/FCM.  
@@ -237,24 +266,33 @@ Every function authenticates the caller with the Supabase JWT. All provider keys
 * Provider adapter: one TypeScript interface behind the Edge Functions for STT, LLM and TTS. Development and production providers swap by configuration, not code changes.  
 * STT: Gemini (free tier, audio input) in development; Sarvam Saaras v4 in production; Deepgram as fallback.  
 * LLM: Gemini free tier in development; OpenAI API in production. Output validated against a fixed JSON schema on every call; a failed validation retries once and then asks the user a clarifying question.  
-* TTS: on-device Android TTS in development; Sarvam Bulbul in production.  
+* TTS: on-device Android TTS only in the MVP (expo-speech), so `converse` returns text; Sarvam Bulbul on the server in Phase 2.  
 * Vision (last development phase): the filing worker sends CAPTCHA screenshots to the LLM provider's vision model; see section 7.4.
 
 # 7\. Filing worker
 
 ## 7.1 Runtime
 
-* Node.js with Playwright. One isolated browser context per complaint, destroyed after filing. Hosted in India: Browserbase where its available region fits, otherwise a worker deployed in an India region, because some portals block cloud or offshore traffic.  
-* Per-portal scripts with a regular automated check, because a changed portal form breaks a script.
+* Node.js with Playwright. One isolated browser context per complaint, destroyed after filing. Hosted in India because some portals block cloud or offshore traffic. Decision: for the hackathon the worker runs in Docker on a developer laptop in India; Browserbase or an India-region server is revisited before production.  
+* Per-portal scripts with a regular automated check, because a changed portal form breaks a script.  
+* Transport: the worker polls `filing_jobs`, claims one job at a time with a lease, and writes complaint state and `complaint_steps` rows as it goes. It authenticates with a scoped key held in its environment, never in the app.  
+* Dry run is the default mode: the worker fills the full form, saves a screenshot to Storage, writes a `dry_run_complete` step and stops before submit. Submit mode is Phase 2 or later and needs an explicit in-app confirmation of a genuine complaint under the real user's identity.  
+* Development and CI run the scripts against saved HTML copies of both portal forms in `worker/fixtures/`, never against the live sites.  
+* Portal field details come from Appendix A (portal walkthrough, maintained by the team). Anything not verified there is marked TODO in the script, never guessed.
 
 ## 7.2 Complaint state machine
 
-* States: Drafted, Filing, Needs you, Filed, Failed. Every transition writes a complaint\_steps row, streams to the app over Realtime while it is open, and fires push and email where the PRD requires it.
+* States: Drafted, Filing, Needs you, Filed, Failed. Every transition writes a complaint\_steps row, streams to the app over Realtime while it is open, and fires push and email where the PRD requires it.  
+* Who sets what: the app (through Edge Functions) moves Drafted to Filing on confirm, Failed to Filing on Retry, and Failed or Needs you back to Drafted on Cancel. The worker moves Filing to Needs you, Needs you back to Filing, Filing to Filed, and Filing or Needs you to Failed. Cancel always returns to Drafted and sends nothing to the portal. Retry creates a new `filing_jobs` row.  
+* Needs you reasons: `otp`, `captcha`, `email_verification`, `anonymity_decision`, `other`.  
+* A dry run ends in Filed with the `dry_run_complete` step and no ticket number, so the app shows it as "Ready to submit (dry run)".  
+* The transition table in `shared/src/stateMachine.ts` is the contract; the database enforces the same table with a trigger.
 
 ## 7.3 Portal OTP during filing
 
 * Build phase: portal OTP handling is built in the last development phase (section 13). The MVP does not handle OTP-gated portal steps.  
-* The portal sends its OTP to the user's mobile number. The worker pauses, writes a Needs you step, and the backend sends a push notification. The user replies inline in the notification, uses the dedicated OTP screen, or Android SMS autofill with consent. The OTP is held in memory, used once and deleted; one re-request on expiry, then Needs you.
+* The portal sends its OTP to the user's mobile number. The worker pauses, writes a Needs you step, and the backend sends a push notification. The user replies inline in the notification, uses the dedicated OTP screen, or Android SMS autofill with consent. The OTP is held in memory, used once and deleted; one re-request on expiry, then Needs you.  
+* Channel: the app sends the OTP to an Edge Function, which forwards it to the waiting worker over a direct channel (a Supabase Realtime broadcast on a per-job channel, or a short-lived token the worker accepts). It is never written to the database or logs. The worker keeps the job's browser open while it waits.
 
 ## 7.4 CAPTCHA policy (changed from the PRD for the initial build)
 
@@ -264,7 +302,8 @@ Pre-production change: replace auto-solving with the PRD's user-handover flow (i
 ## 7.5 Portal accounts and credential store
 
 * Where a portal requires an account, the worker creates a unique username and a strong random password using the user's real name, mobile number and email; a password is never reused across portals.  
-* Credentials are stored encrypted with a key held outside the database, shown to the user only inside the app with Copy buttons, and never included in a notification or email.  
+* Credentials are stored encrypted with a key held outside the database, shown to the user only inside the app with Copy buttons, and never included in a notification or email. Decision: Supabase Vault envelope encryption, built in Phase 2.  
+* Phase 1 exception: Pune PMC account creation is built in Phase 1 because the dry run needs a logged-in session. Until the Vault store lands in Phase 2, dry-run accounts use test credentials from the worker's environment only.  
 * After filing, the user is told a login is waiting in the app.
 
 # 8\. Notifications and automated email
@@ -278,7 +317,8 @@ Pre-production change: replace auto-solving with the PRD's user-handover flow (i
 
 * Purpose: a durable record and a fallback when push fails. Resend (decided) is called from the sendEmail Edge Function, triggered by complaint state changes through database webhooks. Rationale in section 12\.  
 * Emails: welcome after onboarding; complaint filed with ticket number and portal; filing failed with the plain-language reason; portal login waiting (never includes the password); action needed as a backup to push.  
-* Templates exist per preferred language and follow the same plain-language style as the app. Resend is the decided provider; its free tier covers development, and a verified sender domain is set up before production.
+* Templates exist per preferred language and follow the same plain-language style as the app. Resend is the decided provider. Without a verified domain its free tier sends only to the account owner's own address, which is what the demo uses; the sender domain is verified before production.  
+* Push and email bodies are rendered from step codes and parameters in the user's preferred language, never stored as finished text.
 
 # 9\. Security and privacy
 
@@ -293,20 +333,24 @@ Pre-production change: replace auto-solving with the PRD's user-handover flow (i
 * Dev 1, mobile: Expo app \- onboarding (language picker, app demo, phone OTP verification, profile, consent, permissions), conversation UI with voice and text, complaint flow screens, My complaints, profile and settings, i18n, animations and transitions.  
 * Dev 2, backend and worker: Supabase schema and RLS, Edge Functions, AI provider adapters, push and email systems, Playwright worker and portal scripts (Karnataka iPGRS first, Pune PMC second, both verified end-to-end in the PRD).  
 * Shared: the complaint schema and state machine contract, and the real test filings per portal.  
-* Milestone 1 (Phase 1): conversation to a confirmed structured complaint (voice and text) with read-back, in two languages, plus the i18n skeleton.  
-* Milestone 2 (end of Phase 1, MVP): end-to-end form filling on Karnataka iPGRS and Pune PMC with the live feed, and the complete UI (profile/settings, My complaints, photo upload), with onboarding skipped by a flag.  
+* Milestone 1 (Phase 1): conversation to a confirmed structured complaint (voice and text) with read-back, in English and Hindi, plus the i18n skeleton.  
+* Milestone 2 (end of Phase 1, MVP, 29 November 2026): dry-run form filling on Karnataka iPGRS and Pune PMC (fill, screenshot, stop before submit) against saved form copies, including PMC account creation, with the live feed and the complete UI (profile/settings, My complaints, photo upload), with onboarding skipped by a flag.  
+* Submission (night of 30 November 2026): public repository, walkthrough video and deck.  
 * Milestone 3 (Phase 2): push notifications, automated emails through Resend, portal accounts and credential store, and the animation polish pass.  
 * Milestone 4 (Phase 3, last): CAPTCHA solving by the agent, portal OTP handling, and onboarding turned on with Firebase phone OTP verification (section 13).
 
 # 11\. Open items to verify
 
 * Android inline notification reply support in the notification library; fallback is the dedicated OTP screen.  
-* Firebase-to-Supabase user linking: confirm the flow (verify the Firebase ID token in an Edge Function, then create or link the Supabase user) and the SMS quota for the demo.  
-* Android SMS autofill consent API behaviour on target devices.  
+* Firebase-to-Supabase user linking: confirm the flow (verify the Firebase ID token in an Edge Function, then link the anonymous development user to the verified identity) and the SMS quota and billing plan for the demo.  
+* Android SMS autofill consent API behaviour on target devices (needs a native module, hence the custom EAS development build).  
 * Vision-model reliability on image CAPTCHAs per portal, and the reCAPTCHA handling decision (portal selection versus solver service).  
-* Resend sender domain and deliverability setup before production (the free tier is enough for development and the demo).  
-* Portal terms on automated filing, reviewed before each portal is added.  
+* Resend sender domain and deliverability setup before production (the demo sends only to the team's own address).  
+* Portal terms on automated filing, reviewed before each portal is added and before the first real submit.  
+* Portal field details in Appendix A: every item not verified on the live site stays TODO.  
 * Pre-production work item: swap agent-solved CAPTCHAs for the PRD's user-handover flow before public launch. CAPTCHA and portal OTP handling are built in the last development phase (section 13).
+
+Resolved in the planning review (section 14): MVP scope and dry run, test-filing policy, worker transport and host, routing outside the two cities, i18n of steps, TTS placement, ward lookup, credential encryption, development-user linking, CAPTCHA policy, repository layout and milestones.
 
 # 12\. Why this stack (decision rationale)
 
@@ -333,13 +377,14 @@ This section supersedes any earlier phasing in this document or the PRD, includi
 
 Goal: an agent that takes input, by voice or text, and fills portal forms. Nothing more.
 
-* **In the MVP.** Agent scope: voice and text input, conversation to a structured complaint, and the filing worker filling the portal form on Karnataka iPGRS and Pune PMC. Steps gated by a CAPTCHA or a portal OTP are left for Phase 3\.  
+* **In the MVP.** Agent scope: voice and text input, conversation to a structured complaint, and the filing worker filling the portal form on Karnataka iPGRS and Pune PMC as a dry run (fill, screenshot, stop before submit), including Pune PMC account creation. The worker is built against saved copies of the forms. Steps gated by a CAPTCHA or a portal OTP are left for Phase 3\.  
 * **UI.** The UI is built complete and at final quality, per section 4: home with mic and visible text input, conversation, location, photo upload, read-back, live progress, My complaints, profile and settings, multi-language UI, animations and transitions. It is not throwaway work.  
 * **Onboarding is skipped in the MVP UI.** The onboarding screens are built, but the MVP skips them. A configuration flag sends the app straight to home with a default language and a development user (suggested: Supabase anonymous sign-in, so row-level security still applies). The language can still be changed in Profile and settings.
 
 ## 13.2 Phase 2: Remaining features
 
-* Push notifications, automated emails through Resend, portal account creation and the encrypted credential store, state-change handling for all complaint states, security review, and the animation polish pass.
+* Push notifications, automated emails through Resend, the Supabase Vault credential store, server TTS with Sarvam, state-change handling for all complaint states, security review, and the animation polish pass.  
+* Real submit (submit mode in `filing_jobs`): only for a genuine complaint under the real user's identity, after an explicit in-app confirmation.
 
 ## 13.3 Phase 3: Last phase of development
 
@@ -347,3 +392,35 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 * Onboarding turned on: language picker, app demo, profile, consent, permissions, and the app's own phone OTP verification with Firebase Phone Authentication (section 5.2). Verification is built here along with the other OTP work.  
 * Before public production, as before: replace agent-solved CAPTCHAs with the PRD's user-handover flow.
 
+
+# 14\. Decision log: planning review, 29 November 2026
+
+| # | Topic | Decision |
+| :---- | :---- | :---- |
+| 1 | MVP scope | Dry-run filing on both portals: fill the full form, screenshot, stop before submit. Real submit is Phase 2 or later, only for a genuine complaint under the real user's identity with explicit in-app confirmation. Pune PMC account creation moves to Phase 1, because the dry run needs a logged-in session. |
+| 2 | Test filings | Dry run is the default mode. Real filings are capped at genuine problems only. The worker is built and tested against saved HTML copies of both portal forms, never the live sites. |
+| 3 | Shared contract | Written before feature code: complaint JSON schema (fields, category list, severity scale), state machine (app-set versus worker-set states, Cancel, Retry, Needs you reasons), tables and RLS including `conversation_messages`, `push_tokens` and `filing_jobs`. |
+| 4 | App to worker transport | `filing_jobs` table polled by the worker. The OTP goes backend to worker over a direct channel (Supabase Realtime broadcast or a short-lived token), never written to the database. The browser stays open while a job waits. The worker authenticates with a scoped key from its environment. |
+| 5 | Worker host | A developer laptop in India for the hackathon, running the worker in Docker. |
+| 6 | Portal routing | Bengaluru to Karnataka iPGRS, Pune to Pune PMC. Anywhere else shows "not supported here yet" and saves the complaint as Drafted. |
+| 7 | Portal walkthrough | Appendix A, maintained by the team from the live sites: fields, required fields, category lists, photo limits, where the ticket number appears, CAPTCHA type. Scripts use it plus the saved form copies; anything unverified is TODO, never guessed. |
+| 8a | Localized messages | Progress steps, notifications and emails are stored as step codes with parameters and rendered in the user's language. |
+| 8b | TTS | On-device only in the MVP; `converse` returns text. Server TTS with Sarvam is Phase 2. |
+| 8c | Email | Resend free tier sends to the team's own address for the demo; sender domain verified before production. |
+| 8d | App builds | SMS autofill needs a native module, so the app uses a custom EAS development build from day one, not Expo Go. |
+| 8e | Languages | MVP is English and Hindi. "Other" shows "coming soon" and defaults to English. |
+| 8f | Location | No ward lookup. Store latitude, longitude and the reverse-geocoded address. |
+| 8g | Credentials | Portal passwords use Supabase Vault envelope encryption, built in Phase 2. |
+| 8h | Development user | Supabase anonymous sign-in in the MVP; linked to the Firebase-verified identity when onboarding is turned on. |
+| 9 | CAPTCHA | The agent solves it in the last development phase. The user-handover flow is the pre-production swap. |
+| 10 | Repository and milestones | Single repository with `app/`, `supabase/`, `worker/` and `shared/`. MVP on 29 November 2026; public repository, walkthrough video and deck by the night of 30 November 2026. |
+
+# 15\. Repository and delivery (DevOps)
+
+* **Layout.** `app/` (Expo app), `supabase/` (migrations, Edge Functions, local config), `worker/` (Playwright filing worker and its Dockerfile), `shared/` (complaint schema, state machine, step codes, used by all three), `docs/` (PRD and TRD).  
+* **Workspaces.** npm workspaces at the root for `app`, `worker` and `shared`. Edge Functions run on Deno and import the same `shared/src` files directly.  
+* **Branching.** `main` is always releasable. Work happens on short-lived branches named `feat/`, `fix/`, `docs/` or `chore/`, merged into `main` after CI passes. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `ci:`).  
+* **CI (GitHub Actions).** On every push and pull request: install, typecheck, unit tests for `shared` and `worker`, and a Docker build of the worker image.  
+* **Local environment.** Docker runs the local Supabase stack (`supabase start`) and the worker (`docker compose up worker`). Secrets live in untracked `.env` files; `.env.example` files list every variable.  
+* **Database changes.** Only through migration files in `supabase/migrations/`, applied locally with `supabase db reset` and to the hosted project with `supabase db push`.  
+* **Releases.** Android builds through EAS (development profile for the team, preview profile for the demo APK). Edge Functions deploy with `supabase functions deploy`.
