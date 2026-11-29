@@ -12,12 +12,13 @@ export function PhotoPicker({ uris, onChange }: { uris: string[]; onChange: (uri
   const { t } = useTranslation();
 
   async function add(source: "camera" | "gallery") {
-    const perm = source === "camera"
-      ? await ImagePicker.requestCameraPermissionsAsync()
-      : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) return;
-    const res = source === "camera" ? await ImagePicker.launchCameraAsync(OPTIONS) : await ImagePicker.launchImageLibraryAsync(OPTIONS);
-    if (!res.canceled && res.assets[0]) onChange([...uris, res.assets[0].uri].slice(0, MAX_PHOTOS));
+    // The gallery opens the system photo picker (Android 13+, iOS, a file chooser on the web), which needs no
+    // permission, so a refused media permission can no longer silently block choosing a photo.
+    if (source === "camera" && !(await ImagePicker.requestCameraPermissionsAsync()).granted) return;
+    const res = source === "camera"
+      ? await ImagePicker.launchCameraAsync(OPTIONS)
+      : await ImagePicker.launchImageLibraryAsync({ ...OPTIONS, allowsMultipleSelection: true, selectionLimit: MAX_PHOTOS - uris.length });
+    if (!res.canceled) onChange([...uris, ...res.assets.map((a) => a.uri)].slice(0, MAX_PHOTOS));
   }
 
   return (
@@ -35,11 +36,11 @@ export function PhotoPicker({ uris, onChange }: { uris: string[]; onChange: (uri
       </View>
       {uris.length < MAX_PHOTOS && (
         <View style={styles.row}>
-          <Pressable style={styles.button} onPress={() => add("camera")} accessibilityRole="button">
-            <Text style={styles.buttonText}>📷 {t("photo.camera")}</Text>
-          </Pressable>
           <Pressable style={styles.button} onPress={() => add("gallery")} accessibilityRole="button">
             <Text style={styles.buttonText}>🖼️ {t("photo.gallery")}</Text>
+          </Pressable>
+          <Pressable style={styles.button} onPress={() => add("camera")} accessibilityRole="button">
+            <Text style={styles.buttonText}>📷 {t("photo.camera")}</Text>
           </Pressable>
         </View>
       )}

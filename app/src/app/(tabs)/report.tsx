@@ -1,4 +1,4 @@
-import { PORTALS, portalForLocation, type GeoLocation, type InputMode, type StructuredComplaint } from "@bolo/shared";
+import { PORTALS, localeTag, portalForLocation, type GeoLocation, type InputMode, type Language, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import { router, useLocalSearchParams } from "expo-router";
@@ -10,16 +10,26 @@ import {
   type ScrollViewInstance,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { currentLanguage, setLanguage } from "../../i18n";
+import { currentLanguage } from "../../i18n";
 import { converse, saveAndConfirm, type SaveResult, type Turn } from "../../lib/api";
 import { readBase64 } from "../../lib/bytes";
 import { describeError } from "../../lib/errors";
+import { LanguagePicker } from "../../components/LanguagePicker";
 import { MapPicker } from "../../components/MapPicker";
 import { PhotoPicker } from "../../components/PhotoPicker";
 import { currentLocation, describeLocation } from "../../lib/location";
 import { MAX_RECORDING_MS, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
 import { supabase } from "../../lib/supabase";
 import { colors, radius, space, type } from "../../theme";
+
+// Speaks only when the device has a voice for the language; otherwise the reply is read on screen.
+// shortcut: on-device voices are missing for many Indian languages; Sarvam text-to-speech would cover them.
+async function speak(text: string, lang: Language) {
+  const tag = localeTag(lang);
+  const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
+  if (lang === "en" || voices.some((v) => v.language.replace("_", "-").toLowerCase().startsWith(tag.slice(0, tag.indexOf("-")).toLowerCase())))
+    Speech.speak(text, { language: tag });
+}
 
 export default function Home() {
   const { t } = useTranslation();
@@ -73,7 +83,7 @@ export default function Home() {
       setTurns((prev) => mode === "text" || !res.transcript
         ? [...prev, agentTurn]
         : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
-      if (mode === "voice") Speech.speak(res.reply, { language: lang === "hi" ? "hi-IN" : "en-IN" }); // reply in the user's mode
+      if (mode === "voice") void speak(res.reply, lang); // reply in the user's mode
       setPending(res.ready ? res.complaint : null);
     } catch (e) {
       setError(describeError(e, t));
@@ -127,12 +137,6 @@ export default function Home() {
     }
   }
 
-  async function onLanguage(next: "en" | "hi") {
-    await setLanguage(next);
-    const { data } = await supabase.auth.getUser();
-    if (data.user) await supabase.from("profiles").update({ language: next }).eq("id", data.user.id);
-  }
-
   function reset() {
     setTurns([]); setPending(null); setResult(null); setError(null); setPhotos([]);
   }
@@ -143,14 +147,7 @@ export default function Home() {
     <SafeAreaView style={styles.screen} edges={["top"]}>
       <View style={styles.header}>
         <Text style={styles.title}>{t("app.name")}</Text>
-        <View style={styles.langRow}>
-          {(["en", "hi"] as const).map((l) => (
-            <Pressable key={l} onPress={() => onLanguage(l)} style={[styles.langPill, lang === l && styles.langPillActive]}
-              accessibilityRole="button" accessibilityState={{ selected: lang === l }}>
-              <Text style={[styles.langText, lang === l && styles.langTextActive]}>{t(`language.${l}`)}</Text>
-            </Pressable>
-          ))}
-        </View>
+        <LanguagePicker compact />
       </View>
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
@@ -277,11 +274,6 @@ const styles = StyleSheet.create({
   secondaryButtonText: { color: colors.primary, fontSize: type.body, fontWeight: "700" },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.lg, paddingVertical: space.md },
   title: { fontSize: type.title, fontWeight: "700", color: colors.primary },
-  langRow: { flexDirection: "row", gap: space.xs },
-  langPill: { paddingHorizontal: space.md, paddingVertical: space.xs, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
-  langPillActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  langText: { color: colors.text, fontSize: type.small },
-  langTextActive: { color: colors.onPrimary },
   chat: { padding: space.lg, paddingBottom: space.xxl },
   prompt: { fontSize: type.hero, fontWeight: "600", color: colors.text, textAlign: "center", marginTop: space.xxl * 2 },
   bubble: { maxWidth: "85%", padding: space.md, borderRadius: radius.md, marginTop: space.sm },
