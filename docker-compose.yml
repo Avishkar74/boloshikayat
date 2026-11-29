@@ -1,0 +1,13 @@
+# Local services. Supabase itself runs through `supabase start` (also Docker).
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    env_file: worker/.env
+    environment:
+      # Inside the container, the laptop's local Supabase is at host.docker.internal.
+      SUPABASE_URL: ${WORKER_SUPABASE_URL:-http://host.docker.internal:54321}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
