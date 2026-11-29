@@ -128,4 +128,4 @@ Run the worker and build the app with the steps in [docs/DEVELOPMENT.md](docs/DE
 
 ## License
 
-Not chosen yet.
+[MIT](LICENSE)
