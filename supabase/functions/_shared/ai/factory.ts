@@ -1,6 +1,6 @@
 import { GeminiChatModel, GeminiTranscriber } from "./gemini.ts";
 import { OpenAIChatModel, OpenAITranscriber } from "./openai.ts";
-import type { JsonChatModel, Transcriber } from "./ports.ts";
+import { type JsonChatModel, MissingKeyError, type Transcriber } from "./ports.ts";
 
 // Picks providers from configuration (TRD 6: "swap by configuration, not code changes").
 // Adding a provider means adding an adapter and one entry here; nothing else changes.
@@ -12,7 +12,7 @@ const GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 function required(env: Env, name: string): string {
   const value = env(name);
-  if (!value) throw new Error(`${name} is not set`);
+  if (!value) throw new MissingKeyError(name);
   return value;
 }
 

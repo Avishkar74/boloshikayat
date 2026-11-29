@@ -18,6 +18,16 @@ export interface Transcriber {
 
 export type Fetch = typeof fetch;
 
+/** A provider key or setting is not configured. Callers turn this into "key not set", never a crash. */
+export class MissingKeyError extends Error {
+  readonly key: string;
+  constructor(key: string) {
+    super(`${key} is not set`);
+    this.name = "MissingKeyError";
+    this.key = key;
+  }
+}
+
 export class ProviderError extends Error {
   readonly provider: string;
   readonly status: number;
