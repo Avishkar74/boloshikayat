@@ -215,6 +215,37 @@ reads, so the dashboard cannot change a complaint or file anything.
 | <img src="screenshots/16-admin-overview.jpg" width="420" alt="Admin overview"> | <img src="screenshots/17-admin-complaint.jpg" width="420" alt="Complaint detail"> |
 | <img src="screenshots/18-admin-activity.jpg" width="420" alt="Activity, jobs and dry-run screenshot"> | |
 
+### 6.2 Needs you requests and notifications
+
+The worker asks the user for what the portal needs and it does not know (TRD decision 24). To see the whole
+loop locally: run the local stack, `npx supabase functions serve --env-file supabase/functions/.env`, the
+worker (`npm start -w worker`), and the app. File a Bengaluru pothole; step 3 of iPGRS then needs a name in
+English letters (if the profile name is in another script), gender and a father's or spouse's name, so the
+complaint turns to Needs you, a banner appears, and the complaint screen asks for them with the reason. After
+the answers the worker asks for a practice OTP; type any 5 digits. The complaint ends Filed (practice run),
+with the filled step 3 in the screenshot. Verified on 29 Nov 2026 with a script acting as the user: three
+details asked once, an invalid answer rejected by the database, the OTP delivered over `send-otp` and the
+broadcast channel with `answer` still null, the complaint Filed.
+
+| Push channel | Needs | Without it |
+| --- | --- | --- |
+| Web (browsers, the Vercel site) | `npx web-push generate-vapid-keys`: public key in `EXPO_PUBLIC_VAPID_PUBLIC_KEY` (app build), both in `worker/.env` | No web push; the banner still shows while the site is open |
+| Android and iOS | `eas init` (adds the EAS project id), FCM V1 credentials on the Expo project (`eas credentials`), a new development build | No push on the phone; the banner still shows while the app is open |
+
+### 6.3 Languages
+
+All 23 Sarvam languages are in `LANGUAGE_INFO` (`shared/src/languages.ts`). After adding or changing English
+strings in `app/src/i18n/en.json`, fill the other files (only missing keys are translated):
+
+```
+cd app
+node --env-file=../supabase/functions/.env scripts/translate-i18n.ts            # Sarvam Translate
+TRANSLATE_PROVIDER=gemini node --env-file=../supabase/functions/.env scripts/translate-i18n.ts
+```
+
+To re-translate a changed string, delete its key from the other files first. `app/test/i18n.test.ts` fails if
+a language misses a key or a `{{placeholder}}`.
+
 ## 7. Testing the voice path on an emulator
 
 Mic capture works on the emulator (the recorder produces an M4A), but the emulator's microphone usually
@@ -257,7 +288,22 @@ Git Bash `curl -d`, which mangles Devanagari (an earlier "Hindi" clip was gibber
 | `converse` | Same project, Edge Functions | `supabase functions deploy converse --project-ref <ref> --use-api` (config.toml points it at the import map) |
 | Secrets | Edge Function secrets | `GEMINI_API_KEY` required; optional `LLM_PROVIDER`, `STT_PROVIDER`, `GEMINI_MODEL`, `GEMINI_THINKING_LEVEL`, `OPENAI_*` |
 | Worker | Laptop in India | `docker compose up worker` with `worker/.env` |
-| App | Android, and the web build in Docker | Development build today; EAS `preview` profile for a shareable APK; `docker compose up` for the web |
+| `send-otp` | Same project, Edge Functions | `supabase functions deploy send-otp --project-ref <ref> --use-api` (uses the built-in service role key) |
+| App | Android, the web build on Vercel and in Docker | Development build today; EAS `preview` profile for a shareable APK; web: see 8.1 |
+
+### 8.1 The web app on Vercel
+
+The site is the static Expo web export with `app/public/vercel.json` (SPA rewrite, cache headers, service
+worker). After `npx vercel login` once:
+
+```
+cd app
+EXPO_PUBLIC_SUPABASE_URL=https://<ref>.supabase.co EXPO_PUBLIC_SUPABASE_KEY=sb_publishable_<...> EXPO_PUBLIC_VAPID_PUBLIC_KEY=<...> npx expo export --platform web
+npx vercel deploy dist --prod
+```
+
+The `deploy-web` GitHub Actions workflow does the same on every push to `main` once the repository has the
+`VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` secrets; without them it skips.
 
 Still to do on the hosted project: switch on anonymous sign-ins, set `GEMINI_API_KEY`, and add an admin (§6.1). The migrations
 there were applied through the Supabase MCP tool, so their version ids differ from the file names;

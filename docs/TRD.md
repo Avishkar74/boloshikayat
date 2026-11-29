@@ -290,7 +290,7 @@ Every function authenticates the caller with the Supabase JWT. All provider keys
 
 ## 7.3 Portal OTP during filing
 
-* Build phase: portal OTP handling is built in the last development phase (section 13). The MVP does not handle OTP-gated portal steps.  
+* Built (decision 24): the request, notification, OTP screen and broadcast channel work end to end. Dry runs never press Send OTP, so they ask for a practice OTP instead and drop it unused.  
 * The portal sends its OTP to the user's mobile number. The worker pauses, writes a Needs you step, and the backend sends a push notification. The user replies inline in the notification, uses the dedicated OTP screen, or Android SMS autofill with consent. The OTP is held in memory, used once and deleted; one re-request on expiry, then Needs you.  
 * Channel: the app sends the OTP to an Edge Function, which forwards it to the waiting worker over a direct channel (a Supabase Realtime broadcast on a per-job channel, or a short-lived token the worker accepts). It is never written to the database or logs. The worker keeps the job's browser open while it waits.
 
@@ -310,7 +310,8 @@ Pre-production change: replace auto-solving with the PRD's user-handover flow (i
 
 ## 8.1 Push notifications
 
-* Expo Notifications over Firebase Cloud Messaging. Types per the PRD: OTP needed, CAPTCHA needed (pre-production), decision needed, complaint filed, needs attention.  
+* Expo Notifications over Firebase Cloud Messaging on Android and iOS, Web Push (VAPID) on the web app (decision 25). Built: details needed, OTP needed, complaint ready (practice run), could not file. CAPTCHA needed stays pre-production.  
+* While the app is open, a Needs you banner over the tabs points to the complaint, so nothing depends on push being set up.  
 * Onboarding asks for the notification permission with a reason; the app warns when notifications are off, because the filing flow depends on them.
 
 ## 8.2 Automated email system
@@ -426,6 +427,9 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 | 20 | Sarvam speech-to-text | `SarvamTranscriber` (saaras:v4, mode transcribe, language hi-IN or en-IN) is the speech-to-text adapter (`STT_PROVIDER=sarvam`); the conversation stays on Gemini. Verified in the emulator in English and Hindi (about 1.5 s per turn). Recordings stop at 28 s because the synchronous API takes at most 30 s. |
 | 21 | Onboarding on | The onboarding screens are built and on by default (`EXPO_PUBLIC_ONBOARDING=off` skips them): welcome, language (English and Hindi, the rest coming soon), a three-card demo, profile with validation (name and Indian mobile required), consent stored as `profiles.consent_at`, and microphone, location and camera permissions one at a time, each skippable. Phone OTP stays Phase 3 (Firebase test numbers); the screen says the number is verified later. Notifications are asked for when push arrives. Settings can show the introduction again. |
 | 22 | Admin dashboard | A read-only operator view at `/admin` in the web build: stats, every complaint with its conversation, activity, filing jobs, map, photos and dry-run screenshot, plus users and jobs tables, updated live. Admins are email/password Supabase users listed in `public.admins`, which has no grants, so nobody can make themself an admin; rows are added with SQL by the project owner. Select-only RLS policies (`is_admin()`) add to the per-user ones; there is no admin write path. The dashboard uses its own Supabase client, so it never replaces a citizen's anonymous session. |
+| 23 | Every Sarvam language | The app supports the 23 languages of Sarvam speech-to-text (saaras:v4) and translation: English and the 22 scheduled languages of India. `LANGUAGE_INFO` in `shared/src/languages.ts` is the single list (codes, English and native names, Sarvam and locale tags); the database checks, the agent prompt, all three transcribers and the app's language picker read it. UI strings: `en.json` and the hand-written `hi.json`; the rest are machine-translated by `app/scripts/translate-i18n.ts`, which fills only missing keys and never ships a broken `{{placeholder}}` (Sarvam Translate, or Gemini with `TRANSLATE_PROVIDER=gemini`; bn came from Sarvam, the other 20 from Gemini after the Sarvam credits ran out). Replies are spoken only when the device has a voice for the language. Right-to-left layout for Urdu, Kashmiri and Sindhi is not mirrored yet; Ol Chiki (Santali) needs a font on some devices. |
+| 24 | Needs you: details and OTP | When a portal asks for something the worker does not know (a name in English letters, gender, a father's or mother's name) or for an OTP, the worker opens `info_requests` (`worker_request_info`), the complaint goes to Needs you (`missing_info` or `otp`), and the user gets a push notification and an in-app banner. The app shows each field with the reason the portal needs it; text answers go through `answer_info_request`, checked against the portal's pattern in the app and the database. The worker keeps the form open, polls (`worker_poll_info`, which also renews its lease) and continues when everything is answered; a cancel stops it, and no answer within 15 minutes fails the complaint with `user_did_not_answer` (Try again reuses earlier answers). The latest answer per field is reused for the user's later complaints, so a detail is asked for once. An OTP is never stored: the app sends it to the `send-otp` Edge Function, which checks ownership and forwards it on a Realtime broadcast to the job's random `otp_channel`; a database check forbids an OTP answer. Dry runs never press Send OTP, so they ask for a practice OTP (`PRACTICE_OTP`) to exercise the path, and drop it unused. |
+| 25 | Web app, landing page, Vercel | The web app is the same Expo codebase exported for the web (no second app to keep in step). `/` is a landing page on the web and redirects to `/report` in the mobile app; the session starts only when a visitor enters the app. Push: Expo push tokens on Android and iOS (needs an EAS project and FCM credentials), Web Push with VAPID keys on the web (service worker `public/sw.js`); the worker sends both through a `Notifier` port, with text from the app's translations. Hosting: the static export on Vercel with an SPA rewrite (`app/public/vercel.json`). |
 | 16 | Phone OTP billing | Keep Firebase Phone Auth; Firebase test phone numbers in development; Blaze with a budget alert only from Phase 3 (also 8i). |
 
 # 15\. Repository and delivery (DevOps)
@@ -469,16 +473,16 @@ Each select loads the next over AJAX: Department `#dept_id` → Line Department 
 
 **Portal suggestion.** The portal suggested BDA › Development of Layouts - Roads › Engineering Section - Problems faced for Road Infrastructure › East Division for a city pothole. That is the misrouting the PRD describes, so the worker removes the suggestion and chooses the path above.
 
-## A.3 Step 3: Complainant details (the worker stops here)
+## A.3 Step 3: Complainant details (the worker fills these, never Send OTP or Submit)
 
 | Field | Selector | Required | Notes |
 | :---- | :---- | :---- | :---- |
 | Register anonymously? | `is_grievance_anonymous` radios | Yes | Yes / No. iPGRS allows anonymous grievances, so it is `anonymousAllowed` in the registry. |
-| Mobile Number | `#UserMobileNumber` | Yes | 10 digits; "Send OTP" (`#btnOtpGenerate`) sends an SMS OTP. Confirm Mobile Number and OTP (5 digits) follow. |
-| Name | — | Yes | At most 50 characters, letters only. |
-| Gender | `#GenderType` | Yes | |
-| Father/Spouse Name | — | Yes | At most 400 characters. TODO: not in our profile yet. |
-| Submit | `#subgrie` | | The grievance ID arrives by SMS on the verified number. |
+| Mobile Number | `#UserMobileNumber` | Yes | 10 digits; read-only until focused (anti-autofill), so the worker clicks first. "Send OTP" (`#btnOtpGenerate`) sends an SMS OTP; a dry run never presses it. Confirm Mobile Number and OTP (5 digits) follow. |
+| Name | `#Name` | Yes | At most 50 characters, `^([A-Za-z\.\-\s]+)$`: English letters only, so a name in another script is asked for again in English letters (decision 24). |
+| Gender | `#GenderType` | Yes | 1 Male, 2 Female, 3 Other (labels in Kannada/English). A select2 widget over a hidden select. Asked for once, then reused. |
+| Father/Spouse Name | `#Father_Spouse_name` | Yes | At most 400 characters. Not in the profile: asked for once through Needs you, then reused. |
+| Submit | `#subgrie` | | Never clicked (dry run). The grievance ID arrives by SMS on the verified number. |
 
 ## A.4 Differences from the brief
 
