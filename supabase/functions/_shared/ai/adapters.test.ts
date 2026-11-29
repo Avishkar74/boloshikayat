@@ -4,6 +4,7 @@ import { createChatModel, createTranscriber } from "./factory.ts";
 import { GeminiChatModel, GeminiTranscriber } from "./gemini.ts";
 import { OpenAIChatModel, OpenAITranscriber } from "./openai.ts";
 import { MissingKeyError, ProviderError } from "./ports.ts";
+import { SarvamTranscriber } from "./sarvam.ts";
 
 type Captured = { url: string; init: RequestInit };
 
@@ -87,4 +88,29 @@ test("factory: picks providers by env and requires their keys", () => {
   assert.throws(() => createChatModel(env({ LLM_PROVIDER: "openai" })), (e: unknown) => e instanceof MissingKeyError && e.key === "OPENAI_API_KEY");
   assert.throws(() => createChatModel(env({})), (e: unknown) => e instanceof MissingKeyError && e.key === "GEMINI_API_KEY");
   assert.throws(() => createChatModel(env({ LLM_PROVIDER: "llama" })), /unknown LLM_PROVIDER/);
+});
+
+test("sarvam transcriber: saaras model, transcribe mode, language code, m4a upload", async () => {
+  const calls: Captured[] = [];
+  const stt = new SarvamTranscriber({ apiKey: "sk-s", model: "saaras:v4", fetch: fakeFetch(200, { transcript: " बड़ा गड्ढा है ", language_code: "hi-IN" }, calls) });
+  assert.equal(await stt.transcribe({ base64: "QUFB", mimeType: "audio/mp4" }, "hi"), "बड़ा गड्ढा है");
+  assert.equal(calls[0]!.url, "https://api.sarvam.ai/speech-to-text");
+  assert.equal((calls[0]!.init.headers as Record<string, string>)["api-subscription-key"], "sk-s");
+  const form = calls[0]!.init.body as FormData;
+  assert.equal(form.get("model"), "saaras:v4");
+  assert.equal(form.get("mode"), "transcribe");
+  assert.equal(form.get("language_code"), "hi-IN");
+  assert.equal((form.get("file") as File).name, "audio.m4a");
+  await stt.transcribe({ base64: "QUFB", mimeType: "audio/webm" }, "en");
+  assert.equal((calls[1]!.init.body as FormData).get("language_code"), "en-IN");
+  assert.equal(((calls[1]!.init.body as FormData).get("file") as File).name, "audio.webm");
+});
+
+test("sarvam: http errors become ProviderError; factory needs SARVAM_API_KEY", async () => {
+  const stt = new SarvamTranscriber({ apiKey: "k", model: "m", fetch: fakeFetch(400, '{"error":{"message":"too long"}}', []) });
+  await assert.rejects(stt.transcribe({ base64: "QUFB", mimeType: "audio/mp4" }, "en"),
+    (e: unknown) => e instanceof ProviderError && e.provider === "sarvam" && e.status === 400);
+  const env = (vars: Record<string, string>) => (name: string) => vars[name];
+  assert.ok(createTranscriber(env({ STT_PROVIDER: "sarvam", SARVAM_API_KEY: "k" })) instanceof SarvamTranscriber);
+  assert.throws(() => createTranscriber(env({ STT_PROVIDER: "sarvam" })), (e: unknown) => e instanceof MissingKeyError && e.key === "SARVAM_API_KEY");
 });

@@ -206,16 +206,25 @@ adb shell am start -a android.intent.action.VIEW -d "boloshikayat:///?injectAudi
 adb logcat -s ReactNativeJS:V | Select-String "\[voice\]"
 ```
 
-Logged result on 29 November 2026 (English, Windows TTS clip):
+Logged results on 29 November 2026, with `STT_PROVIDER=sarvam` (English clip from Windows TTS, Hindi clip
+from Sarvam Bulbul v3 TTS):
 
 ```text
 [voice] injected .../cache/inject/voice-en.m4a (53253 bytes, audio/mp4, lang=en)
-[voice] transcript="There is a big pothole on 100 feet road near Domlur flyover. Bikes are slipping." ready=true
-        reply="I have noted a large pothole near the Domlur flyover on 100 Feet Road causing bikes to slip, should I submit this complaint now?"
+[voice] transcript="There is a big pothole on 100 Feet Road near Domlur flyover. Bikes are slipping." ready=true
+        reply="I see, a dangerous pothole near Domlur flyover on 100 Feet Road. Should I go ahead and submit this complaint for you?"
+
+[voice] injected .../cache/inject/voice-hi.m4a (42792 bytes, audio/mp4, lang=hi)
+[voice] transcript="डोंगलूर फ्लाईओवर के पास 100 फीट रोड पर बड़ा गड्ढा है। बाइक फिसल रही है।" ready=true
+        reply="डोंगलूर फ्लाईओवर के पास 100 फीट रोड पर बड़े गड्ढे की समस्या दर्ज की जा रही है, क्या यह सही है?"
 ```
 
-A Hindi clip transcribed poorly with the Gemini speech-to-text adapter, which is why a Sarvam
-speech-to-text adapter (built for Indian languages, already planned in the TRD) is being added.
+<img src="screenshots/09-voice-hindi.png" width="240" alt="Hindi voice turn on the emulator">
+
+Mic capture itself was checked separately: the recorder produced a 9-second M4A, but with the emulator's
+host-microphone input the room audio was only noise (the transcriber returned "<noise>", which the agent
+now ignores). Note for anyone generating Hindi test clips on Windows: send the text from Node, not from
+Git Bash `curl -d`, which mangles Devanagari (an earlier "Hindi" clip was gibberish for that reason).
 
 ## 8. Deployment
 
