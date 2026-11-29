@@ -1,0 +1,52 @@
+import { after, before, test } from "node:test";
+import assert from "node:assert/strict";
+import { chromium, type Browser } from "playwright";
+import { IpgrsFiler } from "../src/portals/ipgrs/filer.ts";
+import { pickOfficer } from "../src/portals/ipgrs/form.ts";
+import type { ClaimedComplaint } from "../src/types.ts";
+
+// Runs the real filer in Chromium against worker/fixtures/ipgrs (offline: all network is blocked).
+
+let browser: Browser;
+before(async () => { browser = await chromium.launch(); });
+after(async () => { await browser?.close(); });
+
+const pothole: ClaimedComplaint = {
+  id: "c1", user_id: "u1", category: "pothole", summary: "Large pothole near Domluru flyover",
+  description: "Big pothole! Bikes slip.", severity: "high", location_text: "100 Feet Road near Domluru flyover",
+  address: "100 Feet Road, Domluru, Bengaluru 560071", lat: 12.9609, lng: 77.6387, portal_id: "karnataka_ipgrs", photo_paths: [],
+};
+
+test("dry run fills steps 1 and 2 and stops at the OTP gate", { timeout: 120_000 }, async () => {
+  const steps: string[] = [];
+  const result = await new IpgrsFiler(browser).dryRun(pothole, async (s) => { steps.push(s); });
+  assert.ok(result.ok, `stopped: ${!result.ok && result.reason}`);
+  assert.deepEqual(steps, ["opening_portal", "filling_details"]);
+  assert.equal(result.filled.taluk, "11"); // Bengaluru East
+  assert.equal(result.filled.pincode, "560071");
+  assert.match(result.filled.officer!, /^Assistant Executive Engineer-BBMP -112-Domluru/);
+  assert.ok(result.filled.description!.split(" ").length >= 25);
+  assert.ok(result.screenshot.byteLength > 10_000);
+});
+
+test("an unmapped category stops before opening the portal", async () => {
+  const result = await new IpgrsFiler(browser).dryRun({ ...pothole, category: "garbage" }, async () => {});
+  assert.deepEqual(result, { ok: false, reason: "ipgrs_category_not_mapped:garbage" });
+});
+
+test("no ward name in the address means no officer is guessed", { timeout: 120_000 }, async () => {
+  const result = await new IpgrsFiler(browser).dryRun(
+    { ...pothole, address: "Somewhere in Bengaluru", location_text: "near my house" }, async () => {});
+  assert.equal(!result.ok && result.reason, "ipgrs_ward_officer_not_found");
+});
+
+test("pickOfficer matches whole ward names only, longest first", () => {
+  const opts = [
+    { value: "1", text: "Assistant Executive Engineer-BBMP -87-HAL Airport-Bengaluru Urban" },
+    { value: "2", text: "Assistant Executive Engineer-BBMP -112-Domluru-Bengaluru Urban" },
+    { value: "3", text: "Senior Health Inspector-BBMP-112-Domluru-Bengaluru Urban" },
+  ];
+  assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "Old Airport Road, HAL Airport area")?.value, "1");
+  assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "near Domluru flyover")?.value, "2");
+  assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "Domlurux layout"), null);
+});
