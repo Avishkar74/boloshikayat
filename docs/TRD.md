@@ -243,7 +243,7 @@ The exact columns, constraints and row-level security policies are in `supabase/
 
 ## 5.2 Auth and onboarding OTP
 
-Onboarding verifies the user's mobile number with the app's own OTP before any complaint work. Decision: Firebase Phone Authentication, which has a no-cost tier for the hackathon and is already integrated for FCM. The app verifies the number with Firebase and sends the Firebase ID token to an Edge Function, which verifies it server-side and creates or links the Supabase user, so the rest of the app keeps using Supabase JWTs and row-level security. This is isolated to onboarding, so the provider can be swapped later (for example Supabase Auth with Twilio Verify) without touching the rest of the app. Rationale in section 12\. Portal OTPs during filing are a separate flow (section 7.3) and never touch this verification. Onboarding OTP verification is built in the last development phase (section 13); the MVP skips onboarding.
+Onboarding verifies the user's mobile number with the app's own OTP before any complaint work. Decision: Firebase Phone Authentication, which is also used for FCM. During development it uses Firebase's fictional test phone numbers and fixed codes, so no SMS is sent and no billing plan is needed. The Blaze (pay-as-you-go) plan is enabled only when Phase 3 starts, and a budget alert is set up at the same time. The app verifies the number with Firebase and sends the Firebase ID token to an Edge Function, which verifies it server-side and creates or links the Supabase user, so the rest of the app keeps using Supabase JWTs and row-level security. This is isolated to onboarding, so the provider can be swapped later (for example Supabase Auth with Twilio Verify) without touching the rest of the app. Rationale in section 12\. Portal OTPs during filing are a separate flow (section 7.3) and never touch this verification. Onboarding OTP verification is built in the last development phase (section 13); the MVP skips onboarding.
 
 ## 5.3 Edge Functions
 
@@ -342,7 +342,7 @@ Pre-production change: replace auto-solving with the PRD's user-handover flow (i
 # 11\. Open items to verify
 
 * Android inline notification reply support in the notification library; fallback is the dedicated OTP screen.  
-* Firebase-to-Supabase user linking: confirm the flow (verify the Firebase ID token in an Edge Function, then link the anonymous development user to the verified identity) and the SMS quota and billing plan for the demo.  
+* Firebase-to-Supabase user linking: confirm the flow (verify the Firebase ID token in an Edge Function, then link the anonymous development user to the verified identity). Supabase's built-in Firebase third-party auth is an option to evaluate here. Billing is settled: test numbers in development, Blaze with a budget alert from Phase 3.  
 * Android SMS autofill consent API behaviour on target devices (needs a native module, hence the custom EAS development build).  
 * Vision-model reliability on image CAPTCHAs per portal, and the reCAPTCHA handling decision (portal selection versus solver service).  
 * Resend sender domain and deliverability setup before production (the demo sends only to the team's own address).  
@@ -359,7 +359,7 @@ Each choice below is stated with the reason we made it, so any team member can e
 * **Why React Native with Expo.** One TypeScript codebase for the app, fast iteration with Expo Go and EAS builds, and over-the-air updates for quick fixes. Android-first fits our users, and iOS stays possible later without a rewrite.  
 * **Why Supabase.** It gives managed Postgres, Auth, Storage, Realtime and Edge Functions in one platform with a free tier, so two students run a full backend without operating servers. Row-level security enforces per-user data access in the database itself.  
 * **Why SQL over NoSQL.** A complaint moves through a strict state machine (Drafted, Filing, Needs you, Filed, Failed) and links users, portals, accounts and steps, which is natural with foreign keys, joins and constraints. The complaint\_steps table doubles as an audit trail of what the agent did on the user's behalf.  
-* **Why Firebase Phone Auth alongside Supabase.** It has a free SMS OTP quota that covers the hackathon, while Supabase phone auth needs a paid SMS provider. It is isolated to onboarding: the backend verifies the Firebase token and links the user to Supabase, so the provider can be swapped later without touching the rest of the app.  
+* **Why Firebase Phone Auth alongside Supabase.** Its test phone numbers let us build and demo verification without sending SMS or paying, while Supabase phone auth needs a paid SMS provider from the start. Real SMS needs the Blaze plan, which we turn on in Phase 3 with a budget alert. It is isolated to onboarding: the backend verifies the Firebase token and links the user to Supabase, so the provider can be swapped later without touching the rest of the app.  
 * **Why Edge Functions.** Written in TypeScript like the app, they sit next to the database and hold all provider API keys, so no secret ships inside the app. They cannot run a browser, which is why filing is a separate worker.  
 * **Why Gemini now and OpenAI later, behind an adapter.** Development costs nothing while we iterate on prompts and flows. The adapter is one interface for STT, LLM and TTS, so switching providers is a configuration change and we are not locked in.  
 * **Why on-device TTS now and Sarvam later.** On-device speech is free and works offline, enough to build and test the voice flow. Sarvam is built for Indian languages and accents, which matters for Hindi and the regional languages in production.  
@@ -412,6 +412,7 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 | 8f | Location | No ward lookup. Store latitude, longitude and the reverse-geocoded address. |
 | 8g | Credentials | Portal passwords use Supabase Vault envelope encryption, built in Phase 2. |
 | 8h | Development user | Supabase anonymous sign-in in the MVP; linked to the Firebase-verified identity when onboarding is turned on. |
+| 8i | Phone OTP billing | Keep Firebase Phone Auth. Development uses Firebase test phone numbers (no SMS sent, no billing). Enable the Blaze plan, with a budget alert, only when Phase 3 starts. |
 | 9 | CAPTCHA | The agent solves it in the last development phase. The user-handover flow is the pre-production swap. |
 | 10 | Repository and milestones | Single repository with `app/`, `supabase/`, `worker/` and `shared/`. MVP on 29 November 2026; public repository, walkthrough video and deck by the night of 30 November 2026. |
 
