@@ -1,12 +1,31 @@
-# Local services. Supabase itself runs through `supabase start` (also Docker).
+# `docker compose up --build` on a clean clone: no .env and no keys needed.
+# It serves the app's web build on http://localhost:8080, pointing at the hosted Supabase project.
+# Override any value in a .env file next to this one (see .env.example).
 services:
+  web:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+      args:
+        # Public values (the publishable key ships in every app build; row-level security protects data).
+        EXPO_PUBLIC_SUPABASE_URL: ${EXPO_PUBLIC_SUPABASE_URL:-https://liuidllpsqzjxfbmdapl.supabase.co}
+        EXPO_PUBLIC_SUPABASE_KEY: ${EXPO_PUBLIC_SUPABASE_KEY:-sb_publishable_tUD00oJdYXlyzBT2W04tag_no7Y_CJ7}
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+
+  # Filing worker (dry run). Opt in with: docker compose --profile worker up --build
+  # Without worker/.env it starts, says which keys are missing, and waits.
   worker:
+    profiles: ["worker"]
     build:
       context: .
       dockerfile: worker/Dockerfile
-    env_file: worker/.env
+    env_file:
+      - path: worker/.env
+        required: false
     environment:
-      # Inside the container, the laptop's local Supabase is at host.docker.internal.
+      # Inside the container, a laptop's local Supabase is at host.docker.internal.
       SUPABASE_URL: ${WORKER_SUPABASE_URL:-http://host.docker.internal:54321}
     extra_hosts:
       - "host.docker.internal:host-gateway"
