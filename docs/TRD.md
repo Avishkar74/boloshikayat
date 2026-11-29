@@ -28,7 +28,7 @@ Decided in the planning review on 29 November 2026 (these supersede anything els
 * The shared contract (complaint schema, state machine, step codes, tables and RLS) is written before any feature code, in `shared/` and `supabase/migrations/`.  
 * App to worker transport is a `filing_jobs` table the worker polls. A portal OTP travels backend to worker over a direct channel and is never written to the database. The browser stays open while a job waits. The worker authenticates with a scoped key from its environment.  
 * For the hackathon the worker runs on a developer laptop in India.  
-* Routing: Bengaluru goes to Karnataka iPGRS, Pune goes to Pune PMC; anywhere else shows "not supported here yet" and keeps the complaint as Drafted.  
+* Routing: Bengaluru goes to Karnataka iPGRS; anywhere else, Pune included, shows "not supported here yet" and keeps the complaint as Drafted. Amended later on 29 November 2026: PMC CARE is unreachable from everywhere, so the demo portal is iPGRS only. Pune PMC stays in the portal registry, disabled, so it can be re-enabled without a refactor (decision 11).  
 * MVP languages are English and Hindi. "Other" shows "coming soon" and falls back to English.  
 * TTS is on-device only in the MVP; `converse` returns text. Server TTS with Sarvam is Phase 2.  
 * Progress steps, notifications and emails are stored as step codes with parameters and rendered in the user's language.  
@@ -415,6 +415,12 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 | 8i | Phone OTP billing | Keep Firebase Phone Auth. Development uses Firebase test phone numbers (no SMS sent, no billing). Enable the Blaze plan, with a budget alert, only when Phase 3 starts. |
 | 9 | CAPTCHA | The agent solves it in the last development phase. The user-handover flow is the pre-production swap. |
 | 10 | Repository and milestones | Single repository with `app/`, `supabase/`, `worker/` and `shared/`. MVP on 29 November 2026; public repository, walkthrough video and deck by the night of 30 November 2026. |
+| 11 | iPGRS-only demo | PMC CARE is unreachable from everywhere. The demo files on Karnataka iPGRS only: Bengaluru routes to iPGRS, Pune and everywhere else show "not supported yet". `enabled` flags in `shared/src/portals.ts` and `portals.enabled` in the database keep PMC in the registry for later. Pune PMC account creation (decision 1) is therefore not built. |
+| 12 | iPGRS fixtures | HAR, DOM snapshots and screenshots of the full grievance flow were recorded from India into `worker/fixtures/ipgrs/` by `worker/scripts/record-ipgrs.ts`, stopping at step 3. Appendix A documents the form. |
+| 13 | Filing worker | Polls `filing_jobs`, takes queued dry-run jobs, fills the iPGRS form against the fixtures with all network blocked, stops before step 3 (mobile OTP), uploads a screenshot and ends with `dry_run_complete` (complaint Filed, no ticket). Dry run is the only mode. It ignores the portal's own classification suggestion, takes the ward officer only from a ward name in the complaint's address, and stops with a reason for categories with no verified iPGRS mapping. |
+| 14 | iPGRS description rules | 25 to 250 words, at most 2000 characters, only English or Kannada letters, digits, spaces, commas and periods. `formatIpgrsDescription` (shared) enforces them in the `converse` function before the read-back, so the user confirms the exact text, and again in the worker. |
+| 15 | Map without a key | The map pin uses Leaflet with OpenStreetMap tiles in a WebView, so no Maps key ships in the app. Before public launch, move to a tile provider or Google Maps with the restricted key. |
+| 16 | Phone OTP billing | Keep Firebase Phone Auth; Firebase test phone numbers in development; Blaze with a budget alert only from Phase 3 (also 8i). |
 
 # 15\. Repository and delivery (DevOps)
 
@@ -425,3 +431,54 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 * **Local environment.** Docker runs the local Supabase stack (`supabase start`) and the worker (`docker compose up worker`). Secrets live in untracked `.env` files; `.env.example` files list every variable.  
 * **Database changes.** Only through migration files in `supabase/migrations/`, applied locally with `supabase db reset` and to the hosted project with `supabase db push`.  
 * **Releases.** Android builds through EAS (development profile for the team, preview profile for the demo APK). Edge Functions deploy with `supabase functions deploy`.
+
+# Appendix A. Karnataka iPGRS self-service grievance form
+
+Recorded from India on 29 November 2026 at `https://ipgrs.karnataka.gov.in/Citizens/GrievanceSelfService` with `worker/scripts/record-ipgrs.ts` (fixtures in `worker/fixtures/ipgrs/`). The recorder fills steps 1 and 2 with a sample complaint and stops when step 3 appears: no mobile number, no OTP, no submit. Items marked TODO are not verified and are never guessed by the worker.
+
+**Note.** Leaving step 1 sends the description, district, taluk, village, pincode and address to `POST /GrievanceFiling/Summary`, which returns a temporary draft id, an English and Kannada summary and a suggested classification. Nothing is filed, but the text does reach the portal. The worker replays a recorded response instead.
+
+## A.1 Step 1: Grievance and location
+
+| Field | Selector | Required | Rules |
+| :---- | :---- | :---- | :---- |
+| Grievance description | `#grevience_description` | Yes | 25 to 250 words and at most 2000 characters (maxlength). Only English or Kannada letters, digits, spaces, commas and periods, per the team's brief (the form's own messages confirm the word limits). |
+| Photos / PDF | `#fileUpload` | No | PDF, PNG or JPG, multiple; all files together at most 30 MB (shown on the form). Not filled by the dry run yet. |
+| District | `#District` | Yes | Bengaluru Urban = 5 (Bengaluru South = 24). |
+| Taluk | `#Taluk` | Yes | Loaded by `GET /PgrsTaluk/{district}`. Bengaluru Urban: Anekal 67, Bengaluru North 29, Bengaluru South 148, Bengaluru East 11, Yelahanka 180. The worker picks the nearest taluk centre (approximate). |
+| Village / Gram Panchayat | `#PgrsForVillage` | No | Loaded by `GET /Citizens/GetVillageGramPanchayat`. Not filled. |
+| Pincode | `#pincode` | No | Exactly 6 digits. Filled when the address contains one. |
+| Address | `#Address` | Yes | At most 200 characters of Kannada or English letters, digits, spaces and - # , . ( ) : & / ' (the form's own pattern). `formatIpgrsAddress` removes Plus Codes and anything else. |
+| Map / "use my location" | `#gsLocate`, `#gsMapSearchInput` | No | Not used. |
+
+## A.2 Step 2: Grievance classification
+
+Each select loads the next over AJAX: Department `#dept_id` → Line Department `#category_id` (`GET /Category/{dept}`) → Service Name `#sub_categ1_id` → Grievance `#sub_categ2_id` → Grievance Category `#sub_categ3_id` → Grievance Sub Category `#sub_categ4_id` (`GET /GetSubCategory_{n}_ForGrievanceCreation/{parent}`). Grievance Category and Sub Category are required when they have options. Choose Officer `#OfficerPostId` is required on Greater Bengaluru Authority paths and lists 198 BBMP wards for each of Assistant Executive Engineer, Assistant Revenue Officer and Senior Health Inspector.
+
+| Our category | iPGRS path | Status |
+| :---- | :---- | :---- |
+| pothole | Urban Development (43) › Greater Bengaluru Authority (697) › Providing Roads-4 (4477) › Facing issues pertaining to road connectivity-4 (7531) › Road available, however broken or not maintained properly-4 (12421); officer: the ward's Assistant Executive Engineer | Verified by walking the GBA catalogue; reaches step 3 in the fixtures |
+| water_supply | Urban Development (43) › BWSSB (795) › Water Pipeline Issues (4227) › Water Pipeline Damaged (6751) | TODO: no Grievance Category options, which the form requires |
+| garbage, streetlight, drainage, sewage, illegal_dumping, other | — | TODO: no matching GBA grievance. BDA lists streetlights and drains, but only for BDA layouts |
+
+**Portal suggestion.** The portal suggested BDA › Development of Layouts - Roads › Engineering Section - Problems faced for Road Infrastructure › East Division for a city pothole. That is the misrouting the PRD describes, so the worker removes the suggestion and chooses the path above.
+
+## A.3 Step 3: Complainant details (the worker stops here)
+
+| Field | Selector | Required | Notes |
+| :---- | :---- | :---- | :---- |
+| Register anonymously? | `is_grievance_anonymous` radios | Yes | Yes / No. iPGRS allows anonymous grievances, so it is `anonymousAllowed` in the registry. |
+| Mobile Number | `#UserMobileNumber` | Yes | 10 digits; "Send OTP" (`#btnOtpGenerate`) sends an SMS OTP. Confirm Mobile Number and OTP (5 digits) follow. |
+| Name | — | Yes | At most 50 characters, letters only. |
+| Gender | `#GenderType` | Yes | |
+| Father/Spouse Name | — | Yes | At most 400 characters. TODO: not in our profile yet. |
+| Submit | `#subgrie` | | The grievance ID arrives by SMS on the verified number. |
+
+## A.4 Differences from the brief
+
+* The form also limits the description to 250 words, not only 2000 characters.
+* Choose Officer is required on GBA paths and depends on the BBMP ward, which the app does not ask for.
+* The portal offers anonymous grievances.
+* Step 3 asks for Gender and Father/Spouse Name, which the profile does not hold yet (needed only for real submit).
+* No GBA grievance matches garbage, streetlights, drains or sewage; only potholes are mapped.
+* The Address field rejects the Plus Codes phone geocoders put first (found on the emulator), and ward names are spelled with or without a final "u" (Domlur / Domluru); the worker handles both.
