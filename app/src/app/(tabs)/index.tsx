@@ -1,11 +1,12 @@
 import { PORTALS, portalForLocation, type GeoLocation, type InputMode, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
-import { router } from "expo-router";
+import { File, Paths } from "expo-file-system";
+import { router, useLocalSearchParams } from "expo-router";
 import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  ActivityIndicator, Animated, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   type ScrollViewInstance,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -37,6 +38,22 @@ export default function Home() {
   const scroll = useRef<ScrollViewInstance>(null);
 
   useEffect(() => { currentLocation().then(setLocation).catch(() => setLocation(null)); }, []);
+
+  // Test hook, development builds only: feeds an audio file through exactly the same path as a recording
+  // (read, POST as voice, STT, agent, spoken reply). Emulators whose microphone cannot hear real speech use
+  // it: push a clip into the app cache and open boloshikayat:///?injectAudio=<file>. See docs/DEVELOPMENT.md.
+  const { injectAudio } = useLocalSearchParams<{ injectAudio?: string }>();
+  useEffect(() => {
+    if (!__DEV__ || !injectAudio || Platform.OS === "web") return;
+    const uri = new File(Paths.cache, "inject", injectAudio.replace(/[^\w.-]/g, "")).uri;
+    readBase64(uri)
+      .then((audioBase64) => {
+        console.log(`[voice] injected ${uri} (${Math.round(audioBase64.length * 0.75)} bytes, ${RECORDING_MIME}, lang=${lang})`);
+        return send("voice", { audioBase64 });
+      })
+      .catch((e) => console.log(`[voice] injection failed: ${String(e)}`));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [injectAudio]);
 
   async function send(mode: InputMode, payload: { text?: string; audioBase64?: string }) {
     setBusy(true);
