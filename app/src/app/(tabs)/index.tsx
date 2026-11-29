@@ -17,7 +17,7 @@ import { describeError } from "../../lib/errors";
 import { MapPicker } from "../../components/MapPicker";
 import { PhotoPicker } from "../../components/PhotoPicker";
 import { currentLocation, describeLocation } from "../../lib/location";
-import { RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
+import { MAX_RECORDING_MS, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
 import { supabase } from "../../lib/supabase";
 import { colors, radius, space, type } from "../../theme";
 
@@ -98,6 +98,14 @@ export default function Home() {
     await recorder.prepareToRecordAsync();
     recorder.record();
   }
+
+  // Stop and send automatically at the speech-to-text limit, so a long message is never rejected.
+  useEffect(() => {
+    if (!isRecording) return;
+    const timer = setTimeout(() => { void onMic(); }, MAX_RECORDING_MS);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isRecording]);
 
   function onSendText() {
     const value = text.trim();

@@ -10,3 +10,6 @@ export const RECORDING_OPTIONS: RecordingOptions = {
   bitRate: 64000,
 };
 export const RECORDING_MIME = Platform.OS === "web" ? "audio/webm" : "audio/mp4";
+
+// Sarvam's synchronous speech-to-text accepts at most 30 s per request, so recordings stop just before.
+export const MAX_RECORDING_MS = 28_000;
