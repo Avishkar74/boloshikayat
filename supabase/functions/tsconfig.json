@@ -1,0 +1,17 @@
+{
+  "//": "Typechecks the provider-neutral modules and their Node tests. Entrypoints (*/index.ts) use Deno globals and run in the edge runtime.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["_shared/**/*.ts"]
+}
