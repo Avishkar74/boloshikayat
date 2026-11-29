@@ -1,6 +1,9 @@
 begin;
 select plan(13);
 
+-- isolate from rows left in a local dev database (rolled back at the end)
+delete from public.filing_jobs;
+
 insert into auth.users (id, email) values
   ('11111111-1111-1111-1111-111111111111', 'a@test.local'),
   ('22222222-2222-2222-2222-222222222222', 'b@test.local');
