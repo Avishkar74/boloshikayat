@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { type AgentTurn, type ConverseRequest, type Language, LlmTurn } from "../../../../shared/src/index.ts";
+import { type AgentTurn, type ConverseRequest, type Language, LlmTurn, type StructuredComplaint } from "../../../../shared/src/index.ts";
 import type { JsonChatModel, Transcriber } from "../ai/ports.ts";
 import { complaintSystemPrompt } from "./prompt.ts";
 
@@ -15,15 +15,20 @@ const NOT_UNDERSTOOD: Record<Language, string> = {
 
 export type Logger = (message: string) => void;
 
+/** Portal-specific clean-up applied to every finished complaint, e.g. the iPGRS description rules. */
+export type ComplaintFinalizer = (complaint: StructuredComplaint) => StructuredComplaint;
+
 export class ComplaintAgent {
   private readonly chat: JsonChatModel;
   private readonly transcriber: Transcriber;
   private readonly log: Logger;
+  private readonly finalize: ComplaintFinalizer;
 
-  constructor(chat: JsonChatModel, transcriber: Transcriber, log: Logger = console.error) {
+  constructor(chat: JsonChatModel, transcriber: Transcriber, options: { log?: Logger; finalize?: ComplaintFinalizer } = {}) {
     this.chat = chat;
     this.transcriber = transcriber;
-    this.log = log;
+    this.log = options.log ?? console.error;
+    this.finalize = options.finalize ?? ((c) => c);
   }
 
   async turn(req: ConverseRequest): Promise<AgentTurn> {
@@ -39,7 +44,10 @@ export class ComplaintAgent {
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
         const parsed = LlmTurn.safeParse(await this.chat.completeJson(request));
-        if (parsed.success && (!parsed.data.ready || parsed.data.complaint)) return { ...parsed.data, transcript };
+        if (parsed.success && (!parsed.data.ready || parsed.data.complaint)) {
+          const complaint = parsed.data.complaint && this.finalize(parsed.data.complaint);
+          return { ...parsed.data, complaint, transcript };
+        }
         this.log(`llm attempt ${attempt}: invalid turn`);
       } catch (e) {
         this.log(`llm attempt ${attempt}: ${String(e)}`);

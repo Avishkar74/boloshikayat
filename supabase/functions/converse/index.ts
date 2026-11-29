@@ -1,4 +1,4 @@
-import { ConverseRequest, type ConverseResponse } from "../../../shared/src/index.ts";
+import { ConverseRequest, type ConverseResponse, formatIpgrsDescription } from "../../../shared/src/index.ts";
 import { createChatModel, createTranscriber } from "../_shared/ai/factory.ts";
 import { ComplaintAgent } from "../_shared/agent/complaintAgent.ts";
 
@@ -7,7 +7,11 @@ import { ComplaintAgent } from "../_shared/agent/complaintAgent.ts";
 // This file is the composition root: it is the only place that reads the environment.
 
 const env = (name: string) => Deno.env.get(name);
-const agent = new ComplaintAgent(createChatModel(env), createTranscriber(env));
+// iPGRS is the only enabled portal, so every description is shaped to its rules before the read-back,
+// and the user confirms exactly the text that will be filed.
+const agent = new ComplaintAgent(createChatModel(env), createTranscriber(env), {
+  finalize: (c) => ({ ...c, description: formatIpgrsDescription(c) }),
+});
 
 const cors = {
   "access-control-allow-origin": "*",
