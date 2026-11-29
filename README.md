@@ -87,7 +87,7 @@ the security model and deployment.
 - Dry-run filing on Karnataka iPGRS: classification, district, taluk, ward officer and the complainant's details, never submitted
 - **Needs you**: when the portal asks for something the agent does not know (a parent's name, gender, an OTP) the user gets a notification, sees what is needed and why, and answers; OTPs are never stored
 - Push notifications: Expo push on Android, Web Push in the browser, and an in-app banner
-- A web app from the same codebase with a landing page, ready for Vercel
+- A web app from the same codebase with a landing page, live at https://bolo-shikayat.vercel.app
 - My complaints with live progress, the filled-form screenshot, plain-language failure reasons, Try again
 - Settings: language, profile, permission status, delete my data
 - Read-only admin dashboard at `/admin` (web): every user, complaint, conversation, filing job and dry-run screenshot, live
@@ -149,7 +149,7 @@ Run the worker and build the app with the steps in [docs/DEVELOPMENT.md](docs/DE
 | App: Report, read-back, map pin, photos, My complaints, detail, settings, Hindi | Done, verified on the emulator |
 | Database: schema, RLS, state machine, job queue, worker role, delete my data, admin read access, Needs you requests | Done, 28 pgTAP tests |
 | Needs you requests (details and OTP) and notifications | Done, verified end to end locally; phone push needs an EAS project and FCM |
-| 23 languages, landing page, web app | Done; Vercel deploy needs a Vercel login |
+| 23 languages, landing page, web app | Done; live at https://bolo-shikayat.vercel.app |
 | Admin dashboard (`/admin`, read-only, live) | Done, verified in the browser |
 | Filing worker: iPGRS dry run through step 3, Docker image | Done (pothole category) |
 | CI: typecheck, 42 unit tests, pgTAP, worker image | Green |
