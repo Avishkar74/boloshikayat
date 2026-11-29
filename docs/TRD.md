@@ -162,7 +162,7 @@ End-to-end flow: the user speaks or types the problem; the app sends audio or te
 # 3\. Tech stack
 
 * App: Expo (React Native, TypeScript), built with EAS for Android. Native mic, camera, GPS, push notifications and Android SMS OTP autofill.  
-* UI engineering: React Navigation (native-stack) for screen transitions, React Native Reanimated for layout and shared-element animations, Lottie for the waveform and success states, react-i18next with expo-localization for multi-language UI.  
+* UI engineering: React Navigation (native-stack, through Expo Router file-based routes) for screen transitions, React Native Reanimated for layout and shared-element animations, Lottie for the waveform and success states, react-i18next with expo-localization for multi-language UI.  
 * Data and backend: Supabase Postgres, Auth, Storage, Realtime and Edge Functions (TypeScript). All API keys live in Edge Functions; none ship in the app.  
 * Notifications: Expo Notifications over Firebase Cloud Messaging on Android. Inline reply support must be verified; the dedicated OTP screen is the fallback.  
 * Onboarding OTP: Firebase Phone Authentication (decided), with the verified number linked to the Supabase user through an Edge Function. See section 5.2.  

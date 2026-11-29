@@ -17,11 +17,32 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.boloshikayat.app"
+      "package": "com.boloshikayat.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "boloshikayat"
+    "scheme": "boloshikayat",
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Bolo Shikayat uses the microphone to hear your complaint."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Bolo Shikayat uses your location to mark where the problem is."
+        }
+      ]
+    ]
   }
 }
