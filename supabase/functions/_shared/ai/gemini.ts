@@ -3,16 +3,22 @@ import { type Audio, type Fetch, type JsonChatModel, type JsonSchema, ProviderEr
 
 // Google Gemini adapters (development, free tier). Docs: generativelanguage.googleapis.com v1beta.
 
-export type GeminiConfig = { apiKey: string; model: string; fetch?: Fetch; timeoutMs?: number };
+// thinkingLevel (Gemini 3.x): "minimal" | "low" | "medium" | "high". Lower is much faster; the
+// structured complaint does not need deep reasoning.
+export type GeminiConfig = { apiKey: string; model: string; thinkingLevel?: string; fetch?: Fetch; timeoutMs?: number };
 
 const BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+
+function generationConfig(config: GeminiConfig, extra: Record<string, unknown>) {
+  return { ...extra, ...(config.thinkingLevel ? { thinkingConfig: { thinkingLevel: config.thinkingLevel } } : {}) };
+}
 
 async function generate(config: GeminiConfig, body: unknown): Promise<string> {
   const res = await (config.fetch ?? fetch)(`${BASE}/${config.model}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": config.apiKey },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(config.timeoutMs ?? 30_000),
+    signal: AbortSignal.timeout(config.timeoutMs ?? 20_000),
   });
   if (!res.ok) throw new ProviderError("gemini", res.status, await res.text());
   const json = await res.json();
@@ -31,7 +37,7 @@ export class GeminiChatModel implements JsonChatModel {
     const text = await generate(this.config, {
       system_instruction: { parts: [{ text: system }] },
       contents: messages.map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] })),
-      generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0.2 },
+      generationConfig: generationConfig(this.config, { responseMimeType: "application/json", responseJsonSchema: schema, temperature: 0.2 }),
     });
     return JSON.parse(text);
   }
@@ -53,7 +59,7 @@ export class GeminiTranscriber implements Transcriber {
           { text: `Transcribe this audio verbatim. The speaker uses ${hint}. Output only the transcript.` },
         ],
       }],
-      generationConfig: { temperature: 0 },
+      generationConfig: generationConfig(this.config, { temperature: 0 }),
     });
     return text.trim();
   }

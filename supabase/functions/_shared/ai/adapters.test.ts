@@ -29,6 +29,19 @@ test("gemini chat: maps roles, sends the schema, parses the JSON text", async ()
   assert.equal(body.system_instruction.parts[0].text, "sys");
 });
 
+test("gemini: thinking level is sent only when configured", async () => {
+  const calls: Captured[] = [];
+  const ok = { candidates: [{ content: { parts: [{ text: "{}" }] } }] };
+  await new GeminiChatModel({ apiKey: "k", model: "m", thinkingLevel: "low", fetch: fakeFetch(200, ok, calls) })
+    .completeJson({ system: "s", messages, schema });
+  await new GeminiChatModel({ apiKey: "k", model: "m", fetch: fakeFetch(200, ok, calls) })
+    .completeJson({ system: "s", messages, schema });
+  const [withLevel, without] = calls.map((c) => JSON.parse(c.init.body as string).generationConfig);
+  assert.deepEqual(withLevel.thinkingConfig, { thinkingLevel: "low" });
+  assert.equal(without.thinkingConfig, undefined);
+  assert.equal(withLevel.responseMimeType, "application/json");
+});
+
 test("gemini transcriber: sends inline audio and trims the transcript", async () => {
   const calls: Captured[] = [];
   const stt = new GeminiTranscriber({ apiKey: "k", model: "m1", fetch: fakeFetch(200, { candidates: [{ content: { parts: [{ text: " hello \n" }] } }] }, calls) });

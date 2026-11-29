@@ -7,6 +7,9 @@ import type { JsonChatModel, Transcriber } from "./ports.ts";
 
 export type Env = (name: string) => string | undefined;
 
+// gemini-3.5-flash-lite with low thinking answers in ~1s on the free tier; gemini-3.5-flash timed out there.
+const GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite";
+
 function required(env: Env, name: string): string {
   const value = env(name);
   if (!value) throw new Error(`${name} is not set`);
@@ -17,7 +20,11 @@ export function createChatModel(env: Env): JsonChatModel {
   const provider = env("LLM_PROVIDER") ?? "gemini";
   switch (provider) {
     case "gemini":
-      return new GeminiChatModel({ apiKey: required(env, "GEMINI_API_KEY"), model: env("GEMINI_MODEL") ?? "gemini-3.5-flash" });
+      return new GeminiChatModel({
+        apiKey: required(env, "GEMINI_API_KEY"),
+        model: env("GEMINI_MODEL") ?? GEMINI_DEFAULT_MODEL,
+        thinkingLevel: env("GEMINI_THINKING_LEVEL") ?? "low",
+      });
     case "openai":
       return new OpenAIChatModel({ apiKey: required(env, "OPENAI_API_KEY"), model: env("OPENAI_MODEL") ?? "gpt-5-mini" });
     default:
@@ -31,7 +38,8 @@ export function createTranscriber(env: Env): Transcriber {
     case "gemini":
       return new GeminiTranscriber({
         apiKey: required(env, "GEMINI_API_KEY"),
-        model: env("GEMINI_STT_MODEL") ?? env("GEMINI_MODEL") ?? "gemini-3.5-flash",
+        model: env("GEMINI_STT_MODEL") ?? env("GEMINI_MODEL") ?? GEMINI_DEFAULT_MODEL,
+        thinkingLevel: env("GEMINI_THINKING_LEVEL") ?? "low",
       });
     case "openai":
       return new OpenAITranscriber({ apiKey: required(env, "OPENAI_API_KEY"), model: env("OPENAI_STT_MODEL") ?? "gpt-4o-mini-transcribe" });
