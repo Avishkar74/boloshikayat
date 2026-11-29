@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { AgentTurn, ConverseRequest, STATES, canTransition, portalForCity } from "../src/index.ts";
+import { AgentTurn, ConverseRequest, STATES, canTransition, portalForCity, portalForLocation } from "../src/index.ts";
 
 test("state machine: actors and terminal state", () => {
   assert.ok(canTransition("drafted", "filing", "app"));
@@ -16,6 +16,13 @@ test("routing: two cities, else null", () => {
   assert.equal(portalForCity(" Bengaluru "), "karnataka_ipgrs");
   assert.equal(portalForCity("Pune"), "pune_pmc");
   assert.equal(portalForCity("Mumbai"), null);
+});
+
+test("routing: falls back to GPS when the geocoder gives no city", () => {
+  assert.equal(portalForLocation({ city: "", lat: 18.5074, lng: 73.8077 }), "pune_pmc"); // Kothrud
+  assert.equal(portalForLocation({ city: "", lat: 12.9784, lng: 77.6408 }), "karnataka_ipgrs"); // Indiranagar
+  assert.equal(portalForLocation({ city: "", lat: 19.076, lng: 72.8777 }), null); // Mumbai
+  assert.equal(portalForLocation({ city: "Pune", lat: 0, lng: 0 }), "pune_pmc"); // a city name wins
 });
 
 test("converse request: mode must match payload", () => {

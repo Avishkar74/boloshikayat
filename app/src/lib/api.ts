@@ -1,5 +1,5 @@
 import {
-  portalForCity,
+  portalForLocation,
   type ChatMessage,
   type ConverseRequest,
   type ConverseResponse,
@@ -30,7 +30,7 @@ export async function saveAndConfirm(args: {
   turns: Turn[];
 }): Promise<SaveResult> {
   const { complaint: c, location, language, turns } = args;
-  const portal = location ? portalForCity(location.city) : null;
+  const portal = location ? portalForLocation(location) : null;
 
   const { data, error } = await supabase
     .from("complaints")

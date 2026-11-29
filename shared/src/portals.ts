@@ -17,3 +17,26 @@ const CITY_TO_PORTAL: Record<string, PortalId> = {
 export function portalForCity(city: string): PortalId | null {
   return CITY_TO_PORTAL[city.trim().toLowerCase()] ?? null;
 }
+
+// shortcut: a radius around each city centre approximates the municipal limits; switch to the
+// corporations' boundary polygons when more cities are added or edge areas get misrouted.
+const CITY_AREAS: { portal: PortalId; lat: number; lng: number; radiusKm: number }[] = [
+  { portal: "karnataka_ipgrs", lat: 12.9716, lng: 77.5946, radiusKm: 30 }, // Bengaluru
+  { portal: "pune_pmc", lat: 18.5204, lng: 73.8567, radiusKm: 20 }, // Pune
+];
+
+function distanceKm(aLat: number, aLng: number, bLat: number, bLng: number): number {
+  const rad = Math.PI / 180;
+  const h = Math.sin(((bLat - aLat) * rad) / 2) ** 2
+    + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(((bLng - aLng) * rad) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+export function portalForCoordinates(lat: number, lng: number): PortalId | null {
+  return CITY_AREAS.find((a) => distanceKm(lat, lng, a.lat, a.lng) <= a.radiusKm)?.portal ?? null;
+}
+
+// The geocoder's city name when it has one, else the GPS position (geocoders often return no city).
+export function portalForLocation(location: { city: string; lat: number; lng: number }): PortalId | null {
+  return portalForCity(location.city) ?? portalForCoordinates(location.lat, location.lng);
+}

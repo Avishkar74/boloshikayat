@@ -204,7 +204,7 @@ End-to-end flow: the user speaks or types the problem; the app sends audio or te
 ## 4.4 Complaint flow screens (build targets from the PRD)
 
 * Location: GPS auto-fill, small map with an adjustable pin, reverse-geocoded address. No ward lookup: the complaint stores latitude, longitude and the address.  
-* Unsupported location: if the city is not Bengaluru or Pune, the app shows "not supported here yet" and keeps the complaint as Drafted.  
+* Unsupported location: if the city is not Bengaluru or Pune, the app shows "not supported here yet" and keeps the complaint as Drafted. Routing uses the geocoder's city name when present and otherwise the GPS position (within 30 km of central Bengaluru or 20 km of central Pune), because phone geocoders often return no city. Location uses a recent last-known fix or GPS, so it works when the user declines Google's "Location Accuracy" prompt, which the app never shows.  
 * Photo upload UI: Add photo with camera or gallery (expo-image-picker), thumbnail preview, retake and remove. Uploaded to Supabase Storage and attached to the portal form where the portal accepts one. Photo UI appears wherever a complaint can carry a photo.  
 * Read-back card: category, location, description, photo, department (editable), and the portal name; TTS reads it aloud in the preferred language; an explicit Confirm before anything is filed.  
 * Live progress: while the app is open, a live text feed of agent steps over Supabase Realtime (opening the portal, filling your details, submitting, waiting for OTP).  
@@ -265,7 +265,7 @@ Every function authenticates the caller with the Supabase JWT. All provider keys
 
 * Provider adapter: one TypeScript interface behind the Edge Functions for STT, LLM and TTS. Development and production providers swap by configuration, not code changes.  
 * STT: Gemini (free tier, audio input) in development; Sarvam Saaras v4 in production; Deepgram as fallback.  
-* LLM: Gemini free tier in development; OpenAI API in production. Output validated against a fixed JSON schema on every call; a failed validation retries once and then asks the user a clarifying question.  
+* LLM: Gemini free tier in development; OpenAI API in production. Output validated against a fixed JSON schema on every call; a failed validation retries once and then asks the user a clarifying question. Measured on 29 November 2026: gemini-3.5-flash-lite with thinking level "low" returns a valid complaint in about 1 second, while gemini-3.5-flash timed out on the free tier and the 2.5 models are retired for new keys, so flash-lite is the development default (GEMINI_MODEL and GEMINI_THINKING_LEVEL override it).  
 * TTS: on-device Android TTS only in the MVP (expo-speech), so `converse` returns text; Sarvam Bulbul on the server in Phase 2.  
 * Vision (last development phase): the filing worker sends CAPTCHA screenshots to the LLM provider's vision model; see section 7.4.
 
