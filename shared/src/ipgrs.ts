@@ -67,3 +67,25 @@ export function isValidIpgrsDescription(text: string): boolean {
   return !/[^A-Za-z0-9ಀ-೿ ,.]/.test(text)
     && n >= IPGRS_DESCRIPTION.minWords && n <= IPGRS_DESCRIPTION.maxWords && text.length <= IPGRS_DESCRIPTION.maxChars;
 }
+
+// Address field (verified, 29 Nov 2026): at most 200 characters of Kannada or English letters, digits, spaces
+// and - # , . ( ) : & / '. Phone geocoders start addresses with a Plus Code ("XJ6Q+9FX, ..."), which fails it.
+export const IPGRS_ADDRESS_MAX = 200;
+const PLUS_CODE = /\b[2-9CFGHJMPQRVWX]{4,8}\+[2-9CFGHJMPQRVWX]{2,3}\b,?\s*/gi;
+const ADDRESS_DISALLOWED = /[^A-Za-z0-9ಀ-೿‌‍\s\-#,.():&/']/g;
+
+export function formatIpgrsAddress(address: string): string {
+  const cleaned = address
+    .replace(PLUS_CODE, "")
+    .replace(ADDRESS_DISALLOWED, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+,/g, ",")
+    .replace(/^[\s,.\-]+|[\s,\-]+$/g, "");
+  if (cleaned.length <= IPGRS_ADDRESS_MAX) return cleaned;
+  return cleaned.slice(0, IPGRS_ADDRESS_MAX).replace(/[\s,]+[^\s,]*$/, "");
+}
+
+export function isValidIpgrsAddress(address: string): boolean {
+  return address.length > 0 && address.length <= IPGRS_ADDRESS_MAX
+    && /^[A-Za-z0-9ಀ-೿‌‍\s\-#,.():&/']+$/.test(address);
+}

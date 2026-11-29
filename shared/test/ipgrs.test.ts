@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatIpgrsDescription, IPGRS_DESCRIPTION, isValidIpgrsDescription } from "../src/index.ts";
+import { formatIpgrsAddress, formatIpgrsDescription, IPGRS_DESCRIPTION, isValidIpgrsAddress, isValidIpgrsDescription } from "../src/index.ts";
 
 const base = {
   summary: "Pothole near Domluru flyover",
@@ -46,4 +46,18 @@ test("is idempotent and falls back to the summary when the description is all sy
   const fromSummary = formatIpgrsDescription({ ...base, description: "!!! ??? ###" });
   assert.match(fromSummary, /^Pothole near Domluru flyover\./);
   assert.ok(isValidIpgrsDescription(fromSummary));
+});
+
+test("address: drops the Plus Code and characters the portal rejects, keeps allowed punctuation", () => {
+  const out = formatIpgrsAddress("XJ6Q+9FX, Domlur I Stage, Domlur Village, Domlur, Bengaluru, Karnataka 560071, India");
+  assert.equal(out, "Domlur I Stage, Domlur Village, Domlur, Bengaluru, Karnataka 560071, India");
+  assert.ok(isValidIpgrsAddress(out));
+  assert.equal(formatIpgrsAddress("#12, 4th Cross (near temple) & park; Indiranagar!"), "#12, 4th Cross (near temple) & park Indiranagar");
+  assert.ok(isValidIpgrsAddress(formatIpgrsAddress("ಇಂದಿರಾನಗರ, ಬೆಂಗಳೂರು 560038")));
+});
+
+test("address: cuts at a word boundary within 200 characters", () => {
+  const out = formatIpgrsAddress("Very long road name, ".repeat(20));
+  assert.ok(out.length <= 200 && isValidIpgrsAddress(out), out);
+  assert.ok(!out.endsWith(","));
 });
