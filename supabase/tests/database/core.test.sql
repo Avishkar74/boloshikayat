@@ -1,0 +1,51 @@
+begin;
+select plan(13);
+
+insert into auth.users (id, email) values
+  ('11111111-1111-1111-1111-111111111111', 'a@test.local'),
+  ('22222222-2222-2222-2222-222222222222', 'b@test.local');
+
+select is((select count(*)::int from public.profiles where id in
+  ('11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222')), 2,
+  'signup creates a profile');
+
+-- act as user A
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+
+insert into public.complaints (id, category, summary, description, severity, city, portal_id)
+  values ('aaaaaaaa-0000-0000-0000-000000000001', 'pothole', 'Pothole near bus stop', 'Big pothole', 'high', 'Pune', 'pune_pmc');
+insert into public.complaints (id, category, summary, description, severity, city)
+  values ('aaaaaaaa-0000-0000-0000-000000000002', 'garbage', 'Garbage', 'Not collected', 'medium', 'Mumbai');
+
+select throws_ok($$ update public.complaints set state = 'filed' where id = 'aaaaaaaa-0000-0000-0000-000000000001' $$,
+  '23514', null, 'direct state change is rejected');
+select throws_ok($$ select public.confirm_complaint('aaaaaaaa-0000-0000-0000-000000000002') $$,
+  '23514', 'unsupported_location', 'confirm without a portal is rejected');
+select isnt(public.confirm_complaint('aaaaaaaa-0000-0000-0000-000000000001'), null, 'confirm returns a job id');
+select is((select state::text from public.complaints where id = 'aaaaaaaa-0000-0000-0000-000000000001'), 'filing',
+  'confirm moves the complaint to filing');
+select is((select count(*)::int from public.filing_jobs), 1, 'user sees their own filing job');
+select throws_ok($$ update public.complaints set summary = 'x' where id = 'aaaaaaaa-0000-0000-0000-000000000001' $$,
+  '23514', null, 'a confirmed complaint can no longer be edited');
+select throws_ok($$ select public.claim_filing_job('w1') $$, '42501', null, 'users cannot claim jobs');
+
+-- act as user B
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}', true);
+select is((select count(*)::int from public.complaints), 0, 'user B cannot see user A complaints');
+select is((select count(*)::int from public.filing_jobs), 0, 'user B cannot see user A jobs');
+
+-- act as the worker
+reset role;
+select set_config('t.job', (select id::text from public.filing_jobs limit 1), true);
+grant usage on schema extensions to filing_worker; -- test only: pgTAP lives there
+set local role filing_worker;
+select is((public.claim_filing_job('w1') -> 'complaint' ->> 'id'), 'aaaaaaaa-0000-0000-0000-000000000001',
+  'worker claims the queued job with its complaint');
+select is(public.claim_filing_job('w2'), null, 'a claimed job is not handed out twice');
+select lives_ok($$ select public.worker_set_state(
+    current_setting('t.job')::bigint, 'filed', p_screenshot_path => 'u/1.png') $$,
+  'worker can finish the job');
+
+select * from finish();
+rollback;
