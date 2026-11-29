@@ -11,6 +11,17 @@ export interface JsonChatModel {
 
 export type Audio = { base64: string; mimeType: string };
 
+const AUDIO_EXTENSIONS: Record<string, string> = {
+  "audio/mp4": "m4a", "audio/m4a": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/mpeg": "mp3",
+  "audio/wav": "wav", "audio/webm": "webm", "audio/ogg": "ogg",
+};
+
+/** The recording as a multipart upload: a Blob plus a filename whose extension matches its format. */
+export function audioUpload(audio: Audio): { blob: Blob; filename: string } {
+  const bytes = Uint8Array.from(atob(audio.base64), (c) => c.charCodeAt(0));
+  return { blob: new Blob([bytes], { type: audio.mimeType }), filename: `audio.${AUDIO_EXTENSIONS[audio.mimeType] ?? "m4a"}` };
+}
+
 export interface Transcriber {
   /** Verbatim transcript of the audio; the language is a hint. */
   transcribe(audio: Audio, language: Language): Promise<string>;

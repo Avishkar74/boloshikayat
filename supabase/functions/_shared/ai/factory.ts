@@ -1,5 +1,6 @@
 import { GeminiChatModel, GeminiTranscriber } from "./gemini.ts";
 import { OpenAIChatModel, OpenAITranscriber } from "./openai.ts";
+import { SarvamTranscriber } from "./sarvam.ts";
 import { type JsonChatModel, MissingKeyError, type Transcriber } from "./ports.ts";
 
 // Picks providers from configuration (TRD 6: "swap by configuration, not code changes").
@@ -43,6 +44,9 @@ export function createTranscriber(env: Env): Transcriber {
       });
     case "openai":
       return new OpenAITranscriber({ apiKey: required(env, "OPENAI_API_KEY"), model: env("OPENAI_STT_MODEL") ?? "gpt-4o-mini-transcribe" });
+    case "sarvam":
+      // Speech-to-text only; the conversation itself stays on LLM_PROVIDER.
+      return new SarvamTranscriber({ apiKey: required(env, "SARVAM_API_KEY"), model: env("SARVAM_STT_MODEL") ?? "saaras:v4" });
     default:
       throw new Error(`unknown STT_PROVIDER: ${provider}`);
   }

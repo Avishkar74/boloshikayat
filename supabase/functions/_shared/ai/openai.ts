@@ -1,5 +1,5 @@
 import type { ChatMessage, Language } from "../../../../shared/src/index.ts";
-import { type Audio, type Fetch, type JsonChatModel, type JsonSchema, ProviderError, type Transcriber } from "./ports.ts";
+import { type Audio, audioUpload, type Fetch, type JsonChatModel, type JsonSchema, ProviderError, type Transcriber } from "./ports.ts";
 
 // OpenAI adapters (planned for production). Chat Completions with JSON-schema output, and the
 // audio transcription endpoint. Transcription accepts m4a/mp4, which is what the app records.
@@ -44,8 +44,6 @@ export class OpenAIChatModel implements JsonChatModel {
   }
 }
 
-const EXTENSIONS: Record<string, string> = { "audio/mp4": "m4a", "audio/m4a": "m4a", "audio/mpeg": "mp3", "audio/wav": "wav", "audio/webm": "webm" };
-
 export class OpenAITranscriber implements Transcriber {
   private readonly config: OpenAIConfig;
   constructor(config: OpenAIConfig) {
@@ -53,11 +51,11 @@ export class OpenAITranscriber implements Transcriber {
   }
 
   async transcribe(audio: Audio, language: Language): Promise<string> {
-    const bytes = Uint8Array.from(atob(audio.base64), (c) => c.charCodeAt(0));
+    const { blob, filename } = audioUpload(audio);
     const form = new FormData();
     form.append("model", this.config.model);
     form.append("language", language);
-    form.append("file", new Blob([bytes], { type: audio.mimeType }), `audio.${EXTENSIONS[audio.mimeType] ?? "m4a"}`);
+    form.append("file", blob, filename);
     const json = await call(this.config, "/audio/transcriptions", { body: form }) as { text?: string };
     return (json.text ?? "").trim();
   }
