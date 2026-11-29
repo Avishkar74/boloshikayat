@@ -9,11 +9,18 @@ import {
   type PortalId,
   type StructuredComplaint,
 } from "@bolo/shared";
-import { File } from "expo-file-system";
+import { FunctionsHttpError } from "@supabase/supabase-js";
+import { readArrayBuffer } from "./bytes";
+import { KeyNotSetError } from "./errors";
 import { supabase } from "./supabase";
 
 export async function converse(req: ConverseRequest): Promise<ConverseResponse> {
   const { data, error } = await supabase.functions.invoke<ConverseResponse>("converse", { body: req });
+  if (error instanceof FunctionsHttpError) {
+    // The function answers 503 {error: "key_not_set", missing: "GEMINI_API_KEY"} when a server secret is missing.
+    const body = await error.context.json().catch(() => null) as { error?: string; missing?: string } | null;
+    if (body?.error === "key_not_set" && body.missing) throw new KeyNotSetError(body.missing);
+  }
   if (error || !data) throw error ?? new Error("empty converse response");
   return data;
 }
@@ -74,7 +81,7 @@ export async function saveAndConfirm(args: {
 async function uploadPhoto(uri: string): Promise<string> {
   const { data: auth } = await supabase.auth.getUser();
   const path = `${auth.user!.id}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.jpg`;
-  const bytes = await new File(uri).arrayBuffer();
+  const bytes = await readArrayBuffer(uri);
   const { error } = await supabase.storage.from("complaint-photos").upload(path, bytes, { contentType: "image/jpeg" });
   if (error) throw error;
   return path;
