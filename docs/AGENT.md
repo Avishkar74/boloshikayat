@@ -67,7 +67,7 @@ access). Instead, the surrounding code gives it a fixed pipeline. Each capabilit
 
 | Capability | Port | Adapters | Notes |
 | --- | --- | --- | --- |
-| Speech to text | `Transcriber` | `GeminiTranscriber`, `OpenAITranscriber` | The app records 16 kHz mono AAC in an M4A file, which both providers accept |
+| Speech to text | `Transcriber` | `SarvamTranscriber` (default), `GeminiTranscriber`, `OpenAITranscriber` | The app records 16 kHz mono AAC in an M4A file (WebM on the web), which all three accept. Sarvam `saaras:v4` is built for Indian languages; recordings stop at 28 s because its synchronous API takes at most 30 s |
 | Conversation and structuring | `JsonChatModel` | `GeminiChatModel`, `OpenAIChatModel` | Called with a system prompt, the history and a JSON schema; returns parsed JSON |
 | Portal-specific text rules | `ComplaintFinalizer` (a function) | `formatIpgrsDescription` | Makes the description pass the portal's validation before the user sees it |
 | Logging | `Logger` | `console.error` | Injected so tests can silence it |
@@ -98,6 +98,7 @@ classDiagram
     class OpenAIChatModel
     class GeminiTranscriber
     class OpenAITranscriber
+    class SarvamTranscriber
     class factory {
         +createChatModel(env) JsonChatModel
         +createTranscriber(env) Transcriber
@@ -108,10 +109,12 @@ classDiagram
     JsonChatModel <|.. OpenAIChatModel
     Transcriber <|.. GeminiTranscriber
     Transcriber <|.. OpenAITranscriber
+    Transcriber <|.. SarvamTranscriber
     factory ..> GeminiChatModel : creates
     factory ..> OpenAIChatModel : creates
     factory ..> GeminiTranscriber : creates
     factory ..> OpenAITranscriber : creates
+    factory ..> SarvamTranscriber : creates
 ```
 
 - **Single responsibility:** the agent orchestrates a turn; adapters only speak HTTP to one provider; the
@@ -127,7 +130,8 @@ hosted):
 | Variable | Values | Default |
 | --- | --- | --- |
 | `LLM_PROVIDER` | `gemini`, `openai` | `gemini` |
-| `STT_PROVIDER` | `gemini`, `openai` | same as `LLM_PROVIDER` |
+| `STT_PROVIDER` | `sarvam`, `gemini`, `openai` | same as `LLM_PROVIDER` (set `sarvam`) |
+| `SARVAM_API_KEY`, `SARVAM_STT_MODEL` | Sarvam key, model id | -, `saaras:v4` |
 | `GEMINI_MODEL` | any Gemini model id | `gemini-3.5-flash-lite` |
 | `GEMINI_THINKING_LEVEL` | `minimal`, `low`, `medium`, `high` | `low` |
 | `OPENAI_MODEL`, `OPENAI_STT_MODEL` | OpenAI model ids | `gpt-5-mini`, `gpt-4o-mini-transcribe` |

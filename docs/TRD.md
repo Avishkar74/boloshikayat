@@ -422,7 +422,8 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 | 15 | Map without a key | The map pin uses Leaflet with OpenStreetMap tiles in a WebView, so no Maps key ships in the app. Before public launch, move to a tile provider or Google Maps with the restricted key. |
 | 17 | Public repository | A full-history gitleaks scan (v8.28.0) found no secrets; the repository is public under the MIT license. |
 | 18 | Runs without keys | `docker compose up --build` on a clean clone serves the app's web build (Expo web export behind nginx) against the hosted project. A missing key or setting turns the feature off with "<KEY> is not set": the app shows a banner, `converse` answers 503 `key_not_set`, the worker waits. |
-| 19 | Voice testing | Emulator microphones hear only noise, so development builds accept an injected clip (`?injectAudio=`) through the same voice path. Noise-only transcripts ("<noise>", "00:01") count as not understood. Sarvam speech-to-text is being added because Gemini transcribed a Hindi clip poorly. |
+| 19 | Voice testing | Emulator microphones hear only noise, so development builds accept an injected clip (`?injectAudio=`) through the same voice path. Noise-only transcripts ("<noise>", "00:01") count as not understood. |
+| 20 | Sarvam speech-to-text | `SarvamTranscriber` (saaras:v4, mode transcribe, language hi-IN or en-IN) is the speech-to-text adapter (`STT_PROVIDER=sarvam`); the conversation stays on Gemini. Verified in the emulator in English and Hindi (about 1.5 s per turn). Recordings stop at 28 s because the synchronous API takes at most 30 s. |
 | 16 | Phone OTP billing | Keep Firebase Phone Auth; Firebase test phone numbers in development; Blaze with a budget alert only from Phase 3 (also 8i). |
 
 # 15\. Repository and delivery (DevOps)

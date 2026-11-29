@@ -85,7 +85,7 @@ the security model and deployment.
 | --- | --- |
 | Mobile | Expo SDK 58, React Native 0.88, TypeScript, Expo Router, react-i18next, Leaflet in a WebView |
 | Backend | Supabase: Postgres 17, Auth, Storage, Realtime, Edge Functions (Deno) |
-| AI | Google Gemini (`gemini-3.5-flash-lite`) for speech-to-text and structuring; OpenAI adapter ready |
+| AI | Sarvam `saaras:v4` for speech-to-text (Hindi and English), Google Gemini (`gemini-3.5-flash-lite`) for the conversation; OpenAI adapters ready |
 | Filing worker | Node.js 24, Playwright (Chromium), Docker |
 | Shared contract | TypeScript + zod, used by the app, the function and the worker |
 | Quality | node:test, pgTAP, GitHub Actions, Conventional Commits |
