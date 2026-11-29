@@ -1,13 +1,15 @@
 import { getRecordingPermissionsAsync } from "expo-audio";
 import { getCameraPermissionsAsync } from "expo-image-picker";
 import * as Location from "expo-location";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, KeyboardAvoidingView, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { currentLanguage, setLanguage } from "../../i18n";
+import { onboardingEnabled, resetOnboarding } from "../../lib/onboarding";
 import { deleteMyData, getProfile, saveProfile, type Profile } from "../../lib/profile";
+import { normalizeProfile, validateProfile } from "../../lib/validation";
 import { supabase } from "../../lib/supabase";
 import { colors, radius, space, type } from "../../theme";
 
@@ -37,10 +39,12 @@ export default function Settings() {
 
   async function onSave() {
     if (!profile) return;
-    const { full_name, mobile, email, city } = profile;
-    if (mobile && !/^[6-9]\d{9}$/.test(mobile)) return Alert.alert(t("settings.invalidMobile"));
-    if (email && !/^\S+@\S+\.\S+$/.test(email)) return Alert.alert(t("settings.invalidEmail"));
-    await saveProfile({ full_name: full_name || null, mobile: mobile || null, email: email || null, city: city || null });
+    const input = { full_name: profile.full_name ?? "", mobile: profile.mobile ?? "", email: profile.email ?? "", city: profile.city ?? "" };
+    const errors = validateProfile(input);
+    if (errors.full_name) return Alert.alert(t(`onboarding.error.${errors.full_name}`, { field: t("settings.name") }));
+    if (errors.mobile) return Alert.alert(t("settings.invalidMobile"));
+    if (errors.email) return Alert.alert(t("settings.invalidEmail"));
+    await saveProfile(normalizeProfile(input));
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   }
@@ -119,6 +123,14 @@ export default function Settings() {
               <Text style={styles.link}>{t("settings.openSystem")}</Text>
             </Pressable>
           </Section>
+
+          {onboardingEnabled && (
+            <Section title={t("onboarding.againTitle")}>
+              <Pressable onPress={async () => { await resetOnboarding(); router.replace("/onboarding"); }} accessibilityRole="button">
+                <Text style={styles.link}>{t("onboarding.again")}</Text>
+              </Pressable>
+            </Section>
+          )}
 
           <Section title={t("settings.privacy")}>
             <Pressable style={styles.danger} onPress={onDelete} accessibilityRole="button">

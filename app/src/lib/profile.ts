@@ -3,7 +3,10 @@ import { supabase } from "./supabase";
 
 // Profile and settings (TRD 4.5). The worker never reads these in a dry run: it stops before step 3.
 
-export type Profile = { full_name: string | null; mobile: string | null; email: string | null; city: string | null; language: Language };
+export type Profile = {
+  full_name: string | null; mobile: string | null; email: string | null; city: string | null; language: Language;
+  consent_at?: string | null;
+};
 
 async function uid(): Promise<string> {
   const { data } = await supabase.auth.getUser();

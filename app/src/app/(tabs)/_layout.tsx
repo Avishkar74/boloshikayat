@@ -1,6 +1,8 @@
+import { Redirect } from "expo-router";
 import Tabs from "expo-router/tabs";
 import { useTranslation } from "react-i18next";
 import { Text } from "react-native";
+import { needsOnboarding } from "../../lib/onboarding";
 import { colors } from "../../theme";
 
 const icon = (glyph: string) => ({ focused }: { focused: boolean }) => (
@@ -9,6 +11,8 @@ const icon = (glyph: string) => ({ focused }: { focused: boolean }) => (
 
 export default function TabsLayout() {
   const { t } = useTranslation();
+  // First launch (or "Show the introduction again"): onboarding comes before the tabs.
+  if (needsOnboarding()) return <Redirect href="/onboarding" />;
   return (
     <Tabs
       screenOptions={{

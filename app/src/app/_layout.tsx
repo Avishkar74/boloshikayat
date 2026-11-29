@@ -6,6 +6,7 @@ import { ActivityIndicator, Platform, Text, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import "../i18n";
 import { describeError } from "../lib/errors";
+import { loadOnboarding } from "../lib/onboarding";
 import { ensureSession } from "../lib/supabase";
 import { colors } from "../theme";
 
@@ -14,13 +15,13 @@ export default function RootLayout() {
   const [ready, setReady] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
-  // MVP: onboarding is skipped (TRD 13.1); go straight to home with the anonymous dev user.
+  // Sign in the anonymous user (the MVP identity, TRD 13.1) and read whether onboarding was completed.
   // If the backend is not configured or reachable, the app still opens and says why (graceful degradation).
   useEffect(() => {
-    ensureSession()
-      .catch((e) => setProblem(describeError(e, t)))
+    Promise.all([ensureSession().catch((e) => setProblem(describeError(e, t))), loadOnboarding()])
       .finally(() => setReady(true));
-  }, [t]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!ready) {
     return (
@@ -38,7 +39,9 @@ export default function RootLayout() {
           {t("errors.backendUnavailable", { reason: problem })}
         </Text>
       )}
-      <Stack screenOptions={{ headerShown: false, animation: "slide_from_right", contentStyle: { backgroundColor: colors.bg } }} />
+      <Stack screenOptions={{ headerShown: false, animation: "slide_from_right", contentStyle: { backgroundColor: colors.bg } }}>
+        <Stack.Screen name="onboarding" options={{ animation: "fade", gestureEnabled: false }} />
+      </Stack>
     </SafeAreaProvider>
   );
 }
