@@ -176,15 +176,56 @@ scrubs cookies. Then run the worker tests and update TRD Appendix A if any field
 
 ---
 
-## 6. Deployment
+## 6. Docker, and running without keys
+
+`docker compose up --build` on a fresh clone builds `app/Dockerfile`: a Node stage runs
+`expo export --platform web`, and an nginx stage serves it on port 8080 with a single-page fallback and a
+`/healthz` endpoint. The build defaults to the hosted project's public URL and publishable key, so no
+`.env` is needed. The worker is behind a profile: `docker compose --profile worker up --build`.
+
+Graceful degradation rules, verified on a clean clone:
+
+| Missing | What happens |
+| --- | --- |
+| `EXPO_PUBLIC_SUPABASE_URL` / `_KEY` | The app opens with a banner "<KEY> is not set" |
+| Anonymous sign-in off on the project | The app opens with a banner saying so |
+| `GEMINI_API_KEY` (server secret) | `converse` answers HTTP 503 `{"error":"key_not_set","missing":"GEMINI_API_KEY"}`; the chat shows "GEMINI_API_KEY is not set" |
+| Worker settings | The worker logs `filing disabled: ... not set` and waits; it does not crash or restart-loop |
+
+## 7. Testing the voice path on an emulator
+
+Mic capture works on the emulator (the recorder produces an M4A), but the emulator's microphone usually
+hears only noise. Development builds therefore accept an injected clip that goes through exactly the same
+path as a recording (read the file, POST as voice, speech-to-text, agent, spoken reply):
+
+```powershell
+ffmpeg -i clip.wav -ac 1 -ar 16000 -c:a aac -b:a 64k voice.m4a     # same format as the recorder
+adb push voice.m4a /data/local/tmp/voice.m4a
+adb shell "run-as com.boloshikayat.app sh -c 'mkdir -p cache/inject && cp /data/local/tmp/voice.m4a cache/inject/'"
+adb shell am start -a android.intent.action.VIEW -d "boloshikayat:///?injectAudio=voice.m4a"
+adb logcat -s ReactNativeJS:V | Select-String "\[voice\]"
+```
+
+Logged result on 29 November 2026 (English, Windows TTS clip):
+
+```text
+[voice] injected .../cache/inject/voice-en.m4a (53253 bytes, audio/mp4, lang=en)
+[voice] transcript="There is a big pothole on 100 feet road near Domlur flyover. Bikes are slipping." ready=true
+        reply="I have noted a large pothole near the Domlur flyover on 100 Feet Road causing bikes to slip, should I submit this complaint now?"
+```
+
+A Hindi clip transcribed poorly with the Gemini speech-to-text adapter, which is why a Sarvam
+speech-to-text adapter (built for Indian languages, already planned in the TRD) is being added.
+
+## 8. Deployment
 
 | Piece | Where | How |
 | --- | --- | --- |
 | Database | Supabase project `bolo-shikayat`, ap-south-1 (Mumbai) | Migrations from `supabase/migrations/`, applied in order |
-| `converse` | Same project, Edge Functions | Deployed with the shared files at their repository paths so relative imports resolve |
-| Secrets | Edge Function secrets | `GEMINI_API_KEY` (and `OPENAI_API_KEY` later) |
+| `converse` | Same project, Edge Functions | `supabase functions deploy converse --project-ref <ref> --use-api` (config.toml points it at the import map) |
+| Secrets | Edge Function secrets | `GEMINI_API_KEY` required; optional `LLM_PROVIDER`, `STT_PROVIDER`, `GEMINI_MODEL`, `GEMINI_THINKING_LEVEL`, `OPENAI_*` |
 | Worker | Laptop in India | `docker compose up worker` with `worker/.env` |
-| App | Android | Development build today; EAS `preview` profile for a shareable APK |
+| App | Android, and the web build in Docker | Development build today; EAS `preview` profile for a shareable APK; `docker compose up` for the web |
 
 Still to do on the hosted project: switch on anonymous sign-ins and set `GEMINI_API_KEY`. The migrations
 there were applied through the Supabase MCP tool, so their version ids differ from the file names;
