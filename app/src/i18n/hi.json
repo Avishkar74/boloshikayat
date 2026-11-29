@@ -1,0 +1,55 @@
+{
+  "app": { "name": "बोलो शिकायत" },
+  "home": {
+    "prompt": "टैप करें और समस्या बताएं",
+    "placeholder": "या समस्या यहाँ लिखें",
+    "send": "भेजें",
+    "listening": "सुन रहे हैं… रोकने के लिए टैप करें",
+    "thinking": "सोच रहे हैं…",
+    "micDenied": "माइक्रोफ़ोन बंद है। आप लिखकर बता सकते हैं।",
+    "error": "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
+    "newComplaint": "नई शिकायत"
+  },
+  "readback": {
+    "title": "कृपया अपनी शिकायत जाँच लें",
+    "category": "समस्या",
+    "location": "कहाँ",
+    "severity": "गंभीरता",
+    "portal": "यहाँ दर्ज होगी",
+    "noLocation": "लोकेशन उपलब्ध नहीं है",
+    "anonymousNotAllowed": "इस पोर्टल पर आपका नाम ज़रूरी है। यहाँ बिना नाम के शिकायत नहीं हो सकती।",
+    "confirm": "पुष्टि करें",
+    "edit": "कुछ बदलें",
+    "saving": "सेव हो रहा है…"
+  },
+  "done": {
+    "title": "हो गया। अब आप ऐप बंद कर सकते हैं।",
+    "body": "हम {{portal}} पर आपकी शिकायत तैयार कर रहे हैं। यह अभ्यास है: हम फ़ॉर्म भरकर सबमिट से पहले रुक जाते हैं।",
+    "unsupportedTitle": "यहाँ अभी उपलब्ध नहीं",
+    "unsupportedBody": "अभी हम केवल बेंगलुरु और पुणे में शिकायत दर्ज करते हैं। आपकी शिकायत ड्राफ़्ट के रूप में सेव है।"
+  },
+  "language": { "label": "भाषा", "en": "English", "hi": "हिन्दी", "other": "अन्य (जल्द आ रहा है)" },
+  "category": {
+    "pothole": "गड्ढा", "garbage": "कचरा", "streetlight": "स्ट्रीटलाइट", "drainage": "नाली",
+    "sewage": "सीवेज", "water_supply": "पानी की आपूर्ति", "illegal_dumping": "अवैध कचरा फेंकना", "other": "अन्य"
+  },
+  "severity": { "low": "कम", "medium": "मध्यम", "high": "ज़्यादा" },
+  "state": { "drafted": "ड्राफ़्ट", "filing": "दर्ज हो रही है", "needs_you": "आपकी ज़रूरत है", "filed": "दर्ज", "failed": "विफल" },
+  "steps": {
+    "confirmed": "पुष्टि हुई",
+    "opening_portal": "{{portal}} खोल रहे हैं",
+    "account_created": "{{portal}} पर अकाउंट बना",
+    "logging_in": "{{portal}} में लॉग इन कर रहे हैं",
+    "filling_details": "आपकी जानकारी भर रहे हैं",
+    "uploading_photo": "आपकी फ़ोटो अपलोड कर रहे हैं",
+    "needs_you": "आपका इंतज़ार है",
+    "resumed": "जारी है",
+    "dry_run_complete": "सबमिट के लिए तैयार (अभ्यास)",
+    "submitted": "सबमिट हुई",
+    "filed": "दर्ज हुई",
+    "failed": "दर्ज नहीं हो सकी",
+    "cancelled": "रद्द की गई",
+    "retry_requested": "फिर से कोशिश"
+  },
+  "portal": { "karnataka_ipgrs": "कर्नाटक iPGRS", "pune_pmc": "पुणे PMC" }
+}

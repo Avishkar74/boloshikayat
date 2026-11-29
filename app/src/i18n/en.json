@@ -1,0 +1,55 @@
+{
+  "app": { "name": "Bolo Shikayat" },
+  "home": {
+    "prompt": "Tap and tell us the problem",
+    "placeholder": "Or type the problem here",
+    "send": "Send",
+    "listening": "Listening… tap to stop",
+    "thinking": "Thinking…",
+    "micDenied": "Microphone is off. You can type instead.",
+    "error": "Something went wrong. Please try again.",
+    "newComplaint": "New complaint"
+  },
+  "readback": {
+    "title": "Please check your complaint",
+    "category": "Problem",
+    "location": "Where",
+    "severity": "Urgency",
+    "portal": "Will be filed on",
+    "noLocation": "Location not available",
+    "anonymousNotAllowed": "This portal needs your name. We cannot file anonymously here.",
+    "confirm": "Confirm",
+    "edit": "Change something",
+    "saving": "Saving…"
+  },
+  "done": {
+    "title": "Done. You can close the app.",
+    "body": "We are preparing your complaint on {{portal}}. This is a practice run: we fill the form and stop before submitting.",
+    "unsupportedTitle": "Not supported here yet",
+    "unsupportedBody": "We only file in Bengaluru and Pune for now. Your complaint is saved as a draft."
+  },
+  "language": { "label": "Language", "en": "English", "hi": "हिन्दी", "other": "Other (coming soon)" },
+  "category": {
+    "pothole": "Pothole", "garbage": "Garbage", "streetlight": "Streetlight", "drainage": "Drainage",
+    "sewage": "Sewage", "water_supply": "Water supply", "illegal_dumping": "Illegal dumping", "other": "Other"
+  },
+  "severity": { "low": "Low", "medium": "Medium", "high": "High" },
+  "state": { "drafted": "Drafted", "filing": "Filing", "needs_you": "Needs you", "filed": "Filed", "failed": "Failed" },
+  "steps": {
+    "confirmed": "Confirmed",
+    "opening_portal": "Opening {{portal}}",
+    "account_created": "Account created on {{portal}}",
+    "logging_in": "Logging in to {{portal}}",
+    "filling_details": "Filling your details",
+    "uploading_photo": "Uploading your photo",
+    "needs_you": "Waiting for you",
+    "resumed": "Continuing",
+    "dry_run_complete": "Ready to submit (practice run)",
+    "submitted": "Submitted",
+    "filed": "Filed",
+    "failed": "Could not file",
+    "cancelled": "Cancelled",
+    "retry_requested": "Trying again"
+  },
+  "portal": { "karnataka_ipgrs": "Karnataka iPGRS", "pune_pmc": "Pune PMC" }
+}

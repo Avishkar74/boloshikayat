@@ -1,0 +1,248 @@
+import { PORTALS, portalForCity, type GeoLocation, type InputMode, type StructuredComplaint } from "@bolo/shared";
+import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
+import { File } from "expo-file-system";
+import * as Speech from "expo-speech";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  ActivityIndicator, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  type ScrollViewInstance,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { currentLanguage, setLanguage } from "../i18n";
+import { converse, saveAndConfirm, type SaveResult, type Turn } from "../lib/api";
+import { currentLocation } from "../lib/location";
+import { RECORDING_MIME, RECORDING_OPTIONS } from "../lib/recorder";
+import { supabase } from "../lib/supabase";
+import { colors, radius, space, type } from "../theme";
+
+export default function Home() {
+  const { t } = useTranslation();
+  const lang = currentLanguage();
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [micDenied, setMicDenied] = useState(false);
+  const [pending, setPending] = useState<StructuredComplaint | null>(null);
+  const [location, setLocation] = useState<GeoLocation | null>(null);
+  const [result, setResult] = useState<SaveResult | null>(null);
+  const recorder = useAudioRecorder(RECORDING_OPTIONS);
+  const { isRecording } = useAudioRecorderState(recorder);
+  const scroll = useRef<ScrollViewInstance>(null);
+
+  useEffect(() => { currentLocation().then(setLocation).catch(() => setLocation(null)); }, []);
+
+  async function send(mode: InputMode, payload: { text?: string; audioBase64?: string }) {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await converse({
+        language: lang, mode, history: turns.map(({ role, text }) => ({ role, text })),
+        ...payload, ...(mode === "voice" ? { audioMimeType: RECORDING_MIME } : {}),
+      });
+      const userText = mode === "text" ? payload.text! : res.transcript || "🎤";
+      setTurns((prev) => [...prev, { role: "user", text: userText, mode }, { role: "agent", text: res.reply, mode }]);
+      if (mode === "voice") Speech.speak(res.reply, { language: lang === "hi" ? "hi-IN" : "en-IN" }); // reply in the user's mode
+      setPending(res.ready ? res.complaint : null);
+    } catch {
+      setError(t("home.error"));
+    } finally {
+      setBusy(false);
+      setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
+    }
+  }
+
+  async function onMic() {
+    if (isRecording) {
+      await recorder.stop();
+      if (!recorder.uri) return;
+      const audioBase64 = await new File(recorder.uri).base64();
+      return send("voice", { audioBase64 });
+    }
+    const { granted } = await requestRecordingPermissionsAsync();
+    if (!granted) return setMicDenied(true);
+    Speech.stop();
+    await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+    await recorder.prepareToRecordAsync();
+    recorder.record();
+  }
+
+  function onSendText() {
+    const value = text.trim();
+    if (!value || busy) return;
+    setText("");
+    send("text", { text: value });
+  }
+
+  async function onConfirm() {
+    if (!pending) return;
+    setBusy(true);
+    setError(null);
+    try {
+      setResult(await saveAndConfirm({ complaint: pending, location, language: lang, turns }));
+    } catch {
+      setError(t("home.error"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function onLanguage(next: "en" | "hi") {
+    await setLanguage(next);
+    const { data } = await supabase.auth.getUser();
+    if (data.user) await supabase.from("profiles").update({ language: next }).eq("id", data.user.id);
+  }
+
+  function reset() {
+    setTurns([]); setPending(null); setResult(null); setError(null);
+  }
+
+  if (result) return <Done result={result} onNew={reset} />;
+
+  return (
+    <SafeAreaView style={styles.screen}>
+      <View style={styles.header}>
+        <Text style={styles.title}>{t("app.name")}</Text>
+        <View style={styles.langRow}>
+          {(["en", "hi"] as const).map((l) => (
+            <Pressable key={l} onPress={() => onLanguage(l)} style={[styles.langPill, lang === l && styles.langPillActive]}
+              accessibilityRole="button" accessibilityState={{ selected: lang === l }}>
+              <Text style={[styles.langText, lang === l && styles.langTextActive]}>{t(`language.${l}`)}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <ScrollView ref={scroll} contentContainerStyle={styles.chat}>
+          {turns.length === 0 && <Text style={styles.prompt}>{t("home.prompt")}</Text>}
+          {turns.map((m, i) => (
+            <View key={i} style={[styles.bubble, m.role === "user" ? styles.userBubble : styles.agentBubble]}>
+              <Text style={m.role === "user" ? styles.userText : styles.agentText}>{m.text}</Text>
+            </View>
+          ))}
+          {busy && <ActivityIndicator style={{ marginTop: space.md }} color={colors.primary} />}
+          {pending && <ReadBack complaint={pending} location={location} busy={busy} onConfirm={onConfirm} />}
+          {error && <Text style={styles.error}>{error}</Text>}
+        </ScrollView>
+
+        {micDenied && <Text style={styles.warning}>{t("home.micDenied")}</Text>}
+        <View style={styles.inputBar}>
+          {!micDenied && <MicButton recording={isRecording} disabled={busy} onPress={onMic} label={isRecording ? t("home.listening") : t("home.prompt")} />}
+          <TextInput
+            style={styles.input} value={text} onChangeText={setText} placeholder={t("home.placeholder")}
+            placeholderTextColor={colors.muted} onSubmitEditing={onSendText} returnKeyType="send" editable={!isRecording}
+          />
+          <Pressable onPress={onSendText} disabled={busy || !text.trim()} style={[styles.send, (busy || !text.trim()) && { opacity: 0.4 }]}
+            accessibilityRole="button" accessibilityLabel={t("home.send")}>
+            <Text style={styles.sendText}>{t("home.send")}</Text>
+          </Pressable>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+function MicButton({ recording, disabled, onPress, label }: { recording: boolean; disabled: boolean; onPress: () => void; label: string }) {
+  const pulse = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (!recording) return pulse.setValue(1);
+    const loop = Animated.loop(Animated.sequence([
+      Animated.timing(pulse, { toValue: 1.15, duration: 500, useNativeDriver: true }),
+      Animated.timing(pulse, { toValue: 1, duration: 500, useNativeDriver: true }),
+    ]));
+    loop.start();
+    return () => loop.stop();
+  }, [recording, pulse]);
+  return (
+    <Animated.View style={{ transform: [{ scale: pulse }] }}>
+      <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label}
+        style={[styles.mic, recording && { backgroundColor: colors.danger }, disabled && { opacity: 0.5 }]}>
+        <Text style={styles.micIcon}>{recording ? "■" : "🎤"}</Text>
+      </Pressable>
+    </Animated.View>
+  );
+}
+
+function ReadBack({ complaint: c, location, busy, onConfirm }: {
+  complaint: StructuredComplaint; location: GeoLocation | null; busy: boolean; onConfirm: () => void;
+}) {
+  const { t } = useTranslation();
+  const portal = location ? portalForCity(location.city) : null;
+  const anonymousBlocked = c.anonymousRequested && portal !== null && !PORTALS[portal].anonymousAllowed;
+  return (
+    <View style={styles.card}>
+      <Text style={styles.cardTitle}>{t("readback.title")}</Text>
+      <Row label={t("readback.category")} value={`${t(`category.${c.category}`)} · ${c.summary}`} />
+      <Row label={t("readback.location")} value={location?.address || c.locationText || t("readback.noLocation")} />
+      <Row label={t("readback.severity")} value={t(`severity.${c.severity}`)} />
+      <Row label={t("readback.portal")} value={portal ? t(`portal.${portal}`) : t("done.unsupportedTitle")} />
+      {anonymousBlocked && <Text style={styles.warning}>{t("readback.anonymousNotAllowed")}</Text>}
+      <Pressable onPress={onConfirm} disabled={busy} style={[styles.confirm, busy && { opacity: 0.5 }]} accessibilityRole="button">
+        <Text style={styles.confirmText}>{busy ? t("readback.saving") : t("readback.confirm")}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={{ marginTop: space.sm }}>
+      <Text style={styles.rowLabel}>{label}</Text>
+      <Text style={styles.rowValue}>{value}</Text>
+    </View>
+  );
+}
+
+function Done({ result, onNew }: { result: SaveResult; onNew: () => void }) {
+  const { t } = useTranslation();
+  const ok = result.portal !== null;
+  return (
+    <SafeAreaView style={[styles.screen, { justifyContent: "center", padding: space.xl }]}>
+      <Text style={[styles.doneIcon, { color: ok ? colors.success : colors.accent }]}>{ok ? "✓" : "!"}</Text>
+      <Text style={styles.doneTitle}>{ok ? t("done.title") : t("done.unsupportedTitle")}</Text>
+      <Text style={styles.doneBody}>
+        {ok ? t("done.body", { portal: t(`portal.${result.portal}`) }) : t("done.unsupportedBody")}
+      </Text>
+      <Pressable onPress={onNew} style={[styles.confirm, { marginTop: space.xxl }]} accessibilityRole="button">
+        <Text style={styles.confirmText}>{t("home.newComplaint")}</Text>
+      </Pressable>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.lg, paddingVertical: space.md },
+  title: { fontSize: type.title, fontWeight: "700", color: colors.primary },
+  langRow: { flexDirection: "row", gap: space.xs },
+  langPill: { paddingHorizontal: space.md, paddingVertical: space.xs, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
+  langPillActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  langText: { color: colors.text, fontSize: type.small },
+  langTextActive: { color: colors.primaryText },
+  chat: { padding: space.lg, paddingBottom: space.xxl },
+  prompt: { fontSize: type.hero, fontWeight: "600", color: colors.text, textAlign: "center", marginTop: space.xxl * 2 },
+  bubble: { maxWidth: "85%", padding: space.md, borderRadius: radius.md, marginTop: space.sm },
+  userBubble: { alignSelf: "flex-end", backgroundColor: colors.userBubble },
+  agentBubble: { alignSelf: "flex-start", backgroundColor: colors.agentBubble, borderWidth: 1, borderColor: colors.border },
+  userText: { color: colors.primaryText, fontSize: type.body },
+  agentText: { color: colors.text, fontSize: type.body },
+  error: { color: colors.danger, marginTop: space.md, textAlign: "center" },
+  warning: { color: colors.accent, marginTop: space.sm, paddingHorizontal: space.lg, fontWeight: "600" },
+  inputBar: { flexDirection: "row", alignItems: "center", gap: space.sm, padding: space.md, borderTopWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  mic: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
+  micIcon: { fontSize: 24, color: colors.primaryText },
+  input: { flex: 1, minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: space.md, fontSize: type.body, color: colors.text },
+  send: { minHeight: 48, paddingHorizontal: space.lg, borderRadius: radius.md, backgroundColor: colors.accent, justifyContent: "center" },
+  sendText: { color: colors.text, fontWeight: "700" },
+  card: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  cardTitle: { fontSize: type.title, fontWeight: "700", color: colors.text },
+  rowLabel: { fontSize: type.small, color: colors.muted },
+  rowValue: { fontSize: type.body, color: colors.text },
+  confirm: { marginTop: space.lg, minHeight: 52, borderRadius: radius.md, backgroundColor: colors.success, alignItems: "center", justifyContent: "center" },
+  confirmText: { color: colors.primaryText, fontSize: type.body, fontWeight: "700" },
+  doneIcon: { fontSize: 64, textAlign: "center", fontWeight: "700" },
+  doneTitle: { fontSize: type.hero, fontWeight: "700", color: colors.text, textAlign: "center", marginTop: space.lg },
+  doneBody: { fontSize: type.body, color: colors.muted, textAlign: "center", marginTop: space.md },
+});
