@@ -1,4 +1,4 @@
-import type { Language } from "../../../../shared/src/index.ts";
+import { type Language, sarvamCode } from "../../../../shared/src/index.ts";
 import { type Audio, audioUpload, type Fetch, ProviderError, type Transcriber } from "./ports.ts";
 
 // Sarvam AI speech-to-text (TRD 6: production STT, built for Indian languages). Docs:
@@ -9,7 +9,6 @@ import { type Audio, audioUpload, type Fetch, ProviderError, type Transcriber } 
 export type SarvamConfig = { apiKey: string; model: string; baseUrl?: string; fetch?: Fetch; timeoutMs?: number };
 
 const DEFAULT_BASE = "https://api.sarvam.ai";
-const LANGUAGE_CODES: Record<Language, string> = { en: "en-IN", hi: "hi-IN" };
 
 export class SarvamTranscriber implements Transcriber {
   private readonly config: SarvamConfig;
@@ -23,7 +22,7 @@ export class SarvamTranscriber implements Transcriber {
     form.append("file", blob, filename);
     form.append("model", this.config.model);
     form.append("mode", "transcribe");
-    form.append("language_code", LANGUAGE_CODES[language]);
+    form.append("language_code", sarvamCode(language));
     const res = await (this.config.fetch ?? fetch)(`${this.config.baseUrl ?? DEFAULT_BASE}/speech-to-text`, {
       method: "POST",
       headers: { "api-subscription-key": this.config.apiKey },

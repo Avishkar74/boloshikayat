@@ -1,16 +1,17 @@
-import { formatIpgrsAddress, formatIpgrsDescription, type StepCode } from "@bolo/shared";
+import { formatIpgrsAddress, formatIpgrsDescription, type InfoRequestSpec, type StepCode } from "@bolo/shared";
 import type { Browser, BrowserContext, Page } from "playwright";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import type { ClaimedComplaint, DryRunResult, PortalFiler } from "../../types.ts";
+import type { Citizen, ClaimedComplaint, DryRunResult, PortalFiler } from "../../types.ts";
 import {
-  BENGALURU_URBAN_DISTRICT, IPGRS_CLASSIFICATION, IPGRS_SELECTORS as S, IPGRS_URL, nearestTaluk, pickOfficer,
+  BENGALURU_URBAN_DISTRICT, IPGRS_CLASSIFICATION, IPGRS_PATTERNS as P, IPGRS_SELECTORS as S, IPGRS_URL, nearestTaluk, pickOfficer,
   type Option,
 } from "./form.ts";
 
 // Dry run on Karnataka iPGRS against the recorded fixtures (TRD decision 2: never the live site).
 // Every request to the portal is answered from worker/fixtures/ipgrs/flow.har and anything else is
-// blocked, so nothing leaves this machine. Stops when step 3 (citizen details + mobile OTP) appears.
+// blocked, so nothing leaves this machine. Step 3 (citizen details) is filled with what we know and what
+// the citizen tells us when asked; Send OTP and Submit are never clicked.
 
 const HAR = fileURLToPath(new URL("../../../fixtures/ipgrs/flow.har", import.meta.url));
 const PORTAL_HOST = /ipgrs\.karnataka\.gov\.in/;
@@ -50,7 +51,7 @@ export class IpgrsFiler implements PortalFiler {
     this.browser = browser;
   }
 
-  async dryRun(c: ClaimedComplaint, progress: (code: StepCode) => Promise<void>): Promise<DryRunResult> {
+  async dryRun(c: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen): Promise<DryRunResult> {
     const path = IPGRS_CLASSIFICATION[c.category];
     if (!path) return { ok: false, reason: `ipgrs_category_not_mapped:${c.category}` };
     if (c.lat == null || c.lng == null) return { ok: false, reason: "location_missing" };
@@ -94,14 +95,69 @@ export class IpgrsFiler implements PortalFiler {
       await page.click(S.next);
       await page.waitForLoadState("networkidle").catch(() => {});
       await page.waitForTimeout(1000);
-      // STOP here: step 3 asks for the mobile number and sends an OTP. Nothing on it is touched.
-      const screenshot = await page.screenshot({ fullPage: true });
       if ((await currentStep(page)) !== "3" || !(await page.isVisible(S.mobile))) {
-        return { ok: false, reason: "ipgrs_step2_rejected", screenshot };
+        return { ok: false, reason: "ipgrs_step2_rejected", screenshot: await page.screenshot({ fullPage: true }) };
       }
-      return { ok: true, screenshot, filled };
+      if (citizen) await fillCitizen(page, c, citizen, filled);
+      // STOP: the next actions would be Send OTP and Submit, which a dry run never takes.
+      return { ok: true, screenshot: await page.screenshot({ fullPage: true }), filled };
     } finally {
       await context.close();
     }
   }
 }
+
+const matches = (pattern: string, value: string | null | undefined): value is string => !!value && new RegExp(pattern).test(value.trim());
+
+/** Step 3: anonymous, or the complainant's details. Asks the citizen once for everything missing. */
+async function fillCitizen(page: Page, c: ClaimedComplaint, citizen: Citizen, filled: Record<string, string>) {
+  if (c.anonymous_requested) {
+    await page.check(S.anonymousYes);
+    filled.anonymous = "yes";
+    return;
+  }
+  const known = { ...citizen.answers };
+  const profileName = citizen.profile.full_name?.trim() ?? "";
+  const name = [known.full_name_english, profileName].find((v) => matches(P.name, v));
+  const mobile = [citizen.profile.mobile, known.mobile].find((v) => matches(P.mobile, v));
+  const genders = await page.$$eval(`${S.gender} option`, (os) =>
+    os.map((o) => ({ value: (o as HTMLOptionElement).value, label: o.textContent!.split("/").pop()!.trim() })).filter((o) => o.value));
+  const gender = genders.find((g) => g.value === known.gender)?.value;
+  const fatherSpouse = matches(P.fatherSpouse, known.father_spouse_name) ? known.father_spouse_name : undefined;
+
+  const ask: InfoRequestSpec[] = [];
+  if (!name) ask.push(profileName
+    ? { field: "full_name_english", kind: "text", label: "Your name in English letters", pattern: P.name,
+        reason: "The portal accepts the complainant's name only in English letters (A to Z), at most 50 characters." }
+    : { field: "full_name", kind: "text", label: "Your full name", pattern: P.name,
+        reason: "The portal files every complaint in the complainant's real name." });
+  if (!mobile) ask.push({ field: "mobile", kind: "text", label: "Your mobile number", pattern: P.mobile,
+    reason: "The portal sends the grievance number and an OTP to this mobile number." });
+  if (!gender) ask.push({ field: "gender", kind: "choice", label: "Gender", options: genders,
+    reason: "The portal requires the complainant's gender." });
+  if (!fatherSpouse) ask.push({ field: "father_spouse_name", kind: "text", label: "Father's or spouse's name", pattern: P.fatherSpouse,
+    reason: "The portal requires the name of the complainant's father or spouse. We do not keep it in your profile." });
+
+  const got = ask.length ? await citizen.ask(ask) : {};
+  const value = (field: string, fallback?: string) => (got[field] ?? fallback ?? "").trim();
+  filled.name = value(profileName && !name ? "full_name_english" : "full_name", name);
+  filled.mobile = value("mobile", mobile);
+  filled.gender = value("gender", gender);
+  filled.fatherSpouse = value("father_spouse_name", fatherSpouse);
+
+  // The portal's inputs are read-only until focused (an anti-autofill guard), so click like a person first.
+  const type = async (sel: string, text: string) => { await page.click(sel); await page.fill(sel, text); };
+  await type(S.mobile, filled.mobile);
+  await type(S.name, filled.name);
+  await page.selectOption(S.gender, filled.gender, { force: true }); // select2 keeps the real select visually hidden
+  await type(S.fatherSpouse, filled.fatherSpouse);
+
+  // A dry run never presses Send OTP, so no SMS exists; a practice OTP exercises the path end to end
+  // (notification, OTP screen, the broadcast to this worker) and is then dropped unused.
+  if (citizen.practiceOtp) {
+    await citizen.askOtp({ field: "otp_practice", kind: "otp", label: "Practice OTP",
+      reason: "Practice run: the portal sent no SMS. Type any 5 digits to test the OTP step. Nothing is submitted." });
+    filled.otp = "practice code received, not used";
+  }
+}
+

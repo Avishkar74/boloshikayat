@@ -1,16 +1,18 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
+import { localeTag } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StateChip } from "../../components/StateChip";
 import { listComplaints, watchComplaints, type ComplaintRow } from "../../lib/complaints";
+import { currentLanguage } from "../../i18n";
 import { colors, radius, space, type } from "../../theme";
 
 // My complaints (TRD 4.4): newest first, with portal, date, ticket and a live state chip.
 
 export default function Complaints() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation(); // re-renders on a language change
   const [rows, setRows] = useState<ComplaintRow[] | null>(null);
   const [error, setError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -44,7 +46,7 @@ export default function Complaints() {
             <Text style={styles.summary} numberOfLines={2}>{item.summary}</Text>
             <Text style={styles.meta}>
               {item.portal_id ? t(`portal.${item.portal_id}`) : t("complaints.noPortal")}
-              {" · "}{new Date(item.created_at).toLocaleString(i18n.language === "hi" ? "hi-IN" : "en-IN", { dateStyle: "medium", timeStyle: "short" })}
+              {" · "}{new Date(item.created_at).toLocaleString(localeTag(currentLanguage()), { dateStyle: "medium", timeStyle: "short" })}
               {item.ticket_number ? ` · ${item.ticket_number}` : ""}
             </Text>
           </Pressable>

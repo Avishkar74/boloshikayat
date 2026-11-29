@@ -44,6 +44,9 @@ export class OpenAIChatModel implements JsonChatModel {
   }
 }
 
+// Whisper's ISO 639-1 codes among ours; Odia, Bodo, Dogri, Konkani, Kashmiri, Maithili, Manipuri and Santali are not in it.
+const WHISPER_LANGUAGES = new Set(["en", "hi", "bn", "gu", "kn", "ml", "mr", "pa", "ta", "te", "as", "ne", "sa", "sd", "ur"]);
+
 export class OpenAITranscriber implements Transcriber {
   private readonly config: OpenAIConfig;
   constructor(config: OpenAIConfig) {
@@ -54,7 +57,7 @@ export class OpenAITranscriber implements Transcriber {
     const { blob, filename } = audioUpload(audio);
     const form = new FormData();
     form.append("model", this.config.model);
-    form.append("language", language);
+    if (WHISPER_LANGUAGES.has(language)) form.append("language", language); // else Whisper detects it
     form.append("file", blob, filename);
     const json = await call(this.config, "/audio/transcriptions", { body: form }) as { text?: string };
     return (json.text ?? "").trim();

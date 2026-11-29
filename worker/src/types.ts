@@ -1,4 +1,4 @@
-import type { Category, ComplaintState, NeedsYouReason, Severity, StepCode, StepParams } from "@bolo/shared";
+import type { Category, ComplaintState, InfoRequestSpec, Language, NeedsYouReason, Severity, StepCode, StepParams } from "@bolo/shared";
 
 // Ports the runner depends on. Supabase and Playwright are adapters behind them.
 
@@ -15,12 +15,29 @@ export type ClaimedComplaint = {
   lng: number | null;
   portal_id: string | null;
   photo_paths: string[];
+  anonymous_requested?: boolean;
 };
+
+export type ClaimedProfile = { full_name: string | null; mobile: string | null; language: Language };
+export type PushToken = { token: string; platform: string };
 
 export type ClaimedJob = {
   job: { id: number; complaint_id: string; mode: "dry_run" | "submit"; attempts: number; max_attempts: number };
   complaint: ClaimedComplaint;
+  profile?: ClaimedProfile | null;
+  /** The user's latest answer per field from earlier requests, so a detail is asked for once. */
+  answers?: Record<string, string>;
+  push_tokens?: PushToken[];
 };
+
+export type PolledRequest = { id: number; field: string; kind: string; status: "open" | "answered" | "expired"; answer: string | null };
+
+/** A per-job broadcast channel the OTP arrives on (TRD 7.3); its name is unguessable. */
+export interface OtpChannel {
+  readonly name: string;
+  next(): Promise<string>;
+  close(): Promise<void>;
+}
 
 export interface JobQueue {
   claim(): Promise<ClaimedJob | null>;
@@ -30,7 +47,37 @@ export interface JobQueue {
   }): Promise<void>;
   release(jobId: number, error: string): Promise<void>;
   uploadScreenshot(path: string, png: Uint8Array): Promise<void>;
+  requestInfo(jobId: number, specs: InfoRequestSpec[], otpChannel?: string): Promise<void>;
+  pollInfo(jobId: number): Promise<{ state: ComplaintState; requests: PolledRequest[] }>;
+  closeRequests(jobId: number): Promise<void>;
+  openOtpChannel(): Promise<OtpChannel>;
 }
+
+export type PushMessage = { title: string; body: string; url: string };
+export interface Notifier {
+  send(tokens: PushToken[], message: PushMessage): Promise<void>;
+}
+
+/** The user stopped the wait (cancelled) or did not answer in time. */
+export class NoAnswerError extends Error {
+  readonly why: "timeout" | "cancelled";
+  constructor(why: "timeout" | "cancelled") {
+    super(`no answer: ${why}`);
+    this.why = why;
+  }
+}
+
+/** The person behind a job as a filer sees them: what we know, and a way to ask for the rest. */
+export type Citizen = {
+  profile: ClaimedProfile;
+  answers: Record<string, string>;
+  /** Asks for details and waits (the form stays open); resolves with field -> answer. */
+  ask(specs: InfoRequestSpec[]): Promise<Record<string, string>>;
+  /** Asks for the OTP the portal sent and waits; it arrives over the job's channel, never the database. */
+  askOtp(spec: InfoRequestSpec): Promise<string>;
+  /** Dry run: there is no real OTP, so ask for a practice one to exercise the path end to end. */
+  practiceOtp: boolean;
+};
 
 export type DryRunResult =
   | { ok: true; screenshot: Uint8Array; filled: Record<string, string> }
@@ -39,6 +86,7 @@ export type DryRunResult =
 
 export interface PortalFiler {
   readonly portalId: string;
-  /** Fills the form up to the portal's human gate (OTP) and stops. Never submits. */
-  dryRun(complaint: ClaimedComplaint, progress: (code: StepCode) => Promise<void>): Promise<DryRunResult>;
+  /** Fills the form, asking the citizen for what is missing, and stops before submitting. Never submits.
+   *  Without a citizen it stops at the first page that needs one. */
+  dryRun(complaint: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen): Promise<DryRunResult>;
 }

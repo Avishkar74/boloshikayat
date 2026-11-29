@@ -20,6 +20,8 @@ function fakeQueue() {
     setState: async (_id, state, extra) => { calls.push(`state:${state}${extra?.error ? `:${extra.error}` : ""}${extra?.screenshotPath ? ":shot" : ""}`); },
     release: async (_id, e) => { calls.push(`release:${e}`); },
     uploadScreenshot: async (path) => { calls.push(`upload:${path}`); },
+    requestInfo: async () => {}, pollInfo: async () => ({ state: "needs_you", requests: [] }),
+    closeRequests: async () => {}, openOtpChannel: async () => { throw new Error("unused"); },
   };
   return { queue, calls };
 }

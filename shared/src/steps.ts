@@ -23,4 +23,5 @@ export type StepParams = {
   portal?: string; // portal id, e.g. "pune_pmc"
   reason?: string; // NeedsYouReason or a failure reason code
   ticket?: string;
+  fields?: string[]; // needs_you and resumed: the details asked for (TRD decision 24)
 };

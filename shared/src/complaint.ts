@@ -3,7 +3,11 @@ import { z } from "zod";
 // The fixed schema of TRD F2. The LLM fills StructuredComplaint; the app adds location,
 // photos and the routing result to make a Complaint draft.
 
-export const LANGUAGES = ["en", "hi"] as const;
+// English and the 22 scheduled languages of India, as Sarvam supports them (details in languages.ts).
+export const LANGUAGES = [
+  "en", "hi", "bn", "gu", "kn", "ml", "mr", "od", "pa", "ta", "te",
+  "as", "brx", "doi", "kok", "ks", "mai", "mni", "ne", "sa", "sat", "sd", "ur",
+] as const;
 export const Language = z.enum(LANGUAGES);
 export type Language = z.infer<typeof Language>;
 

@@ -26,11 +26,25 @@ export const IPGRS_SELECTORS = {
   grievanceCategory: "#sub_categ3_id",
   grievanceSubCategory: "#sub_categ4_id",
   officer: "#OfficerPostId",
-  // Step 3: citizen details. The worker stops before touching these (mobile OTP gate).
+  // Step 3: citizen details. The worker fills these and never clicks Send OTP (sendOtp) or Submit (submit).
+  anonymousYes: 'input[name="is_grievance_anonymous"][value="True"]',
   mobile: "#UserMobileNumber",
+  name: "#Name",
+  gender: "#GenderType",
+  fatherSpouse: "#Father_Spouse_name",
+  sendOtp: "#btnOtpGenerate",
+  submit: "#subgrie",
 } as const;
 
 // The form enforces both a 2000-character limit (maxlength) and a 250-word limit (its own validation message).
+// The portal's own rules for step 3 (data-val attributes on the fields, TRD Appendix A.3), written so that
+// both JavaScript and PostgreSQL regular expressions read them the same way.
+export const IPGRS_PATTERNS = {
+  name: "^[A-Za-z .-]{2,50}$",
+  fatherSpouse: "^[A-Za-z .-]{2,100}$",
+  mobile: "^[6-9][0-9]{9}$",
+} as const;
+
 export const IPGRS_LIMITS = { descriptionMaxChars: 2000, descriptionMinWords: 25, descriptionMaxWords: 250, addressMaxChars: 200 } as const;
 
 export const BENGALURU_URBAN_DISTRICT = "5";

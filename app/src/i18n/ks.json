@@ -1,0 +1,295 @@
+{
+  "app": {
+    "name": "Bolo Shikayat"
+  },
+  "home": {
+    "prompt": "تَپ کٔرِو تہِ أسؠ بٔنؠوٕ مشکِل",
+    "placeholder": "یا ہؠکتِو مشکِل لِکھتھ یَتھ پؠٹھ",
+    "send": "روٗپوٗش",
+    "listening": "بوٗزَن چُھ… بَند کَرنہٕ خَاطِرٕ کٔرِو تَپ",
+    "thinking": "سوٗچَن چُھ…",
+    "micDenied": "مایکرٛوفون چُھ بَند۔ توہیہِ ہؠکتِو بَدلَس مَنٛز لِکھتھ۔",
+    "error": "کُنہِ گٔیہِ خَلَل۔ مَہربٲنی کٔرِو کۆرِو کوشِش۔",
+    "newComplaint": "نۆو شِکایَت"
+  },
+  "readback": {
+    "title": "مَہربٲنی کٔرِو کَرِو پانٛنؠ شِکایَت چَیک",
+    "category": "مشکِل",
+    "location": "کَتِ",
+    "severity": "ضۆروٗری",
+    "portal": "آسی دَرٕج کَرنہٕ پؠٹھ",
+    "noLocation": "مَقام چھُ نٔہ دَستِیاب",
+    "anonymousNotAllowed": "یَتھ پورٹَلَس پؠٹھ چھُ تۄہُنٛد ناو ضۆروٗری۔ أسؠ ہیٚکو نہٕ گمنام شِکایَت دَرٕج کٔرِتھ۔",
+    "confirm": "تَصدیٖق کَرِو",
+    "edit": "کُنٛہہ چِیٖز بَدلاوِو",
+    "saving": "بَچاونٛد چھُ…",
+    "movePin": "پنٛز دَم کَرِو یا مَپ پؠٹھ تَپ کٔرِو اگَر جایہِ سٔحیح چھُ نہٕ۔",
+    "description": "کیاہ آسی دَرٕج کَرنہٕ",
+    "anonymous": "تۄہؠ کورُکھ گمنام رۆزُن வۄٗنٛتھ۔ یُس پورٹَل چھُ يِمَج اِجازَت دِوان۔"
+  },
+  "done": {
+    "title": "وَتھ! توہیہِ ہؠکتِو ایپ بَند کٔرِتھ۔",
+    "body": "أسؠ چِھ تۄہُنٛد شِکایَت تَيٕار کَران {{portal}} پؠٹھ۔ یِم چھُ اَکھ مَشق: أسؠ فارم پُر کَران تہِ صَبمِٹ کَرنہٕ برٛونٛہہ روٗزَران۔",
+    "unsupportedTitle": "یَتھ پؠٹھ چھُ نہٕ تَمام دَستِیاب",
+    "unsupportedBody": "أسؠ چِھ صرف بَنگلورو مَنٛز دَرٕج کَران۔ تۄہُنٛد شِکایَت چھُ ڈراٖفٹ پانہٕ سٟتؠ محفوظ۔",
+    "viewProgress": "تَرقی وُچھِو"
+  },
+  "language": {
+    "label": "زَبان"
+  },
+  "category": {
+    "pothole": "خَد",
+    "garbage": "رَدِ",
+    "streetlight": "رُوشن",
+    "drainage": "نالا",
+    "sewage": "گَنٛدٕ آب",
+    "water_supply": "آبُک سپلايی",
+    "illegal_dumping": "ناقوٗنٛی خَد",
+    "other": "باقی"
+  },
+  "severity": {
+    "low": "کَم",
+    "medium": "مَدھَم",
+    "high": "زیٛادٕ"
+  },
+  "state": {
+    "drafted": "ڈراٖفٹ کَرٛمُت",
+    "filing": "دَرٕج کَرَن",
+    "needs_you": "تۄہُنٛد ضۆروٗر",
+    "filed": "دَرٕج گٔیہِ",
+    "failed": "ناکام",
+    "dryRunDone": "صَبمِٹ کَرنہٕ خَاطِرٕ تَيٕار (مَشق)"
+  },
+  "steps": {
+    "confirmed": "تَصدیٖق شُدٕ",
+    "opening_portal": "کَران {{portal}} واج",
+    "account_created": "خاتٕہ بَنٛوٚو {{portal}} پؠٹھ",
+    "logging_in": "لاگ اِن گَژھان {{portal}} پؠٹھ",
+    "filling_details": "تۄہُنٛد تفصیٖل پُر کَرَن",
+    "uploading_photo": "تۄہُنٛد فوٹو آپلوڈ کَرَن",
+    "needs_you": "تۄہُنٛد اِنتِظار کَرَن",
+    "resumed": "جاری",
+    "dry_run_complete": "صَبمِٹ کَرنہٕ خَاطِرٕ تَيٕار (مَشق)",
+    "submitted": "صَبمِٹ گٔیہِ",
+    "filed": "دَرٕج گٔیہِ",
+    "failed": "دَرٕج گٔیہِ نٔہ",
+    "cancelled": "مَنٛسوٗخ",
+    "retry_requested": "دوبارٕ کۆشِش کَرَن"
+  },
+  "portal": {
+    "karnataka_ipgrs": "Karnataka iPGRS",
+    "pune_pmc": "Pune PMC"
+  },
+  "tabs": {
+    "report": "رِپورٹ",
+    "complaints": "مؠ سِکایَت",
+    "settings": "سیٹنگز"
+  },
+  "photo": {
+    "title": "فوٹو",
+    "camera": "فوٹو کھٛۆٛتھ",
+    "gallery": "گیلری پؠٹھ ژارُن",
+    "remove": "فوٹو کُنٛڈِو",
+    "thumbnail": "شکایتُک فوٹو"
+  },
+  "complaints": {
+    "title": "میٚنہِ شکایت",
+    "empty": "کٲنٛہہ تہِ شکایت نٛہِ اَکھِ. رپورٹ ٹیبس پؠٹھ کنہِ مسٔلؠ متعلق وُچِھو.",
+    "noPortal": "یہِ چھُ نہٕ اَمہِ وقتہٕ کٲم کران"
+  },
+  "detail": {
+    "back": "پَس",
+    "activity": "یُس اسہِ کوٚر",
+    "noActivity": "کٲنٛہہ تہِ نٛہِ.",
+    "screenshot": "فارم بھرنہٕ آو (تَمَرین)",
+    "screenshotNote": "اسہِ کوٚر پورٹل فارم بھرنہٕ تہٕ رۄکُוו موبائل او ٹی پی برٛونٛہہ. کٲنٛہہ تہِ جمع نٛہِ آو کرنہٕ.",
+    "failed": "اسہِ ہٮ۪کو نہٕ یہِ جمع کٔرِتھ: {{reason}}",
+    "retry": "دوبارہ کوٚشش کٔرِھو",
+    "cancel": "رَد",
+    "screenshotStopped": "یِہِ چھُ جایہِ یَتھ جایہِ پورٹل فارمس اسہِ روٗکُוו. کٲنٛہہ تہِ جمع نٛہِ آو کرنہٕ."
+  },
+  "reasons": {
+    "ipgrs_category_not_mapped": "اِمہِ قسٕمٕکِس مسلَس چھُ نہٕ پورٹلس پؠٹھ کٲنٛہہ موافق حصٕہ",
+    "ipgrs_ward_officer_not_found": "اسہِ ہٮ۪کو نہٕ پتہٕ لٲگِتھ پتہٕ پِتہٕ. علاقہٕ ناو لِکھِو تہٕ دوبارٕہ کوٚشش کٔرِھو",
+    "location_missing": "جایٕہ چھےٚ گم",
+    "portal_not_supported": "یہِ جایٕہ چھےٚ نہٕ اَمہِ وقتہٕ تٲمیٖد",
+    "ipgrs_step1_rejected": "پورٹلس نٛہِ قبوٗل کوٚر جایٕہ مُتلِق تفصیل",
+    "ipgrs_step2_rejected": "پورٹلس نٛہِ قبوٗل کوٚر زٲژ بندی",
+    "unexpected_error": "کانٛہہ گۄلتی گیٚہ اسہِ طرفہٕ",
+    "user_did_not_answer": "اسہِ نٛہِ میٚولِو وہِ تفصیل یوٚس پورٹلس چھُ ضروٗری. دوبارہ کوٚشش کٔرِھو ٹَیپ کٔرِھو ییلہِ توہِ تیار چھِوی"
+  },
+  "settings": {
+    "profile": "توهِ مُتلِق تفصیل",
+    "profileNote": "شکایت چھےٚ توہِ سنٛدِس اصل نාවَس پؠٹھ دأخِل گژھان. یِم تفصیل چھِ پۄرٹلس پؠٹھ تٔہِ اَصل نාවَس پؠٹھ تصدیٖق کرنہٕ پتہٕ دأخِل گژھان.",
+    "name": "پوٗرٕ ناو",
+    "mobile": "موبائل نَمبَر",
+    "email": "ای میل",
+    "city": "شَہَر",
+    "save": "محفوٗظ کٔرِھو",
+    "saved": "محفوٗظ",
+    "invalidMobile": "تھِو اَکھ ۱۰ ہندسٕ ہِنٛدُستٲنی موبائل نَمبَر.",
+    "invalidEmail": "تھِو اَکھ اصلی ای میل ایڈریس.",
+    "permissions": "اجازت",
+    "allowed": "اجازت چھِ دِنہٕ آمٕژ",
+    "notAllowed": "اجازت چھِ نہٕ دِنہٕ آمٕژ",
+    "openSystem": "پھون سیٹنگز کھولِو",
+    "perm": {
+      "microphone": "مائیکروفون",
+      "location": "جایٕہ",
+      "camera": "کیمرا",
+      "notifications": "اطلاعات"
+    },
+    "privacy": "رازداری",
+    "deleteTitle": "میٚنیٚو ڈاٹا مِٹٲوِھو",
+    "deleteBody": "یِہِ مِٹٲوِ چھُ تمام شکایت، فوٹو تہٕ تفصیل Bolo Shikayat پؠٹھٕ. یہِ ہٮ۪کو نہٕ واپس اَنٛنہٕ. پورٹلس پؠٹھ جمع شُدٕ شکایت رۆزَن وتِہ.",
+    "deleteConfirm": "مِٹٲوِھو",
+    "deleted": "توهُنٛد ڈاٹا آو مِٹٲونہٕ."
+  },
+  "errors": {
+    "keyNotSet": "{{key}} چھُ نہٕ سیٹ، اَمہِ سۭتۍ چھُ یہِ فیچر بَنْد. وُچِھو .env.example.",
+    "backendUnavailable": "بیک اینڈ بغٲر چلاوُن: {{reason}}",
+    "anonymousDisabled": "anonymous sign-in چھُ Supabase پروجیکٹس پؠٹھ بَنْد (Authentication settings)."
+  },
+  "onboarding": {
+    "progress": "قدم {{step}} پؠٹھ {{total}}",
+    "welcome": "مسئلٕہ وۆنِھو. اسہِ تیار چھِ کران سرکاری پورٹلس پؠٹھ توہِ خٲطرٕ.",
+    "start": "شۆروٗع کٔرِھو",
+    "continue": "جٲری تھِو",
+    "next": "بیٚیہِ",
+    "skip": "چھوڑِو",
+    "languageTitle": "پُنُن زَبان وُچِھو",
+    "languageLead": "ایپ چھُ پَنٛنِہ زَبانَس مَنٛز کِھلان تہٕ بوزان. توہِ ہٮ۪کو یہِ بدلِتھ کانہٕ ویٖلہِ سیٹنگز مَنٛز.",
+    "demo1Title": "अस त Gani مصلہ",
+    "demo1Body": "Mic Tap kith wany, ya type kar. Hindi, English ya doyn mix chhi theek.",
+    "demo2Title": "Check kar tai confirm kar",
+    "demo2Body": "Yi chhu wapas padith zarnakh sath mapas pyour. Kanh zarnakh chhui na file gaimzan yelli taam tyoori Tap karak Confirm.",
+    "demo3Title": "Yi chhu handle portal",
+    "demo3Body": "As chhi thik department chhunith official form bharan, tai teli dazany har step. Az chhi yih practice run: as chhi rokan advance submit.",
+    "profileTitle": "Tuhnz details",
+    "profileLead": "Complaint chhi file gaimzan tuhnz asil naaman syeth, yichh government portals demand karan. Tyi chhi edit karan Settings manz.",
+    "mobileNote": "As chhu verify karan yi number OTP syeth future versionis manz.",
+    "field": {
+      "full_name": "Puran naav",
+      "mobile": "Mobile number",
+      "email": "Email",
+      "city": "Shehar"
+    },
+    "error": {
+      "required": "{{field}} chhu zaroori.",
+      "invalid": "Meharbani karith check kar tuhnz {{field}}."
+    },
+    "consentTitle": "Bani as karin tuhnz taraf syeth",
+    "consent1": "As chhi file karan complaints official government portals pyour, tuhnz ditsyaut naav tai mobile number waray.",
+    "consent2": "Agar portalis zaroorat aschi accountuch, as chhu banaen tuhnz naamas pyour tai wathany login.",
+    "consent3": "Twi chhi wachhan har step yih as chhi karan, tai kanh chhui na file gaimzan waray tuhyun Confirm.",
+    "consent4": "Twi chhi delete karin sabh data kensh time Settings manz.",
+    "readFull": "Pad puran text",
+    "hideFull": "Lukhav puran text",
+    "consentFull": "Bolo Shikayat chhu act karan tuhnz authorized representative manz zarnakh complaint file karin, official portals wari pyour yath Karnataka iPGRS. As chhu woparan tuhnz naav, mobile number tai email sirf form bharanis manz, secure store karan, tai kabhi shair na karan. Steps yih portal rakhan tuhnz zarye, yath OTP, chhi sabh time tuihy karan. Current practice runs manz form chhu bharan magar submit na karan. Twi chhi withdraw consent tai delete karin data Settings manz.",
+    "consentCheck": "Me chhi manzoor kyiki Bolo Shikayat file karin complaints mein wari yath describe chhu.",
+    "agree": "Manzoor kar tai chalu rakiv",
+    "permissionCount": "Permission {{n}} of {{total}}",
+    "why": {
+      "microphone": "Zarnakh tuhunzu complaint azni yelli twi wany.",
+      "location": "Zarnakh mark karin kuth chhu mukhluq mardum.",
+      "camera": "Zarnakh attach karin photo.",
+      "notifications": "Zarnakh wanin yelli portal chhu zaroorat detail ya OTP tuhnzye pyour."
+    },
+    "allow": "Allow kar",
+    "notNow": "Yelli na",
+    "permissionNote": "Twi chhi change karin yih sabh badis Settings manz.",
+    "againTitle": "Introduction",
+    "again": "Wathov introduction dobara"
+  },
+  "push": {
+    "needsInfoTitle": "Ass chhu zaroorat detail tuhnzye pyour",
+    "needsInfoBody": "Portal chhu gathzan kish yih as chhu na janan. Tap karith wachav kya tai kai.",
+    "otpTitle": "Enter kar OTP",
+    "otpBody": "Portal dithi OTP tuhnz mobile. Tap karith enter kar.",
+    "otpPracticeTitle": "Practice OTP",
+    "otpPracticeBody": "Practice run: type karin kany zih 5 digits test karin OTP step.",
+    "doneTitle": "Tuhunzu complaint chhi ready",
+    "doneBody": "As bhari portal form tai roki advance submit (practice run). Tap karith wachav.",
+    "failedTitle": "As chhu na saknith file karin tuhunzu complaint",
+    "failedBody": "Tap karith wachav kai tai koshish kar dobara."
+  },
+  "needsYou": {
+    "banner": "Ass chhu zaroorat kesh chis tuhnzye pyour continue karin complaint.",
+    "bannerMany": "Ass chhu zaroorat kesh chis {{count}} complaints zarye.",
+    "open": "Jawab",
+    "title": "Ass chhu zaroorat kish details",
+    "lead": "As chhi bharaen portal form tuhnz zarye tai yih chhu gathzan yih. As chhi thadvan form open yelli twi jawab dithi.",
+    "why": "Kai chhu as pashan",
+    "send": "Send kar",
+    "sending": "Sending...",
+    "sent": "Meharbani. As chhi continue karan.",
+    "invalid": "Meharbani karith check kar yih jawab.",
+    "choose": "Chhunith kesh ak",
+    "otpTitle": "Enter kar OTP",
+    "otpLead": "Yi chhu seedha portal formis pyour. As chhi na kabhi store karan.",
+    "otpPlaceholder": "OTP",
+    "field": {
+      "full_name": "Tuhunzu puran naav",
+      "full_name_english": "تۄہنٛد ناو انگریزی حرفن مَنٛز",
+      "mobile": "تۄہنٛد موبایِل نمبر",
+      "gender": "جِنٛس",
+      "father_spouse_name": "مولِس یا خانٛدارَس سنٛد ناو",
+      "mother_name": "مٲلِس سنٛد ناو",
+      "otp": "OTP",
+      "otp_practice": "پرٛاکٹِس OTP"
+    },
+    "reason": {
+      "full_name": "یہِ پورٹل چھُ ہرٛ اَکھ شِکایت فَرْیاد کَرن وول سٕنٛد اصلی ناوَس پؠٹھ دَرٕج کَران۔",
+      "full_name_english": "یہِ پورٹل چھُ صرف انگریزی حرفن মَنٛز (A پؠٹھ Z تام) ناو قَبول کَران۔",
+      "mobile": "یہِ پورٹل چھُ شِکایت نمبر تہٕ اَکھ OTP اَمہِ نمبرَس پؠٹھ چھُ ترٛاوان۔",
+      "gender": "اَمہِ پورٹلَس چھُ شِکایت کَرن وول سٕنٛدِس جِنٛسُک ضۆروٗرتھ۔",
+      "father_spouse_name": "اَمہِ پورٹلَس چھُ توٚہنٛدِس مولِس یا خانٛدارَس سٕنٛدِس ناوُک ضۆروٗرتھ۔ بقیہ شِکایتہِ خٲطرٕ چھُ یہٕ یاد تھاونہٕ یِوان، باقین جایَن نہٕ۔",
+      "mother_name": "اَمہِ پورٹلَس چھُ توٚہنٛدِس مٲلِس سنٛد ناو ضۆروٗری۔ بقیہ شِکایتہِ خٲطرٕ چھُ یہٕ یاد تھاونہٕ یِوان، باقین جایَن نہٕ۔",
+      "otp": "یہِ چھُ توٚہنٛدِس موبایِلَس پؠٹھ یِمنٛہ پ্তِہ یِنہٕ خٲطرٕ کوڑ سۆزومُت زِ توٚہِ چھِو یِوان۔",
+      "otp_practice": "یہِ چھُ اَکھ پرٛاکٹِس، اَمہِ خٲطرٕ چھُنہٕ پورٹلس ایس ایم ایس سۆزومُت۔ اَمہِ قدمَس جانچنہٕ خٲطرٕ کُنہِ تہٕ 5 ہندسَن ہِنٛدِس نمبرَس پؠٹھ کِلک کَرِو۔ کُنہِ شیٖزَس پؠٹھ چھُنہٕ آسنہٕ یِوان۔"
+    },
+    "option": {
+      "male": "مَرٕد",
+      "female": "زَنٛان",
+      "other": "باقٕے"
+    }
+  },
+  "landing": {
+    "open": "ایپ کۆرِو اوپَن",
+    "how": "یہِ کִتھ کٔنؠ کَرٛیٚ چُھ",
+    "languages": "زَبان",
+    "kicker": "ہِنٛدوستان کِس ہرٛ اَکھ شَہَر دۆستَس خٲطرٕ",
+    "title": "پنٕنؠ شِکایت کَرِو ووٗنٛہ۔ أمؠ چھِ اسہِ اَسرَفی پؠٹھ دَرٕج کَران۔",
+    "body": "پنٛنِس زَبانہِ مَنٛز کُنہِ تہٕ گڑٛگھٕٹ، رُڑ، یا ٹِھک تِھک روشنی مُتلِق ووٗنٛہ۔ اسہِ بَناوان چھِ أکِس مِثالی شِکایت، सही دِپارٹمنٹ چُھ چُھنہٕ یِوان تہٕ توٚہِنٛدِس خٲطرٕ حکوٗمتی فارم چُھ پُر کَرٛنہٕ یِوان۔",
+    "cta": "مُشکِل شِکایت کَرِو",
+    "ctaSecondary": "وُچِھو کִتھ کٔنؠ کَرٛیٚ چُھ",
+    "practice": "مۆروٗضہِ پرٛاکٹِس: اسہِ چھِ حکوٗمتی فارم پُر کَران تہٕ ترٛاونہٕ برٛونٛہہ روکان۔",
+    "statLanguages": "زَبان",
+    "statSteps": "رپوٗرٕٹ خٲطرٕ مِنیٚٹ",
+    "statStored": "OTPs محفوظ",
+    "howTitle": "یہِ کִتھ کٔنؠ کَرٛیٚ چُھ",
+    "step1Title": "اسہِ وَنیٚو",
+    "step1Body": "مایِک پؠٹھ ٹېپ کَرِو تہٕ ووٗنٛہِ، یا ٹایِپ کَرِو۔ 23 زَبانہٕ، انگریزی یا ہِندی سٟتؠ مِلِتھ، فؠد چھِ۔",
+    "step2Title": "پَچِھو",
+    "step2Body": "اسہِ چھِ شِکایت نۆو مَپ سٟتؠ تہٕ توٚہنٛਦِس فۆٹوس سٟتؠ پَتہٕ پَرٛان۔ کُنٛہِ تہٕ شِکایتَس پؠٹھ چھُنہٕ کُنہِ کِرمَت یِوان یَتھ پؠٹھ توٚہِ اِتِفاک کَرِو۔",
+    "step3Title": "اسہِ چُھ سۆزَان",
+    "step3Body": "اسہِ سٕنٛدِس ایجنٛٹَس چھُ حکوٗمتی پورٹل فارم پُر کَران تہٕ توٚہِ چھِ پَنُن ہرٛ قدم وُچھان۔",
+    "step4Title": "صرف ضۆروٗرَتھ وُچِھتھ اسہِ چھِ یِوان پُچھنہٕ",
+    "step4Body": "یُہٛد پورٹل کُنہِ شیٖزَس خٲطرٕ پُچھٕ، مِثال پٲٹھؠ مٲلِس سنٛد ناو یا OTP، توٚہِ چھِ اَکھ نُٹیٖفِکیشَن مِلان تہٕ ایپَس مَنٛز جَواب دِوان چھِو۔",
+    "featuresTitle": "بَھروٗسہٕ خٲطرٕ بَناومُت",
+    "f1Title": "توٚہنٛدؠ زَبان، توٚہنٛدؠ اَلواظ",
+    "f1Body": "سَروَم AI ذٔریعہٕ انگریزی تہٕ ہِنٛدوستان کین 22 اہم زَبانہٕ خٲطرٕ ووٗنٛہِ تَحریٖر۔",
+    "f2Title": "توٚہِ چھِو نہٕ بَغیر کُنہِ جایہِ ترٛاومت",
+    "f2Body": "توٚہِ چھِو ہرٛ شِکایت اِتِفاک کَران۔ OTPs چھِ سِیدٕ فارَمَس مَنٛز گژھان تہٕ چھِنہٕ کُنہِ گژھان۔",
+    "f3Title": "ہرٛ اَکھ قدم وُچِھو",
+    "f3Body": "رۆوَنَتھ پیش رَفَتھر، فۆٹو پٲٹھؠ پُر فارم، تہٕ واضح وُجوہات اَگَر کُنہِ جایہِ ناکام گژھ.",
+    "f4Title": "پَرایِویِسی مِلاوَن",
+    "f4Body": "توٚہنٛد اٲڈِٹا چُھ محفوظ، تہٕ توٚہِ ہؠکِو یہٕ کُنٛہِ تہٕ وَقٕت رَدی کَرِتھ۔",
+    "languagesTitle": "پنٛنِس زَبانہِ مَنٛز ووٗنٛہِ",
+    "languagesBody": "ایپ، ایجنٛٹ تہٕ ووٗنٛہِ سٕنٛدؠ رَوشَن تَمام چھِ یِمَن زَبانہٕ مَنٛز کٲم کَران۔",
+    "finalTitle": "پنٛنِس سَرکہِ پؠٹھ مُشکِل وُچِھمٕو؟",
+    "finalBody": "یہِ لَگان چُھ تقریبَن اَکھ مِنیٚٹ۔ ویٖبَس پؠٹھ یا اِنٛڈرایِڈ ایپَس مَنٛز اِستِمال کَرِو۔",
+    "footer": "Bolo Shikayat چُھ اَکھ آزٲد اوپَن سۆرس پرٛوجیکٹ، حکوٗمتی سرٛوِز نءِ۔ شِکایتہِ چھِ اِتِفاک کَرنہٕ پَتہٕ پَنٛنِس ناوَس پؠٹھ اَسرَفی پؠٹھ دَرٕج گژھان۔",
+    "source": "سۆرس کۆڈ"
+  }
+}

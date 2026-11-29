@@ -1,0 +1,43 @@
+import type { InfoRequestKind } from "@bolo/shared";
+import { supabase } from "./supabase";
+
+// "Needs you" requests (TRD decision 24): what the filing worker asked this user for, and the answers.
+
+export type InfoRequest = {
+  id: number; complaint_id: string; field: string; kind: InfoRequestKind; label: string; reason: string;
+  pattern: string | null; options: { value: string; label: string }[] | null; created_at: string;
+};
+
+const COLUMNS = "id,complaint_id,field,kind,label,reason,pattern,options,created_at";
+
+export async function openRequests(complaintId?: string): Promise<InfoRequest[]> {
+  let q = supabase.from("info_requests").select(COLUMNS).eq("status", "open").order("id");
+  if (complaintId) q = q.eq("complaint_id", complaintId);
+  const { data, error } = await q;
+  if (error) throw error;
+  return data as InfoRequest[];
+}
+
+export async function answerRequest(id: number, answer: string): Promise<void> {
+  const { error } = await supabase.rpc("answer_info_request", { p_request_id: id, p_answer: answer });
+  if (error) throw error;
+}
+
+/** The OTP goes to the send-otp function, which hands it to the waiting worker; it is never stored. */
+export async function sendOtp(id: number, otp: string): Promise<void> {
+  const { error } = await supabase.functions.invoke("send-otp", { body: { requestId: id, otp } });
+  if (error) throw error;
+}
+
+export function watchRequests(onChange: () => void): () => void {
+  const channel = supabase.channel(`requests-${Math.random().toString(36).slice(2)}`)
+    .on("postgres_changes", { event: "*", schema: "public", table: "info_requests" }, onChange)
+    .subscribe();
+  return () => { supabase.removeChannel(channel); };
+}
+
+/** Saves this device's push address for the signed-in user (TRD 8.1). */
+export async function savePushToken(token: string, platform: string): Promise<void> {
+  const { error } = await supabase.from("push_tokens").upsert({ token, platform }, { onConflict: "user_id,token", ignoreDuplicates: true });
+  if (error) throw error;
+}

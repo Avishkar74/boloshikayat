@@ -1,5 +1,7 @@
+import type { InfoRequestSpec } from "@bolo/shared";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { ClaimedJob, JobQueue } from "./types.ts";
+import { randomUUID } from "node:crypto";
+import type { ClaimedJob, JobQueue, OtpChannel, PolledRequest } from "./types.ts";
 
 // JobQueue over Supabase. The worker's JWT carries role=filing_worker, which can only call the worker
 // RPCs and upload dry-run screenshots (supabase/migrations); it has no direct table access.
@@ -13,6 +15,7 @@ export class SupabaseJobQueue implements JobQueue {
       auth: { persistSession: false, autoRefreshToken: false },
       global: { headers: { Authorization: `Bearer ${workerJwt}` } },
     });
+    this.db.realtime.setAuth(workerJwt);
     this.workerId = workerId;
   }
 
@@ -43,5 +46,43 @@ export class SupabaseJobQueue implements JobQueue {
   async uploadScreenshot(path: string, png: Uint8Array): Promise<void> {
     const { error } = await this.db.storage.from("dry-run-screenshots").upload(path, png, { contentType: "image/png", upsert: true });
     if (error) throw new Error(`screenshot upload: ${error.message}`);
+  }
+
+  async requestInfo(jobId: number, specs: InfoRequestSpec[], otpChannel?: string): Promise<void> {
+    const { error } = await this.db.rpc("worker_request_info", { p_job_id: jobId, p_requests: specs, p_otp_channel: otpChannel ?? null });
+    if (error) throw new Error(`worker_request_info: ${error.message}`);
+  }
+
+  async pollInfo(jobId: number) {
+    const { data, error } = await this.db.rpc("worker_poll_info", { p_job_id: jobId });
+    if (error) throw new Error(`worker_poll_info: ${error.message}`);
+    return data as { state: "drafted" | "filing" | "needs_you" | "filed" | "failed"; requests: PolledRequest[] };
+  }
+
+  async closeRequests(jobId: number): Promise<void> {
+    const { error } = await this.db.rpc("worker_close_requests", { p_job_id: jobId });
+    if (error) throw new Error(`worker_close_requests: ${error.message}`);
+  }
+
+  // A public broadcast channel with a random 122-bit name, known only to this worker and (through
+  // filing_jobs.otp_channel) the send-otp function. Nothing on it is stored.
+  async openOtpChannel(): Promise<OtpChannel> {
+    const name = `otp-${randomUUID()}`;
+    const waiting: ((otp: string) => void)[] = [];
+    const received: string[] = [];
+    const channel = this.db.channel(name).on("broadcast", { event: "otp" }, ({ payload }) => {
+      const otp = String((payload as { otp?: unknown }).otp ?? "");
+      const next = waiting.shift();
+      if (next) next(otp); else received.push(otp);
+    });
+    await new Promise<void>((resolve, reject) => channel.subscribe((status) => {
+      if (status === "SUBSCRIBED") resolve();
+      else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") reject(new Error(`otp channel: ${status}`));
+    }));
+    return {
+      name,
+      next: () => (received.length ? Promise.resolve(received.shift()!) : new Promise<string>((r) => waiting.push(r))),
+      close: async () => { await this.db.removeChannel(channel); },
+    };
   }
 }

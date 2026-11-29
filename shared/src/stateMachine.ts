@@ -10,6 +10,7 @@ export const NEEDS_YOU_REASONS = [
   "email_verification",
   "anonymity_decision",
   "other",
+  "missing_info", // a detail the profile does not have (TRD decision 24)
 ] as const;
 export type NeedsYouReason = (typeof NEEDS_YOU_REASONS)[number];
 

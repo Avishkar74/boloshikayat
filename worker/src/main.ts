@@ -1,8 +1,11 @@
 import { chromium } from "playwright";
 import { hostname } from "node:os";
+import { createCitizen } from "./citizen.ts";
+import { createNotifier, pushMessage } from "./notify.ts";
 import { IpgrsFiler } from "./portals/ipgrs/filer.ts";
 import { SupabaseJobQueue } from "./queue.ts";
-import { processJob } from "./runner.ts";
+import { processJob, type RunnerDeps } from "./runner.ts";
+import type { ClaimedJob } from "./types.ts";
 
 // Composition root: the only file that reads the environment. Polls filing_jobs (TRD decision 4).
 
@@ -27,17 +30,28 @@ const queue = new SupabaseJobQueue(
 const pollMs = Number(env("POLL_MS", "3000"));
 const browser = await chromium.launch({ headless: env("HEADLESS", "true") !== "false" });
 const filers = new Map([["karnataka_ipgrs", new IpgrsFiler(browser)]]);
+const notifier = createNotifier(env);
+const send = (c: ClaimedJob, kind: Parameters<typeof pushMessage>[1]) =>
+  notifier.send(c.push_tokens ?? [], pushMessage(c.profile?.language ?? "en", kind, `/complaint/${c.complaint.id}`));
+const deps: RunnerDeps = {
+  queue, filers, notify: send,
+  citizenFor: (c) => createCitizen(c, {
+    queue, notify: (kind) => send(c, kind),
+    waitMs: Number(env("ANSWER_WAIT_MS", String(15 * 60_000))), pollMs: 3000,
+    practiceOtp: env("PRACTICE_OTP", "on") !== "off",
+  }),
+};
 
 let stopping = false;
 for (const sig of ["SIGINT", "SIGTERM"] as const) process.on(sig, () => { stopping = true; });
-console.log(`filing worker started (dry run only), polling every ${pollMs} ms`);
+console.log(`filing worker started (dry run only), polling every ${pollMs} ms; web push ${env("VAPID_PRIVATE_KEY") ? "on" : "off"}`);
 
 while (!stopping) {
   try {
     const claimed = await queue.claim();
     if (claimed) {
       console.log(`job ${claimed.job.id}: complaint ${claimed.complaint.id} (${claimed.complaint.category})`);
-      await processJob(claimed, { queue, filers });
+      await processJob(claimed, deps);
       continue;
     }
   } catch (e) {
