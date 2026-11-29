@@ -1,4 +1,4 @@
-import type { ChatMessage, Language } from "../../../../shared/src/index.ts";
+import { type ChatMessage, LANGUAGE_INFO, type Language } from "../../../../shared/src/index.ts";
 import { type Audio, type Fetch, type JsonChatModel, type JsonSchema, ProviderError, type Transcriber } from "./ports.ts";
 
 // Google Gemini adapters (development, free tier). Docs: generativelanguage.googleapis.com v1beta.
@@ -50,7 +50,7 @@ export class GeminiTranscriber implements Transcriber {
   }
 
   async transcribe(audio: Audio, language: Language): Promise<string> {
-    const hint = language === "hi" ? "Hindi, possibly mixed with English" : "English, possibly mixed with Hindi";
+    const hint = `${LANGUAGE_INFO[language].english}, possibly mixed with English or Hindi`;
     const text = await generate(this.config, {
       contents: [{
         role: "user",

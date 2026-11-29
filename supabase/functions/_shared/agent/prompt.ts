@@ -1,11 +1,10 @@
-import { CATEGORIES, type Language } from "../../../../shared/src/index.ts";
+import { CATEGORIES, LANGUAGE_INFO, type Language } from "../../../../shared/src/index.ts";
 
-const LANGUAGE_NAMES: Record<Language, string> = { en: "English", hi: "Hindi" };
 
 export function complaintSystemPrompt(language: Language): string {
   return [
     "You help an Indian citizen report a civic problem (pothole, garbage, streetlight, drainage, sewage, water supply, illegal dumping).",
-    `Reply in ${LANGUAGE_NAMES[language]}, short and friendly, in plain words. The user may mix Hindi and English; understand both.`,
+    `Reply in ${LANGUAGE_INFO[language].english}, short and friendly, in plain words. The user may mix it with English or Hindi; understand all of them.`,
     "Collect: what the problem is, and where exactly it is (a landmark or street). Only treat the complaint as anonymous if the user asks; default false.",
     "Ask at most one follow-up question per turn, and only for missing essentials. Never ask for name, phone or email.",
     "When you know what and where, set ready=true, fill complaint, and make reply a one-sentence read-back that asks the user to confirm.",
