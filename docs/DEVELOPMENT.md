@@ -293,14 +293,18 @@ Git Bash `curl -d`, which mangles Devanagari (an earlier "Hindi" clip was gibber
 
 ### 8.1 The web app on Vercel
 
-The site is the static Expo web export with `app/public/vercel.json` (SPA rewrite, cache headers, service
-worker). After `npx vercel login` once:
+Live at https://bolo-shikayat.vercel.app (Vercel project `bolo-shikayat`). The site is the static Expo web
+export with `app/public/vercel.json` (SPA rewrite to `/`, cache headers, service worker). The rewrite targets
+`/`, not `/index.html`: the latter answered 404 for every app route. After `npx vercel login` once:
 
 ```
 cd app
 EXPO_PUBLIC_SUPABASE_URL=https://<ref>.supabase.co EXPO_PUBLIC_SUPABASE_KEY=sb_publishable_<...> EXPO_PUBLIC_VAPID_PUBLIC_KEY=<...> npx expo export --platform web
-npx vercel deploy dist --prod
+VERCEL_ORG_ID=<team id> VERCEL_PROJECT_ID=<project id> npx vercel deploy dist --prod --yes
 ```
+
+Pass the ids (as the workflow does) instead of `vercel link`: linking from `app/` uploads the whole folder
+(over the 100 MB limit), and deploying `dist` unlinked creates a separate project named `dist`.
 
 The `deploy-web` GitHub Actions workflow does the same on every push to `main` once the repository has the
 `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` secrets; without them it skips.
