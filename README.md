@@ -38,6 +38,12 @@ itself, and shows every step it took.
 | **Settings in Hindi** | **The filled portal form, stopped at the OTP gate** | |
 | <img src="docs/screenshots/07-settings-hindi.png" width="240" alt="Settings in Hindi"> | <img src="docs/screenshots/08-portal-otp-gate.png" width="360" alt="iPGRS form filled by the worker"> | |
 
+**First launch: onboarding** (welcome, language, a three-card demo, your details with validation, consent, then permissions one at a time):
+
+| | | | | | |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/10-onboarding-welcome.png" width="130" alt="Welcome"> | <img src="docs/screenshots/11-onboarding-language.png" width="130" alt="Language"> | <img src="docs/screenshots/12-onboarding-demo.png" width="130" alt="Demo"> | <img src="docs/screenshots/13-onboarding-profile.png" width="130" alt="Profile validation"> | <img src="docs/screenshots/14-onboarding-consent.png" width="130" alt="Consent"> | <img src="docs/screenshots/15-onboarding-permission.png" width="130" alt="Permission"> |
+
 *All screenshots are from the Android emulator running this repository. The first one includes two voice
 clips the emulator's simulated microphone turned into "00:01" and "&lt;noise&gt;"; the agent asked again.*
 
@@ -70,6 +76,7 @@ the security model and deployment.
 
 ## Features
 
+- First-launch onboarding: language, a short demo, profile, consent and permissions with reasons (set `EXPO_PUBLIC_ONBOARDING=off` to skip)
 - Voice **or** text on every turn, English and Hindi UI, Hinglish understood; voice replies spoken on-device
 - Structured complaint with category, urgency, summary and a portal-ready description
 - GPS location with a draggable map pin (OpenStreetMap, no API key), photos from camera or gallery
