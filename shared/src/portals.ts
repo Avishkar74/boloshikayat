@@ -1,11 +1,15 @@
-// Portal routing (TRD decision 6): Bengaluru -> Karnataka iPGRS, Pune -> Pune PMC, else unsupported.
+// Portal routing (TRD decision 6, amended 29 Nov 2026): Bengaluru -> Karnataka iPGRS. Pune PMC stays in the
+// registry but is disabled (PMC CARE is unreachable), so Pune and everywhere else are unsupported.
+// Re-enabling a portal is one flag here plus `portals.enabled` in the database.
 
 export const PORTALS = {
-  karnataka_ipgrs: { name: "Karnataka iPGRS", anonymousAllowed: false, needsAccount: false },
-  pune_pmc: { name: "Pune PMC", anonymousAllowed: false, needsAccount: true },
+  karnataka_ipgrs: { name: "Karnataka iPGRS", enabled: true, anonymousAllowed: false, needsAccount: false },
+  pune_pmc: { name: "Pune PMC", enabled: false, anonymousAllowed: false, needsAccount: true },
 } as const;
 // shortcut: anonymousAllowed is false until Appendix A verifies each portal's option.
 export type PortalId = keyof typeof PORTALS;
+
+const enabled = (p: PortalId | undefined): PortalId | null => (p && PORTALS[p].enabled ? p : null);
 
 const CITY_TO_PORTAL: Record<string, PortalId> = {
   bengaluru: "karnataka_ipgrs",
@@ -15,7 +19,7 @@ const CITY_TO_PORTAL: Record<string, PortalId> = {
 };
 
 export function portalForCity(city: string): PortalId | null {
-  return CITY_TO_PORTAL[city.trim().toLowerCase()] ?? null;
+  return enabled(CITY_TO_PORTAL[city.trim().toLowerCase()]);
 }
 
 // shortcut: a radius around each city centre approximates the municipal limits; switch to the
@@ -33,7 +37,7 @@ function distanceKm(aLat: number, aLng: number, bLat: number, bLng: number): num
 }
 
 export function portalForCoordinates(lat: number, lng: number): PortalId | null {
-  return CITY_AREAS.find((a) => distanceKm(lat, lng, a.lat, a.lng) <= a.radiusKm)?.portal ?? null;
+  return enabled(CITY_AREAS.find((a) => distanceKm(lat, lng, a.lat, a.lng) <= a.radiusKm)?.portal);
 }
 
 // The geocoder's city name when it has one, else the GPS position (geocoders often return no city).

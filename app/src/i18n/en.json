@@ -26,7 +26,7 @@
     "title": "Done. You can close the app.",
     "body": "We are preparing your complaint on {{portal}}. This is a practice run: we fill the form and stop before submitting.",
     "unsupportedTitle": "Not supported here yet",
-    "unsupportedBody": "We only file in Bengaluru and Pune for now. Your complaint is saved as a draft."
+    "unsupportedBody": "We only file in Bengaluru for now. Your complaint is saved as a draft."
   },
   "language": { "label": "Language", "en": "English", "hi": "हिन्दी", "other": "Other (coming soon)" },
   "category": {

@@ -14,15 +14,15 @@ test("state machine: actors and terminal state", () => {
 
 test("routing: two cities, else null", () => {
   assert.equal(portalForCity(" Bengaluru "), "karnataka_ipgrs");
-  assert.equal(portalForCity("Pune"), "pune_pmc");
+  assert.equal(portalForCity("Pune"), null); // PMC is disabled
   assert.equal(portalForCity("Mumbai"), null);
 });
 
 test("routing: falls back to GPS when the geocoder gives no city", () => {
-  assert.equal(portalForLocation({ city: "", lat: 18.5074, lng: 73.8077 }), "pune_pmc"); // Kothrud
+  assert.equal(portalForLocation({ city: "", lat: 18.5074, lng: 73.8077 }), null); // Kothrud: PMC disabled
   assert.equal(portalForLocation({ city: "", lat: 12.9784, lng: 77.6408 }), "karnataka_ipgrs"); // Indiranagar
   assert.equal(portalForLocation({ city: "", lat: 19.076, lng: 72.8777 }), null); // Mumbai
-  assert.equal(portalForLocation({ city: "Pune", lat: 0, lng: 0 }), "pune_pmc"); // a city name wins
+  assert.equal(portalForLocation({ city: "Bangalore", lat: 0, lng: 0 }), "karnataka_ipgrs"); // a city name wins
 });
 
 test("converse request: mode must match payload", () => {
