@@ -148,7 +148,7 @@ which is exactly the kind of drift pinning prevents.
 | Conversation agent | Text and voice turns, retry on bad output, provider errors, finalizer; adapters' exact HTTP requests; provider factory | `node --test` with fake providers and fake `fetch` | 14 |
 | Filing worker | Runner outcomes with a fake queue; the real filer in Chromium against the fixtures (offline), Plus Code address, unmapped category, missing ward | `node --test` + Playwright | 9 |
 | App | English and Hindi have exactly the same keys | `node --test` | 1 |
-| Database | RLS isolation, illegal transitions rejected, confirm and disabled portals, worker-only RPCs, job claiming with `SKIP LOCKED` | pgTAP (`supabase test db`) | 14 |
+| Database | RLS isolation, illegal transitions rejected, confirm and disabled portals, worker-only RPCs, job claiming with `SKIP LOCKED`, admins read all but change nothing | pgTAP (`supabase test db`) | 20 |
 | End to end | Report, read-back with map, confirm, live progress, failure with screenshot, retry, My complaints, settings, Hindi | Android emulator (manual, scripted with `adb`) | screenshots in `docs/screenshots/` |
 
 Testing choices worth copying:
@@ -191,6 +191,29 @@ Graceful degradation rules, verified on a clean clone:
 | Anonymous sign-in off on the project | The app opens with a banner saying so |
 | `GEMINI_API_KEY` (server secret) | `converse` answers HTTP 503 `{"error":"key_not_set","missing":"GEMINI_API_KEY"}`; the chat shows "GEMINI_API_KEY is not set" |
 | Worker settings | The worker logs `filing disabled: ... not set` and waits; it does not crash or restart-loop |
+
+### 6.1 Admin dashboard
+
+Open `/admin` on the web build (`http://localhost:8080/admin` in Docker, or `npx expo start --web`).
+It is read-only and live: stats, every complaint (conversation, activity, filing jobs, map, photos, dry-run
+screenshot), users and filing jobs (TRD decision 22).
+
+- **Local:** `supabase db reset` loads `supabase/seed.sql`, which creates the test admin
+  `admin@bolo.test` / `bolo-admin-local`. Local only; the seed is never pushed.
+- **Hosted:** create the user in the Supabase dashboard (Authentication, Users, Add user, with
+  "Auto confirm"), then run in the SQL editor:
+
+  ```sql
+  insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
+  ```
+
+Any other account that signs in sees "This account is not an admin". The admin policies only allow
+reads, so the dashboard cannot change a complaint or file anything.
+
+| | |
+| :---: | :---: |
+| <img src="screenshots/16-admin-overview.jpg" width="420" alt="Admin overview"> | <img src="screenshots/17-admin-complaint.jpg" width="420" alt="Complaint detail"> |
+| <img src="screenshots/18-admin-activity.jpg" width="420" alt="Activity, jobs and dry-run screenshot"> | |
 
 ## 7. Testing the voice path on an emulator
 
@@ -236,6 +259,6 @@ Git Bash `curl -d`, which mangles Devanagari (an earlier "Hindi" clip was gibber
 | Worker | Laptop in India | `docker compose up worker` with `worker/.env` |
 | App | Android, and the web build in Docker | Development build today; EAS `preview` profile for a shareable APK; `docker compose up` for the web |
 
-Still to do on the hosted project: switch on anonymous sign-ins and set `GEMINI_API_KEY`. The migrations
+Still to do on the hosted project: switch on anonymous sign-ins, set `GEMINI_API_KEY`, and add an admin (§6.1). The migrations
 there were applied through the Supabase MCP tool, so their version ids differ from the file names;
 reconcile them (`supabase migration repair`) before using `supabase db push`.
