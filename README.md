@@ -92,7 +92,19 @@ the security model and deployment.
 
 ## Quick start
 
-Needs Node 24, Docker, the Supabase CLI 2.106 and, for the app, the Android SDK.
+**See it in a browser in one command** (only Docker needed; no `.env`, no keys):
+
+```powershell
+git clone https://github.com/Avishkar74/boloshikayat.git
+cd boloshikayat
+docker compose up --build
+```
+
+Open http://localhost:8080. The web build talks to the hosted Supabase project; anything that needs a key
+that is not set (for example the AI key on the server) says "<KEY> is not set" instead of crashing.
+Every setting is listed in [.env.example](.env.example).
+
+**Full local development** needs Node 24, Docker, the Supabase CLI 2.106 and, for the app, the Android SDK:
 
 ```powershell
 npm install
