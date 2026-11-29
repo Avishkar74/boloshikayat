@@ -10,9 +10,12 @@ export const missingBackendKey: string | null = !url ? "EXPO_PUBLIC_SUPABASE_URL
 
 // Without settings the client points nowhere useful; every call then fails and screens show "not set"
 // (via ensureSession and describeError) instead of the app refusing to start.
-export const supabase = createClient(url || "http://backend-not-configured.invalid", key || "not-set", {
-  auth: { storage: AsyncStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+const client = (storageKey?: string) => createClient(url || "http://backend-not-configured.invalid", key || "not-set", {
+  auth: { storage: AsyncStorage, storageKey, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
 });
+export const supabase = client();
+/** The admin dashboard signs in on its own, so it never replaces the citizen's anonymous session. */
+export const adminSupabase = client("bolo-admin");
 
 // MVP: onboarding is skipped, so the development user is an anonymous Supabase user (TRD 13.1).
 // It is linked to the Firebase-verified identity when onboarding is turned on.
