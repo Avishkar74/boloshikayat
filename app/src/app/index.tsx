@@ -1,11 +1,11 @@
-import { PORTALS, portalForCity, type GeoLocation, type InputMode, type StructuredComplaint } from "@bolo/shared";
+import { PORTALS, portalForLocation, type GeoLocation, type InputMode, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { File } from "expo-file-system";
 import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  ActivityIndicator, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Animated, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   type ScrollViewInstance,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -36,13 +36,19 @@ export default function Home() {
   async function send(mode: InputMode, payload: { text?: string; audioBase64?: string }) {
     setBusy(true);
     setError(null);
+    const history = turns.map(({ role, text }) => ({ role, text }));
+    // A typed message shows at once; a voice message shows when its transcript comes back.
+    if (mode === "text") setTurns((prev) => [...prev, { role: "user", text: payload.text!, mode }]);
+    setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
     try {
       const res = await converse({
-        language: lang, mode, history: turns.map(({ role, text }) => ({ role, text })),
+        language: lang, mode, history,
         ...payload, ...(mode === "voice" ? { audioMimeType: RECORDING_MIME } : {}),
       });
-      const userText = mode === "text" ? payload.text! : res.transcript || "🎤";
-      setTurns((prev) => [...prev, { role: "user", text: userText, mode }, { role: "agent", text: res.reply, mode }]);
+      const agentTurn: Turn = { role: "agent", text: res.reply, mode };
+      setTurns((prev) => mode === "text"
+        ? [...prev, agentTurn]
+        : [...prev, { role: "user", text: res.transcript || "🎤", mode }, agentTurn]);
       if (mode === "voice") Speech.speak(res.reply, { language: lang === "hi" ? "hi-IN" : "en-IN" }); // reply in the user's mode
       setPending(res.ready ? res.complaint : null);
     } catch {
@@ -114,7 +120,7 @@ export default function Home() {
         </View>
       </View>
 
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView ref={scroll} contentContainerStyle={styles.chat}>
           {turns.length === 0 && <Text style={styles.prompt}>{t("home.prompt")}</Text>}
           {turns.map((m, i) => (
@@ -169,7 +175,7 @@ function ReadBack({ complaint: c, location, busy, onConfirm }: {
   complaint: StructuredComplaint; location: GeoLocation | null; busy: boolean; onConfirm: () => void;
 }) {
   const { t } = useTranslation();
-  const portal = location ? portalForCity(location.city) : null;
+  const portal = location ? portalForLocation(location) : null;
   const anonymousBlocked = c.anonymousRequested && portal !== null && !PORTALS[portal].anonymousAllowed;
   return (
     <View style={styles.card}>
