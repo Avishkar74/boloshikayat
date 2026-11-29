@@ -200,7 +200,9 @@ function Done({ result, onNew }: { result: SaveResult; onNew: () => void }) {
   const ok = result.portal !== null;
   return (
     <SafeAreaView style={[styles.screen, { justifyContent: "center", padding: space.xl }]}>
-      <Text style={[styles.doneIcon, { color: ok ? colors.success : colors.accent }]}>{ok ? "✓" : "!"}</Text>
+      <View style={[styles.doneBadge, { backgroundColor: ok ? colors.successBg : colors.surface, borderColor: ok ? colors.successBg : colors.secondary }]}>
+        <Text style={[styles.doneIcon, { color: ok ? colors.onSuccess : colors.secondary }]}>{ok ? "✓" : "!"}</Text>
+      </View>
       <Text style={styles.doneTitle}>{ok ? t("done.title") : t("done.unsupportedTitle")}</Text>
       <Text style={styles.doneBody}>
         {ok ? t("done.body", { portal: t(`portal.${result.portal}`) }) : t("done.unsupportedBody")}
@@ -220,29 +222,31 @@ const styles = StyleSheet.create({
   langPill: { paddingHorizontal: space.md, paddingVertical: space.xs, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border },
   langPillActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   langText: { color: colors.text, fontSize: type.small },
-  langTextActive: { color: colors.primaryText },
+  langTextActive: { color: colors.onPrimary },
   chat: { padding: space.lg, paddingBottom: space.xxl },
   prompt: { fontSize: type.hero, fontWeight: "600", color: colors.text, textAlign: "center", marginTop: space.xxl * 2 },
   bubble: { maxWidth: "85%", padding: space.md, borderRadius: radius.md, marginTop: space.sm },
   userBubble: { alignSelf: "flex-end", backgroundColor: colors.userBubble },
   agentBubble: { alignSelf: "flex-start", backgroundColor: colors.agentBubble, borderWidth: 1, borderColor: colors.border },
-  userText: { color: colors.primaryText, fontSize: type.body },
+  userText: { color: colors.onPrimary, fontSize: type.body },
   agentText: { color: colors.text, fontSize: type.body },
   error: { color: colors.danger, marginTop: space.md, textAlign: "center" },
-  warning: { color: colors.accent, marginTop: space.sm, paddingHorizontal: space.lg, fontWeight: "600" },
+  // saffron text on ivory is too low-contrast, so warnings are charcoal on white with a saffron edge
+  warning: { color: colors.text, backgroundColor: colors.surface, borderLeftWidth: 4, borderColor: colors.secondary, marginTop: space.sm, marginHorizontal: space.lg, padding: space.sm, fontWeight: "600" },
   inputBar: { flexDirection: "row", alignItems: "center", gap: space.sm, padding: space.md, borderTopWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   mic: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  micIcon: { fontSize: 24, color: colors.primaryText },
+  micIcon: { fontSize: 24, color: colors.onPrimary },
   input: { flex: 1, minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: space.md, fontSize: type.body, color: colors.text },
-  send: { minHeight: 48, paddingHorizontal: space.lg, borderRadius: radius.md, backgroundColor: colors.accent, justifyContent: "center" },
-  sendText: { color: colors.text, fontWeight: "700" },
+  send: { minHeight: 48, paddingHorizontal: space.lg, borderRadius: radius.md, backgroundColor: colors.secondary, justifyContent: "center" },
+  sendText: { color: colors.onSecondary, fontWeight: "700" },
   card: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   cardTitle: { fontSize: type.title, fontWeight: "700", color: colors.text },
   rowLabel: { fontSize: type.small, color: colors.muted },
   rowValue: { fontSize: type.body, color: colors.text },
-  confirm: { marginTop: space.lg, minHeight: 52, borderRadius: radius.md, backgroundColor: colors.success, alignItems: "center", justifyContent: "center" },
-  confirmText: { color: colors.primaryText, fontSize: type.body, fontWeight: "700" },
-  doneIcon: { fontSize: 64, textAlign: "center", fontWeight: "700" },
+  confirm: { marginTop: space.lg, minHeight: 52, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
+  confirmText: { color: colors.onPrimary, fontSize: type.body, fontWeight: "700" },
+  doneBadge: { alignSelf: "center", width: 112, height: 112, borderRadius: 56, borderWidth: 3, alignItems: "center", justifyContent: "center" },
+  doneIcon: { fontSize: 56, fontWeight: "700" },
   doneTitle: { fontSize: type.hero, fontWeight: "700", color: colors.text, textAlign: "center", marginTop: space.lg },
   doneBody: { fontSize: type.body, color: colors.muted, textAlign: "center", marginTop: space.md },
 });
