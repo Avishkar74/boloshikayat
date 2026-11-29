@@ -44,7 +44,11 @@ itself, and shows every step it took.
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/10-onboarding-welcome.png" width="130" alt="Welcome"> | <img src="docs/screenshots/11-onboarding-language.png" width="130" alt="Language"> | <img src="docs/screenshots/12-onboarding-demo.png" width="130" alt="Demo"> | <img src="docs/screenshots/13-onboarding-profile.png" width="130" alt="Profile validation"> | <img src="docs/screenshots/14-onboarding-consent.png" width="130" alt="Consent"> | <img src="docs/screenshots/15-onboarding-permission.png" width="130" alt="Permission"> |
 
-*All screenshots are from the Android emulator running this repository. The first one includes two voice
+**Admin dashboard** at `/admin` on the web build (read-only, live; see [DEVELOPMENT.md §6.1](docs/DEVELOPMENT.md)):
+
+<img src="docs/screenshots/17-admin-complaint.jpg" width="640" alt="Admin dashboard with a complaint expanded">
+
+*The app screenshots are from the Android emulator running this repository. The first one includes two voice
 clips the emulator's simulated microphone turned into "00:01" and "&lt;noise&gt;"; the agent asked again.*
 
 ## How it works
@@ -83,6 +87,7 @@ the security model and deployment.
 - Dry-run filing on Karnataka iPGRS: classification, district, taluk, ward officer, stopped at the OTP gate
 - My complaints with live progress, the filled-form screenshot, plain-language failure reasons, Try again
 - Settings: language, profile, permission status, delete my data
+- Read-only admin dashboard at `/admin` (web): every user, complaint, conversation, filing job and dry-run screenshot, live
 - Security in the database: row-level security, a state-machine trigger, a scoped worker role
 - LLM providers behind interfaces: Gemini today, OpenAI by changing one variable
 
@@ -139,7 +144,8 @@ Run the worker and build the app with the steps in [docs/DEVELOPMENT.md](docs/DE
 | --- | --- |
 | Conversation agent (voice and text, en/hi, schema-validated, Gemini/OpenAI ports) | Done |
 | App: Report, read-back, map pin, photos, My complaints, detail, settings, Hindi | Done, verified on the emulator |
-| Database: schema, RLS, state machine, job queue, worker role, delete my data | Done, 14 pgTAP tests |
+| Database: schema, RLS, state machine, job queue, worker role, delete my data, admin read access | Done, 20 pgTAP tests |
+| Admin dashboard (`/admin`, read-only, live) | Done, verified in the browser |
 | Filing worker: iPGRS dry run to the OTP gate, Docker image | Done (pothole category) |
 | CI: typecheck, 42 unit tests, pgTAP, worker image | Green |
 | Hosted Supabase (Mumbai): schema and `converse` deployed | Needs anonymous sign-in and the Gemini secret |

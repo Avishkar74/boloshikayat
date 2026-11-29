@@ -1,7 +1,7 @@
 import { createElement, useEffect, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { colors, radius } from "../theme";
-import { mapHtml, type Props } from "./MapPicker";
+import { mapHtml, type Props } from "./mapHtml";
 
 // Web version of MapPicker: the same Leaflet page in an iframe (react-native-webview has no web support).
 export function MapPicker({ lat, lng, onMove, height = 180 }: Props) {

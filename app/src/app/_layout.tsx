@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,8 +17,10 @@ export default function RootLayout() {
 
   // Sign in the anonymous user (the MVP identity, TRD 13.1) and read whether onboarding was completed.
   // If the backend is not configured or reachable, the app still opens and says why (graceful degradation).
+  // The admin dashboard signs in on its own client and never creates an anonymous citizen user.
+  const admin = usePathname().startsWith("/admin");
   useEffect(() => {
-    Promise.all([ensureSession().catch((e) => setProblem(describeError(e, t))), loadOnboarding()])
+    Promise.all([admin ? null : ensureSession().catch((e) => setProblem(describeError(e, t))), loadOnboarding()])
       .finally(() => setReady(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

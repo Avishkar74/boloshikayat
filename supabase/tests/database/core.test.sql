@@ -1,5 +1,5 @@
 begin;
-select plan(14);
+select plan(20);
 
 -- isolate from rows left in a local dev database (rolled back at the end)
 delete from public.filing_jobs;
@@ -53,6 +53,23 @@ select is(public.claim_filing_job('w2'), null, 'a claimed job is not handed out 
 select lives_ok($$ select public.worker_set_state(
     current_setting('t.job')::bigint, 'filed', p_screenshot_path => 'u/1.png') $$,
   'worker can finish the job');
+
+-- admins: read everything, change nothing, and cannot be self-appointed
+reset role;
+insert into auth.users (id, email) values ('33333333-3333-3333-3333-333333333333', 'admin@test.local');
+insert into public.admins (user_id) values ('33333333-3333-3333-3333-333333333333');
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}', true);
+select is(public.is_admin(), false, 'a normal user is not an admin');
+select throws_ok($$ insert into public.admins (user_id) values ('22222222-2222-2222-2222-222222222222') $$,
+  '42501', null, 'users cannot make themselves admin');
+select set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', true);
+select is(public.is_admin(), true, 'a listed admin is an admin');
+select is((select count(*)::int from public.complaints where id::text like 'aaaaaaaa-%'), 3, 'admin sees every complaint');
+select is((select count(*)::int from public.filing_jobs), 1, 'admin sees every filing job');
+update public.complaints set summary = 'changed by admin' where id = 'aaaaaaaa-0000-0000-0000-000000000002';
+select is((select summary from public.complaints where id = 'aaaaaaaa-0000-0000-0000-000000000002'), 'Garbage',
+  'admin cannot edit other users complaints');
 
 select * from finish();
 rollback;

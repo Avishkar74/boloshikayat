@@ -5,7 +5,7 @@ import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Animated, BackHandler, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  Animated, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { currentLanguage, setLanguage } from "../i18n";
@@ -53,6 +53,7 @@ export default function Onboarding() {
 
   // Android back goes to the previous step instead of closing the app mid-onboarding.
   useEffect(() => {
+    if (Platform.OS === "web") return; // no hardware back on web (BackHandler only logs there)
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (index === 0) return false;
       back();
