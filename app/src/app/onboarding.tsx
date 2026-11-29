@@ -8,7 +8,8 @@ import {
   Animated, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { currentLanguage, setLanguage } from "../i18n";
+import { LanguagePicker } from "../components/LanguagePicker";
+import { enablePush } from "../lib/push";
 import { finishOnboarding } from "../lib/onboarding";
 import { getProfile, saveProfile } from "../lib/profile";
 import { normalizeProfile, validateProfile, type ProfileErrors, type ProfileInput } from "../lib/validation";
@@ -20,8 +21,7 @@ import { colors, radius, space, type } from "../theme";
 
 const STEPS = ["welcome", "language", "demo", "profile", "consent", "permissions"] as const;
 type Step = (typeof STEPS)[number];
-const COMING_SOON = ["मराठी", "বাংলা", "தமிழ்", "తెలుగు", "ಕನ್ನಡ", "മലയാളം", "ગુજરાતી", "ਪੰਜਾਬੀ", "ଓଡ଼ିଆ"];
-const PERMISSIONS = ["microphone", "location", "camera"] as const;
+const PERMISSIONS = ["microphone", "location", "camera", "notifications"] as const;
 type Permission = (typeof PERMISSIONS)[number];
 
 const best = (p: Promise<unknown>) => p.catch((e) => console.log("[onboarding] save skipped:", String(e)));
@@ -30,6 +30,7 @@ async function ask(permission: Permission): Promise<boolean> {
   try {
     if (permission === "microphone") return (await requestRecordingPermissionsAsync()).granted;
     if (permission === "location") return (await Location.requestForegroundPermissionsAsync()).granted;
+    if (permission === "notifications") return await enablePush(true);
     return (await requestCameraPermissionsAsync()).granted;
   } catch {
     return false;
@@ -65,7 +66,7 @@ export default function Onboarding() {
 
   async function done() {
     await finishOnboarding();
-    router.replace("/");
+    router.replace("/report");
   }
 
   return (
@@ -119,27 +120,12 @@ function Welcome({ onNext }: { onNext: () => void }) {
 
 function LanguageStep({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation();
-  const lang = currentLanguage();
-  const choose = async (l: "en" | "hi") => {
-    await setLanguage(l);
-    void best(saveProfile({ language: l }));
-  };
   return (
     <ScrollView contentContainerStyle={styles.body}>
       <Text style={styles.title}>{t("onboarding.languageTitle")}</Text>
       <Text style={styles.lead}>{t("onboarding.languageLead")}</Text>
-      {(["en", "hi"] as const).map((l) => (
-        <Pressable key={l} onPress={() => choose(l)} accessibilityRole="radio" accessibilityState={{ selected: lang === l }}
-          style={[styles.option, lang === l && styles.optionOn]}>
-          <Text style={[styles.optionText, lang === l && styles.optionTextOn]}>{l === "en" ? "English" : "हिन्दी"}</Text>
-          {lang === l && <Text style={styles.optionTextOn}>✓</Text>}
-        </Pressable>
-      ))}
-      <View style={styles.soonRow}>
-        {COMING_SOON.map((n) => <Text key={n} style={styles.soon}>{n}</Text>)}
-        <Text style={styles.soon}>{t("language.other")}</Text>
-      </View>
-      <Text style={styles.hint}>{t("settings.comingSoon")}</Text>
+      <LanguagePicker />
+      <View style={{ height: space.lg }} />
       <Primary label={t("onboarding.continue")} onPress={onNext} />
     </ScrollView>
   );
@@ -254,7 +240,7 @@ function Consent({ onNext }: { onNext: () => void }) {
   );
 }
 
-const PERMISSION_ICON: Record<Permission, string> = { microphone: "🎤", location: "📍", camera: "📷" };
+const PERMISSION_ICON: Record<Permission, string> = { microphone: "🎤", location: "📍", camera: "📷", notifications: "🔔" };
 
 function Permissions({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation();
@@ -295,13 +281,6 @@ const styles = StyleSheet.create({
   heroAlt: { fontSize: type.title, color: colors.primary, textAlign: "center", marginTop: space.xs },
   title: { fontSize: type.hero, fontWeight: "700", color: colors.text },
   lead: { fontSize: type.body, color: colors.muted, marginTop: space.sm, lineHeight: 22, textAlign: "left" },
-  option: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", minHeight: 56, paddingHorizontal: space.lg,
-    borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, marginTop: space.md },
-  optionOn: { borderColor: colors.primary, backgroundColor: colors.primary },
-  optionText: { fontSize: type.title, color: colors.text },
-  optionTextOn: { fontSize: type.title, color: colors.onPrimary, fontWeight: "700" },
-  soonRow: { flexDirection: "row", flexWrap: "wrap", gap: space.sm, marginTop: space.lg },
-  soon: { paddingHorizontal: space.md, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, color: colors.muted, opacity: 0.6 },
   hint: { color: colors.muted, fontSize: type.small, marginTop: space.sm, marginBottom: space.lg },
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.xl, alignItems: "center" },
   slideIcon: { fontSize: 56 },

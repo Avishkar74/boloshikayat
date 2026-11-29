@@ -1,4 +1,4 @@
-import { Stack, usePathname } from "expo-router";
+import { Stack, router, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -7,24 +7,37 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import "../i18n";
 import { describeError } from "../lib/errors";
 import { loadOnboarding } from "../lib/onboarding";
+import { enablePush, onNotificationOpen } from "../lib/push";
 import { ensureSession } from "../lib/supabase";
 import { colors } from "../theme";
 
 export default function RootLayout() {
   const { t } = useTranslation();
-  const [ready, setReady] = useState(false);
+  const [onboardingLoaded, setOnboardingLoaded] = useState(false);
+  const [session, setSession] = useState<"none" | "starting" | "done">("none");
   const [problem, setProblem] = useState<string | null>(null);
 
   // Sign in the anonymous user (the MVP identity, TRD 13.1) and read whether onboarding was completed.
   // If the backend is not configured or reachable, the app still opens and says why (graceful degradation).
-  // The admin dashboard signs in on its own client and never creates an anonymous citizen user.
-  const admin = usePathname().startsWith("/admin");
+  // The admin dashboard signs in on its own client, and the web landing page needs no user, so neither
+  // creates an anonymous citizen; the session starts when a visitor enters the app.
+  const path = usePathname();
+  const citizen = !path.startsWith("/admin") && !(Platform.OS === "web" && path === "/");
   useEffect(() => {
-    Promise.all([admin ? null : ensureSession().catch((e) => setProblem(describeError(e, t))), loadOnboarding()])
-      .finally(() => setReady(true));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    loadOnboarding().finally(() => setOnboardingLoaded(true));
+    return onNotificationOpen((url) => router.push(url as never));
   }, []);
+  useEffect(() => {
+    if (!citizen || session !== "none") return;
+    setSession("starting");
+    ensureSession()
+      .then(() => enablePush(false)) // refresh this device's push address if notifications are already allowed
+      .catch((e) => setProblem(describeError(e, t)))
+      .finally(() => setSession("done"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [citizen]);
 
+  const ready = onboardingLoaded && (!citizen || session === "done");
   if (!ready) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg, padding: 24 }}>

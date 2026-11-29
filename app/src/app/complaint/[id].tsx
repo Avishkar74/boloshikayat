@@ -1,13 +1,16 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
+import { localeTag } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MapPicker } from "../../components/MapPicker";
+import { NeedsYouCard } from "../../components/NeedsYouCard";
 import { StateChip } from "../../components/StateChip";
 import {
   cancelComplaint, getComplaint, retryComplaint, signedUrl, watchComplaints, type ComplaintRow, type StepRow,
 } from "../../lib/complaints";
+import { currentLanguage } from "../../i18n";
 import { colors, radius, space, type } from "../../theme";
 
 // Complaint detail (PRD story 5): full text, photo, map, activity log streamed live, the dry-run screenshot,
@@ -15,7 +18,7 @@ import { colors, radius, space, type } from "../../theme";
 
 export default function ComplaintDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation(); // re-renders on a language change
   const [data, setData] = useState<{ complaint: ComplaintRow; steps: StepRow[]; screenshotPath: string | null } | null>(null);
   const [images, setImages] = useState<{ photos: string[]; screenshot: string | null }>({ photos: [], screenshot: null });
   const [busy, setBusy] = useState(false);
@@ -33,7 +36,7 @@ export default function ComplaintDetail() {
 
   if (!data) return <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>;
   const c = data.complaint;
-  const time = (iso: string) => new Date(iso).toLocaleTimeString(i18n.language === "hi" ? "hi-IN" : "en-IN", { timeStyle: "short" });
+  const time = (iso: string) => new Date(iso).toLocaleTimeString(localeTag(currentLanguage()), { timeStyle: "short" });
 
   async function act(fn: (id: string) => Promise<void>) {
     setBusy(true);
@@ -53,6 +56,8 @@ export default function ComplaintDetail() {
         <Text style={styles.meta}>
           {t(`category.${c.category}`)} · {t(`severity.${c.severity}`)} · {c.portal_id ? t(`portal.${c.portal_id}`) : t("complaints.noPortal")}
         </Text>
+
+        {c.state === "needs_you" && <NeedsYouCard complaintId={c.id} />}
 
         {c.state === "failed" && (
           <View style={styles.failBox}>

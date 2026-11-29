@@ -1,7 +1,8 @@
 import { Redirect } from "expo-router";
 import Tabs from "expo-router/tabs";
 import { useTranslation } from "react-i18next";
-import { Text } from "react-native";
+import { Text, View } from "react-native";
+import { NeedsYouBanner } from "../../components/NeedsYouBanner";
 import { needsOnboarding } from "../../lib/onboarding";
 import { colors } from "../../theme";
 
@@ -14,6 +15,7 @@ export default function TabsLayout() {
   // First launch (or "Show the introduction again"): onboarding comes before the tabs.
   if (needsOnboarding()) return <Redirect href="/onboarding" />;
   return (
+    <View style={{ flex: 1 }}>
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -23,9 +25,11 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: colors.bg },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t("tabs.report"), tabBarIcon: icon("🎤") }} />
+      <Tabs.Screen name="report" options={{ title: t("tabs.report"), tabBarIcon: icon("🎤") }} />
       <Tabs.Screen name="complaints" options={{ title: t("tabs.complaints"), tabBarIcon: icon("📋") }} />
       <Tabs.Screen name="settings" options={{ title: t("tabs.settings"), tabBarIcon: icon("⚙️") }} />
     </Tabs>
+    <NeedsYouBanner />
+    </View>
   );
 }
