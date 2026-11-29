@@ -35,10 +35,7 @@
     "viewProgress": "See progress"
   },
   "language": {
-    "label": "Language",
-    "en": "English",
-    "hi": "हिन्दी",
-    "other": "Other (coming soon)"
+    "label": "Language"
   },
   "category": {
     "pothole": "Pothole",
@@ -91,7 +88,7 @@
   "photo": {
     "title": "Photos",
     "camera": "Take photo",
-    "gallery": "Choose photo",
+    "gallery": "Choose from gallery",
     "remove": "Remove photo",
     "thumbnail": "Complaint photo"
   },
@@ -118,10 +115,10 @@
     "portal_not_supported": "this place is not supported yet",
     "ipgrs_step1_rejected": "the portal did not accept the location details",
     "ipgrs_step2_rejected": "the portal did not accept the classification",
-    "unexpected_error": "something went wrong on our side"
+    "unexpected_error": "something went wrong on our side",
+    "user_did_not_answer": "we did not get the details the portal needs in time. Tap Try again when you are ready"
   },
   "settings": {
-    "comingSoon": "Other languages are coming soon. Until then the app uses English.",
     "profile": "Your details",
     "profileNote": "Complaints are filed in your real name. These details are filled in on the portal only after you confirm.",
     "name": "Full name",
@@ -139,7 +136,8 @@
     "perm": {
       "microphone": "Microphone",
       "location": "Location",
-      "camera": "Camera"
+      "camera": "Camera",
+      "notifications": "Notifications"
     },
     "privacy": "Privacy",
     "deleteTitle": "Delete my data",
@@ -194,12 +192,104 @@
     "why": {
       "microphone": "To hear your complaint when you speak.",
       "location": "To mark exactly where the problem is.",
-      "camera": "To attach a photo of the problem."
+      "camera": "To attach a photo of the problem.",
+      "notifications": "To tell you when the portal needs a detail or an OTP from you."
     },
     "allow": "Allow",
     "notNow": "Not now",
-    "permissionNote": "You can change any of these later. Notifications will be asked for when alerts arrive in a later version.",
+    "permissionNote": "You can change any of these later in Settings.",
     "againTitle": "Introduction",
     "again": "Show the introduction again"
+  },
+  "push": {
+    "needsInfoTitle": "We need a detail from you",
+    "needsInfoBody": "The portal asks for something we do not know. Tap to see what and why.",
+    "otpTitle": "Enter your OTP",
+    "otpBody": "The portal sent an OTP to your mobile. Tap to enter it.",
+    "otpPracticeTitle": "Practice OTP",
+    "otpPracticeBody": "Practice run: type any 5 digits to test the OTP step.",
+    "doneTitle": "Your complaint is ready",
+    "doneBody": "We filled the portal form and stopped before submitting (practice run). Tap to see it.",
+    "failedTitle": "We could not file your complaint",
+    "failedBody": "Tap to see why and try again."
+  },
+  "needsYou": {
+    "banner": "We need something from you to continue your complaint.",
+    "bannerMany": "We need something from you for {{count}} complaints.",
+    "open": "Answer",
+    "title": "We need a few details",
+    "lead": "We are filling the portal form for you and it asks for these. We keep the form open while you answer.",
+    "why": "Why we ask",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Thank you. We are continuing.",
+    "invalid": "Please check this answer.",
+    "choose": "Choose one",
+    "otpTitle": "Enter the OTP",
+    "otpLead": "It goes straight to the portal form. We never store it.",
+    "otpPlaceholder": "OTP",
+    "field": {
+      "full_name": "Your full name",
+      "full_name_english": "Your name in English letters",
+      "mobile": "Your mobile number",
+      "gender": "Gender",
+      "father_spouse_name": "Father's or spouse's name",
+      "mother_name": "Mother's name",
+      "otp": "OTP",
+      "otp_practice": "Practice OTP"
+    },
+    "reason": {
+      "full_name": "The portal files every complaint in the complainant's real name.",
+      "full_name_english": "The portal accepts the name only in English letters (A to Z).",
+      "mobile": "The portal sends the grievance number and an OTP to this number.",
+      "gender": "The portal requires the complainant's gender.",
+      "father_spouse_name": "The portal requires the name of your father or spouse. We remember it for your next complaint and nowhere else.",
+      "mother_name": "The portal requires your mother's name. We remember it for your next complaint and nowhere else.",
+      "otp": "The portal sent this code to your mobile to confirm it is you.",
+      "otp_practice": "This is a practice run, so the portal sent no SMS. Type any 5 digits to test this step. Nothing is submitted."
+    },
+    "option": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    }
+  },
+  "landing": {
+    "open": "Open the app",
+    "how": "How it works",
+    "languages": "Languages",
+    "kicker": "For every citizen of India",
+    "title": "Speak your complaint. We file it on the official portal.",
+    "body": "Tell us about a pothole, garbage or a broken streetlight in your own language. We turn it into a proper complaint, choose the right department and fill the government form for you.",
+    "cta": "Report a problem",
+    "ctaSecondary": "See how it works",
+    "practice": "Practice runs today: we fill the official form and stop before submitting.",
+    "statLanguages": "languages",
+    "statSteps": "minute to report",
+    "statStored": "OTPs stored",
+    "howTitle": "How it works",
+    "step1Title": "Tell us",
+    "step1Body": "Tap the mic and speak, or type. Any of 23 languages, mixed with English or Hindi, is fine.",
+    "step2Title": "Check",
+    "step2Body": "We read the complaint back with the spot on a map and your photos. Nothing happens until you confirm.",
+    "step3Title": "We file",
+    "step3Body": "Our agent fills the official portal form for you and shows you every step it takes.",
+    "step4Title": "We ask only when needed",
+    "step4Body": "If the portal asks for something we do not know, like a parent's name or an OTP, you get a notification and answer in the app.",
+    "featuresTitle": "Built for trust",
+    "f1Title": "Your words, your language",
+    "f1Body": "Speech recognition by Sarvam AI for English and the 22 scheduled languages of India.",
+    "f2Title": "Nothing filed without you",
+    "f2Body": "You confirm every complaint. OTPs go straight to the form and are never stored.",
+    "f3Title": "See every step",
+    "f3Body": "Live progress, the filled form as a screenshot, and plain reasons if something fails.",
+    "f4Title": "Private by design",
+    "f4Body": "Your data is protected in the database, and you can delete all of it at any time.",
+    "languagesTitle": "Speak in your language",
+    "languagesBody": "The app, the agent and speech recognition all work in these languages.",
+    "finalTitle": "Seen a problem on your street?",
+    "finalBody": "It takes about a minute. Use it here on the web or in the Android app.",
+    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are filed on official portals in your name, only after you confirm.",
+    "source": "Source code"
   }
 }
