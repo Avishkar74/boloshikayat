@@ -151,5 +151,55 @@
     "keyNotSet": "{{key}} is not set, so this feature is off. See .env.example.",
     "backendUnavailable": "Running without the backend: {{reason}}",
     "anonymousDisabled": "anonymous sign-in is turned off on the Supabase project (Authentication settings)."
+  },
+  "onboarding": {
+    "progress": "Step {{step}} of {{total}}",
+    "welcome": "Speak the problem. We prepare it on the official government portal for you.",
+    "start": "Get started",
+    "continue": "Continue",
+    "next": "Next",
+    "skip": "Skip",
+    "languageTitle": "Choose your language",
+    "languageLead": "The app talks and listens in this language. You can change it any time in Settings.",
+    "demo1Title": "Tell us the problem",
+    "demo1Body": "Tap the mic and speak, or type. Hindi, English or a mix of both is fine.",
+    "demo2Title": "Check and confirm",
+    "demo2Body": "We read the complaint back with the place on a map. Nothing is filed until you tap Confirm.",
+    "demo3Title": "We handle the portal",
+    "demo3Body": "We pick the right department and fill the official form, then show you every step. Today this is a practice run: we stop before submitting.",
+    "profileTitle": "Your details",
+    "profileLead": "Complaints are filed in your real name, as government portals require. You can edit these in Settings.",
+    "mobileNote": "We will verify this number with an OTP in a later version.",
+    "field": {
+      "full_name": "Full name",
+      "mobile": "Mobile number",
+      "email": "Email",
+      "city": "City"
+    },
+    "error": {
+      "required": "{{field}} is required.",
+      "invalid": "Please check your {{field}}."
+    },
+    "consentTitle": "Before we act for you",
+    "consent1": "We file complaints on official government portals for you, using the name and mobile number you gave.",
+    "consent2": "If a portal needs an account, we may create one in your name and show you the login.",
+    "consent3": "You see every step we take, and nothing is filed without your Confirm.",
+    "consent4": "You can delete all your data at any time in Settings.",
+    "readFull": "Read the full text",
+    "hideFull": "Hide the full text",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. Steps that a portal reserves for you, such as an OTP, are always done by you. During the current practice runs the form is filled but not submitted. You can withdraw consent and delete your data in Settings.",
+    "consentCheck": "I agree that Bolo Shikayat may file complaints for me as described.",
+    "agree": "Agree and continue",
+    "permissionCount": "Permission {{n}} of {{total}}",
+    "why": {
+      "microphone": "To hear your complaint when you speak.",
+      "location": "To mark exactly where the problem is.",
+      "camera": "To attach a photo of the problem."
+    },
+    "allow": "Allow",
+    "notNow": "Not now",
+    "permissionNote": "You can change any of these later. Notifications will be asked for when alerts arrive in a later version.",
+    "againTitle": "Introduction",
+    "again": "Show the introduction again"
   }
 }
