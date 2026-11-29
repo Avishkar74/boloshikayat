@@ -222,7 +222,7 @@ End-to-end flow: the user speaks or types the problem; the app sends audio or te
 ## 4.6 UI/UX quality bar
 
 * Animations and transitions where they help: React Navigation native-stack screen transitions, micro-interactions on buttons, an animated mic and waveform, and step animations on the live progress feed. Use Reanimated for layout and shared-element work and Lottie for the waveform and success states.  
-* Design tokens in a single theme file: colors (indigo primary, saffron accent, green success), type scale, spacing and radii. Every screen consumes tokens.  
+* Design tokens in a single theme file (`app/src/theme.ts`): Warm Ivory background #FAF8F2, Deep Teal primary #176B5B, Muted Saffron secondary #E8A23A, Charcoal text #252B2A, white cards #FFFFFF, Soft Green success surface #DDF3E5, Warm Gray borders #E8E4DB; plus the type scale, spacing and radii. Text on saffron and on soft green uses charcoal or teal, never white, for contrast. Every screen consumes tokens.  
 * Professional mobile feel: large touch targets, skeleton loaders instead of bare spinners, haptic feedback on confirm and send, designed empty states, and no dead ends. Target 60 fps on a mid-range Android phone.  
 * The team designs and builds the UI itself; no externally generated UI is used in the app.
 
