@@ -1,5 +1,5 @@
 begin;
-select plan(20);
+select plan(28);
 
 -- isolate from rows left in a local dev database (rolled back at the end)
 delete from public.filing_jobs;
@@ -54,6 +54,40 @@ select lives_ok($$ select public.worker_set_state(
     current_setting('t.job')::bigint, 'filed', p_screenshot_path => 'u/1.png') $$,
   'worker can finish the job');
 
+-- needs-you requests: the worker asks, the user answers, an OTP is never stored
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+insert into public.complaints (id, category, summary, description, severity, city, portal_id)
+  values ('bbbbbbbb-0000-0000-0000-000000000001', 'pothole', 'Pothole two', 'Big pothole', 'high', 'Bengaluru', 'karnataka_ipgrs');
+select set_config('t.job2', public.confirm_complaint('bbbbbbbb-0000-0000-0000-000000000001')::text, true);
+reset role;
+set local role filing_worker;
+select lives_ok($$ select public.worker_request_info(current_setting('t.job2')::bigint,
+  '[{"field":"father_spouse_name","kind":"text","label":"Father or spouse name","reason":"The portal requires it.","pattern":"^[A-Za-z .-]{2,50}$"},
+    {"field":"otp","kind":"otp","label":"OTP","reason":"The portal sent it to your mobile."}]'::jsonb, 'otp-test') $$,
+  'worker can ask the user for details');
+reset role;
+select is((select state::text || '/' || needs_you_reason::text from public.complaints where id = 'bbbbbbbb-0000-0000-0000-000000000001'),
+  'needs_you/otp', 'asking moves the complaint to needs you');
+select set_config('t.text', (select id::text from public.info_requests where job_id = current_setting('t.job2')::bigint and kind = 'text'), true);
+select set_config('t.otp', (select id::text from public.info_requests where job_id = current_setting('t.job2')::bigint and kind = 'otp'), true);
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}', true);
+select throws_ok($$ select public.answer_info_request(current_setting('t.text')::bigint, 'Ravi Kumar') $$,
+  'P0002', null, 'another user cannot answer');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+select is((select count(*)::int from public.info_requests where job_id = current_setting('t.job2')::bigint), 2, 'the user sees their requests');
+select throws_ok($$ select public.answer_info_request(current_setting('t.text')::bigint, 'R@vi') $$,
+  '23514', 'invalid_answer', 'an answer that breaks the pattern is rejected');
+select lives_ok($$ select public.answer_info_request(current_setting('t.text')::bigint, ' Ravi Kumar ') $$, 'a valid answer is saved');
+select throws_ok($$ select public.answer_info_request(current_setting('t.otp')::bigint, '12345') $$,
+  '23514', 'otp_goes_to_send_otp', 'an OTP is never written to the database');
+reset role;
+update public.filing_jobs set status = 'queued', lease_until = null where id = current_setting('t.job2')::bigint;
+set local role filing_worker;
+select is(public.claim_filing_job('w3') -> 'answers' ->> 'father_spouse_name', 'Ravi Kumar', 'the next claim carries the answer');
+
 -- admins: read everything, change nothing, and cannot be self-appointed
 reset role;
 insert into auth.users (id, email) values ('33333333-3333-3333-3333-333333333333', 'admin@test.local');
@@ -66,7 +100,7 @@ select throws_ok($$ insert into public.admins (user_id) values ('22222222-2222-2
 select set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', true);
 select is(public.is_admin(), true, 'a listed admin is an admin');
 select is((select count(*)::int from public.complaints where id::text like 'aaaaaaaa-%'), 3, 'admin sees every complaint');
-select is((select count(*)::int from public.filing_jobs), 1, 'admin sees every filing job');
+select is((select count(*)::int from public.filing_jobs), 2, 'admin sees every filing job');
 update public.complaints set summary = 'changed by admin' where id = 'aaaaaaaa-0000-0000-0000-000000000002';
 select is((select summary from public.complaints where id = 'aaaaaaaa-0000-0000-0000-000000000002'), 'Garbage',
   'admin cannot edit other users complaints');
