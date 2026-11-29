@@ -9,6 +9,7 @@ import {
   type PortalId,
   type StructuredComplaint,
 } from "@bolo/shared";
+import { File } from "expo-file-system";
 import { supabase } from "./supabase";
 
 export async function converse(req: ConverseRequest): Promise<ConverseResponse> {
@@ -28,9 +29,11 @@ export async function saveAndConfirm(args: {
   location: GeoLocation | null;
   language: Language;
   turns: Turn[];
+  photoUris: string[];
 }): Promise<SaveResult> {
-  const { complaint: c, location, language, turns } = args;
+  const { complaint: c, location, language, turns, photoUris } = args;
   const portal = location ? portalForLocation(location) : null;
+  const photoPaths = await Promise.all(photoUris.map(uploadPhoto));
 
   const { data, error } = await supabase
     .from("complaints")
@@ -48,6 +51,7 @@ export async function saveAndConfirm(args: {
       address: location?.address ?? null,
       city: location?.city ?? null,
       portal_id: portal,
+      photo_paths: photoPaths,
     })
     .select("id")
     .single();
@@ -64,4 +68,14 @@ export async function saveAndConfirm(args: {
     if (rpcError) throw rpcError;
   }
   return { complaintId, portal };
+}
+
+// Photos live under complaint-photos/<user id>/ (Storage policy "own photos write").
+async function uploadPhoto(uri: string): Promise<string> {
+  const { data: auth } = await supabase.auth.getUser();
+  const path = `${auth.user!.id}/${Date.now()}-${Math.random().toString(36).slice(2, 10)}.jpg`;
+  const bytes = await new File(uri).arrayBuffer();
+  const { error } = await supabase.storage.from("complaint-photos").upload(path, bytes, { contentType: "image/jpeg" });
+  if (error) throw error;
+  return path;
 }

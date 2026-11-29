@@ -1,5 +1,7 @@
 {
-  "app": { "name": "Bolo Shikayat" },
+  "app": {
+    "name": "Bolo Shikayat"
+  },
   "home": {
     "prompt": "Tap and tell us the problem",
     "placeholder": "Or type the problem here",
@@ -20,21 +22,47 @@
     "anonymousNotAllowed": "This portal needs your name. We cannot file anonymously here.",
     "confirm": "Confirm",
     "edit": "Change something",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "movePin": "Drag the pin or tap the map if the spot is not exact.",
+    "description": "What will be filed",
+    "anonymous": "You asked to stay anonymous. This portal allows it."
   },
   "done": {
     "title": "Done. You can close the app.",
     "body": "We are preparing your complaint on {{portal}}. This is a practice run: we fill the form and stop before submitting.",
     "unsupportedTitle": "Not supported here yet",
-    "unsupportedBody": "We only file in Bengaluru for now. Your complaint is saved as a draft."
+    "unsupportedBody": "We only file in Bengaluru for now. Your complaint is saved as a draft.",
+    "viewProgress": "See progress"
   },
-  "language": { "label": "Language", "en": "English", "hi": "हिन्दी", "other": "Other (coming soon)" },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "hi": "हिन्दी",
+    "other": "Other (coming soon)"
+  },
   "category": {
-    "pothole": "Pothole", "garbage": "Garbage", "streetlight": "Streetlight", "drainage": "Drainage",
-    "sewage": "Sewage", "water_supply": "Water supply", "illegal_dumping": "Illegal dumping", "other": "Other"
+    "pothole": "Pothole",
+    "garbage": "Garbage",
+    "streetlight": "Streetlight",
+    "drainage": "Drainage",
+    "sewage": "Sewage",
+    "water_supply": "Water supply",
+    "illegal_dumping": "Illegal dumping",
+    "other": "Other"
   },
-  "severity": { "low": "Low", "medium": "Medium", "high": "High" },
-  "state": { "drafted": "Drafted", "filing": "Filing", "needs_you": "Needs you", "filed": "Filed", "failed": "Failed" },
+  "severity": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "state": {
+    "drafted": "Drafted",
+    "filing": "Filing",
+    "needs_you": "Needs you",
+    "filed": "Filed",
+    "failed": "Failed",
+    "dryRunDone": "Ready to submit (practice run)"
+  },
   "steps": {
     "confirmed": "Confirmed",
     "opening_portal": "Opening {{portal}}",
@@ -51,5 +79,72 @@
     "cancelled": "Cancelled",
     "retry_requested": "Trying again"
   },
-  "portal": { "karnataka_ipgrs": "Karnataka iPGRS", "pune_pmc": "Pune PMC" }
+  "portal": {
+    "karnataka_ipgrs": "Karnataka iPGRS",
+    "pune_pmc": "Pune PMC"
+  },
+  "tabs": {
+    "report": "Report",
+    "complaints": "My complaints",
+    "settings": "Settings"
+  },
+  "photo": {
+    "title": "Photos",
+    "camera": "Take photo",
+    "gallery": "Choose photo",
+    "remove": "Remove photo",
+    "thumbnail": "Complaint photo"
+  },
+  "complaints": {
+    "title": "My complaints",
+    "empty": "No complaints yet. Tell us about a problem on the Report tab.",
+    "noPortal": "Not supported here yet"
+  },
+  "detail": {
+    "back": "Back",
+    "activity": "What we did",
+    "noActivity": "Nothing yet.",
+    "screenshot": "Filled form (practice run)",
+    "screenshotNote": "We filled the portal form and stopped before the mobile OTP step. Nothing was submitted.",
+    "failed": "We could not file this: {{reason}}",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "screenshotStopped": "This is where the portal form stopped us. Nothing was submitted."
+  },
+  "reasons": {
+    "ipgrs_category_not_mapped": "this kind of problem has no matching section on the portal yet",
+    "ipgrs_ward_officer_not_found": "we could not find the ward from the address. Add the area name and try again",
+    "location_missing": "the location is missing",
+    "portal_not_supported": "this place is not supported yet",
+    "ipgrs_step1_rejected": "the portal did not accept the location details",
+    "ipgrs_step2_rejected": "the portal did not accept the classification",
+    "unexpected_error": "something went wrong on our side"
+  },
+  "settings": {
+    "comingSoon": "Other languages are coming soon. Until then the app uses English.",
+    "profile": "Your details",
+    "profileNote": "Complaints are filed in your real name. These details are filled in on the portal only after you confirm.",
+    "name": "Full name",
+    "mobile": "Mobile number",
+    "email": "Email",
+    "city": "City",
+    "save": "Save",
+    "saved": "Saved",
+    "invalidMobile": "Enter a 10-digit Indian mobile number.",
+    "invalidEmail": "Enter a valid email address.",
+    "permissions": "Permissions",
+    "allowed": "Allowed",
+    "notAllowed": "Not allowed",
+    "openSystem": "Open phone settings",
+    "perm": {
+      "microphone": "Microphone",
+      "location": "Location",
+      "camera": "Camera"
+    },
+    "privacy": "Privacy",
+    "deleteTitle": "Delete my data",
+    "deleteBody": "This deletes all your complaints, photos and details from Bolo Shikayat. It cannot be undone. Complaints already filed on a portal stay there.",
+    "deleteConfirm": "Delete",
+    "deleted": "Your data was deleted."
+  }
 }
