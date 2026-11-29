@@ -28,7 +28,7 @@ const quiet = () => {};
 
 test("text turn passes the typed text through and returns the LLM reply", async () => {
   const chat = chatReturning({ reply: "Kahan hai?", ready: false, complaint: null });
-  const agent = new ComplaintAgent(chat, stt("unused"), quiet);
+  const agent = new ComplaintAgent(chat, stt("unused"), { log: quiet });
   const turn = await agent.turn({ language: "hi", mode: "text", history: [], text: " khadda " });
   assert.deepEqual(turn, { reply: "Kahan hai?", ready: false, complaint: null, transcript: "khadda" });
   assert.deepEqual(chat.lastMessages, [{ role: "user", text: "khadda" }]);
@@ -36,7 +36,7 @@ test("text turn passes the typed text through and returns the LLM reply", async 
 
 test("voice turn transcribes first, then sends the transcript to the LLM", async () => {
   const chat = chatReturning({ reply: "Confirm?", ready: true, complaint });
-  const agent = new ComplaintAgent(chat, stt("pothole on Karve Road"), quiet);
+  const agent = new ComplaintAgent(chat, stt("pothole on Karve Road"), { log: quiet });
   const turn = await agent.turn({ language: "en", mode: "voice", history: [], audioBase64: "AAA", audioMimeType: "audio/mp4" });
   assert.equal(turn.transcript, "pothole on Karve Road");
   assert.equal(turn.ready, true);
@@ -45,7 +45,7 @@ test("voice turn transcribes first, then sends the transcript to the LLM", async
 
 test("invalid output is retried once, then the agent asks again", async () => {
   const chat = chatReturning({ reply: "x", ready: true, complaint: { ...complaint, category: "aliens" } });
-  const turn = await new ComplaintAgent(chat, stt(""), quiet).turn({ language: "en", mode: "text", history: [], text: "hi" });
+  const turn = await new ComplaintAgent(chat, stt(""), { log: quiet }).turn({ language: "en", mode: "text", history: [], text: "hi" });
   assert.equal(chat.calls, 2);
   assert.equal(turn.ready, false);
   assert.match(turn.reply, /didn't quite get that/);
@@ -53,21 +53,28 @@ test("invalid output is retried once, then the agent asks again", async () => {
 
 test("a provider error on the first try recovers on the retry", async () => {
   const chat = chatReturning(new Error("503"), { reply: "ok", ready: false, complaint: null });
-  const turn = await new ComplaintAgent(chat, stt(""), quiet).turn({ language: "en", mode: "text", history: [], text: "hi" });
+  const turn = await new ComplaintAgent(chat, stt(""), { log: quiet }).turn({ language: "en", mode: "text", history: [], text: "hi" });
   assert.equal(turn.reply, "ok");
 });
 
 test("ready without a complaint is rejected", async () => {
   const chat = chatReturning({ reply: "done", ready: true, complaint: null });
-  const turn = await new ComplaintAgent(chat, stt(""), quiet).turn({ language: "hi", mode: "text", history: [], text: "hi" });
+  const turn = await new ComplaintAgent(chat, stt(""), { log: quiet }).turn({ language: "hi", mode: "text", history: [], text: "hi" });
   assert.equal(turn.ready, false);
 });
 
 test("failed or empty transcription never calls the LLM", async () => {
   const chat = chatReturning({ reply: "x", ready: false, complaint: null });
-  const agent = new ComplaintAgent(chat, stt(new Error("stt down")), quiet);
+  const agent = new ComplaintAgent(chat, stt(new Error("stt down")), { log: quiet });
   const turn = await agent.turn({ language: "hi", mode: "voice", history: [], audioBase64: "AAA", audioMimeType: "audio/mp4" });
   assert.equal(chat.calls, 0);
   assert.equal(turn.transcript, "");
   assert.match(turn.reply, /माफ़ कीजिए/);
+});
+
+test("the finalizer shapes every finished complaint", async () => {
+  const chat = chatReturning({ reply: "Confirm?", ready: true, complaint });
+  const agent = new ComplaintAgent(chat, stt(""), { log: quiet, finalize: (c) => ({ ...c, description: c.description.toUpperCase() }) });
+  const turn = await agent.turn({ language: "en", mode: "text", history: [], text: "pothole" });
+  assert.equal(turn.complaint?.description, "LARGE POTHOLE ON KARVE ROAD");
 });

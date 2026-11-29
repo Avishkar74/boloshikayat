@@ -12,7 +12,7 @@ export function complaintSystemPrompt(language: Language): string {
     "Until then set ready=false and complaint=null.",
     `category must be one of: ${CATEGORIES.join(", ")}.`,
     "severity: low (inconvenience), medium (affects daily use), high (safety risk or many people affected).",
-    "summary: under 120 characters, in English. description: a clear English description for the department.",
+    "summary: under 120 characters, in English. description: a clear English description for the department, 30 to 80 words, using only letters, digits, commas and periods (no other punctuation).",
     "locationText: the place as the user described it. userWords: the user's own words across turns, verbatim.",
   ].join("\n");
 }
