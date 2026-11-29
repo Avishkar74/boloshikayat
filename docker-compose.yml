@@ -10,6 +10,8 @@ services:
         # Public values (the publishable key ships in every app build; row-level security protects data).
         EXPO_PUBLIC_SUPABASE_URL: ${EXPO_PUBLIC_SUPABASE_URL:-https://liuidllpsqzjxfbmdapl.supabase.co}
         EXPO_PUBLIC_SUPABASE_KEY: ${EXPO_PUBLIC_SUPABASE_KEY:-sb_publishable_tUD00oJdYXlyzBT2W04tag_no7Y_CJ7}
+        # Web Push public key; the worker holds the private half (worker/.env).
+        EXPO_PUBLIC_VAPID_PUBLIC_KEY: ${EXPO_PUBLIC_VAPID_PUBLIC_KEY:-BNqYIfvLxeXOcS2G0EeQ8i0xSGb9aFeH1lNgnIJ3qX0X4McsPF7VU4bubXl2hwiZWcyAlHDyr98FBPQXL7KdE34}
     ports:
       - "${WEB_PORT:-8080}:80"
     restart: unless-stopped

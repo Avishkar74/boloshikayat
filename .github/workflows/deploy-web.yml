@@ -1,0 +1,42 @@
+name: deploy-web
+
+# Builds the web app (Expo web export) and deploys it to Vercel (TRD decision 25, DEVELOPMENT.md 8.1).
+# Needs the repository secrets VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID; without them it skips.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy-web
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # Public values only: the publishable key and the Web Push public key ship in every web build.
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL || 'https://liuidllpsqzjxfbmdapl.supabase.co' }}
+      EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY || 'sb_publishable_tUD00oJdYXlyzBT2W04tag_no7Y_CJ7' }}
+      EXPO_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.EXPO_PUBLIC_VAPID_PUBLIC_KEY || 'BNqYIfvLxeXOcS2G0EeQ8i0xSGb9aFeH1lNgnIJ3qX0X4McsPF7VU4bubXl2hwiZWcyAlHDyr98FBPQXL7KdE34' }}
+      EXPO_NO_TELEMETRY: 1
+    steps:
+      - name: Skip without Vercel secrets
+        if: env.VERCEL_TOKEN == ''
+        run: echo "VERCEL_TOKEN is not set, so the web app is not deployed (see docs/DEVELOPMENT.md 8.1)."
+      - uses: actions/checkout@v4
+        if: env.VERCEL_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.VERCEL_TOKEN != ''
+        with:
+          node-version: 24
+          cache: npm
+      - if: env.VERCEL_TOKEN != ''
+        run: npm ci --workspace app --include-workspace-root=false --ignore-scripts
+      - if: env.VERCEL_TOKEN != ''
+        working-directory: app
+        run: npx expo export --platform web
+      - if: env.VERCEL_TOKEN != ''
+        working-directory: app
+        run: npx --yes vercel@latest deploy dist --prod --yes --token "$VERCEL_TOKEN"
