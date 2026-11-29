@@ -59,10 +59,14 @@ export type Option = { value: string; text: string };
 // GBA paths require an officer, listed per BBMP ward: "<Role>-BBMP -<ward no>-<ward name>-Bengaluru Urban".
 // The ward is taken only from a ward name that appears in the complaint's own address or location text;
 // with no match the worker stops at step 2 instead of guessing a ward.
+// Kannada place names are spelled with or without a final "u" (Domlur / Domluru), so both sides drop it.
+const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+  .split(" ").map((w) => (w.length > 4 ? w.replace(/u$/, "") : w)).join(" ");
+
 export function pickOfficer(options: Option[], role: string, placeText: string): Option | null {
-  const place = ` ${placeText.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
+  const place = ` ${normalize(placeText)} `;
   const candidates = options.filter((o) => o.value && o.text.toLowerCase().startsWith(role.toLowerCase()));
-  const ward = (o: Option) => o.text.split("-").slice(-2, -1)[0]?.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ") ?? "";
+  const ward = (o: Option) => normalize(o.text.split("-").slice(-2, -1)[0] ?? "");
   // Longest ward name first, so "HAL Airport" wins over a shorter name inside it.
   return candidates
     .filter((o) => ward(o).length > 2 && place.includes(` ${ward(o)} `))

@@ -29,6 +29,15 @@ test("dry run fills steps 1 and 2 and stops at the OTP gate", { timeout: 120_000
   assert.ok(result.screenshot.byteLength > 10_000);
 });
 
+test("a geocoded address with a Plus Code and 'Domlur' spelling still reaches the OTP gate", { timeout: 120_000 }, async () => {
+  const result = await new IpgrsFiler(browser).dryRun({
+    ...pothole, location_text: "100 Feet Road near Domlur flyover",
+    address: "XJ6Q+9FX, Domlur I Stage, Domlur Village, Domlur, Bengaluru, Karnataka 560071, India",
+  }, async () => {});
+  assert.ok(result.ok, `stopped: ${!result.ok && result.reason}`);
+  assert.equal(result.filled.address, "Domlur I Stage, Domlur Village, Domlur, Bengaluru, Karnataka 560071, India");
+});
+
 test("an unmapped category stops before opening the portal", async () => {
   const result = await new IpgrsFiler(browser).dryRun({ ...pothole, category: "garbage" }, async () => {});
   assert.deepEqual(result, { ok: false, reason: "ipgrs_category_not_mapped:garbage" });
@@ -49,4 +58,6 @@ test("pickOfficer matches whole ward names only, longest first", () => {
   assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "Old Airport Road, HAL Airport area")?.value, "1");
   assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "near Domluru flyover")?.value, "2");
   assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "Domlurux layout"), null);
+  // geocoders write "Domlur", the portal "Domluru"
+  assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "Domlur I Stage, Domlur, Bengaluru")?.value, "2");
 });

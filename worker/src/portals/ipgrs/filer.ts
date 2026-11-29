@@ -1,10 +1,10 @@
-import { formatIpgrsDescription, type StepCode } from "@bolo/shared";
+import { formatIpgrsAddress, formatIpgrsDescription, type StepCode } from "@bolo/shared";
 import type { Browser, BrowserContext, Page } from "playwright";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import type { ClaimedComplaint, DryRunResult, PortalFiler } from "../../types.ts";
 import {
-  BENGALURU_URBAN_DISTRICT, IPGRS_CLASSIFICATION, IPGRS_LIMITS, IPGRS_SELECTORS as S, IPGRS_URL, nearestTaluk, pickOfficer,
+  BENGALURU_URBAN_DISTRICT, IPGRS_CLASSIFICATION, IPGRS_SELECTORS as S, IPGRS_URL, nearestTaluk, pickOfficer,
   type Option,
 } from "./form.ts";
 
@@ -64,7 +64,7 @@ export class IpgrsFiler implements PortalFiler {
 
       await progress("filling_details");
       const description = formatIpgrsDescription({ ...c, locationText: c.location_text ?? "" });
-      const address = (c.address || c.location_text || "").slice(0, IPGRS_LIMITS.addressMaxChars);
+      const address = formatIpgrsAddress(c.address ?? "") || formatIpgrsAddress(c.location_text ?? "") || "Bengaluru";
       const filled: Record<string, string> = { description, address };
       await page.fill(S.description, description);
       await selectWhenLoaded(page, S.district, BENGALURU_URBAN_DISTRICT);
