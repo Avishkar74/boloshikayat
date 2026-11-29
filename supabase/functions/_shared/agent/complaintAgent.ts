@@ -15,6 +15,11 @@ const NOT_UNDERSTOOD: Record<Language, string> = {
 
 export type Logger = (message: string) => void;
 
+// Speech-to-text on silence or background noise returns things like "<noise>", "[inaudible]" or "00:01".
+// Those are not something the user said, so they are treated as "not understood".
+const NOISE_ONLY = /^(?:\s|[<[(][^>\])]*[>\])]|\d{1,2}:\d{2}(?::\d{2})?|[.,!?…-])*$/u;
+export const isNoiseTranscript = (text: string): boolean => NOISE_ONLY.test(text);
+
 /** Portal-specific clean-up applied to every finished complaint, e.g. the iPGRS description rules. */
 export type ComplaintFinalizer = (complaint: StructuredComplaint) => StructuredComplaint;
 
@@ -59,7 +64,8 @@ export class ComplaintAgent {
   private async userText(req: ConverseRequest): Promise<string> {
     if (req.mode === "text") return req.text!.trim();
     try {
-      return await this.transcriber.transcribe({ base64: req.audioBase64!, mimeType: req.audioMimeType! }, req.language);
+      const text = await this.transcriber.transcribe({ base64: req.audioBase64!, mimeType: req.audioMimeType! }, req.language);
+      return isNoiseTranscript(text) ? "" : text;
     } catch (e) {
       this.log(`stt failed: ${String(e)}`);
       return "";

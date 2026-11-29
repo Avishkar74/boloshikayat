@@ -1,7 +1,9 @@
 **/node_modules
 **/.env
 **/.env.*
+!**/.env.example
 app/android
 app/ios
 app/.expo
+app/dist
 .git

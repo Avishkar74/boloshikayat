@@ -146,5 +146,10 @@
     "deleteBody": "This deletes all your complaints, photos and details from Bolo Shikayat. It cannot be undone. Complaints already filed on a portal stay there.",
     "deleteConfirm": "Delete",
     "deleted": "Your data was deleted."
+  },
+  "errors": {
+    "keyNotSet": "{{key}} is not set, so this feature is off. See .env.example.",
+    "backendUnavailable": "Running without the backend: {{reason}}",
+    "anonymousDisabled": "anonymous sign-in is turned off on the Supabase project (Authentication settings)."
   }
 }

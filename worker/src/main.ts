@@ -6,10 +6,19 @@ import { processJob } from "./runner.ts";
 
 // Composition root: the only file that reads the environment. Polls filing_jobs (TRD decision 4).
 
-function env(name: string, fallback?: string): string {
-  const v = process.env[name] ?? fallback;
-  if (!v) throw new Error(`${name} is not set (see worker/.env.example)`);
-  return v;
+const env = (name: string, fallback?: string): string => process.env[name] || fallback || "";
+
+// Graceful degradation: without its settings the worker says what is missing and waits, instead of
+// crashing or restart-looping (e.g. `docker compose --profile worker up` on a clean clone).
+const missing = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "WORKER_JWT"].filter((k) => !process.env[k]);
+if (missing.length) {
+  console.log(`filing disabled: ${missing.join(", ")} not set (see worker/.env.example)`);
+  const keepAlive = setInterval(() => {}, 60 * 60 * 1000); // waits until stopped
+  await new Promise<void>((resolve) => {
+    for (const sig of ["SIGINT", "SIGTERM"] as const) process.once(sig, () => resolve());
+  });
+  clearInterval(keepAlive);
+  process.exit(0);
 }
 
 const queue = new SupabaseJobQueue(

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createChatModel, createTranscriber } from "./factory.ts";
 import { GeminiChatModel, GeminiTranscriber } from "./gemini.ts";
 import { OpenAIChatModel, OpenAITranscriber } from "./openai.ts";
-import { ProviderError } from "./ports.ts";
+import { MissingKeyError, ProviderError } from "./ports.ts";
 
 type Captured = { url: string; init: RequestInit };
 
@@ -84,6 +84,7 @@ test("factory: picks providers by env and requires their keys", () => {
   assert.ok(createChatModel(env({ LLM_PROVIDER: "openai", OPENAI_API_KEY: "k" })) instanceof OpenAIChatModel);
   assert.ok(createTranscriber(env({ LLM_PROVIDER: "openai", OPENAI_API_KEY: "k" })) instanceof OpenAITranscriber);
   assert.ok(createTranscriber(env({ LLM_PROVIDER: "openai", STT_PROVIDER: "gemini", GEMINI_API_KEY: "k" })) instanceof GeminiTranscriber);
-  assert.throws(() => createChatModel(env({ LLM_PROVIDER: "openai" })), /OPENAI_API_KEY/);
+  assert.throws(() => createChatModel(env({ LLM_PROVIDER: "openai" })), (e: unknown) => e instanceof MissingKeyError && e.key === "OPENAI_API_KEY");
+  assert.throws(() => createChatModel(env({})), (e: unknown) => e instanceof MissingKeyError && e.key === "GEMINI_API_KEY");
   assert.throws(() => createChatModel(env({ LLM_PROVIDER: "llama" })), /unknown LLM_PROVIDER/);
 });

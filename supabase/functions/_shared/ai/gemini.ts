@@ -56,7 +56,7 @@ export class GeminiTranscriber implements Transcriber {
         role: "user",
         parts: [
           { inline_data: { mime_type: audio.mimeType, data: audio.base64 } },
-          { text: `Transcribe this audio verbatim. The speaker uses ${hint}. Output only the transcript.` },
+          { text: `Transcribe this audio verbatim. The speaker uses ${hint}. Output only the transcript. If there is no clear speech, output nothing.` },
         ],
       }],
       generationConfig: generationConfig(this.config, { temperature: 0 }),

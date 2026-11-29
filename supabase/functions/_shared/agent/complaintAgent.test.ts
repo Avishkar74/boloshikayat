@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { JsonChatModel, Transcriber } from "../ai/ports.ts";
-import { ComplaintAgent } from "./complaintAgent.ts";
+import { ComplaintAgent, isNoiseTranscript } from "./complaintAgent.ts";
 
 const complaint = {
   category: "pothole", summary: "Pothole near Kothrud bus stop", description: "Large pothole on Karve Road",
@@ -77,4 +77,14 @@ test("the finalizer shapes every finished complaint", async () => {
   const agent = new ComplaintAgent(chat, stt(""), { log: quiet, finalize: (c) => ({ ...c, description: c.description.toUpperCase() }) });
   const turn = await agent.turn({ language: "en", mode: "text", history: [], text: "pothole" });
   assert.equal(turn.complaint?.description, "LARGE POTHOLE ON KARVE ROAD");
+});
+
+test("noise-only transcripts are treated as not understood", async () => {
+  for (const noise of ["<noise>", "[inaudible]", "00:01", " (silence) ", "...", ""]) assert.ok(isNoiseTranscript(noise), noise);
+  for (const speech of ["Pothole near Domlur", "सड़क पर गड्ढा है", "Road no 5"]) assert.ok(!isNoiseTranscript(speech), speech);
+  const chat = chatReturning({ reply: "x", ready: false, complaint: null });
+  const turn = await new ComplaintAgent(chat, stt("<noise>"), { log: quiet })
+    .turn({ language: "en", mode: "voice", history: [], audioBase64: "AAA", audioMimeType: "audio/mp4" });
+  assert.equal(chat.calls, 0);
+  assert.equal(turn.transcript, "");
 });

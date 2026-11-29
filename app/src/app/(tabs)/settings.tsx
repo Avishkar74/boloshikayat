@@ -115,7 +115,7 @@ export default function Settings() {
                 </Text>
               </View>
             ))}
-            <Pressable onPress={() => Linking.openSettings()} accessibilityRole="button" style={{ marginTop: space.sm }}>
+            <Pressable onPress={() => Linking.openSettings().catch(() => {})} accessibilityRole="button" style={{ marginTop: space.sm }}>
               <Text style={styles.link}>{t("settings.openSystem")}</Text>
             </Pressable>
           </Section>

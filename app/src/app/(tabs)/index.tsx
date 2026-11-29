@@ -1,6 +1,5 @@
 import { PORTALS, portalForLocation, type GeoLocation, type InputMode, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
-import { File } from "expo-file-system";
 import { router } from "expo-router";
 import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
@@ -12,6 +11,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { currentLanguage, setLanguage } from "../../i18n";
 import { converse, saveAndConfirm, type SaveResult, type Turn } from "../../lib/api";
+import { readBase64 } from "../../lib/bytes";
+import { describeError } from "../../lib/errors";
 import { MapPicker } from "../../components/MapPicker";
 import { PhotoPicker } from "../../components/PhotoPicker";
 import { currentLocation, describeLocation } from "../../lib/location";
@@ -50,13 +51,15 @@ export default function Home() {
         ...payload, ...(mode === "voice" ? { audioMimeType: RECORDING_MIME } : {}),
       });
       const agentTurn: Turn = { role: "agent", text: res.reply, mode };
-      setTurns((prev) => mode === "text"
+      if (__DEV__ && mode === "voice") console.log(`[voice] transcript="${res.transcript}" ready=${res.ready} reply="${res.reply}"`);
+      // Voice with no recognisable speech gets only the agent's "say that again", no empty user bubble.
+      setTurns((prev) => mode === "text" || !res.transcript
         ? [...prev, agentTurn]
-        : [...prev, { role: "user", text: res.transcript || "🎤", mode }, agentTurn]);
+        : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
       if (mode === "voice") Speech.speak(res.reply, { language: lang === "hi" ? "hi-IN" : "en-IN" }); // reply in the user's mode
       setPending(res.ready ? res.complaint : null);
-    } catch {
-      setError(t("home.error"));
+    } catch (e) {
+      setError(describeError(e, t));
     } finally {
       setBusy(false);
       setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
@@ -67,7 +70,8 @@ export default function Home() {
     if (isRecording) {
       await recorder.stop();
       if (!recorder.uri) return;
-      const audioBase64 = await new File(recorder.uri).base64();
+      const audioBase64 = await readBase64(recorder.uri);
+      if (__DEV__) console.log(`[voice] recorded ${recorder.uri} (${Math.round(audioBase64.length * 0.75)} bytes, ${RECORDING_MIME}, lang=${lang})`);
       return send("voice", { audioBase64 });
     }
     const { granted } = await requestRecordingPermissionsAsync();
@@ -91,8 +95,8 @@ export default function Home() {
     setError(null);
     try {
       setResult(await saveAndConfirm({ complaint: pending, location, language: lang, turns, photoUris: photos }));
-    } catch {
-      setError(t("home.error"));
+    } catch (e) {
+      setError(describeError(e, t));
     } finally {
       setBusy(false);
     }
