@@ -7,7 +7,7 @@ import { colors, radius, space, type } from "../theme";
 const DEBOUNCE_MS = 400;
 const MIN_CHARS = 3;
 
-// Address search: debounced, up to 5 suggestions from the geocode proxy. Picking one hands the point to
+// Address search: debounced, up to 5 suggestions from Photon. Picking one hands the point to
 // the parent, which moves the pin and reverse-geocodes it.
 export function AddressSearch({ near, onPick }: {
   near?: { lat: number; lng: number }; onPick: (s: AddressSuggestion) => void;

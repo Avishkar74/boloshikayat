@@ -1,11 +1,18 @@
 import {
+  parsePhoton,
+  parsePhotonReverse,
+  photonReverseUrl,
+  photonSearchUrl,
+  portalForCoordinates,
   portalForLocation,
+  wardAt,
   type ChatMessage,
   type ConverseRequest,
   type ConverseResponse,
   type GeoLocation,
   type InputMode,
   type Language,
+  type PlaceHit,
   type PortalId,
   type StructuredComplaint,
 } from "@bolo/shared";
@@ -119,7 +126,7 @@ async function uploadPhoto(uri: string): Promise<string> {
   return path;
 }
 
-// ---- Geocoding proxy (supabase/functions/geocode): keeps provider keys off the device. ----
+// ---- Address lookup: Photon, called from the device (shared/src/photon.ts says why). ----
 
 export type ReverseGeocode = {
   address: string;
@@ -129,9 +136,9 @@ export type ReverseGeocode = {
   sublocality: string | null;
   portal: PortalId | null;
 };
-export type AddressSuggestion = { label: string; lat: number; lng: number };
+export type AddressSuggestion = PlaceHit;
 
-/** Thrown by the geocode wrappers; `status` is the HTTP status (429 rate_limited, 503 provider_busy, 401, 400) or 0 offline. */
+/** Thrown by the lookups; `status` is 429 rate limited, 503 the service refused or is down, or 0 offline. */
 export class GeocodeError extends Error {
   readonly status: number;
   constructor(status: number) {
@@ -141,18 +148,35 @@ export class GeocodeError extends Error {
   }
 }
 
-async function geocode<T>(body: Record<string, unknown>): Promise<T> {
-  const { data, error } = await supabase.functions.invoke<T>("geocode", { body });
-  if (error instanceof FunctionsHttpError) throw new GeocodeError(error.context.status);
-  if (error || !data) throw new GeocodeError(0);
-  return data;
+const LOOKUP_TIMEOUT_MS = 8000;
+
+async function lookup(url: string): Promise<unknown> {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), LOOKUP_TIMEOUT_MS);
+  try {
+    // Browsers name themselves; the native apps must say who they are (Photon's fair-use policy).
+    const headers: Record<string, string> = typeof document === "undefined" ? { "User-Agent": "BoloShikayat/1.0" } : {};
+    const res = await fetch(url, { headers, signal: abort.signal });
+    if (!res.ok) throw new GeocodeError(res.status === 429 ? 429 : 503);
+    return await res.json();
+  } catch (e) {
+    throw e instanceof GeocodeError ? e : new GeocodeError(0);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-export function reverseGeocode(lat: number, lng: number): Promise<ReverseGeocode> {
-  return geocode<ReverseGeocode>({ action: "reverse", lat, lng });
+export async function reverseGeocode(lat: number, lng: number): Promise<ReverseGeocode> {
+  const place = parsePhotonReverse(await lookup(photonReverseUrl(lat, lng)));
+  const ward = wardAt(lat, lng); // the polygons decide the ward and whether this is Bengaluru
+  return {
+    ...place,
+    city: ward ? "Bengaluru" : place.city,
+    ward: ward?.name ?? place.sublocality,
+    portal: portalForCoordinates(lat, lng),
+  };
 }
 
 export async function searchAddress(q: string, near?: { lat: number; lng: number }): Promise<AddressSuggestion[]> {
-  const res = await geocode<{ results?: AddressSuggestion[] }>({ action: "search", q, ...(near ?? {}) });
-  return (res.results ?? []).slice(0, 5);
+  return parsePhoton(await lookup(photonSearchUrl(q, near)));
 }

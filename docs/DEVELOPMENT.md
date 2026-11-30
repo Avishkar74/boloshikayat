@@ -337,7 +337,7 @@ The `deploy-web` GitHub Actions workflow does the same on every push to `main` o
 `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` secrets; without them it skips.
 
 There is one hosted project, `bolo-shikayat` (ref `liuidllpsqzjxfbmdapl`); do not create another. Its migrations
-and the functions `converse`, `send-otp`, `geocode` and `link-phone` are deployed from this repository, and its
+and the functions `converse`, `send-otp`, `geocode` (unused since TRD decision 29) and `link-phone` are deployed from this repository, and its
 migration history matches the file names, so after `supabase login`:
 
 ```
