@@ -35,14 +35,17 @@
     "fileForMe": "File it for me",
     "saveGoto": "Save and go to {{portal}}",
     "saveDraft": "Save as a draft",
-    "portalYou": "You file it on"
+    "portalYou": "You file it on",
+    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is.",
+    "testModeNote": "The agent fills a saved copy of the portal. Nothing is sent to the government."
   },
   "done": {
     "title": "सकियो। तपाईं एप बन्द गर्न सक्नुहुन्छ।",
     "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "प्रगति हेर्नुहोस्",
     "noRouteTitle": "Saved as a draft",
-    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
+    "noRouteBody": "We could not tell which area this is. Add your location and report it again.",
+    "testModeBody": "In test mode the agent works on a saved copy of the portal. Nothing is sent to the government and you will not get a portal ticket."
   },
   "language": {
     "label": "भाषा"
@@ -124,7 +127,27 @@
     "screenshotUnknown": "The last thing we saw on the portal.",
     "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
     "notSubmitted": "Not submitted. Nothing was sent to the government.",
-    "prepare": "Prepare the form"
+    "prepare": "Prepare the form",
+    "documentTitle": "My complaint",
+    "whatFiled": "What was filed",
+    "show": "Show",
+    "hide": "Hide",
+    "showMore": "Show all",
+    "showLess": "Show less",
+    "close": "Close",
+    "failedTitle": "Not filed",
+    "unknownTitle": "Check the portal before anything else",
+    "fixAddress": "Fix the address",
+    "addressNow": "Address now: {{address}}",
+    "addressHelp": "Search for the street or a landmark and pick the right place.",
+    "addressNew": "New address: {{address}}",
+    "addressOutside": "This spot is outside what the agent can file, so we will save the address and you file it yourself.",
+    "saveAndRetry": "Save the address and try again",
+    "saveAddress": "Save the address",
+    "fileYourself": "Or file it yourself on {{portal}}",
+    "deleteDraft": "Delete this draft",
+    "deleteDraftTitle": "Delete this draft?",
+    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government."
   },
   "reasons": {
     "ipgrs_category_not_mapped": "यस्तो प्रकारको समस्याको लागि पोर्टलमा अहिलेसम्म मिल्दोजुल्दो खण्ड छैन",
@@ -283,7 +306,31 @@
       "male": "पुरुष",
       "female": "महिला",
       "other": "अन्य"
-    }
+    },
+    "sendCode": "Send code",
+    "sendAgain": "Send again",
+    "otpHint": "Digits only, 4 to 8 of them.",
+    "otpInvalid": "Enter the 4 to 8 digits from the SMS.",
+    "otpSent": "Code sent to the agent. Waiting for the portal to accept it.",
+    "sentApproval": "Approved. Next the portal sends a code to your mobile.",
+    "offlineTitle": "The agent could not be reached",
+    "expiredTitle": "This request has closed",
+    "openUntil": "The portal form stays open until about {{time}}.",
+    "closingIn": "The form closes in {{seconds}} s",
+    "mayHaveClosed": "The form may have closed. If you see Not filed, tap Try again.",
+    "noCodeTitle": "Did not get the code?",
+    "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
+    "restart": "Start again with a new code",
+    "restartTitle": "Start again?",
+    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
+    "restartYes": "Start again",
+    "review": "Review",
+    "bannerTitle": "Reply needed: {{complaint}}",
+    "bannerThis": "your complaint",
+    "bannerManyTitle": "{{count}} complaints need you",
+    "bannerApproval": "Check what the agent filled, then approve or keep it as a draft.",
+    "bannerCode": "The portal sent you a code. Enter it to finish.",
+    "bannerAnswer": "The portal needs: {{field}}."
   },
   "landing": {
     "open": "एप खोल्नुहोस्",
@@ -413,8 +460,11 @@
     "copied": "Copied",
     "share": "Share complaint text",
     "open": "Open the portal",
-    "saved": "Saved. This one you file yourself.",
-    "view": "See complaint"
+    "view": "See complaint",
+    "notFiled": "Not filed yet: you submit this on {{portal}}",
+    "nothingSentTitle": "Nothing has been sent",
+    "nothingSent": "We prepared the text. Open the portal, paste it and submit it there.",
+    "opensNew": "Opens the portal in a new tab"
   },
   "auth": {
     "signIn": "Sign in",
@@ -477,7 +527,6 @@
     "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
     "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
     "submit": "Submit complaint",
-    "decline": "Do not submit",
     "picture": "See the filled form",
     "yes": "Yes",
     "field": {
@@ -494,7 +543,26 @@
       "department": "Department",
       "category": "Category",
       "officer": "Officer"
-    }
+    },
+    "testModeTitle": "Test mode: nothing is sent to the government",
+    "liveTitle": "This files a real complaint",
+    "submitTest": "Approve the test run",
+    "keepDraft": "Keep as draft",
+    "keepDraftHint": "Stops the agent. Nothing is sent. The complaint stays in My complaints as a draft.",
+    "cancel": "Cancel this complaint",
+    "cancelHint": "Asks you to confirm first",
+    "cancelTitle": "Cancel this complaint?",
+    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is sent to the government.",
+    "cancelYes": "Cancel the complaint",
+    "cancelNo": "Go back",
+    "group": {
+      "you": "Your details",
+      "problem": "The problem",
+      "portal": "How the portal files it"
+    },
+    "youNote": "These go to the portal in your name.",
+    "pictureAlt": "Picture of the filled portal form",
+    "pictureOpen": "Open the picture full size"
   },
   "plan": {
     "agent": {
@@ -511,8 +579,11 @@
     },
     "reason": {
       "category": "The Bolo agent can only file potholes in Bengaluru for now. It does not guess a department for a {{category}} complaint.",
-      "area": "The Bolo agent only files in Bengaluru for now."
-    }
+      "area": "The Bolo agent only files in Bengaluru for now.",
+      "gap": "We could not match this spot to a Bengaluru ward, so the agent cannot file it yet. The pin may only need a small move onto the street. You can also file it yourself."
+    },
+    "heading": "Who files this",
+    "adjustPin": "Adjust the pin"
   },
   "progress": {
     "now": "Now",
@@ -542,7 +613,9 @@
       "none": "Nothing reached the government.",
       "practice": "Nothing was sent to the government. This was a test run.",
       "maybe": "Your complaint may have reached the government. Do not file it again yet.",
-      "yes": "Your complaint has been filed with the government."
+      "yes": "Your complaint has been filed with the government.",
+      "testMode": "Test mode: nothing is sent to the government.",
+      "testSubmitting": "Test mode: the test submit runs on a saved copy of the portal. Nothing is sent."
     },
     "phase": {
       "ready": {
@@ -604,6 +677,70 @@
         "title": "The agent could not finish",
         "next": "You can try again or cancel. The reason is below."
       }
-    }
+    },
+    "reachedLabel": "Reached the government?",
+    "reached": {
+      "pending": "Not yet",
+      "none": "No",
+      "practice": "No, a test",
+      "test": "No, test mode",
+      "maybe": "Maybe",
+      "yes": "Yes"
+    },
+    "railTitle": "Progress in 5 steps",
+    "rail": {
+      "fill": "The agent fills in the form",
+      "approval": "You check and approve",
+      "code": "You enter the portal's code",
+      "submit": "The agent submits",
+      "result": "Result",
+      "resultTest": "Test finished, not sent"
+    },
+    "answerNow": "Open and answer",
+    "updating": "Updating live"
+  },
+  "status": {
+    "handoff": "You file this",
+    "ready": "Draft",
+    "queued": "Waiting for agent",
+    "offline": "Agent offline",
+    "filling": "Agent working",
+    "details": "Your turn",
+    "approval": "Check and approve",
+    "code_wait": "Waiting for the code",
+    "code": "Enter OTP",
+    "submitting": "Submitting",
+    "filed": "Filed",
+    "practice_done": "Test finished, not sent",
+    "unknown": "Check the portal",
+    "failed": "Not filed"
+  },
+  "list": {
+    "line": {
+      "handoff": "Not filed yet. You submit this on the portal.",
+      "ready": "A draft. Prepare it and the agent files it for you.",
+      "queued": "Waiting for the agent to pick it up.",
+      "offline": "Saved. The agent files it when it is back.",
+      "filling": "The agent is filling in the portal form.",
+      "details": "The portal needs a few details from you.",
+      "approval": "Check what was filled, then decide.",
+      "code_wait": "Waiting for the portal to send your code.",
+      "code": "Enter the code the portal sent you.",
+      "submitting": "Submitting to the portal now.",
+      "filed": "Filed with the government portal.",
+      "practice_done": "Test finished. Nothing was sent.",
+      "unknown": "We could not confirm it. Check your SMS first.",
+      "failed": "The agent could not finish. Open it to fix or retry."
+    },
+    "section": {
+      "needsYou": "Needs you",
+      "inProgress": "In progress",
+      "done": "Done"
+    },
+    "nothingNeedsYou": "Nothing needs you right now.",
+    "emptyTitle": "No complaints yet",
+    "emptyAction": "Report a problem",
+    "loading": "Loading your complaints…",
+    "loadError": "We could not load this. Check your connection and try again."
   }
 }
