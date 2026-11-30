@@ -10,7 +10,10 @@ export function supabasePhoneAdmin(cfg: { url: string; serviceKey: string; daily
     if (!res.ok) throw new Error(`${path.split("?")[0]} ${res.status}`);
     return res;
   };
-  const rpc = async (name: string, args: unknown) => (await call(`/rest/v1/rpc/${name}`, { method: "POST", body: JSON.stringify(args) })).json();
+  const rpc = async (name: string, args: unknown) => {
+    const res = await call(`/rest/v1/rpc/${name}`, { method: "POST", body: JSON.stringify(args) });
+    return res.status === 204 ? null : res.json(); // a void function replies with no body
+  };
 
   return {
     consumeAttempt: async (userId) => (await rpc("consume_phone_link_attempt", { p_user: userId, p_limit: cfg.dailyLimit })) === true,
@@ -23,7 +26,8 @@ export function supabasePhoneAdmin(cfg: { url: string; serviceKey: string; daily
     upgrade: async (userId, alias, e164) => {
       await call(`/auth/v1/admin/users/${encodeURIComponent(userId)}`, {
         method: "PUT",
-        body: JSON.stringify({ email: alias, email_confirm: true, phone: e164, phone_confirm: true, user_metadata: { phone_verified: true } }),
+        // app_metadata.phone_alias is what lets this account hold the alias (migration 20261130200000).
+        body: JSON.stringify({ email: alias, email_confirm: true, phone: e164, phone_confirm: true, app_metadata: { phone_alias: alias }, user_metadata: { phone_verified: true } }),
       });
       await rpc("finalize_phone_link", { p_user: userId, p_mobile: e164.slice(-10) });
     },
