@@ -106,6 +106,8 @@ export type Citizen = {
   /** Shows the user what was filled and waits for their permission to submit. Declining cancels the complaint,
    *  which ends the wait with NoAnswerError("cancelled"). */
   approve(review: { mode: SubmitMode; fields: Record<string, string>; screenshot: Uint8Array }): Promise<void>;
+  /** Shows the user what the agent's browser shows right now (the app refreshes it while filing). */
+  showLive?(png: Uint8Array): Promise<void>;
 };
 
 export type FilingResult =

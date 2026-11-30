@@ -25,7 +25,7 @@ export type ComplaintRow = {
 export type StepRow = { id: number; code: StepCode; params: StepParams; created_at: string };
 
 /** The latest filing job: whether it is waiting for a worker, running, or past the point of no return (Submit pressed). */
-export type JobRow = { status: JobStatus; submitStarted: boolean; createdAt: string };
+export type JobRow = { id: number; status: JobStatus; submitStarted: boolean; createdAt: string };
 
 const COLUMNS = "id,state,needs_you_reason,category,summary,description,severity,location_text,address,lat,lng,portal_id,ticket_number,failure_reason,photo_paths,created_at";
 
@@ -42,18 +42,18 @@ export async function getComplaint(id: string): Promise<ComplaintDetail> {
   const [c, s, j] = await Promise.all([
     supabase.from("complaints").select(COLUMNS).eq("id", id).eq("user_id", await userId()).single(),
     supabase.from("complaint_steps").select("id,code,params,created_at").eq("complaint_id", id).order("id"),
-    supabase.from("filing_jobs").select("status,submit_started_at,created_at,screenshot_path").eq("complaint_id", id)
+    supabase.from("filing_jobs").select("id,status,submit_started_at,created_at,screenshot_path").eq("complaint_id", id)
       .order("id", { ascending: false }).limit(5),
   ]);
   if (c.error) throw c.error;
   if (s.error) throw s.error;
-  const jobs = (j.data ?? []) as { status: JobStatus; submit_started_at: string | null; created_at: string; screenshot_path: string | null }[];
+  const jobs = (j.data ?? []) as { id: number; status: JobStatus; submit_started_at: string | null; created_at: string; screenshot_path: string | null }[];
   const latest = jobs[0];
   return {
     complaint: c.data as ComplaintRow,
     steps: (s.data ?? []) as StepRow[],
     screenshotPath: jobs.find((x) => x.screenshot_path)?.screenshot_path ?? null,
-    job: latest ? { status: latest.status, submitStarted: !!latest.submit_started_at, createdAt: latest.created_at } : null,
+    job: latest ? { id: latest.id, status: latest.status, submitStarted: !!latest.submit_started_at, createdAt: latest.created_at } : null,
   };
 }
 
