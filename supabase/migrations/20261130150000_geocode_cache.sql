@@ -14,6 +14,7 @@ create table public.geocode_cache (
 create index geocode_cache_expires on public.geocode_cache (expires_at);
 alter table public.geocode_cache enable row level security;
 revoke all on public.geocode_cache from anon, authenticated;
+grant select, insert, update, delete on public.geocode_cache to service_role;
 
 alter table public.usage_daily add column geocode_calls int not null default 0;
 

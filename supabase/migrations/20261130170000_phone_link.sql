@@ -45,6 +45,9 @@ create table public.phone_link_daily (
 );
 alter table public.phone_link_daily enable row level security;
 revoke all on public.phone_link_daily from anon, authenticated;
+grant select, insert, update, delete on public.phone_link_daily to service_role;
+-- link-phone (service role) checks whether the anonymous caller already has complaints.
+grant select on public.complaints to service_role;
 
 -- Counts one attempt and says whether it was under the limit; a blocked attempt is not counted.
 create function public.consume_phone_link_attempt(p_user uuid, p_limit int) returns boolean
