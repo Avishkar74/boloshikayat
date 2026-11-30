@@ -78,3 +78,89 @@ Keys to translate:
 - `readback.portalYou`
 - `readback.saveDraft`
 - `readback.saveGoto`
+## Design batch A (shell, Report, entry screens)
+
+English and Hindi are written; the other 21 language files hold the English text as a stand-in. Do not run the machine-translation script.
+
+Changed meaning, so the 21 stand-ins were reset to the new English (the old translations promised real filing or leaked the roadmap):
+
+- `landing.body`
+- `landing.finalBody`
+- `landing.step3Body`
+- `landing.step3Title`
+- `landing.title`
+- `onboarding.mobileNote`
+- `onboarding.permissionNote`
+
+Removed from every file: `landing.practice`, `landing.statLanguages`, `landing.statSteps`, `landing.statStored`.
+
+New keys to translate:
+
+- `a11y.conversation`
+- `a11y.mainNav`
+- `a11y.nudge.east`
+- `a11y.nudge.north`
+- `a11y.nudge.south`
+- `a11y.nudge.west`
+- `a11y.nudgeGroup`
+- `a11y.nudgeHint`
+- `a11y.tabWaiting`
+- `auth.needEmail`
+- `auth.needPassword`
+- `auth.terms`
+- `errors.backendTitle`
+- `errors.offline`
+- `errors.offlineTitle`
+- `landing.coverage`
+- `landing.languagesCount`
+- `landing.sampleAgent`
+- `landing.sampleUser`
+- `landing.testBody`
+- `language.change`
+- `language.none`
+- `language.search`
+- `language.searchPlaceholder`
+- `loc.searching`
+- `onboarding.backToSetup`
+- `onboarding.fatherNote`
+- `onboarding.finish`
+- `onboarding.permissionsTitle`
+- `onboarding.tickFirst`
+- `onboarding.watchDemo`
+- `report.agent`
+- `report.example`
+- `report.lastSeconds`
+- `report.limit`
+- `report.loc.done`
+- `report.loc.found`
+- `report.loc.off`
+- `report.loc.offHint`
+- `report.loc.open`
+- `report.loc.sheetTitle`
+- `report.loc.useMine`
+- `report.micIdle`
+- `report.micOffTitle`
+- `report.notSent`
+- `report.orType`
+- `report.readbackReady`
+- `report.recording`
+- `report.retry`
+- `report.saveFailed`
+- `report.sendFailed`
+- `report.title`
+- `report.typeFirst`
+- `report.you`
+- `shell.cancel`
+- `shell.close`
+- `shell.dismiss`
+- `shell.home`
+- `shell.needsYou.many`
+- `shell.needsYou.one`
+- `shell.needsYou.review`
+- `shell.notFound.body`
+- `shell.notFound.title`
+- `shell.skip`
+- `shell.testMode`
+- `shell.title.complaint`
+- `shell.title.landing`
+- `shell.title.onboarding`

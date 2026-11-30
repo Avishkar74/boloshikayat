@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { WebView } from "react-native-webview";
-import { colors, radius } from "../theme";
+import { radii, spacing, tokens } from "../theme";
 import { mapHtml, parseMove, type Props } from "./mapHtml";
 
 // Map with a draggable pin (TRD 4.4). Leaflet (bundled) + OpenStreetMap tiles in a WebView, so no Maps API key
@@ -18,7 +18,7 @@ export function MapPicker({ lat, lng, onMove, height = 180 }: Props) {
   const offline = t("loc.mapOffline");
   // baseUrl gives tile requests a Referer; OpenStreetMap refuses requests from an inline page without one.
   const source = useMemo(() => ({
-    html: mapHtml(start.lat, start.lng, draggable, colors.primary, offline), baseUrl: "https://bolo-shikayat.vercel.app/",
+    html: mapHtml(start.lat, start.lng, draggable, tokens.primary, offline), baseUrl: "https://bolo-shikayat.vercel.app/",
   }), [start, draggable, offline]);
   const push = () => ref.current?.injectJavaScript(`window.__move&&window.__move(${Number(lat)},${Number(lng)});true;`);
   useEffect(push, [lat, lng]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -40,5 +40,5 @@ export function MapPicker({ lat, lng, onMove, height = 180 }: Props) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: colors.border, marginTop: 8 },
+  wrap: { borderRadius: radii.card, overflow: "hidden", borderWidth: 1, borderColor: tokens.edge, marginTop: spacing[2] },
 });

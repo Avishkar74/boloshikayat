@@ -1,18 +1,24 @@
-import { Stack, router } from "expo-router";
+import { Stack, router, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, Text } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import "../i18n";
+import { DialogHost } from "../components/DialogHost";
+import { MAIN_ID, SkipLink } from "../components/SkipLink";
 import { useAccount } from "../lib/account";
+import { pageTitle, routeTitleKey } from "../lib/pageTitle";
 import { enablePush, onNotificationOpen } from "../lib/push";
 import { missingBackendKey } from "../lib/supabase";
-import { colors } from "../theme";
+import { installWebFonts } from "../lib/webFonts";
+import { spacing, tokens } from "../theme";
+import { Callout, Column } from "../ui";
 
 export default function RootLayout() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { status } = useAccount();
+  const pathname = usePathname();
   const pendingUrl = useRef<string | null>(null);
   const flush = useRef<() => void>(() => {});
   // If the backend is not configured, the app still opens and says why (graceful degradation).
@@ -31,18 +37,36 @@ export default function RootLayout() {
     enablePush(false).catch(() => {}); // refresh this device's push address if notifications are already allowed
     flush.current();
   }, [status]);
+
+  // Web: one document title per route (WCAG 2.4.2) and the fonts for the scripts this language needs.
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    const key = routeTitleKey(pathname);
+    document.title = pageTitle(key ? t(key) : null, t("app.name"));
+  }, [pathname, t, i18n.language]);
+  useEffect(() => { installWebFonts(i18n.language); }, [i18n.language]);
+
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
+      <SkipLink />
       {problem && (
-        <Text accessibilityRole="alert" style={{ backgroundColor: colors.surface, color: colors.text, borderBottomWidth: 3,
-          borderColor: colors.secondary, paddingTop: Platform.OS === "web" ? 10 : 36, paddingBottom: 8, paddingHorizontal: 16, fontWeight: "600" }}>
-          {t("errors.backendUnavailable", { reason: problem })}
-        </Text>
+        <View style={styles.problem}>
+          <Column><Callout tone="danger" title={t("errors.backendTitle")}>{t("errors.backendUnavailable", { reason: problem })}</Callout></Column>
+        </View>
       )}
-      <Stack screenOptions={{ headerShown: false, animation: "slide_from_right", contentStyle: { backgroundColor: colors.bg } }}>
-        <Stack.Screen name="onboarding" options={{ animation: "fade", gestureEnabled: false }} />
-      </Stack>
+      {/* the page content: one main landmark, reachable from the skip link */}
+      <View role="main" nativeID={MAIN_ID} tabIndex={-1} style={styles.main}>
+        <Stack screenOptions={{ headerShown: false, animation: "slide_from_right", contentStyle: { backgroundColor: tokens.paper } }}>
+          <Stack.Screen name="onboarding" options={{ animation: "fade", gestureEnabled: false }} />
+        </Stack>
+      </View>
+      <DialogHost />
     </SafeAreaProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  main: { flex: 1, backgroundColor: tokens.paper, outlineStyle: "none" } as never,
+  problem: { backgroundColor: tokens.paper, paddingTop: spacing[2] },
+});

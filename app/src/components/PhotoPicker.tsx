@@ -1,7 +1,9 @@
 import * as ImagePicker from "expo-image-picker";
 import { useTranslation } from "react-i18next";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, radius, space, type } from "../theme";
+import { Image, StyleSheet, View } from "react-native";
+import { hit, radii, spacing, tokens } from "../theme";
+import { Button, Icon, useFocusRing, useIsRtl } from "../ui";
+import { Pressable } from "react-native";
 
 // Add photo from camera or gallery, thumbnails, remove (TRD 4.4). Upload happens on Confirm.
 
@@ -26,37 +28,43 @@ export function PhotoPicker({ uris, onChange }: { uris: string[]; onChange: (uri
   }
 
   return (
-    <View>
-      <View style={styles.row}>
-        {uris.map((uri) => (
-          <View key={uri}>
-            <Image source={{ uri }} style={styles.thumb} accessibilityLabel={t("photo.thumbnail")} />
-            <Pressable onPress={() => onChange(uris.filter((u) => u !== uri))} style={styles.remove}
-              accessibilityRole="button" accessibilityLabel={t("photo.remove")} hitSlop={8}>
-              <Text style={styles.removeText}>×</Text>
-            </Pressable>
-          </View>
-        ))}
-      </View>
+    <View style={styles.wrap}>
+      {uris.length > 0 && (
+        <View style={styles.row}>
+          {uris.map((uri) => (
+            <View key={uri}>
+              <Image source={{ uri }} style={styles.thumb} accessibilityLabel={t("photo.thumbnail")} />
+              <Remove label={t("photo.remove")} onPress={() => onChange(uris.filter((u) => u !== uri))} />
+            </View>
+          ))}
+        </View>
+      )}
       {uris.length < MAX_PHOTOS && (
         <View style={styles.row}>
-          <Pressable style={styles.button} onPress={() => add("gallery")} accessibilityRole="button" accessibilityLabel={t("photo.gallery")}>
-            <Text style={styles.buttonText}>🖼️ {t("photo.gallery")}</Text>
-          </Pressable>
-          <Pressable style={styles.button} onPress={() => add("camera")} accessibilityRole="button" accessibilityLabel={t("photo.camera")}>
-            <Text style={styles.buttonText}>📷 {t("photo.camera")}</Text>
-          </Pressable>
+          <Button label={t("photo.gallery")} icon="file" variant="secondary" onPress={() => { void add("gallery"); }} />
+          <Button label={t("photo.camera")} icon="camera" variant="secondary" onPress={() => { void add("camera"); }} />
         </View>
       )}
     </View>
   );
 }
 
+/** A 44px target sitting on the thumbnail's corner; the visible disc stays small. */
+function Remove({ label, onPress }: { label: string; onPress: () => void }) {
+  const { handlers, ring } = useFocusRing();
+  const rtl = useIsRtl(); // react-native-web does not flip start/end, so the corner is chosen here
+  return (
+    <Pressable {...handlers} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={[styles.remove, rtl ? { left: -hit.floor / 4 } : { right: -hit.floor / 4 }, ring]}>
+      <View style={styles.disc}><Icon name="close" size={14} color={tokens.onPrimary} /></View>
+    </Pressable>
+  );
+}
+
+const THUMB = hit.large + spacing[4];
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: space.sm, marginTop: space.sm, flexWrap: "wrap" },
-  thumb: { width: 72, height: 72, borderRadius: radius.sm, backgroundColor: colors.border },
-  remove: { position: "absolute", top: -6, right: -6, width: 24, height: 24, borderRadius: 12, backgroundColor: colors.text, alignItems: "center", justifyContent: "center" },
-  removeText: { color: colors.onPrimary, fontSize: 16, lineHeight: 18, fontWeight: "700" },
-  button: { minHeight: 44, paddingHorizontal: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, justifyContent: "center" },
-  buttonText: { color: colors.primary, fontWeight: "600", fontSize: type.small },
+  wrap: { gap: spacing[2] },
+  row: { flexDirection: "row", gap: spacing[2], flexWrap: "wrap" },
+  thumb: { width: THUMB, height: THUMB, borderRadius: radii.field, backgroundColor: tokens.sunk },
+  remove: { position: "absolute", top: -hit.floor / 4, width: hit.floor, height: hit.floor, alignItems: "center", justifyContent: "center" },
+  disc: { width: spacing[6], height: spacing[6], borderRadius: radii.pill, backgroundColor: tokens.ink, alignItems: "center", justifyContent: "center" },
 });
