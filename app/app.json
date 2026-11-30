@@ -60,7 +60,9 @@
           "color": "#E8590C",
           "defaultChannel": "default"
         }
-      ]
+      ],
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth"
     ],
     "owner": "aryanbhendarkars-team",
     "extra": {

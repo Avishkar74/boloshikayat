@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LanguagePicker } from "../components/LanguagePicker";
+import { PhoneSignIn } from "../components/PhoneSignIn";
 import { enablePush } from "../lib/push";
 import { finishOnboarding } from "../lib/onboarding";
 import { getProfile, saveProfile } from "../lib/profile";
@@ -183,6 +184,7 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
   const { t } = useTranslation();
   const [form, setForm] = useState<ProfileInput>({ full_name: "", mobile: "", email: "", city: "" });
   const [errors, setErrors] = useState<ProfileErrors>({});
+  const [verifying, setVerifying] = useState(false);
 
   useEffect(() => {
     getProfile()
@@ -218,6 +220,17 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
       {field("mobile", "phone-pad", true)}
       {field("email", "email-address")}
       {field("city")}
+      {/* Optional: verify the number now (keeps complaints safe across devices). Never blocks Continue. */}
+      <Pressable onPress={() => setVerifying((v) => !v)} accessibilityRole="button" style={{ marginTop: space.md, minHeight: 44, justifyContent: "center" }}>
+        <Text style={styles.link}>{verifying ? t("phone.hide") : t("phone.verifyNow")}</Text>
+      </Pressable>
+      {verifying && (
+        <PhoneSignIn initialNumber={form.mobile} onDone={() => {
+          getProfile().then((p) => setForm((f) => ({ // keep what was typed; only fill blanks (a recovered account has details)
+            full_name: f.full_name || (p.full_name ?? ""), mobile: p.mobile ?? f.mobile, email: f.email || (p.email ?? ""), city: f.city || (p.city ?? ""),
+          }))).catch(() => {});
+        }} />
+      )}
       <View style={{ height: space.lg }} />
       <Primary label={t("onboarding.continue")} onPress={onContinue} />
     </ScrollView>

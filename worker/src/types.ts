@@ -58,7 +58,17 @@ export interface JobQueue {
   openOtpChannel(): Promise<OtpChannel>;
 }
 
-export type PushMessage = { title: string; body: string; url: string };
+export type PushMessage = {
+  title: string; body: string; url: string;
+  /** Event type; with the complaint id it makes the web tag (`<complaintId>:<event>`) and the Android collapse tag. */
+  event?: string;
+  tag?: string;
+  /** Android channel: "otp" (max importance) or "status". */
+  channel?: "otp" | "status";
+  /** Seconds the push service may hold the message; an OTP is useless after two minutes. */
+  ttl?: number;
+  urgent?: boolean;
+};
 export interface Notifier {
   send(tokens: PushToken[], message: PushMessage): Promise<void>;
 }

@@ -49,6 +49,13 @@ export class SupabaseJobQueue implements JobQueue {
     return Number(data ?? 0);
   }
 
+  /** Forgets push tokens the push services reported as dead. */
+  async dropPushTokens(tokens: string[]): Promise<void> {
+    if (!tokens.length) return;
+    const { error } = await this.db.rpc("worker_drop_push_tokens", { p_tokens: tokens });
+    if (error) throw new Error(`worker_drop_push_tokens: ${error.message}`);
+  }
+
   async uploadScreenshot(path: string, png: Uint8Array): Promise<void> {
     const { error } = await this.db.storage.from("dry-run-screenshots").upload(path, png, { contentType: "image/png", upsert: true });
     if (error) throw new Error(`screenshot upload: ${error.message}`);

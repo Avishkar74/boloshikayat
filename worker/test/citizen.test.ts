@@ -84,7 +84,7 @@ test("runner: a user who does not answer fails the complaint; a cancel changes n
     await processJob(claimed, { queue, filers: new Map([["karnataka_ipgrs", filer]]), notify: async (_c, k) => { notified.push(k); }, log: () => {} });
     return { calls, notified };
   };
-  assert.deepEqual(await run("timeout"), { calls: ["step:failed", "state:failed:user_did_not_answer"], notified: ["failed"] });
+  assert.deepEqual(await run("timeout"), { calls: ["step:failed", "state:failed:user_did_not_answer"], notified: ["noAnswer"] });
   assert.deepEqual(await run("cancelled"), { calls: [], notified: [] });
 });
 

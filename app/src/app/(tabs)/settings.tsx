@@ -7,8 +7,10 @@ import { useTranslation } from "react-i18next";
 import { Alert, KeyboardAvoidingView, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LanguagePicker } from "../../components/LanguagePicker";
+import { PhoneSignIn } from "../../components/PhoneSignIn";
 import { enablePush, pushPermission } from "../../lib/push";
 import { onboardingEnabled, resetOnboarding } from "../../lib/onboarding";
+import { getPhoneStatus, type PhoneStatus } from "../../lib/phoneLink";
 import { deleteMyData, getProfile, saveProfile, type Profile } from "../../lib/profile";
 import { normalizeProfile, validateProfile } from "../../lib/validation";
 import { supabase } from "../../lib/supabase";
@@ -23,13 +25,16 @@ export default function Settings() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [saved, setSaved] = useState(false);
   const [perms, setPerms] = useState<Record<string, boolean>>({});
+  const [phone, setPhone] = useState<PhoneStatus>({ verified: false, mobile: null });
+  const refreshPhone = useCallback(() => { getPhoneStatus().then(setPhone).catch(() => {}); }, []);
 
   useFocusEffect(useCallback(() => {
     getProfile().then(setProfile).catch(() => {});
+    refreshPhone();
     Promise.all([getRecordingPermissionsAsync(), Location.getForegroundPermissionsAsync(), getCameraPermissionsAsync(), pushPermission()])
       .then(([mic, loc, cam, push]) => setPerms({ microphone: mic.granted, location: loc.granted, camera: cam.granted, notifications: push }))
       .catch(() => {});
-  }, []));
+  }, [refreshPhone]));
 
   async function onSave() {
     if (!profile) return;
@@ -53,6 +58,7 @@ export default function Settings() {
             await supabase.auth.signOut();
             await supabase.auth.signInAnonymously(); // MVP: a fresh development user
             setProfile(await getProfile());
+            refreshPhone();
             Alert.alert(t("settings.deleted"));
           } catch {
             Alert.alert(t("home.error"));
@@ -89,6 +95,20 @@ export default function Settings() {
             <Pressable style={styles.primary} onPress={onSave} accessibilityRole="button">
               <Text style={styles.primaryText}>{saved ? t("settings.saved") : t("settings.save")}</Text>
             </Pressable>
+          </Section>
+
+          <Section title={t("phone.title")}>
+            {phone.verified ? (
+              <>
+                <Text style={styles.verified} accessibilityRole="text">{t("phone.verifiedTitle")}</Text>
+                <Text style={styles.hint}>{t("phone.verifiedBody", { mobile: `+91 ${phone.mobile ?? ""}` })}</Text>
+              </>
+            ) : (
+              <>
+                <Text style={styles.hint}>{t("phone.lead")}</Text>
+                <PhoneSignIn initialNumber={profile?.mobile ?? ""} onDone={() => { refreshPhone(); getProfile().then(setProfile).catch(() => {}); }} />
+              </>
+            )}
           </Section>
 
           <Section title={t("settings.permissions")}>
@@ -145,6 +165,7 @@ const styles = StyleSheet.create({
   title: { fontSize: type.title, fontWeight: "700", color: colors.primary },
   section: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.lg, marginTop: space.lg },
   sectionTitle: { fontSize: type.small, color: colors.muted, fontWeight: "700", textTransform: "uppercase", marginBottom: space.sm },
+  verified: { color: colors.primary, fontSize: type.body, fontWeight: "700" },
   hint: { color: colors.muted, fontSize: type.small, marginTop: space.sm },
   label: { color: colors.muted, fontSize: type.small, marginBottom: space.xs },
   input: { minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: space.md, fontSize: type.body, color: colors.text, backgroundColor: colors.surface },

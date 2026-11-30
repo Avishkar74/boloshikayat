@@ -10,7 +10,7 @@ export type RunnerDeps = {
   /** The citizen a filer may ask; without it the filer stops at the first page that needs them. */
   citizenFor?: (claimed: ClaimedJob) => Citizen;
   /** Tells the user how it ended (push notification). */
-  notify?: (claimed: ClaimedJob, kind: "done" | "failed") => Promise<void>;
+  notify?: (claimed: ClaimedJob, kind: "done" | "failed" | "noAnswer", reason?: string) => Promise<void>;
   log?: (m: string) => void;
   /** Overall working time per job (default 5 min); time spent waiting for the user does not count. */
   timeoutMs?: number;
@@ -25,11 +25,11 @@ class JobTimeout extends Error {
 export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise<"done" | "failed" | "retry"> {
   const { job, complaint } = claimed;
   const { queue, log = console.log } = deps;
-  const tell = (kind: "done" | "failed") => deps.notify?.(claimed, kind).catch((e) => log(`notify: ${(e as Error).message}`));
+  const tell = (kind: "done" | "failed" | "noAnswer", reason?: string) => deps.notify?.(claimed, kind, reason).catch((e) => log(`notify: ${(e as Error).message}`));
   const fail = async (error: string) => {
     await queue.addStep(job.id, "failed", { reason: error });
     await queue.setState(job.id, "failed", { error });
-    await tell("failed");
+    await tell(error === "user_did_not_answer" ? "noAnswer" : "failed", error);
     log(`job ${job.id}: failed (${error})`);
     return "failed" as const;
   };
@@ -74,7 +74,7 @@ export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise
     if (!result.ok) {
       await queue.addStep(job.id, "failed", { reason: result.reason });
       await queue.setState(job.id, "failed", { error: result.reason, screenshotPath: result.screenshot ? shotPath : undefined });
-      await tell("failed");
+      await tell("failed", result.reason);
       log(`job ${job.id}: stopped (${result.reason})`);
       return "failed";
     }

@@ -30,9 +30,9 @@ const queue = new SupabaseJobQueue(
 const pollMs = Number(env("POLL_MS", "3000"));
 const browser = await chromium.launch({ headless: env("HEADLESS", "true") !== "false" });
 const filers = new Map([["karnataka_ipgrs", new IpgrsFiler(browser)]]);
-const notifier = createNotifier(env);
-const send = (c: ClaimedJob, kind: Parameters<typeof pushMessage>[1]) =>
-  notifier.send(c.push_tokens ?? [], pushMessage(c.profile?.language ?? "en", kind, `/complaint/${c.complaint.id}`));
+const notifier = createNotifier(env, console.log, (tokens) => queue.dropPushTokens(tokens));
+const send = (c: ClaimedJob, kind: Parameters<typeof pushMessage>[1], reason?: string) =>
+  notifier.send(c.push_tokens ?? [], pushMessage(c.profile?.language ?? "en", kind, `/complaint/${c.complaint.id}`, { reason }));
 const deps: RunnerDeps = {
   queue, filers, notify: send,
   timeoutMs: Number(env("JOB_TIMEOUT_MS", String(5 * 60_000))), // working time; waiting for the user is excluded
