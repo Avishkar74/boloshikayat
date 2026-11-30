@@ -176,6 +176,35 @@ scrubs cookies. Then run the worker tests and update TRD Appendix A if any field
 
 ---
 
+## 5a. Running the worker against the hosted project
+
+```powershell
+npm run connect:hosted --workspace worker
+```
+
+```powershell
+npm run start:hosted --workspace worker
+```
+
+The first command asks for the project's legacy JWT secret (dashboard, Project Settings, JWT Keys) with typing
+hidden, mints a 30-day `filing_worker` token, checks the project accepts it and writes `worker/.env.hosted`
+(untracked; VAPID keys are copied from `worker/.env`). The secret is not stored. The worker runs only while that
+terminal is open; a dry run never touches the live portal.
+
+## 5b. Portal channels
+
+`shared/src/data/channels.ts` comes from the "Channels" tab of the coverage sheet. After the sheet changes,
+export that tab as CSV and run the line below with a new migration name, then `npm test` and `supabase db push`.
+New channels must be listed in `CITIES` in `shared/src/routing.ts` if they are for a new city.
+
+```powershell
+node shared/scripts/build-channels.mjs channels.csv supabase/migrations/<stamp>_channels.sql
+```
+
+The generated SQL only adds new ids; it does not rename or remove existing portals.
+
+---
+
 ## 6. Docker, and running without keys
 
 `docker compose up --build` on a fresh clone builds `app/Dockerfile`: a Node stage runs
@@ -301,6 +330,13 @@ database trigger rejects any sign-up or e-mail change to a `@phone.bolo.invalid`
 Native phone auth needs a development build (`npx expo run:android` / EAS), not Expo Go; Expo Go and a web build
 without the env vars show a short "not available" message instead. Apply the migration (`supabase db reset`) and
 deploy with `supabase functions deploy link-phone`.
+
+**Web sign in and sign up** (`/signin`, `/signup`, TRD decision 31) use this same verification. Until the four
+`EXPO_PUBLIC_FIREBASE_*` values are in the web build, those pages say sign-in is not switched on and offer to
+continue as a guest; with them, the web app requires an account. To switch it on: put the values in `app/.env` or
+the build environment (they are public web config), enable Phone sign-in in the Firebase console, add the site's
+domain (`bolo-shikayat.vercel.app`) to Authorized domains, set the `FIREBASE_PROJECT_ID` function secret, and
+rebuild the web app.
 
 Demo number: `+91 8007006017`, code `123456` (a Firebase test number, no SMS is sent). To test: Settings > Verify
 your phone, enter `8007006017`, Send code, enter `123456`. The section then shows "Phone verified". To test
