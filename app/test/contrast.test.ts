@@ -65,6 +65,21 @@ const pairs: Pair[] = [
   ["focus outer ring on primary button", t.focusOuter, t.primary, 1], // the white inner ring carries it there, below
   ["focus inner ring on primary button", t.focusInner, t.primary, NON_TEXT],
   ["focus inner ring on primaryPressed", t.focusInner, t.primaryPressed, NON_TEXT],
+  // batch A: chat, mic, location chip, recording bar, language list, landing
+  ["onPrimary on primary (user bubble)", t.onPrimary, t.primary, STRONG],
+  ["muted sender label on paper", t.muted, t.paper, TEXT],
+  ["stop square (onPrimary) on danger mic", t.onPrimary, t.danger, NON_TEXT],
+  ["mic icon (disabledText) on sunkDisabled", t.disabledText, t.sunkDisabled, NON_TEXT],
+  ["success disc icon on surface", t.success, t.surface, NON_TEXT],
+  ["primary icon on surface (location chip)", t.primary, t.surface, NON_TEXT],
+  ["progress icon on surface (locating)", t.progress, t.surface, NON_TEXT],
+  ["danger recording bar fill on sunk", t.danger, t.sunk, NON_TEXT],
+  ["primary recording bar fill on sunk", t.primary, t.sunk, NON_TEXT],
+  ["ink on primarySoft (selected language)", t.ink, t.primarySoft, STRONG],
+  ["muted on primarySoft (selected language, English name)", t.muted, t.primarySoft, TEXT],
+  ["primary on primarySoft (landing kicker)", t.primary, t.primarySoft, TEXT],
+  ["muted on surface (landing bands)", t.muted, t.surface, TEXT],
+  ["ink disc with onPrimary icon (photo remove)", t.onPrimary, t.ink, NON_TEXT],
 ];
 
 // Every tone the kit draws: text, icon and outline, on its own fill and on the page.

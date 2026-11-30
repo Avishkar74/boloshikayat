@@ -3,13 +3,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { MapPicker } from "../components/MapPicker";
-import { StateChip } from "../components/StateChip";
 import {
   adminSignIn, adminSignOut, adminSignedUrl, adminWho, loadComplaintDetail, loadOverview, watchEverything,
   type AdminComplaint, type AdminJob, type AdminMessages, type AdminProfile, type AdminSteps,
 } from "../lib/admin";
 import { portalName } from "../lib/portalName";
-import { colors, radius, space, type } from "../theme";
+import { fonts, hit, radii, spacing, tokens } from "../theme";
+import { Button as KitButton, Heading, StatusPill, pillForState } from "../ui";
 
 // Admin dashboard at /admin (TRD decision 22): every user, complaint, step, conversation, photo, filing job and
 // dry-run screenshot, live. Read-only. Operator tool, so its own labels are English only; data labels
@@ -26,13 +26,13 @@ export default function Admin() {
   const check = useCallback(() => adminWho().then(setWho).catch(() => setWho(null)), []);
   useEffect(() => { check(); }, [check]);
 
-  if (who === undefined) return <Center><ActivityIndicator color={colors.primary} /></Center>;
+  if (who === undefined) return <Center><ActivityIndicator color={tokens.primary} /></Center>;
   if (who === null) return <SignIn onDone={check} />;
   if (who === "not_admin") {
     return (
       <Center>
         <View style={styles.card}>
-          <Text style={styles.h2}>This account is not an admin</Text>
+          <Heading level={1} token="h2">This account is not an admin</Heading>
           <Text style={styles.muted}>Ask the project owner to add it to public.admins (docs/DEVELOPMENT.md).</Text>
           <Button label="Sign out" onPress={() => adminSignOut().then(check)} />
         </View>
@@ -54,8 +54,8 @@ function SignIn({ onDone }: { onDone: () => void }) {
   return (
     <Center>
       <View style={[styles.card, { width: 360, maxWidth: "100%" }]}>
-        <Text style={styles.brand}>Bolo Shikayat</Text>
-        <Text style={styles.h2}>Admin sign in</Text>
+        <Heading level={2} token="h2" style={styles.brand}>Bolo Shikayat</Heading>
+        <Heading level={1} token="h2">Admin sign in</Heading>
         <Text style={styles.label}>Email</Text>
         <TextInput style={styles.input} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address"
           autoComplete="email" accessibilityLabel="Email" />
@@ -84,7 +84,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
   }, [load]);
 
   const names = useMemo(() => new Map((data?.profiles ?? []).map((p) => [p.id, p])), [data]);
-  if (!data) return <Center>{error ? <Text style={styles.error}>{error}</Text> : <ActivityIndicator color={colors.primary} />}</Center>;
+  if (!data) return <Center>{error ? <Text style={styles.error}>{error}</Text> : <ActivityIndicator color={tokens.primary} />}</Center>;
 
   const count = (s: ComplaintState) => data.complaints.filter((c) => c.state === s).length;
   const practice = data.complaints.filter((c) => c.state === "filed" && !c.ticket_number).length;
@@ -97,8 +97,8 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
     <ScrollView style={styles.screen} contentContainerStyle={styles.page}>
       <View style={styles.topbar}>
         <View>
-          <Text style={styles.brand}>Bolo Shikayat · Admin</Text>
-          <Text style={styles.muted}><Text style={{ color: colors.primary }}>●</Text> Live · read-only · {email}</Text>
+          <Heading level={1} token="h2" style={styles.brand}>Bolo Shikayat · Admin</Heading>
+          <Text style={styles.muted}>Live · read-only · {email}</Text>
         </View>
         <View style={styles.row}>
           <Button label="Refresh" kind="secondary" onPress={load} />
@@ -145,11 +145,11 @@ function Complaints({ rows, jobs, names }: { rows: AdminComplaint[]; jobs: Admin
 
   return (
     <View>
-      <View style={[styles.row, { flexWrap: "wrap", marginBottom: space.md }]}>
+      <View style={[styles.row, { flexWrap: "wrap", marginBottom: spacing[3] }]}>
         {(["all", ...STATES] as const).map((s) => (
           <Pressable key={s} onPress={() => setState(s)} accessibilityRole="button" accessibilityState={{ selected: state === s }}
             style={[styles.filter, state === s && styles.filterOn]}>
-            <Text style={[styles.filterText, state === s && { color: colors.onPrimary }]}>{s === "all" ? "All" : t(`state.${s}`)}</Text>
+            <Text style={[styles.filterText, state === s && { color: tokens.onPrimary }]}>{s === "all" ? "All" : t(`state.${s}`)}</Text>
           </Pressable>
         ))}
         <TextInput style={[styles.input, { flex: 1, minWidth: 220, marginTop: 0 }]} value={query} onChangeText={setQuery}
@@ -169,7 +169,7 @@ function Complaints({ rows, jobs, names }: { rows: AdminComplaint[]; jobs: Admin
                   {" · "}{user?.full_name || `user ${short(c.user_id)}`}{c.anonymous_requested ? " (asked anonymous)" : ""} · {when(c.created_at)}
                 </Text>
               </View>
-              <StateChip state={c.state} dryRun={!c.ticket_number} />
+              <StatusPill label={c.state === "filed" && !c.ticket_number ? t("state.dryRunDone") : t(`state.${c.state}`)} {...pillForState(c.state, !c.ticket_number)} />
             </Pressable>
             {open === c.id && <ComplaintDetail c={c} jobs={jobs.filter((j) => j.complaint_id === c.id)} user={user} />}
           </View>
@@ -212,7 +212,7 @@ function ComplaintDetail({ c, jobs, user }: { c: AdminComplaint; jobs: AdminJob[
           <Block title="Description (as filed)"><Text style={styles.text}>{c.description || "—"}</Text></Block>
           <Block title="User's own words"><Text style={styles.text}>{c.user_words || "—"}</Text></Block>
           <Block title="Conversation">
-            {!detail ? <ActivityIndicator color={colors.primary} /> : detail.messages.length === 0
+            {!detail ? <ActivityIndicator color={tokens.primary} /> : detail.messages.length === 0
               ? <Text style={styles.muted}>No messages saved.</Text>
               : detail.messages.map((m) => (
                 <Text key={m.id} style={styles.kv}>
@@ -236,7 +236,7 @@ function ComplaintDetail({ c, jobs, user }: { c: AdminComplaint; jobs: AdminJob[
             )}
           </Block>
           <Block title="Activity">
-            {!detail ? <ActivityIndicator color={colors.primary} /> : detail.steps.length === 0
+            {!detail ? <ActivityIndicator color={tokens.primary} /> : detail.steps.length === 0
               ? <Text style={styles.muted}>Nothing yet.</Text>
               : detail.steps.map((s) => (
                 <Text key={s.id} style={styles.kv}>
@@ -308,66 +308,61 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return <View style={styles.block}><Text style={styles.blockTitle}>{title}</Text>{children}</View>;
+  return <View style={styles.block}><Heading level={2} token="label" style={styles.blockTitle}>{title}</Heading>{children}</View>;
 }
 
 function Button({ label, onPress, disabled, kind = "primary" }: { label: string; onPress: () => void; disabled?: boolean; kind?: "primary" | "secondary" }) {
-  return (
-    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityState={{ disabled }}
-      style={[kind === "primary" ? styles.primary : styles.secondary, disabled && { opacity: 0.5 }]}>
-      <Text style={kind === "primary" ? styles.primaryText : styles.secondaryText}>{label}</Text>
-    </Pressable>
-  );
+  return <KitButton label={label} onPress={onPress} disabled={disabled} variant={kind} />;
 }
 
 const Center = ({ children }: { children: React.ReactNode }) => <View style={styles.center}>{children}</View>;
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.bg },
-  page: { padding: space.xl, maxWidth: 1200, width: "100%", alignSelf: "center" },
-  center: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg, padding: space.lg },
-  card: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.xl, gap: space.sm },
-  brand: { color: colors.primary, fontSize: type.title, fontWeight: "800" },
-  h2: { color: colors.text, fontSize: type.title, fontWeight: "700" },
-  label: { color: colors.muted, fontSize: type.small, fontWeight: "600", marginTop: space.sm },
-  input: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.sm, backgroundColor: colors.surface, padding: space.md,
-    fontSize: type.body, color: colors.text, marginTop: space.xs },
-  error: { color: colors.danger, marginVertical: space.sm },
-  muted: { color: colors.muted, fontSize: type.small },
-  text: { color: colors.text, fontSize: type.body, lineHeight: 22 },
-  link: { color: colors.primary, fontWeight: "600", marginVertical: space.xs },
-  row: { flexDirection: "row", gap: space.sm, alignItems: "center" },
-  topbar: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: space.md, marginBottom: space.lg },
-  stats: { flexDirection: "row", flexWrap: "wrap", gap: space.md, marginBottom: space.lg },
-  stat: { flexGrow: 1, minWidth: 150, backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, padding: space.lg },
-  statN: { color: colors.text, fontSize: type.hero, fontWeight: "800" },
-  tabs: { flexDirection: "row", borderBottomWidth: 1, borderColor: colors.border, marginBottom: space.lg, flexWrap: "wrap" },
-  tab: { paddingVertical: space.md, paddingHorizontal: space.lg, borderBottomWidth: 3, borderColor: "transparent" },
-  tabOn: { borderColor: colors.secondary },
-  tabText: { color: colors.muted, fontWeight: "600" },
-  tabTextOn: { color: colors.text },
-  filter: { paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.primary },
-  filterOn: { backgroundColor: colors.primary },
-  filterText: { color: colors.primary, fontWeight: "600", fontSize: type.small },
-  item: { backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, marginBottom: space.sm },
-  itemHead: { flexDirection: "row", gap: space.md, alignItems: "center", padding: space.lg },
-  itemTitle: { color: colors.text, fontSize: type.body, fontWeight: "700", marginBottom: 2 },
-  detail: { borderTopWidth: 1, borderColor: colors.border, padding: space.lg, gap: space.md },
-  cols: { flexDirection: "row", flexWrap: "wrap", gap: space.md },
-  col: { flex: 1, minWidth: 300, gap: space.md },
-  block: { backgroundColor: colors.bg, borderRadius: radius.sm, padding: space.md },
-  blockTitle: { color: colors.muted, fontSize: type.small, fontWeight: "700", textTransform: "uppercase", marginBottom: space.sm },
-  kv: { color: colors.text, fontSize: type.small, lineHeight: 20 },
-  k: { color: colors.muted, fontWeight: "600" },
-  photo: { width: 140, height: 140, borderRadius: radius.sm },
-  screenshot: { width: "100%", height: 520, borderRadius: radius.sm, backgroundColor: colors.surface },
-  tableWrap: { backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border },
-  tr: { flexDirection: "row", borderBottomWidth: 1, borderColor: colors.border },
-  th: { backgroundColor: colors.bg },
-  td: { width: 150, padding: space.md, color: colors.text, fontSize: type.small },
-  thText: { color: colors.muted, fontWeight: "700" },
-  primary: { minHeight: 44, paddingHorizontal: space.lg, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center", marginTop: space.md },
-  primaryText: { color: colors.onPrimary, fontWeight: "700" },
-  secondary: { minHeight: 40, paddingHorizontal: space.lg, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  secondaryText: { color: colors.primary, fontWeight: "700" },
+  screen: { flex: 1, backgroundColor: tokens.paper },
+  page: { padding: spacing[6], maxWidth: 1200, width: "100%", alignSelf: "center" },
+  center: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: tokens.paper, padding: spacing[4] },
+  card: { backgroundColor: tokens.surface, borderRadius: radii.sheet, borderWidth: 1, borderColor: tokens.rule, padding: spacing[6], gap: spacing[2] },
+  brand: { color: tokens.primary, fontSize: fonts.h2.fontSize, fontWeight: "800" },
+  h2: { color: tokens.ink, fontSize: fonts.h2.fontSize, fontWeight: "700" },
+  label: { color: tokens.muted, fontSize: fonts.caption.fontSize, fontWeight: "600", marginTop: spacing[2] },
+  input: { borderWidth: 1.5, borderColor: tokens.edge, minHeight: hit.visual, borderRadius: radii.field, backgroundColor: tokens.surface, padding: spacing[3],
+    fontSize: fonts.body.fontSize, color: tokens.ink, marginTop: spacing[1] },
+  error: { color: tokens.danger, marginVertical: spacing[2] },
+  muted: { color: tokens.muted, fontSize: fonts.caption.fontSize },
+  text: { color: tokens.ink, fontSize: fonts.body.fontSize, lineHeight: 22 },
+  link: { color: tokens.primary, fontWeight: "600", marginVertical: spacing[1] },
+  row: { flexDirection: "row", gap: spacing[2], alignItems: "center" },
+  topbar: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: spacing[3], marginBottom: spacing[4] },
+  stats: { flexDirection: "row", flexWrap: "wrap", gap: spacing[3], marginBottom: spacing[4] },
+  stat: { flexGrow: 1, minWidth: 150, backgroundColor: tokens.surface, borderRadius: radii.card, borderWidth: 1, borderColor: tokens.rule, padding: spacing[4] },
+  statN: { color: tokens.ink, fontSize: fonts.h1.fontSize, fontWeight: "800" },
+  tabs: { flexDirection: "row", borderBottomWidth: 1, borderColor: tokens.rule, marginBottom: spacing[4], flexWrap: "wrap" },
+  tab: { minHeight: hit.floor, justifyContent: "center", paddingVertical: spacing[3], paddingHorizontal: spacing[4], borderBottomWidth: 3, borderColor: "transparent" },
+  tabOn: { borderColor: tokens.primary },
+  tabText: { color: tokens.muted, fontWeight: "600" },
+  tabTextOn: { color: tokens.ink },
+  filter: { minHeight: hit.floor, justifyContent: "center", paddingHorizontal: spacing[3], paddingVertical: spacing[2], borderRadius: radii.pill, borderWidth: 1, borderColor: tokens.primary },
+  filterOn: { backgroundColor: tokens.primary },
+  filterText: { color: tokens.primary, fontWeight: "600", fontSize: fonts.caption.fontSize },
+  item: { backgroundColor: tokens.surface, borderRadius: radii.card, borderWidth: 1, borderColor: tokens.rule, marginBottom: spacing[2] },
+  itemHead: { flexDirection: "row", gap: spacing[3], alignItems: "center", padding: spacing[4] },
+  itemTitle: { color: tokens.ink, fontSize: fonts.body.fontSize, fontWeight: "700", marginBottom: 2 },
+  detail: { borderTopWidth: 1, borderColor: tokens.rule, padding: spacing[4], gap: spacing[3] },
+  cols: { flexDirection: "row", flexWrap: "wrap", gap: spacing[3] },
+  col: { flex: 1, minWidth: 300, gap: spacing[3] },
+  block: { backgroundColor: tokens.paper, borderRadius: radii.field, padding: spacing[3] },
+  blockTitle: { color: tokens.muted, fontSize: fonts.caption.fontSize, fontWeight: "700", marginBottom: spacing[2] },
+  kv: { color: tokens.ink, fontSize: fonts.caption.fontSize, lineHeight: 20 },
+  k: { color: tokens.muted, fontWeight: "600" },
+  photo: { width: 140, height: 140, borderRadius: radii.field },
+  screenshot: { width: "100%", height: 520, borderRadius: radii.field, backgroundColor: tokens.surface },
+  tableWrap: { backgroundColor: tokens.surface, borderRadius: radii.card, borderWidth: 1, borderColor: tokens.edge },
+  tr: { flexDirection: "row", borderBottomWidth: 1, borderColor: tokens.rule },
+  th: { backgroundColor: tokens.paper },
+  td: { width: 150, padding: spacing[3], color: tokens.ink, fontSize: fonts.caption.fontSize },
+  thText: { color: tokens.muted, fontWeight: "700" },
+  primary: { minHeight: 44, paddingHorizontal: spacing[4], borderRadius: radii.card, backgroundColor: tokens.primary, alignItems: "center", justifyContent: "center", marginTop: spacing[3] },
+  primaryText: { color: tokens.onPrimary, fontWeight: "700" },
+  secondary: { minHeight: 40, paddingHorizontal: spacing[4], borderRadius: radii.card, borderWidth: 1, borderColor: tokens.primary, alignItems: "center", justifyContent: "center" },
+  secondaryText: { color: tokens.primary, fontWeight: "700" },
 });
