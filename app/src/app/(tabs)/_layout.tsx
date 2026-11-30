@@ -25,7 +25,7 @@ export default function TabsLayout() {
             tabBarInactiveTintColor: tokens.muted,
             tabBarLabelStyle: { ...fonts.tab, marginTop: spacing[1] },
             tabBarStyle: {
-              backgroundColor: tokens.surface, borderTopColor: tokens.rule, minHeight: hit.large + insets.bottom,
+              backgroundColor: tokens.surface, borderTopColor: tokens.rule, height: hit.large + spacing[2] + insets.bottom, paddingBottom: insets.bottom,
               ...(Platform.OS === "web" ? { width: "100%", maxWidth: COLUMN_MAX_WIDTH, alignSelf: "center" } : {}),
             },
             tabBarItemStyle: { minHeight: hit.visual, paddingVertical: spacing[1] },

@@ -4,38 +4,41 @@ import { File, Paths } from "expo-file-system";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View,
-  type ScrollViewInstance,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
 import { currentLanguage } from "../../i18n";
-import { converse, routeFor, saveAndConfirm, type AddressSuggestion, type SaveAttempt, type SaveResult, type Turn } from "../../lib/api";
+import { converse, routeFor, saveAndConfirm, type SaveAttempt, type SaveResult, type Turn } from "../../lib/api";
 import { readBase64 } from "../../lib/bytes";
-import { describeError } from "../../lib/errors";
-import { AddressSearch } from "../../components/AddressSearch";
-import { LanguagePicker } from "../../components/LanguagePicker";
+import { currentLocation, describeLocation, type Place } from "../../lib/location";
+import { useOnline } from "../../lib/online";
+import { MAX_RECORDING_MS, meterLevel, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
+import { canRetry, classifySendFailure, failureKey, type SendFailure } from "../../lib/reportErrors";
+import { speakReply, stopSpeaking } from "../../lib/voice";
+import { Announcer } from "../../components/Announcer";
 import { ChatBubble, Composer } from "../../components/Chat";
-import { LocationCard } from "../../components/LocationCard";
+import { LanguagePicker } from "../../components/LanguagePicker";
+import { LocationChip, type LocStatus } from "../../components/LocationChip";
 import { ReadBack } from "../../components/ReadBack";
 import { RecordingBar } from "../../components/RecordingBar";
 import { SavedView } from "../../components/SavedView";
-import { currentLocation, describeLocation, type Place } from "../../lib/location";
-import { MAX_RECORDING_MS, meterLevel, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
-import { supabase } from "../../lib/supabase";
-import { speakReply, stopSpeaking } from "../../lib/voice";
-import { colors, radius, space, type } from "../../theme";
+import { VoiceHero } from "../../components/VoiceHero";
+import { spacing, tokens } from "../../theme";
+import { Button, Callout, Column, Heading, Screen, useFont } from "../../ui";
+
+type Payload = { text?: string; audioBase64?: string };
+/** A send that did not go through: kept until it succeeds, so Retry never re-records and never adds the message twice. */
+type FailedSend = { mode: InputMode; payload: Payload; failure: SendFailure };
 
 export default function Home() {
   const { t } = useTranslation();
   const lang = currentLanguage();
+  const online = useOnline();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<SendFailure | null>(null);
   const [micDenied, setMicDenied] = useState(false);
   const [sendingVoice, setSendingVoice] = useState(false);
-  const [failedAudio, setFailedAudio] = useState<string | null>(null); // kept until a voice send succeeds, so Retry never re-records
+  const [failed, setFailed] = useState<FailedSend | null>(null);
   const [pending, setPending] = useState<StructuredComplaint | null>(null);
   const [place, setPlace] = useState<Place | null>(null);
   const [locStatus, setLocStatus] = useState<LocStatus>("locating");
@@ -49,6 +52,8 @@ export default function Home() {
   const { isRecording, metering, durationMillis } = useAudioRecorderState(recorder);
   const scroll = useRef<ScrollViewInstance>(null);
   const attempt = useRef<SaveAttempt>({}); // a failed Confirm continues where it stopped, so Retry never saves a second draft
+  const [announce, setAnnounce] = useState("");
+  const caption = useFont("caption");
 
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; stopSpeaking(); }; }, []);
@@ -87,14 +92,17 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [injectAudio]);
 
-  async function send(mode: InputMode, payload: { text?: string; audioBase64?: string }) {
+  const toEnd = () => setTimeout(() => scroll.current?.scrollToEnd({ animated: Platform.OS !== "web" }), 50);
+
+  async function send(mode: InputMode, payload: Payload, retrying = false) {
     setBusy(true);
     setSendingVoice(mode === "voice");
-    setError(null);
-    const history = turns.map(({ role, text }) => ({ role, text }));
+    setFailed(null);
+    // On a retry of a typed message its bubble is already on screen and must not be sent as history as well.
+    const history = (retrying && mode === "text" ? turns.slice(0, -1) : turns).map(({ role, text }) => ({ role, text }));
     // A typed message shows at once; a voice message shows when its transcript comes back.
-    if (mode === "text") setTurns((prev) => [...prev, { role: "user", text: payload.text!, mode }]);
-    setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
+    if (mode === "text" && !retrying) setTurns((prev) => [...prev, { role: "user", text: payload.text!, mode }]);
+    toEnd();
     try {
       const res = await converse({
         language: lang, mode, history,
@@ -108,15 +116,14 @@ export default function Home() {
         : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
       if (mode === "voice" && alive.current) void speakReply(res.reply, lang, res.replyAudio); // reply in the user's mode
       setPending(res.ready ? res.complaint : null);
+      if (res.ready) setAnnounce(t("report.readbackReady"));
       attempt.current = {}; // the draft changed, so an earlier half-saved one no longer applies
-      setFailedAudio(null);
     } catch (e) {
-      if (mode === "voice" && payload.audioBase64) setFailedAudio(payload.audioBase64);
-      setError(describeError(e, t));
+      setFailed({ mode, payload, failure: classifySendFailure(e, online) });
     } finally {
       setBusy(false);
       setSendingVoice(false);
-      setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
+      toEnd();
     }
   }
 
@@ -129,7 +136,7 @@ export default function Home() {
       if (__DEV__) console.log(`[voice] recorded ${recorder.uri} (${Math.round(audioBase64.length * 0.75)} bytes, ${RECORDING_MIME}, lang=${lang})`);
       return await send("voice", { audioBase64 });
     } catch (e) {
-      setError(describeError(e, t));
+      setFailed({ mode: "voice", payload: {}, failure: classifySendFailure(e, online) });
     }
   }
 
@@ -139,14 +146,13 @@ export default function Home() {
       const { granted } = await requestRecordingPermissionsAsync();
       if (!granted) return setMicDenied(true);
       setMicDenied(false);
-      setFailedAudio(null);
-      setError(null);
+      setFailed(null);
       stopSpeaking();
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
       await recorder.prepareToRecordAsync();
       recorder.record();
     } catch (e) {
-      setError(describeError(e, t));
+      setFailed({ mode: "voice", payload: {}, failure: classifySendFailure(e, online) });
     }
   }
 
@@ -162,57 +168,68 @@ export default function Home() {
     const value = text.trim();
     if (!value || busy) return;
     setText("");
-    send("text", { text: value });
+    void send("text", { text: value });
   }
 
   async function onConfirm() {
     if (!pending || unsupported) return;
     setBusy(true);
-    setError(null);
+    setSaveError(null);
     try {
       setResult(await saveAndConfirm({
         complaint: pending, location: location && { ...location, accuracyM }, language: lang, turns, photoUris: photos, attempt: attempt.current,
       }));
     } catch (e) {
-      setError(describeError(e, t));
+      setSaveError(classifySendFailure(e, online));
     } finally {
       setBusy(false);
     }
   }
 
   function reset() {
-    setTurns([]); setPending(null); setResult(null); setError(null); setPhotos([]); setFailedAudio(null); attempt.current = {}; setText("");
+    setTurns([]); setPending(null); setResult(null); setSaveError(null); setPhotos([]); setFailed(null); attempt.current = {}; setText("");
   }
 
   if (result) {
     return (
-      <SafeAreaView style={styles.screen} edges={["top"]}>
+      <View style={styles.saved}>
         <SavedView result={result} category={pending?.category ?? "other"} description={pending?.description ?? ""} place={location?.address || pending?.locationText}
           plan={filingPlan({ channelId: result.portal, lat: location?.lat, lng: location?.lng, category: pending?.category ?? "other" })}
           onView={() => router.push(`/complaint/${result.complaintId}`)} onNew={reset} />
-      </SafeAreaView>
+      </View>
     );
   }
 
+  const micState = isRecording ? "recording" : busy ? "busy" : "idle";
+  const empty = turns.length === 0 && !pending && !failed;
+  const retryable = failed && canRetry(failed.failure) && (failed.mode === "text" || !!failed.payload.audioBase64);
   return (
-    <SafeAreaView style={styles.screen} edges={["top"]}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{t("app.name")}</Text>
-        <LanguagePicker compact />
-      </View>
-
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <LocationBanner status={locStatus} unsupported={unsupported} near={location ?? undefined}
-          onRetry={() => { void locate(); }} onPick={(s) => { void movePin(s.lat, s.lng, s.label); }} />
-        <ScrollView ref={scroll} contentContainerStyle={styles.chat}>
-          {/* the shared location on the map, until the read-back shows it with the complaint */}
-          {place && !pending && <LocationCard place={place} accuracyM={accuracyM} onMove={(lat, lng) => { void movePin(lat, lng); }} />}
-          {turns.length === 0 && <Text style={[styles.prompt, !!place && { marginTop: space.xl }]}>{t("home.prompt")}</Text>}
-          {turns.map((m, i) => <ChatBubble key={i} role={m.role} text={m.text} />)}
+    <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "web" ? undefined : "padding"}>
+      <Screen scroll={false} safeTop={false} safeBottom={false}
+        footer={(
+          <View style={styles.footer}>
+            <Column style={styles.footerColumn}>
+              {isRecording && <RecordingBar elapsedMs={durationMillis ?? 0} level={meterLevel(metering)} onCancel={() => { void stopRecording(true); }} />}
+              <Composer recording={isRecording} busy={busy} text={text} onText={setText} onMic={() => { void onMic(); }} onSend={onSendText} showMic={!empty || isRecording} />
+            </Column>
+          </View>
+        )}>
+        <View style={styles.header}>
+          <Heading level={1}>{t("report.title")}</Heading>
+          <LanguagePicker compact />
+        </View>
+        <LocationChip status={locStatus} place={place} accuracyM={accuracyM} unsupported={unsupported} onRetry={() => { void locate(); }}
+          onPick={(s) => { void movePin(s.lat, s.lng, s.label); }} onMove={(lat, lng) => { void movePin(lat, lng); }} />
+        <ScrollView ref={scroll} style={styles.fill} contentContainerStyle={styles.chat} keyboardShouldPersistTaps="handled">
+          {empty ? <VoiceHero state={micState} denied={micDenied} onMic={() => { void onMic(); }} /> : (
+            <View role="log" aria-live="polite" aria-relevant="additions" aria-label={t("a11y.conversation")} style={styles.log}>
+              {turns.map((m, i) => <ChatBubble key={i} role={m.role} text={m.text} />)}
+            </View>
+          )}
           {busy && (
-            <View style={styles.busyRow} accessibilityLiveRegion="polite">
-              <ActivityIndicator color={colors.primary} />
-              {sendingVoice && <Text style={styles.hint}>{t("home.transcribing")}</Text>}
+            <View style={styles.busyRow} role="status" aria-live="polite">
+              <ActivityIndicator color={tokens.primary} />
+              <Text style={[caption, { color: tokens.muted }]}>{sendingVoice ? t("home.transcribing") : t("home.thinking")}</Text>
             </View>
           )}
           {pending && (
@@ -220,98 +237,28 @@ export default function Home() {
               unsupported={unsupported} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={(u) => { attempt.current = {}; setPhotos(u); }}
               onMovePin={(lat, lng) => { void movePin(lat, lng); }} />
           )}
-          {error && <Text style={styles.error} accessibilityRole="alert">{error}</Text>}
-          {failedAudio && !busy && (
-            <Pressable onPress={() => send("voice", { audioBase64: failedAudio })} style={styles.retry}
-              accessibilityRole="button" accessibilityLabel={t("home.retryVoice")}>
-              <Text style={styles.retryText}>{t("home.retryVoice")}</Text>
-            </Pressable>
+          {saveError && <Callout tone="danger" title={t("report.saveFailed")}>{t(failureKey(saveError))}</Callout>}
+          {failed && (
+            <Callout tone="danger" title={t("report.notSent")}
+              action={retryable ? <Button label={t("report.retry")} icon="refresh" variant="secondary" onPress={() => { void send(failed.mode, failed.payload, true); }} /> : undefined}>
+              {t(failureKey(failed.failure))}
+            </Callout>
           )}
+          {micDenied && !empty && <Callout tone="needsYou" title={t("report.micOffTitle")}>{t("home.micDenied")}</Callout>}
         </ScrollView>
-
-        {micDenied && (
-          <View style={styles.deniedRow}>
-            <Text style={[styles.warning, { flex: 1, marginHorizontal: 0 }]}>{t("home.micDenied")}</Text>
-            {Platform.OS !== "web" && (
-              <Pressable onPress={() => { Linking.openSettings().catch(() => {}); }} style={styles.retry}
-                accessibilityRole="button" accessibilityLabel={t("home.openSettings")}>
-                <Text style={styles.retryText}>{t("home.openSettings")}</Text>
-              </Pressable>
-            )}
-          </View>
-        )}
-        {isRecording && <RecordingBar elapsedMs={durationMillis ?? 0} level={meterLevel(metering)} onCancel={() => { void stopRecording(true); }} />}
-        <Composer recording={isRecording} busy={busy} text={text} onText={setText} onMic={() => { void onMic(); }} onSend={onSendText} />
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  );
-}
-
-type LocStatus = "locating" | "denied" | "unavailable" | "found";
-
-// Location state above the chat, shown before the user records: locating, denied, unavailable, or an area
-// we do not serve. Denied/unavailable/unsupported offer address search; denied also offers settings.
-function LocationBanner({ status, unsupported, near, onRetry, onPick }: {
-  status: LocStatus; unsupported: boolean; near?: { lat: number; lng: number };
-  onRetry: () => void; onPick: (s: AddressSuggestion) => void;
-}) {
-  const { t } = useTranslation();
-  const [searching, setSearching] = useState(false);
-  if (status === "found" && !unsupported) return null;
-  if (status === "locating") {
-    return (
-      <View style={styles.deniedRow} accessibilityLiveRegion="polite">
-        <ActivityIndicator color={colors.primary} />
-        <Text style={styles.hint}>{t("loc.locating")}</Text>
-      </View>
-    );
-  }
-  const failed = status !== "found";
-  return (
-    <View style={{ marginHorizontal: space.lg }} accessibilityLiveRegion="polite">
-      {unsupported && (
-        <View style={[styles.warning, { marginHorizontal: 0 }]} accessibilityRole="alert">
-          <Text style={{ fontWeight: "700", color: colors.text }}>{t("loc.outsideTitle")}</Text>
-          <Text style={{ color: colors.text }}>{t("loc.outsideBody")}</Text>
-        </View>
-      )}
-      {failed && <Text style={[styles.warning, { marginHorizontal: 0 }]}>{status === "denied" ? t("loc.denied") : t("loc.unavailable")}</Text>}
-      <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap" }}>
-        {status === "denied" && Platform.OS !== "web" && (
-          <Pressable onPress={() => { Linking.openSettings().catch(() => {}); }} style={styles.retry}
-            accessibilityRole="button" accessibilityLabel={t("loc.openSettings")}>
-            <Text style={styles.retryText}>{t("loc.openSettings")}</Text>
-          </Pressable>
-        )}
-        {failed && (
-          <Pressable onPress={onRetry} style={styles.retry} accessibilityRole="button" accessibilityLabel={t("loc.retry")}>
-            <Text style={styles.retryText}>{t("loc.retry")}</Text>
-          </Pressable>
-        )}
-        {!unsupported && (
-          <Pressable onPress={() => setSearching((v) => !v)} style={styles.retry} accessibilityRole="button"
-            accessibilityLabel={t("loc.searchAddress")} accessibilityState={{ expanded: searching }}>
-            <Text style={styles.retryText}>{t("loc.searchAddress")}</Text>
-          </Pressable>
-        )}
-      </View>
-      {(searching || unsupported) && <AddressSearch near={near} onPick={onPick} />}
-    </View>
+      </Screen>
+      <Announcer message={announce} />
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.bg },
-  hint: { color: colors.muted, fontSize: type.small, marginTop: space.xs },
-  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.lg, paddingVertical: space.md },
-  title: { fontSize: type.title, fontWeight: "700", color: colors.primary },
-  chat: { padding: space.lg, paddingBottom: space.xxl },
-  prompt: { fontSize: type.hero, fontWeight: "600", color: colors.text, textAlign: "center", marginTop: space.xxl * 2 },
-  error: { color: colors.danger, marginTop: space.md, textAlign: "center" },
-  busyRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, marginTop: space.md },
-  retry: { alignSelf: "center", minHeight: 44, minWidth: 44, paddingHorizontal: space.lg, marginTop: space.sm, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  retryText: { color: colors.primary, fontWeight: "700", fontSize: type.body },
-  deniedRow: { flexDirection: "row", alignItems: "center", gap: space.sm, marginHorizontal: space.lg },
-  // saffron text on ivory is too low-contrast, so warnings are charcoal on white with a saffron edge
-  warning: { color: colors.text, backgroundColor: colors.surface, borderLeftWidth: 4, borderColor: colors.secondary, marginTop: space.sm, marginHorizontal: space.lg, padding: space.sm, fontWeight: "600" },
+  fill: { flex: 1, backgroundColor: tokens.paper },
+  saved: { flex: 1, backgroundColor: tokens.paper },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[2] },
+  chat: { gap: spacing[3], paddingBottom: spacing[6], flexGrow: 1 },
+  log: { gap: spacing[3] },
+  busyRow: { flexDirection: "row", alignItems: "center", gap: spacing[2] },
+  footer: { backgroundColor: tokens.surface, borderTopWidth: 1, borderColor: tokens.rule, paddingVertical: spacing[2] },
+  footerColumn: { gap: spacing[1] },
 });

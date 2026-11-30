@@ -1,11 +1,11 @@
 import type { StructuredComplaint } from "@bolo/shared";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView, type ScrollViewInstance, StyleSheet, Text, View } from "react-native";
 import { routeFor } from "../lib/api";
 import { currentLocation, describeLocation, type Place } from "../lib/location";
-import { colors, radius, space, type } from "../theme";
+import { spacing, tokens } from "../theme";
+import { Button, Callout, Card, Heading, LinkButton, Screen, StickyActions, useFont } from "../ui";
 import { ChatBubble, Composer } from "./Chat";
 import { ComplaintCard } from "./ComplaintCard";
 import { LocationCard } from "./LocationCard";
@@ -25,6 +25,8 @@ export function Tour({ onDone, doneLabel }: { onDone: () => void; doneLabel: str
   const [locating, setLocating] = useState(false);
   const [locationFailed, setLocationFailed] = useState(false);
   const scroll = useRef<ScrollViewInstance>(null);
+  const body = useFont("body");
+  const label = useFont("label");
   const step = STEPS[index]!;
   const last = index === STEPS.length - 1;
 
@@ -52,17 +54,24 @@ export function Tour({ onDone, doneLabel }: { onDone: () => void; doneLabel: str
   }
 
   return (
-    <SafeAreaView style={styles.screen}>
+    <Screen scroll={false} contentStyle={styles.page}
+      footer={(
+        <StickyActions>
+          {index > 0 ? <Button label={t("detail.back")} variant="secondary" onPress={() => go(index - 1)} fullWidth /> : null}
+          <Button label={last ? doneLabel : t("tour.next")} onPress={next} fullWidth />
+        </StickyActions>
+      )}>
       <View style={styles.top}>
-        <Text style={styles.badge}>{t("tour.badge")} · {t("tour.progress", { step: index + 1, total: STEPS.length })}</Text>
-        <Pressable onPress={onDone} accessibilityRole="button" accessibilityLabel={t("tour.skip")} style={styles.skip}>
-          <Text style={styles.link}>{t("tour.skip")}</Text>
-        </Pressable>
+        <Text style={[label, { color: tokens.muted }]}>{t("tour.badge")} · {t("tour.progress", { step: index + 1, total: STEPS.length })}</Text>
+        <LinkButton label={t("tour.skip")} onPress={onDone} />
       </View>
-      <View style={styles.coach} accessibilityLiveRegion="polite">
-        <Text style={styles.coachTitle} accessibilityRole="header">{t(`tour.${step}Title`)}</Text>
-        <Text style={styles.coachBody}>{t(`tour.${step}Body`)}</Text>
-      </View>
+      {/* the coach card sits above the real screen so it never covers a button being explained */}
+      <Card accent="info">
+        <View role="status" aria-live="polite" style={styles.coach}>
+          <Heading level={1}>{t(`tour.${step}Title`)}</Heading>
+          <Text style={[body, { color: tokens.ink }]}>{t(`tour.${step}Body`)}</Text>
+        </View>
+      </Card>
 
       <View style={styles.stage}>
         {step === "saved" ? (
@@ -74,16 +83,14 @@ export function Tour({ onDone, doneLabel }: { onDone: () => void; doneLabel: str
               <>
                 <ChatBubble role="user" text={t("tour.userSays")} />
                 <ChatBubble role="agent" text={t("tour.agentSays")} />
+                <Composer busy={false} text="" onText={() => {}} onMic={next} onSend={next} />
               </>
             )}
             {step === "place" && (
               <>
-                <Pressable onPress={() => { void showMine(); }} disabled={locating} style={styles.outline} accessibilityRole="button"
-                  accessibilityLabel={t("tour.showLocation")} accessibilityState={{ busy: locating }}>
-                  {locating ? <ActivityIndicator color={colors.primary} /> : <Text style={styles.outlineText}>📍 {t("tour.showLocation")}</Text>}
-                </Pressable>
-                {locationFailed && <Text style={styles.warning} accessibilityRole="alert">{t("tour.locationFailed")}</Text>}
-                <LocationCard place={place} accuracyM={mine?.accuracyM ?? null}
+                <Button label={t("tour.showLocation")} icon="map-pin" variant="secondary" loading={locating} onPress={() => { void showMine(); }} />
+                {locationFailed && <Callout tone="needsYou">{t("tour.locationFailed")}</Callout>}
+                <LocationCard inline place={place} accuracyM={mine?.accuracyM ?? null}
                   onMove={(lat, lng) => { void describeLocation(lat, lng).then((p) => setMine({ place: p, accuracyM: null })); }} />
               </>
             )}
@@ -95,50 +102,20 @@ export function Tour({ onDone, doneLabel }: { onDone: () => void; doneLabel: str
               <>
                 <ComplaintCard onPress={next} item={{ category: "pothole", state: "needs_you", summary: complaint.summary,
                   portal_id: "karnataka_ipgrs", ticket_number: null, created_at: new Date().toISOString() }} />
-                <View style={styles.notice}>
-                  <Text style={styles.noticeTitle}>🔔 {t("push.needsInfoTitle")}</Text>
-                  <Text style={styles.coachBody}>{t("needsYou.field.father_spouse_name")}</Text>
-                </View>
+                <Callout tone="needsYou" title={t("push.needsInfoTitle")}>{t("needsYou.field.father_spouse_name")}</Callout>
               </>
             )}
           </ScrollView>
         )}
-        {step === "speak" && <Composer recording={false} busy={false} text="" onText={() => {}} onMic={next} onSend={next} />}
       </View>
-
-      <View style={styles.bar}>
-        {index > 0 ? (
-          <Pressable onPress={() => go(index - 1)} style={[styles.outline, styles.half]} accessibilityRole="button" accessibilityLabel={t("detail.back")}>
-            <Text style={styles.outlineText}>{t("detail.back")}</Text>
-          </Pressable>
-        ) : <View style={styles.half} />}
-        <Pressable onPress={next} style={[styles.primary, styles.half]} accessibilityRole="button" accessibilityLabel={last ? doneLabel : t("tour.next")}>
-          <Text style={styles.primaryText}>{last ? doneLabel : t("tour.next")}</Text>
-        </Pressable>
-      </View>
-    </SafeAreaView>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.bg },
-  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: space.lg, minHeight: 48 },
-  badge: { color: colors.muted, fontSize: type.small, fontWeight: "700" },
-  skip: { minHeight: 44, justifyContent: "center" },
-  link: { color: colors.primary, fontWeight: "600", fontSize: type.body },
-  // the coach card sits above the real screen so it never covers a button being explained
-  coach: { marginHorizontal: space.lg, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.successBg },
-  coachTitle: { color: colors.text, fontSize: type.title, fontWeight: "700" },
-  coachBody: { color: colors.text, fontSize: type.body, marginTop: space.xs, lineHeight: 22 },
-  stage: { flex: 1, marginTop: space.sm },
-  content: { padding: space.lg, paddingTop: 0 },
-  warning: { color: colors.text, borderLeftWidth: 4, borderColor: colors.secondary, paddingLeft: space.sm, marginTop: space.sm },
-  notice: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.secondary, backgroundColor: colors.surface },
-  noticeTitle: { color: colors.text, fontSize: type.body, fontWeight: "700" },
-  bar: { flexDirection: "row", gap: space.sm, padding: space.md, borderTopWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-  half: { flex: 1 },
-  primary: { minHeight: 52, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  primaryText: { color: colors.onPrimary, fontSize: type.body, fontWeight: "700", textAlign: "center" },
-  outline: { minHeight: 52, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center", paddingHorizontal: space.md },
-  outlineText: { color: colors.primary, fontSize: type.body, fontWeight: "700", textAlign: "center" },
+  page: { gap: spacing[3] },
+  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  coach: { gap: spacing[1] },
+  stage: { flex: 1 },
+  content: { gap: spacing[3], paddingBottom: spacing[4] },
 });

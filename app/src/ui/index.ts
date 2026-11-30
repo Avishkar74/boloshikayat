@@ -15,5 +15,6 @@ export { Sheet } from "./Sheet";
 export { StatusPill } from "./StatusPill";
 export { StickyActions } from "./StickyActions";
 export { TONES, type ToneName } from "./tones";
+export { useFont } from "./useFont";
 export { useKeyboardOpen } from "./useKeyboardOpen";
 export { useReducedMotion } from "./useReducedMotion";

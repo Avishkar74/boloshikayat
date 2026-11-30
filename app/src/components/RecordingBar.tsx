@@ -1,48 +1,59 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { clock, MAX_RECORDING_MS } from "../lib/recorder";
-import { colors, radius, space, type } from "../theme";
+import { recordingView } from "../lib/recordingUi";
+import { hit, radii, spacing, tokens } from "../theme";
+import { Button, Icon, useFont } from "../ui";
+import { Announcer } from "./Announcer";
 
-// Shown while recording: elapsed time with the time left before the 28 s limit, a level meter (a gentle
-// pulse when the device reports no level), and Cancel, which discards the audio.
+// Shown while recording: what is happening in words, the time used against the 28 s limit (a bar, so nothing moves
+// under reduced motion), a countdown only in the last five seconds, the sound level when the device reports one,
+// and Cancel, which discards the audio.
 export function RecordingBar({ elapsedMs, level, onCancel }: { elapsedMs: number; level: number | null; onCancel: () => void }) {
   const { t } = useTranslation();
-  const pulse = useRef(new Animated.Value(0.3)).current;
-  useEffect(() => {
-    if (level !== null) return;
-    const loop = Animated.loop(Animated.sequence([
-      Animated.timing(pulse, { toValue: 1, duration: 600, useNativeDriver: false }),
-      Animated.timing(pulse, { toValue: 0.3, duration: 600, useNativeDriver: false }),
-    ]));
-    loop.start();
-    return () => loop.stop();
-  }, [level, pulse]);
-
-  const left = Math.max(0, MAX_RECORDING_MS - elapsedMs);
-  const widthPct = level !== null ? `${Math.round(level * 100)}%` as const : pulse.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] });
-  const nearEnd = left <= 5000;
+  const label = useFont("label");
+  const caption = useFont("caption");
+  const view = recordingView(elapsedMs, MAX_RECORDING_MS);
+  const ending = view.secondsLeft !== null;
+  // One announcement when the countdown starts; the ticking number itself is hidden from screen readers.
+  const [said, setSaid] = useState("");
+  useEffect(() => { if (ending) setSaid(t("report.lastSeconds", { s: view.secondsLeft })); }, [ending]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <View style={styles.bar} accessibilityRole="timer" accessibilityLiveRegion="none">
-      <Text style={[styles.time, nearEnd && { color: colors.danger }]}
-        accessibilityLabel={t("home.recordingTime", { elapsed: clock(elapsedMs), left: clock(left) })}>
-        {clock(elapsedMs)} · {t("home.timeLeft", { left: clock(left) })}
-      </Text>
-      <View style={styles.meter} importantForAccessibility="no-hide-descendants">
-        <Animated.View style={[styles.meterFill, { width: widthPct }]} />
+    <View style={styles.bar} role="timer">
+      <View style={styles.top}>
+        <View style={styles.status}>
+          <Icon name="mic" size={20} color={tokens.danger} />
+          <Text style={[label, { color: tokens.ink }]}>{t("report.recording")}</Text>
+          <Text style={[label, styles.time]} aria-hidden>{clock(elapsedMs)}</Text>
+        </View>
+        <Button label={t("home.cancelRecording")} variant="secondary" onPress={onCancel} />
       </View>
-      <Pressable onPress={onCancel} style={styles.cancel} accessibilityRole="button" accessibilityLabel={t("home.cancelRecording")}>
-        <Text style={styles.cancelText}>{t("home.cancelRecording")}</Text>
-      </Pressable>
+      <View style={styles.track} aria-hidden>
+        <View style={[styles.fill, { width: `${Math.round(view.used * 100)}%`, backgroundColor: ending ? tokens.danger : tokens.primary }]} />
+      </View>
+      {level !== null && (
+        <View style={styles.level} aria-hidden><View style={[styles.levelFill, { width: `${Math.round(level * 100)}%` }]} /></View>
+      )}
+      {ending ? (
+        <View style={styles.row} aria-hidden>
+          <Icon name="alert" size={16} color={tokens.danger} />
+          <Text style={[label, { color: tokens.danger }]}>{t("home.timeLeft", { left: `${view.secondsLeft} s` })}</Text>
+        </View>
+      ) : <Text style={[caption, { color: tokens.muted }]}>{t("report.limit", { s: Math.round(MAX_RECORDING_MS / 1000) })}</Text>}
+      <Announcer message={said} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: "row", alignItems: "center", gap: space.sm, paddingHorizontal: space.lg, paddingVertical: space.sm, backgroundColor: colors.surface, borderTopWidth: 1, borderColor: colors.border },
-  time: { color: colors.text, fontSize: type.small, fontWeight: "700", minWidth: 96 },
-  meter: { flex: 1, height: 8, borderRadius: 4, backgroundColor: colors.border, overflow: "hidden" },
-  meterFill: { height: 8, backgroundColor: colors.danger },
-  cancel: { minHeight: 44, minWidth: 44, paddingHorizontal: space.md, alignItems: "center", justifyContent: "center", borderRadius: radius.md, borderWidth: 1, borderColor: colors.danger },
-  cancelText: { color: colors.danger, fontWeight: "700", fontSize: type.small },
+  bar: { gap: spacing[2], paddingVertical: spacing[2] },
+  top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[2], flexWrap: "wrap" },
+  status: { flexDirection: "row", alignItems: "center", gap: spacing[2], minHeight: hit.floor },
+  time: { color: tokens.muted, fontVariant: ["tabular-nums"] },
+  track: { height: spacing[2], borderRadius: radii.pill, backgroundColor: tokens.sunk, overflow: "hidden" },
+  fill: { height: spacing[2] },
+  level: { height: spacing[1], borderRadius: radii.pill, backgroundColor: tokens.sunk, overflow: "hidden" },
+  levelFill: { height: spacing[1], backgroundColor: tokens.edge },
+  row: { flexDirection: "row", alignItems: "center", gap: spacing[1] },
 });

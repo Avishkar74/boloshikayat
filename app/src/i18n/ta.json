@@ -45,7 +45,11 @@
     "noRouteBody": "இது எந்தப் பகுதி என்று தெரியவில்லை. இருப்பிடத்தைச் சேர்த்து மீண்டும் தெரிவிக்கவும்."
   },
   "language": {
-    "label": "மொழி"
+    "label": "மொழி",
+    "change": "Change",
+    "search": "Search language",
+    "searchPlaceholder": "Type a language, for example Tamil",
+    "none": "No language matches what you typed."
   },
   "category": {
     "pothole": "சாலைக் குழி",
@@ -189,7 +193,7 @@
     "languageLead": "இந்தப் பயன்பாடு இந்த மொழியில்தான் பேசுகிறது மற்றும் கேட்கிறது. அமைப்புகளில் எப்போது வேண்டுமானாலும் இதை மாற்றிக்கொள்ளலாம்.",
     "profileTitle": "உங்கள் விவரங்கள்",
     "profileLead": "அரசாங்க போர்ட்டல்கள் கோருவது போல, புகார்கள் உங்கள் உண்மையான பெயரிலია பதிவு செய்யப்படுகின்றன. அமைப்புகளில் (Settings) இவற்றை நீங்கள் திருத்தலாம்.",
-    "mobileNote": "எதிர்கால பதிப்பில் இந்த எண்ணை OTP மூலம் சரிபார்ப்போம்.",
+    "mobileNote": "Used only to fill the portal form. The portal sends its own OTP to this number.",
     "field": {
       "full_name": "முழு பெயர்",
       "mobile": "மொபைல் எண்",
@@ -221,12 +225,18 @@
     },
     "allow": "அனுமதி",
     "notNow": "இப்போது வேண்டாம்",
-    "permissionNote": "இவற்றில் எதையும் அமைப்புகளில் (Settings) பின்னர் மாற்றலாம்.",
+    "permissionNote": "Allow what you are comfortable with. You can change any of these later in Settings.",
     "againTitle": "அறிமுகம்",
     "again": "அறிமுகத்தை மீண்டும் காட்டு",
     "optional": "விருப்பம்",
     "emailNote": "உங்கள் உள்நுழைவிலிருந்து.",
-    "mobileTaken": "இந்த மொபைல் எண் வேறொரு கணக்கில் உள்ளது."
+    "mobileTaken": "இந்த மொபைல் எண் வேறொரு கணக்கில் உள்ளது.",
+    "permissionsTitle": "Allow what the app needs",
+    "finish": "Continue to the app",
+    "watchDemo": "Watch a one-minute demo first",
+    "backToSetup": "Back to setup",
+    "tickFirst": "Tick the box to agree first.",
+    "fatherNote": "Government portals ask for this on most complaints. We keep it only for your next one."
   },
   "push": {
     "needsInfoTitle": "உங்களிடமிருந்து ஒரு விவரம் தேவைப்படுகிறது",
@@ -293,21 +303,17 @@
     "how": "இது எப்படி வேலை செய்கிறது",
     "languages": "மொழிகள்",
     "kicker": "இந்தியாவின் ஒவ்வொரு குடிமகனுக்கும்",
-    "title": "உங்கள் புகாரைப் பேசுங்கள். அதிகாரப்பூர்வ போர்டலில் அதைப் பதிவு செய்கிறோம்.",
-    "body": "உங்கள் சொந்த மொழியில் குழி, குப்பை அல்லது பழுதான தெருவிளக்கு பற்றிக் கூறுங்கள். அதைச் சரியான புகாராக மாற்றி, சரியான துறையைத் தேர்ந்தெடுத்து உங்களுக்காக அரசாங்கப் படிவத்தை நிரப்புகிறோம்.",
+    "title": "Speak your problem. We turn it into a complaint.",
+    "body": "Tell us about a pothole, garbage or a broken streetlight in your own language, by voice or text. We write the complaint, find the right portal and show you every step.",
     "cta": "சிக்கலைப் புகாரளிக்கவும்",
     "ctaSecondary": "இது எப்படி வேலை செய்கிறது என்று பார்க்கவும்",
-    "practice": "அதிகாரப்பூர்வ போர்ட்டல் படிவத்தை நிரப்பி, உங்களுக்குக் காட்டி, நீங்கள் அனுமதிக்கும்போது மட்டுமே சமர்ப்பிப்போம்.",
-    "statLanguages": "மொழிகள்",
-    "statSteps": "புகாரளிக்க ஆகும் நிமிடம்",
-    "statStored": "சேமிக்கப்பட்ட OTP கள்",
     "howTitle": "இது எப்படி வேலை செய்கிறது",
     "step1Title": "எங்களிடம் கூறுங்கள்",
     "step1Body": "மைக் பொத்தானைத் தட்டிப் பேசுங்கள், அல்லது தட்டச்சு செய்யுங்கள். ஆங்கிலம் அல்லது இந்தி கலந்த 23 மொழிகளில் எதிலும் பேசலாம்.",
     "step2Title": "சரிபார்க்கவும்",
     "step2Body": "வரைபடத்தில் உள்ள இடம் மற்றும் உங்கள் புகைப்படங்களுடன் புகாரை மீண்டும் படிக்கிறோம். நீங்கள் உறுதிப்படுத்தும் வரை எதுவும் நடக்காது.",
-    "step3Title": "நாங்கள் பதிவு செய்கிறோம்",
-    "step3Body": "எங்கள் முகவர் உங்களுக்காக அதிகாரப்பூர்வ போர்டல் படிவத்தை நிரப்பி, அது செய்யும் ஒவ்வொரு படியையும் உங்களுக்குக் காட்டுகிறார்.",
+    "step3Title": "The agent fills the form",
+    "step3Body": "For potholes in Bengaluru our agent fills the official portal form and shows you every step. For other problems you get the ready text and the portal link.",
     "step4Title": "தேவைப்படும்போது மட்டுமே கேட்போம்",
     "step4Body": "பெற்றோரின் பெயர் அல்லது OTP போன்ற நமக்குத் தெரியாத ஒன்றை போர்டல் கேட்டால், உங்களுக்கு அறிவிப்பு வரும், அதைச் செயலியில் பதிலளிக்கவும்.",
     "featuresTitle": "நம்பகத்தன்மைக்காக உருவாக்கப்பட்டது",
@@ -322,9 +328,14 @@
     "languagesTitle": "உங்கள் மொழியில் பேசுங்கள்",
     "languagesBody": "செயலி, முகவர் மற்றும் குரல் அடையாளம் காணும் வசதி ஆகிய அனைத்தும் இந்த மொழிகளில் வேலை செய்கின்றன.",
     "finalTitle": "உங்கள் தெருவில் ஒரு சிக்கலைப் பார்த்தீர்களா?",
-    "finalBody": "சுமார் ஒரு நிமிடம் ஆகும். இதை வலைத்தளத்திலோ (Web) அல்லது ஆண்ட்ராய்டு செயலியிலோ பயன்படுத்தலாம்.",
+    "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat ஒரு சுயாதீன திறந்த மூலத் திட்டம், அரசுச் சேவை அல்ல. உங்கள் அனுமதிக்குப் பிறகே புகார்கள் உங்கள் பெயரில் அதிகாரப்பூர்வ போர்ட்டல்களில் சமர்ப்பிக்கப்படும்.",
-    "source": "மூலக் குறியீடு"
+    "source": "மூலக் குறியீடு",
+    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
+    "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
+    "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
+    "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
+    "languagesCount": "{{n}} languages in all."
   },
   "otp": {
     "requestClosed": "This code request has closed. Go back and start again.",
@@ -360,7 +371,8 @@
     "mapLabel": "Map with the complaint location pin",
     "outsideTitle": "This place is outside India",
     "outsideBody": "We can only help with places in India. Search for an address there.",
-    "yourLocation": "உங்கள் இருப்பிடம்"
+    "yourLocation": "உங்கள் இருப்பிடம்",
+    "searching": "Searching"
   },
   "phone": {
     "title": "Verify your phone",
@@ -446,7 +458,10 @@
       "email": "உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்க்கவும்.",
       "emailBlocked": "இந்த முகவரிக்கு இன்னும் மின்னஞ்சல் அனுப்ப முடியாது. Google பயன்படுத்தவும் அல்லது குழுவிடம் கேட்கவும்.",
       "failed": "உள்நுழைவு தோல்வி. மீண்டும் முயற்சிக்கவும்."
-    }
+    },
+    "needEmail": "Enter a valid email address first.",
+    "needPassword": "Enter a password of at least {{n}} characters.",
+    "terms": "You will see every step, and nothing is submitted without your permission."
   },
   "tour": {
     "badge": "செயல்விளக்கம்",
@@ -627,9 +642,48 @@
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
       "review": "Review"
-    }
+    },
+    "close": "Close",
+    "cancel": "Cancel"
   },
   "a11y": {
-    "tabWaiting": "{{name}}, {{count}} waiting for you"
+    "tabWaiting": "{{name}}, {{count}} waiting for you",
+    "conversation": "Conversation",
+    "nudgeGroup": "Move the pin",
+    "nudgeHint": "Moves the pin about {{m}} metres.",
+    "nudge": {
+      "north": "Pin north",
+      "south": "Pin south",
+      "east": "Pin east",
+      "west": "Pin west"
+    },
+    "mainNav": "Main navigation"
+  },
+  "report": {
+    "title": "Report a problem",
+    "you": "You",
+    "agent": "Bolo",
+    "micIdle": "Tap the microphone and speak",
+    "example": "For example: “Big pothole near the metro station.”",
+    "orType": "Or type your message below.",
+    "micOffTitle": "Microphone is off",
+    "recording": "Recording",
+    "limit": "You can speak for up to {{s}} seconds.",
+    "lastSeconds": "{{s}} seconds left",
+    "typeFirst": "Type your message first.",
+    "readbackReady": "Your complaint is ready. Check it below.",
+    "notSent": "Your message was not sent",
+    "sendFailed": "Something went wrong on our side. Your message is kept, so you can try again.",
+    "retry": "Try sending again",
+    "saveFailed": "Your complaint was not saved",
+    "loc": {
+      "found": "Location found",
+      "off": "Location is off",
+      "offHint": "Tap to search for an address",
+      "open": "Opens the map and address search",
+      "sheetTitle": "Where is the problem?",
+      "useMine": "Use my location",
+      "done": "Done"
+    }
   }
 }

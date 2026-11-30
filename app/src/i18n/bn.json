@@ -45,7 +45,11 @@
     "noRouteBody": "এটি কোন এলাকা বোঝা যায়নি। অবস্থান যোগ করে আবার জানান।"
   },
   "language": {
-    "label": "ভাষা"
+    "label": "ভাষা",
+    "change": "Change",
+    "search": "Search language",
+    "searchPlaceholder": "Type a language, for example Tamil",
+    "none": "No language matches what you typed."
   },
   "category": {
     "pothole": "রাস্তার গর্ত",
@@ -189,7 +193,7 @@
     "languageLead": "অ্যাপটি এই ভাষায় কথা বলে এবং শোনে। আপনি সেটিংস-এ গিয়ে যেকোনো সময় এটি পরিবর্তন করতে পারেন।",
     "profileTitle": "আপনার বিবরণ",
     "profileLead": "অভিযোগগুলি আপনার আসল নামে দায়ের করা হয়, কারণ সরকারি পোর্টালগুলির প্রয়োজন। আপনি সেটিংস-এ গিয়ে এগুলি সম্পাদনা করতে পারেন।",
-    "mobileNote": "আমরা পরবর্তী সংস্করণে একটি OTP দিয়ে এই নম্বরটি যাচাই করব।",
+    "mobileNote": "Used only to fill the portal form. The portal sends its own OTP to this number.",
     "field": {
       "full_name": "পুরো নাম",
       "mobile": "মোবাইল নম্বর",
@@ -221,12 +225,18 @@
     },
     "allow": "অনুমতি দিন",
     "notNow": "এখন নয়",
-    "permissionNote": "আপনি সেটিংস-এ গিয়ে পরে এগুলোর যেকোনোটি পরিবর্তন করতে পারেন।",
+    "permissionNote": "Allow what you are comfortable with. You can change any of these later in Settings.",
     "againTitle": "ভূমিকা",
     "again": "ভূমিকাটি আবার দেখান",
     "optional": "ঐচ্ছিক",
     "emailNote": "আপনার সাইন ইন থেকে।",
-    "mobileTaken": "এই মোবাইল নম্বরটি অন্য অ্যাকাউন্টে আছে।"
+    "mobileTaken": "এই মোবাইল নম্বরটি অন্য অ্যাকাউন্টে আছে।",
+    "permissionsTitle": "Allow what the app needs",
+    "finish": "Continue to the app",
+    "watchDemo": "Watch a one-minute demo first",
+    "backToSetup": "Back to setup",
+    "tickFirst": "Tick the box to agree first.",
+    "fatherNote": "Government portals ask for this on most complaints. We keep it only for your next one."
   },
   "push": {
     "needsInfoTitle": "আমাদের আপনার কাছ থেকে একটি বিবরণ প্রয়োজন",
@@ -293,21 +303,17 @@
     "how": "এটি কিভাবে কাজ করে",
     "languages": "ভাষা",
     "kicker": "ভারতের প্রতিটি নাগরিকের জন্য",
-    "title": "আপনার অভিযোগটি বলুন। আমরা এটি অফিসিয়াল পোর্টালে জমা দিই।",
-    "body": "আপনার নিজের ভাষায় একটি গর্ত, আবর্জনা বা ভাঙা রাস্তার আলো সম্পর্কে বলুন। আমরা এটিকে একটি যথাযথ অভিযোগে পরিণত করি, সঠিক বিভাগ নির্বাচন করি এবং আপনার জন্য সরকারি ফর্মটি পূরণ করি।",
+    "title": "Speak your problem. We turn it into a complaint.",
+    "body": "Tell us about a pothole, garbage or a broken streetlight in your own language, by voice or text. We write the complaint, find the right portal and show you every step.",
     "cta": "একটি সমস্যা জানান",
     "ctaSecondary": "দেখুন এটি কিভাবে কাজ করে",
-    "practice": "আমরা সরকারি পোর্টালের ফর্ম পূরণ করি, আপনাকে দেখাই, এবং আপনি অনুমতি দিলেই জমা দিই।",
-    "statLanguages": "ভাষা",
-    "statSteps": "রিপোর্ট করতে মিনিট",
-    "statStored": "সংরক্ষিত ওটিপি",
     "howTitle": "এটি কিভাবে কাজ করে",
     "step1Title": "আমাদের বলুন",
     "step1Body": "মাইক টিপুন এবং বলুন, অথবা টাইপ করুন। ইংরেজি বা হিন্দি সহ 23টি ভাষার যেকোনো একটি ঠিক আছে।",
     "step2Title": "চেক করুন",
     "step2Body": "আমরা মানচিত্রে চিহ্নিত স্থান এবং আপনার ছবিসহ অভিযোগটি আবার পড়ি। আপনি নিশ্চিত না করা পর্যন্ত কিছুই হয় না।",
-    "step3Title": "আমরা জমা দিই",
-    "step3Body": "আমাদের এজেন্ট আপনার জন্য অফিসিয়াল পোর্টাল ফর্মটি পূরণ করে এবং প্রতিটি ধাপ দেখায়।",
+    "step3Title": "The agent fills the form",
+    "step3Body": "For potholes in Bengaluru our agent fills the official portal form and shows you every step. For other problems you get the ready text and the portal link.",
     "step4Title": "আমরা শুধুমাত্র প্রয়োজনের সময়ই জিজ্ঞাসা করি।",
     "step4Body": "যদি পোর্টাল এমন কিছু জানতে চায় যা আমরা জানি না, যেমন একজন অভিভাবকের নাম বা একটি ওটিপি, তাহলে আপনি একটি বিজ্ঞপ্তি পাবেন এবং অ্যাপে উত্তর দিতে পারবেন।",
     "featuresTitle": "বিশ্বাসের জন্য তৈরি",
@@ -322,9 +328,14 @@
     "languagesTitle": "আপনার ভাষায় কথা বলুন",
     "languagesBody": "অ্যাপ, এজেন্ট এবং স্পিচ রিকগনিশন এই ভাষাগুলোতে কাজ করে।",
     "finalTitle": "আপনার রাস্তায় কোনো সমস্যা দেখেছেন?",
-    "finalBody": "এতে প্রায় এক মিনিট সময় লাগে। ওয়েবে বা অ্যান্ড্রয়েড অ্যাপে এটি ব্যবহার করুন।",
+    "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat একটি স্বাধীন ওপেন-সোর্স প্রকল্প, সরকারি পরিষেবা নয়। আপনার অনুমতির পরেই অভিযোগ আপনার নামে সরকারি পোর্টালে জমা হয়।",
-    "source": "সোর্স কোড"
+    "source": "সোর্স কোড",
+    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
+    "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
+    "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
+    "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
+    "languagesCount": "{{n}} languages in all."
   },
   "otp": {
     "requestClosed": "This code request has closed. Go back and start again.",
@@ -360,7 +371,8 @@
     "mapLabel": "Map with the complaint location pin",
     "outsideTitle": "This place is outside India",
     "outsideBody": "We can only help with places in India. Search for an address there.",
-    "yourLocation": "আপনার অবস্থান"
+    "yourLocation": "আপনার অবস্থান",
+    "searching": "Searching"
   },
   "phone": {
     "title": "Verify your phone",
@@ -446,7 +458,10 @@
       "email": "আপনার ইমেল ঠিকানা যাচাই করুন।",
       "emailBlocked": "এই ঠিকানায় এখনও ইমেল পাঠানো যাচ্ছে না। Google ব্যবহার করুন বা দলকে জানান।",
       "failed": "সাইন ইন হয়নি। আবার চেষ্টা করুন।"
-    }
+    },
+    "needEmail": "Enter a valid email address first.",
+    "needPassword": "Enter a password of at least {{n}} characters.",
+    "terms": "You will see every step, and nothing is submitted without your permission."
   },
   "tour": {
     "badge": "ডেমো",
@@ -627,9 +642,48 @@
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
       "review": "Review"
-    }
+    },
+    "close": "Close",
+    "cancel": "Cancel"
   },
   "a11y": {
-    "tabWaiting": "{{name}}, {{count}} waiting for you"
+    "tabWaiting": "{{name}}, {{count}} waiting for you",
+    "conversation": "Conversation",
+    "nudgeGroup": "Move the pin",
+    "nudgeHint": "Moves the pin about {{m}} metres.",
+    "nudge": {
+      "north": "Pin north",
+      "south": "Pin south",
+      "east": "Pin east",
+      "west": "Pin west"
+    },
+    "mainNav": "Main navigation"
+  },
+  "report": {
+    "title": "Report a problem",
+    "you": "You",
+    "agent": "Bolo",
+    "micIdle": "Tap the microphone and speak",
+    "example": "For example: “Big pothole near the metro station.”",
+    "orType": "Or type your message below.",
+    "micOffTitle": "Microphone is off",
+    "recording": "Recording",
+    "limit": "You can speak for up to {{s}} seconds.",
+    "lastSeconds": "{{s}} seconds left",
+    "typeFirst": "Type your message first.",
+    "readbackReady": "Your complaint is ready. Check it below.",
+    "notSent": "Your message was not sent",
+    "sendFailed": "Something went wrong on our side. Your message is kept, so you can try again.",
+    "retry": "Try sending again",
+    "saveFailed": "Your complaint was not saved",
+    "loc": {
+      "found": "Location found",
+      "off": "Location is off",
+      "offHint": "Tap to search for an address",
+      "open": "Opens the map and address search",
+      "sheetTitle": "Where is the problem?",
+      "useMine": "Use my location",
+      "done": "Done"
+    }
   }
 }
