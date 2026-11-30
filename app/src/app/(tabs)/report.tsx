@@ -1,4 +1,4 @@
-import { PORTALS, localeTag, portalForLocation, type GeoLocation, type InputMode, type Language, type PortalId, type StructuredComplaint } from "@bolo/shared";
+import { localeTag, type GeoLocation, type InputMode, type Language, type Route, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import { router, useLocalSearchParams } from "expo-router";
@@ -11,16 +11,18 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { currentLanguage } from "../../i18n";
-import { converse, saveAndConfirm, type AddressSuggestion, type SaveAttempt, type SaveResult, type Turn } from "../../lib/api";
+import { converse, routeFor, saveAndConfirm, type AddressSuggestion, type SaveAttempt, type SaveResult, type Turn } from "../../lib/api";
 import { readBase64 } from "../../lib/bytes";
 import { describeError } from "../../lib/errors";
 import { AddressSearch } from "../../components/AddressSearch";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { MapPicker } from "../../components/MapPicker";
 import { PhotoPicker } from "../../components/PhotoPicker";
+import { PortalHandoff } from "../../components/PortalHandoff";
 import { RecordingBar } from "../../components/RecordingBar";
 import { TicketBlock } from "../../components/TicketBlock";
 import { currentLocation, describeLocation, type Place } from "../../lib/location";
+import { portalName } from "../../lib/portalName";
 import { MAX_RECORDING_MS, meterLevel, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
 import { supabase } from "../../lib/supabase";
 import { colors, radius, space, type } from "../../theme";
@@ -49,9 +51,8 @@ export default function Home() {
   const [locStatus, setLocStatus] = useState<LocStatus>("locating");
   const [accuracyM, setAccuracyM] = useState<number | null>(null);
   const location = place?.location ?? null;
-  // The proxy's portal answer wins once the point was geocoded; if the proxy failed we route from coordinates.
-  const portal = place ? (place.geocoded ? place.portal : portalForLocation(place.location)) : null;
-  const unsupported = !!place && portal === null && place.geocoded;
+  const route = pending ? routeFor(location, pending) : null;
+  const unsupported = !!location?.country && location.country !== "IN";
   const [result, setResult] = useState<SaveResult | null>(null);
   const [photos, setPhotos] = useState<string[]>([]);
   const recorder = useAudioRecorder(RECORDING_OPTIONS);
@@ -193,7 +194,7 @@ export default function Home() {
     setTurns([]); setPending(null); setResult(null); setError(null); setPhotos([]); setFailedAudio(null); attempt.current = {}; setText("");
   }
 
-  if (result) return <Done result={result} onNew={reset} />;
+  if (result) return <Done result={result} description={pending?.description ?? ""} place={location?.address || pending?.locationText} onNew={reset} />;
 
   return (
     <SafeAreaView style={styles.screen} edges={["top"]}>
@@ -219,7 +220,7 @@ export default function Home() {
             </View>
           )}
           {pending && (
-            <ReadBack complaint={pending} location={location} ward={place?.ward ?? null} accuracyM={accuracyM} portal={portal}
+            <ReadBack complaint={pending} location={location} ward={place?.ward ?? null} accuracyM={accuracyM} route={route}
               unsupported={unsupported} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={(u) => { attempt.current = {}; setPhotos(u); }}
               onMovePin={(lat, lng) => { void movePin(lat, lng); }} />
           )}
@@ -305,8 +306,8 @@ function LocationBanner({ status, unsupported, near, onRetry, onPick }: {
     <View style={{ marginHorizontal: space.lg }} accessibilityLiveRegion="polite">
       {unsupported && (
         <View style={[styles.warning, { marginHorizontal: 0 }]} accessibilityRole="alert">
-          <Text style={{ fontWeight: "700", color: colors.text }}>{t("loc.unsupportedTitle")}</Text>
-          <Text style={{ color: colors.text }}>{t("loc.unsupportedBody")}</Text>
+          <Text style={{ fontWeight: "700", color: colors.text }}>{t("loc.outsideTitle")}</Text>
+          <Text style={{ color: colors.text }}>{t("loc.outsideBody")}</Text>
         </View>
       )}
       {failed && <Text style={[styles.warning, { marginHorizontal: 0 }]}>{status === "denied" ? t("loc.denied") : t("loc.unavailable")}</Text>}
@@ -334,15 +335,15 @@ function LocationBanner({ status, unsupported, near, onRetry, onPick }: {
   );
 }
 
-function ReadBack({ complaint: c, location, ward, accuracyM, portal, unsupported, busy, onConfirm, photos, onPhotos, onMovePin }: {
+function ReadBack({ complaint: c, location, ward, accuracyM, route, unsupported, busy, onConfirm, photos, onPhotos, onMovePin }: {
   complaint: StructuredComplaint; location: GeoLocation | null; ward: string | null; accuracyM: number | null;
-  portal: PortalId | null; unsupported: boolean; busy: boolean; onConfirm: () => void;
+  route: Route | null; unsupported: boolean; busy: boolean; onConfirm: () => void;
   photos: string[]; onPhotos: (uris: string[]) => void; onMovePin: (lat: number, lng: number) => void;
 }) {
   const { t } = useTranslation();
   const blocked = busy || unsupported;
-  const anonymousBlocked = c.anonymousRequested && portal !== null && !PORTALS[portal].anonymousAllowed;
-  const anonymousOk = c.anonymousRequested && portal !== null && PORTALS[portal].anonymousAllowed;
+  const assisted = route?.assisted ?? false;
+  const action = busy ? t("readback.saving") : t(assisted ? "readback.confirm" : "readback.save");
   return (
     <View style={styles.card}>
       <Text style={styles.cardTitle}>{t("readback.title")}</Text>
@@ -353,16 +354,16 @@ function ReadBack({ complaint: c, location, ward, accuracyM, portal, unsupported
       {location && accuracyM !== null && <Text style={styles.hint}>{t("loc.accuracy", { m: Math.max(1, Math.round(accuracyM)) })}</Text>}
       {location && <Text style={styles.hint}>{t("readback.movePin")}</Text>}
       <Row label={t("readback.severity")} value={t(`severity.${c.severity}`)} />
-      <Row label={t("readback.portal")} value={portal ? t(`portal.${portal}`) : t("done.unsupportedTitle")} />
+      <Row label={t("readback.portal")} value={route ? portalName(t, route.channel.id) : t("readback.noPortal")} />
+      {route && !assisted && <Text style={styles.hint}>{t("readback.handoff")}</Text>}
       <Row label={t("readback.description")} value={c.description} />
       <Text style={[styles.rowLabel, { marginTop: space.md }]}>{t("photo.title")}</Text>
       <PhotoPicker uris={photos} onChange={onPhotos} />
-      {anonymousBlocked && <Text style={styles.warning}>{t("readback.anonymousNotAllowed")}</Text>}
-      {anonymousOk && <Text style={styles.hint}>{t("readback.anonymous")}</Text>}
+      {c.anonymousRequested && assisted && <Text style={styles.hint}>{t("readback.anonymous")}</Text>}
       {unsupported && <Text style={styles.warning} accessibilityRole="alert">{t("loc.confirmBlocked")}</Text>}
       <Pressable onPress={onConfirm} disabled={blocked} style={[styles.confirm, blocked && { opacity: 0.5 }]} accessibilityRole="button"
-        accessibilityLabel={busy ? t("readback.saving") : t("readback.confirm")} accessibilityState={{ disabled: blocked, busy }}>
-        <Text style={styles.confirmText}>{busy ? t("readback.saving") : t("readback.confirm")}</Text>
+        accessibilityLabel={action} accessibilityState={{ disabled: blocked, busy }}>
+        <Text style={styles.confirmText}>{action}</Text>
       </Pressable>
     </View>
   );
@@ -377,29 +378,32 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Done({ result, onNew }: { result: SaveResult; onNew: () => void }) {
+function Done({ result, description, place, onNew }: { result: SaveResult; description: string; place?: string | null; onNew: () => void }) {
   const { t } = useTranslation();
-  const ok = result.portal !== null;
+  const ok = result.assisted;
+  const title = ok ? t("done.title") : result.portal ? t("handoff.saved") : t("done.noRouteTitle");
+  const body = ok ? t("done.body", { portal: portalName(t, result.portal!) }) : result.portal ? null : t("done.noRouteBody");
   return (
-    <SafeAreaView style={[styles.screen, { justifyContent: "center", padding: space.xl }]} edges={["top"]}>
-      <View style={[styles.doneBadge, { backgroundColor: ok ? colors.successBg : colors.surface, borderColor: ok ? colors.successBg : colors.secondary }]}>
-        <Text style={[styles.doneIcon, { color: ok ? colors.onSuccess : colors.secondary }]}>{ok ? "✓" : "!"}</Text>
-      </View>
-      <Text style={styles.doneTitle}>{ok ? t("done.title") : t("done.unsupportedTitle")}</Text>
-      <Text style={styles.doneBody}>
-        {ok ? t("done.body", { portal: t(`portal.${result.portal}`) }) : t("done.unsupportedBody")}
-      </Text>
-      {ok && <TicketBlock complaintId={result.complaintId} />}
-      {ok && (
-        <Pressable onPress={() => router.push(`/complaint/${result.complaintId}`)} style={[styles.confirm, { marginTop: space.xxl }]}
-          accessibilityRole="button" accessibilityLabel={t("done.viewProgress")}>
-          <Text style={styles.confirmText}>{t("done.viewProgress")}</Text>
+    <SafeAreaView style={styles.screen} edges={["top"]}>
+      <ScrollView contentContainerStyle={styles.done}>
+        <View style={[styles.doneBadge, { backgroundColor: ok ? colors.successBg : colors.surface, borderColor: ok ? colors.successBg : colors.secondary }]}>
+          <Text style={[styles.doneIcon, { color: ok ? colors.onSuccess : colors.secondary }]}>{ok || result.portal ? "✓" : "!"}</Text>
+        </View>
+        <Text style={styles.doneTitle}>{title}</Text>
+        {body && <Text style={styles.doneBody}>{body}</Text>}
+        {result.portal && <TicketBlock complaintId={result.complaintId} />}
+        {!ok && result.portal && <PortalHandoff channelId={result.portal} description={description} place={place} />}
+        {result.portal && (
+          <Pressable onPress={() => router.push(`/complaint/${result.complaintId}`)} style={[styles.confirm, { marginTop: space.xxl }]}
+            accessibilityRole="button" accessibilityLabel={t(ok ? "done.viewProgress" : "handoff.view")}>
+            <Text style={styles.confirmText}>{t(ok ? "done.viewProgress" : "handoff.view")}</Text>
+          </Pressable>
+        )}
+        <Pressable onPress={onNew} style={[styles.secondaryButton, { marginTop: result.portal ? space.md : space.xxl }]} accessibilityRole="button"
+          accessibilityLabel={t("home.newComplaint")}>
+          <Text style={styles.secondaryButtonText}>{t("home.newComplaint")}</Text>
         </Pressable>
-      )}
-      <Pressable onPress={onNew} style={[styles.secondaryButton, { marginTop: ok ? space.md : space.xxl }]} accessibilityRole="button"
-        accessibilityLabel={t("home.newComplaint")}>
-        <Text style={styles.secondaryButtonText}>{t("home.newComplaint")}</Text>
-      </Pressable>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -437,6 +441,7 @@ const styles = StyleSheet.create({
   rowValue: { fontSize: type.body, color: colors.text },
   confirm: { marginTop: space.lg, minHeight: 52, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
   confirmText: { color: colors.onPrimary, fontSize: type.body, fontWeight: "700" },
+  done: { flexGrow: 1, justifyContent: "center", padding: space.xl },
   doneBadge: { alignSelf: "center", width: 112, height: 112, borderRadius: 56, borderWidth: 3, alignItems: "center", justifyContent: "center" },
   doneIcon: { fontSize: 56, fontWeight: "700" },
   doneTitle: { fontSize: type.hero, fontWeight: "700", color: colors.text, textAlign: "center", marginTop: space.lg },

@@ -10,7 +10,10 @@ export const BENGALURU_CENTER = { lat: 12.9716, lng: 77.5946 };
 export const MAX_RESULTS = 5;
 
 export type PlaceHit = { label: string; lat: number; lng: number };
-export type PhotonPlace = { address: string; city: string; pincode: string | null; sublocality: string | null };
+export type PhotonPlace = {
+  address: string; city: string; pincode: string | null; sublocality: string | null;
+  state: string; county: string; country: string; // country is the ISO code, e.g. "IN"
+};
 
 type PhotonFeature = { geometry?: { coordinates?: number[] }; properties?: Record<string, unknown> };
 
@@ -58,5 +61,8 @@ export function parsePhotonReverse(data: unknown): PhotonPlace {
     city: str(p.city) || str(p.county) || str(p.state),
     pincode: /^\d{6}$/.test(pin) ? pin : null,
     sublocality: str(p.district) || str(p.locality) || null,
+    state: str(p.state),
+    county: str(p.county),
+    country: str(p.countrycode).toUpperCase(),
   };
 }

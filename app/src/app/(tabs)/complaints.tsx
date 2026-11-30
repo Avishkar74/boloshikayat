@@ -6,6 +6,7 @@ import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Tex
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StateChip } from "../../components/StateChip";
 import { listComplaints, watchComplaints, type ComplaintRow } from "../../lib/complaints";
+import { portalName } from "../../lib/portalName";
 import { currentLanguage } from "../../i18n";
 import { colors, radius, space, type } from "../../theme";
 
@@ -53,7 +54,7 @@ export default function Complaints() {
             </View>
             <Text style={styles.summary} numberOfLines={2}>{item.summary}</Text>
             <Text style={styles.meta}>
-              {item.portal_id ? t(`portal.${item.portal_id}`) : t("complaints.noPortal")}
+              {item.portal_id ? portalName(t, item.portal_id) : t("complaints.noChannel")}
               {" · "}{new Date(item.created_at).toLocaleString(localeTag(currentLanguage()), { dateStyle: "medium", timeStyle: "short" })}
               {item.ticket_number ? ` · ${item.ticket_number}` : ""}
             </Text>

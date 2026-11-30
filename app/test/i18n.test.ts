@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { LANGUAGES } from "@bolo/shared";
 
 // Every UI string must exist in every language (TRD 4.3: no hardcoded strings, no missing keys), with the
@@ -24,7 +25,7 @@ import { readdirSync, statSync } from "node:fs";
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(`${d}/${f}`).isDirectory() ? walk(`${d}/${f}`) : [`${d}/${f}`]));
 
 test("every literal t() key in the source exists in en.json", () => {
-  const root = new URL("../src", import.meta.url).pathname;
+  const root = fileURLToPath(new URL("../src", import.meta.url)); // pathname breaks on Windows drive letters
   const missing: string[] = [];
   for (const file of walk(root).filter((f) => /\.tsx?$/.test(f))) {
     for (const m of readFileSync(file, "utf8").matchAll(/\bt\(\s*(["'])([\w.]+)\1/g)) if (!en.has(m[2]!)) missing.push(`${file}: ${m[2]}`);

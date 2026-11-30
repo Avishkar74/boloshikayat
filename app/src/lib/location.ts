@@ -1,9 +1,9 @@
 import * as Location from "expo-location";
-import type { GeoLocation, PortalId } from "@bolo/shared";
+import type { GeoLocation } from "@bolo/shared";
 import { reverseGeocode } from "./api";
 
 // GPS + reverse geocode through Photon (works on web too). A failed geocode only loses the
-// address text: routing still works from coordinates alone, so it never blocks the complaint.
+// address text and the state: Bengaluru still routes from coordinates, so it never blocks the complaint.
 
 const LAST_KNOWN_MAX_AGE_MS = 60_000;
 const LAST_KNOWN_MAX_ACCURACY_M = 100;
@@ -12,8 +12,6 @@ const FIX_TIMEOUT_MS = 15_000;
 export type Place = {
   location: GeoLocation;
   ward: string | null;
-  /** From the lookup. Meaningful only when `geocoded` is true. */
-  portal: PortalId | null;
   /** False when the lookup failed, so the area could not be checked. */
   geocoded: boolean;
 };
@@ -51,8 +49,9 @@ export async function currentLocation(): Promise<LocationResult> {
 export async function describeLocation(lat: number, lng: number): Promise<Place> {
   try {
     const r = await reverseGeocode(lat, lng);
-    return { location: { lat, lng, address: r.address ?? "", city: r.city ?? "", pincode: r.pincode ?? null, ward: r.ward ?? null }, ward: r.ward ?? null, portal: r.portal ?? null, geocoded: true };
+    const { address, city, pincode, ward, state, county, country } = r;
+    return { location: { lat, lng, address, city, pincode, ward, state, county, country }, ward, geocoded: true };
   } catch {
-    return { location: { lat, lng, address: "", city: "" }, ward: null, portal: null, geocoded: false };
+    return { location: { lat, lng, address: "", city: "" }, ward: null, geocoded: false };
   }
 }

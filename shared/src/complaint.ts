@@ -49,5 +49,9 @@ export const GeoLocation = z.object({
   pincode: z.string().regex(/^\d{6}$/).nullish(),
   ward: z.string().max(100).nullish(), // ward name (BBMP polygon match) or, failing that, the nearby locality text
   accuracyM: z.number().nonnegative().max(100000).nullish(),
+  // From the lookup, for routing to a portal (routing.ts); not stored on the complaint.
+  state: z.string().max(100).nullish(),
+  county: z.string().max(100).nullish(),
+  country: z.string().max(2).nullish(),
 });
 export type GeoLocation = z.infer<typeof GeoLocation>;

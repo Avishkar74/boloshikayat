@@ -25,20 +25,22 @@
     "severity": "गोनांथि",
     "portal": "आव थाइथन जागोन",
     "noLocation": "थनथाया मोनजायाखै",
-    "anonymousNotAllowed": "बे पर्टेलखौ नोंनि मुं गोनां। जों बेयाव मुं थि खालामनो हायाखै।",
     "confirm": "थिसंथार",
     "edit": "माबा मोनसे सोলাই",
     "saving": "थि खालामगासिनो दं…",
     "movePin": "थनथाया थि नङाब्ला पिनखौ थानो थिप खालाम",
     "description": "मा थाइथन जागोन",
-    "anonymous": "नों मुं थि खालामनो थि खालामदों। बे पर्टेलआ बेखौ खालामनो होयो।"
+    "anonymous": "नों मुं थि खालामनो थि खालामदों। बे पर्टेलआ बेखौ खालामनो होयो।",
+    "save": "Save complaint",
+    "handoff": "You file this one yourself. We prepare the text.",
+    "noPortal": "We could not tell which area this is. Add the city."
   },
   "done": {
     "title": "जाबाय। नों आपखौ बन्द खालामनो हागोन।",
     "body": "जों {{portal}} आव नोंनि उकिलखौ थि खालामगासिनो दं।",
-    "unsupportedTitle": "बेयाव दासिमबो फोथायजायाखै",
-    "unsupportedBody": "जों दासिम बेङालोरआवसो उकिल थाइथनदों। नोंनि उकिलखौ खेबसे थाइथननाय जाबाय।",
-    "viewProgress": "गोरखो नाय"
+    "viewProgress": "गोरखो नाय",
+    "noRouteTitle": "Saved as a draft",
+    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
   },
   "language": {
     "label": "गेरेमसाव"
@@ -101,7 +103,7 @@
   "complaints": {
     "title": "आंनि जुथायफोर",
     "empty": "दासिमबो जुथाय गैया। रिपर्ट टेबआव मोनसे मोनथुमनायनि फारियै बुं।",
-    "noPortal": "बेयाव दासिमबो मावफुंनाय जायाखै"
+    "noChannel": "No portal chosen"
   },
   "detail": {
     "back": "उफेरि",
@@ -335,11 +337,11 @@
     "pickSuggestion": "Use this place: {{label}}",
     "accuracy": "Accurate to about {{m}} m",
     "ward": "Ward: {{ward}}",
-    "unsupportedTitle": "We don't support this area yet",
-    "unsupportedBody": "Right now we file complaints only in Bengaluru. Search for an address inside Bengaluru, or try again later.",
     "confirmBlocked": "Confirm is off because this area is not supported yet.",
     "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin"
+    "mapLabel": "Map with the complaint location pin",
+    "outsideTitle": "This place is outside India",
+    "outsideBody": "We can only help with places in India. Search for an address there."
   },
   "phone": {
     "title": "Verify your phone",
@@ -383,5 +385,19 @@
       "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "handoff": {
+    "title": "File this on {{portal}}",
+    "body": "We cannot fill this portal for you yet. Copy your complaint, open the portal and submit it there.",
+    "untested": "We have not tested this portal's form.",
+    "login": "You will need to sign in or create an account there.",
+    "steps": "The portal asks you for: {{steps}}",
+    "place": "Location: {{place}}",
+    "copy": "Copy complaint text",
+    "copied": "Copied",
+    "share": "Share complaint text",
+    "open": "Open the portal",
+    "saved": "Saved. This one you file yourself.",
+    "view": "See complaint"
   }
 }

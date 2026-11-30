@@ -8,6 +8,7 @@ import {
   adminSignIn, adminSignOut, adminSignedUrl, adminWho, loadComplaintDetail, loadOverview, watchEverything,
   type AdminComplaint, type AdminJob, type AdminMessages, type AdminProfile, type AdminSteps,
 } from "../lib/admin";
+import { portalName } from "../lib/portalName";
 import { colors, radius, space, type } from "../theme";
 
 // Admin dashboard at /admin (TRD decision 22): every user, complaint, step, conversation, photo, filing job and
@@ -195,7 +196,7 @@ function ComplaintDetail({ c, jobs, user }: { c: AdminComplaint; jobs: AdminJob[
 
   const fields: [string, string | null][] = [
     ["Complaint id", c.id], ["User", `${user?.full_name ?? "—"} · ${user?.mobile ?? "no mobile"} · ${c.user_id}`],
-    ["Portal", c.portal_id ? t(`portal.${c.portal_id}`) : "not supported here"], ["Language", c.language],
+    ["Portal", c.portal_id ? portalName(t, c.portal_id) : "not chosen"], ["Language", c.language],
     ["Ticket", c.ticket_number], ["Failure reason", c.failure_reason], ["Needs you reason", c.needs_you_reason],
     ["Created", when(c.created_at)], ["Confirmed", when(c.confirmed_at)], ["Updated", when(c.updated_at)],
   ];

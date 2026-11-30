@@ -8,3 +8,5 @@ export * from "./languages.ts";
 export * from "./requests.ts";
 export * from "./geo.ts";
 export * from "./photon.ts";
+export * from "./routing.ts";
+export { CHANNELS } from "./data/channels.ts";

@@ -25,20 +25,22 @@
     "severity": "ضۆروٗری",
     "portal": "آسی دَرٕج کَرنہٕ پؠٹھ",
     "noLocation": "مَقام چھُ نٔہ دَستِیاب",
-    "anonymousNotAllowed": "یَتھ پورٹَلَس پؠٹھ چھُ تۄہُنٛد ناو ضۆروٗری۔ أسؠ ہیٚکو نہٕ گمنام شِکایَت دَرٕج کٔرِتھ۔",
     "confirm": "تَصدیٖق کَرِو",
     "edit": "کُنٛہہ چِیٖز بَدلاوِو",
     "saving": "بَچاونٛد چھُ…",
     "movePin": "پنٛز دَم کَرِو یا مَپ پؠٹھ تَپ کٔرِو اگَر جایہِ سٔحیح چھُ نہٕ۔",
     "description": "کیاہ آسی دَرٕج کَرنہٕ",
-    "anonymous": "تۄہؠ کورُکھ گمنام رۆزُن வۄٗنٛتھ۔ یُس پورٹَل چھُ يِمَج اِجازَت دِوان۔"
+    "anonymous": "تۄہؠ کورُکھ گمنام رۆزُن வۄٗنٛتھ۔ یُس پورٹَل چھُ يِمَج اِجازَت دِوان۔",
+    "save": "Save complaint",
+    "handoff": "You file this one yourself. We prepare the text.",
+    "noPortal": "We could not tell which area this is. Add the city."
   },
   "done": {
     "title": "وَتھ! توہیہِ ہؠکتِو ایپ بَند کٔرِتھ۔",
     "body": "أسؠ چِھ تۄہُنٛد شِکایَت تَيٕار کَران {{portal}} پؠٹھ۔ یِم چھُ اَکھ مَشق: أسؠ فارم پُر کَران تہِ صَبمِٹ کَرنہٕ برٛونٛہہ روٗزَران۔",
-    "unsupportedTitle": "یَتھ پؠٹھ چھُ نہٕ تَمام دَستِیاب",
-    "unsupportedBody": "أسؠ چِھ صرف بَنگلورو مَنٛز دَرٕج کَران۔ تۄہُنٛد شِکایَت چھُ ڈراٖفٹ پانہٕ سٟتؠ محفوظ۔",
-    "viewProgress": "تَرقی وُچھِو"
+    "viewProgress": "تَرقی وُچھِو",
+    "noRouteTitle": "Saved as a draft",
+    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
   },
   "language": {
     "label": "زَبان"
@@ -101,7 +103,7 @@
   "complaints": {
     "title": "میٚنہِ شکایت",
     "empty": "کٲنٛہہ تہِ شکایت نٛہِ اَکھِ. رپورٹ ٹیبس پؠٹھ کنہِ مسٔلؠ متعلق وُچِھو.",
-    "noPortal": "یہِ چھُ نہٕ اَمہِ وقتہٕ کٲم کران"
+    "noChannel": "No portal chosen"
   },
   "detail": {
     "back": "پَس",
@@ -335,11 +337,11 @@
     "pickSuggestion": "Use this place: {{label}}",
     "accuracy": "Accurate to about {{m}} m",
     "ward": "Ward: {{ward}}",
-    "unsupportedTitle": "We don't support this area yet",
-    "unsupportedBody": "Right now we file complaints only in Bengaluru. Search for an address inside Bengaluru, or try again later.",
     "confirmBlocked": "Confirm is off because this area is not supported yet.",
     "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin"
+    "mapLabel": "Map with the complaint location pin",
+    "outsideTitle": "This place is outside India",
+    "outsideBody": "We can only help with places in India. Search for an address there."
   },
   "phone": {
     "title": "Verify your phone",
@@ -383,5 +385,19 @@
       "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "handoff": {
+    "title": "File this on {{portal}}",
+    "body": "We cannot fill this portal for you yet. Copy your complaint, open the portal and submit it there.",
+    "untested": "We have not tested this portal's form.",
+    "login": "You will need to sign in or create an account there.",
+    "steps": "The portal asks you for: {{steps}}",
+    "place": "Location: {{place}}",
+    "copy": "Copy complaint text",
+    "copied": "Copied",
+    "share": "Share complaint text",
+    "open": "Open the portal",
+    "saved": "Saved. This one you file yourself.",
+    "view": "See complaint"
   }
 }

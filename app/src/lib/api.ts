@@ -3,8 +3,7 @@ import {
   parsePhotonReverse,
   photonReverseUrl,
   photonSearchUrl,
-  portalForCoordinates,
-  portalForLocation,
+  routeComplaint,
   wardAt,
   type ChatMessage,
   type ConverseRequest,
@@ -13,7 +12,7 @@ import {
   type InputMode,
   type Language,
   type PlaceHit,
-  type PortalId,
+  type Route,
   type StructuredComplaint,
 } from "@bolo/shared";
 import { FunctionsHttpError } from "@supabase/supabase-js";
@@ -47,10 +46,14 @@ export async function converse(req: ConverseRequest): Promise<ConverseResponse> 
 
 export type Turn = ChatMessage & { mode: InputMode };
 
-export type SaveResult = { complaintId: string; portal: PortalId | null };
+/** `assisted`: the worker will fill the form. Otherwise the user files it on `portal` themselves, if one was found. */
+export type SaveResult = { complaintId: string; portal: string | null; assisted: boolean };
 
-// Saves the draft with its conversation. If the location has a portal, confirms it (Drafted -> Filing,
-// which queues a dry-run filing job); otherwise it stays Drafted (TRD decision 6).
+export const routeFor = (location: GeoLocation | null, c: StructuredComplaint): Route | null =>
+  routeComplaint({ ...(location ?? {}), text: c.locationText }, c);
+
+// Saves the draft with its conversation. When the agent can fill the portal, confirms it (Drafted -> Filing,
+// which queues a dry-run filing job); otherwise it stays Drafted with the portal chosen (TRD decisions 6, 31).
 /** Progress of one save, kept by the caller between tries so a retry continues instead of inserting a second draft. */
 export type SaveAttempt = { complaintId?: string; photoPaths?: string[]; messagesSaved?: boolean };
 
@@ -64,7 +67,8 @@ export async function saveAndConfirm(args: {
 }): Promise<SaveResult> {
   const { complaint: c, location, language, turns, photoUris } = args;
   const attempt = args.attempt ?? {};
-  const portal = location ? portalForLocation(location) : null;
+  const route = routeFor(location, c);
+  const portal = route?.channel.id ?? null;
   if (!attempt.complaintId) {
     attempt.photoPaths ??= await Promise.all(photoUris.map(uploadPhoto));
     attempt.complaintId = await insertDraft(c, location, language, portal, attempt.photoPaths);
@@ -79,15 +83,16 @@ export async function saveAndConfirm(args: {
     attempt.messagesSaved = true;
   }
 
-  if (portal) {
+  const assisted = route?.assisted ?? false;
+  if (assisted) {
     const { error: rpcError } = await supabase.rpc("confirm_complaint", { p_complaint_id: complaintId });
     if (rpcError) throw rpcError;
   }
-  return { complaintId, portal };
+  return { complaintId, portal, assisted };
 }
 
 async function insertDraft(
-  c: StructuredComplaint, location: GeoLocation | null, language: Language, portal: PortalId | null, photoPaths: string[],
+  c: StructuredComplaint, location: GeoLocation | null, language: Language, portal: string | null, photoPaths: string[],
 ): Promise<string> {
   const { data, error } = await supabase
     .from("complaints")
@@ -134,7 +139,9 @@ export type ReverseGeocode = {
   pincode: string | null;
   ward: string | null;
   sublocality: string | null;
-  portal: PortalId | null;
+  state: string;
+  county: string;
+  country: string;
 };
 export type AddressSuggestion = PlaceHit;
 
@@ -173,7 +180,8 @@ export async function reverseGeocode(lat: number, lng: number): Promise<ReverseG
     ...place,
     city: ward ? "Bengaluru" : place.city,
     ward: ward?.name ?? place.sublocality,
-    portal: portalForCoordinates(lat, lng),
+    state: ward ? "Karnataka" : place.state,
+    country: ward ? "IN" : place.country,
   };
 }
 

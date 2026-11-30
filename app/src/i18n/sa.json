@@ -25,20 +25,22 @@
     "severity": "अत्यावश्यकता",
     "portal": "अस्मिन् दिने प्रेषितं भविष्यति",
     "noLocation": "स्थानम् उपलब्धं नास्ति",
-    "anonymousNotAllowed": "अस्मै पोर्त्साय भववतः नाम आवश्यकम्। अत्र अनामकीयरूपेण प्रेषितुं न शक्यते।",
     "confirm": "दृढीकुरुतु",
     "edit": "किञ्चित् परिवर्तयतु",
     "saving": "रक्षति…",
     "movePin": "यदि स्थानं समीचीनं नास्ति तर्हि पिण्डं कर्षतु मानचित्रं वा स्पृशतु।",
     "description": "किं प्रेषितं भविष्यति",
-    "anonymous": "भवता अनामकीयरूपेण स्थातुम् उक्तम्। एतत् पोर्त्सम् अनुमतिं ददाति।"
+    "anonymous": "भवता अनामकीयरूपेण स्थातुम् उक्तम्। एतत् पोर्त्सम् अनुमतिं ददाति।",
+    "save": "Save complaint",
+    "handoff": "You file this one yourself. We prepare the text.",
+    "noPortal": "We could not tell which area this is. Add the city."
   },
   "done": {
     "title": "समाप्तम्। भवन्तः अनुप्रयोगं पिधातुं शक्नुवन्ति।",
     "body": "वयं {{portal}} इत्यत्र भववतः तक्रारम् सज्जीकुर्मः। एषः अभ्यासः अस्ति: वयं प्रपत्रं पूरयामः प्रेषणात् पूर्वं च तिष्ठामः।",
-    "unsupportedTitle": "अत्र अधुना न समर्थितम्",
-    "unsupportedBody": "वयं इदानीं केवलं बेङ्गळूरु नगरे एव प्रेषयामः। भववतः तक्रारः प्रारूपरूपेण रक्षितः अस्ति।",
-    "viewProgress": "प्रगतिं पश्यतु"
+    "viewProgress": "प्रगतिं पश्यतु",
+    "noRouteTitle": "Saved as a draft",
+    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
   },
   "language": {
     "label": "भाषा"
@@ -101,7 +103,7 @@
   "complaints": {
     "title": "मम शिकायत-पत्राणि",
     "empty": "अद्य तु कापि शिकायत नास्ति। 'निवेदनम्' इत्यस्मिन् भागे समस्यां वदतु।",
-    "noPortal": "अत्र अधुना समर्थनं नास्ति"
+    "noChannel": "No portal chosen"
   },
   "detail": {
     "back": "पृष्ठम्",
@@ -335,11 +337,11 @@
     "pickSuggestion": "Use this place: {{label}}",
     "accuracy": "Accurate to about {{m}} m",
     "ward": "Ward: {{ward}}",
-    "unsupportedTitle": "We don't support this area yet",
-    "unsupportedBody": "Right now we file complaints only in Bengaluru. Search for an address inside Bengaluru, or try again later.",
     "confirmBlocked": "Confirm is off because this area is not supported yet.",
     "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin"
+    "mapLabel": "Map with the complaint location pin",
+    "outsideTitle": "This place is outside India",
+    "outsideBody": "We can only help with places in India. Search for an address there."
   },
   "phone": {
     "title": "Verify your phone",
@@ -383,5 +385,19 @@
       "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "handoff": {
+    "title": "File this on {{portal}}",
+    "body": "We cannot fill this portal for you yet. Copy your complaint, open the portal and submit it there.",
+    "untested": "We have not tested this portal's form.",
+    "login": "You will need to sign in or create an account there.",
+    "steps": "The portal asks you for: {{steps}}",
+    "place": "Location: {{place}}",
+    "copy": "Copy complaint text",
+    "copied": "Copied",
+    "share": "Share complaint text",
+    "open": "Open the portal",
+    "saved": "Saved. This one you file yourself.",
+    "view": "See complaint"
   }
 }
