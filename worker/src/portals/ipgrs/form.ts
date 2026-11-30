@@ -26,7 +26,7 @@ export const IPGRS_SELECTORS = {
   grievanceCategory: "#sub_categ3_id",
   grievanceSubCategory: "#sub_categ4_id",
   officer: "#OfficerPostId",
-  // Step 3: citizen details. The worker fills these and never clicks Send OTP (sendOtp) or Submit (submit).
+  // Step 3: citizen details. Send OTP (sendOtp) and Submit (submit) are pressed only after the user approves.
   anonymousYes: 'input[name="is_grievance_anonymous"][value="True"]',
   mobile: "#UserMobileNumber",
   name: "#Name",
@@ -34,6 +34,12 @@ export const IPGRS_SELECTORS = {
   fatherSpouse: "#Father_Spouse_name",
   sendOtp: "#btnOtpGenerate",
   submit: "#subgrie",
+  verifyByOtp: 'input[name="mobileVerifyChoice"][value="yes"]',
+  otp: "#OTP",
+  verifyOtp: "#btnSubmitOTPverify",
+  alertClose: ".bootbox-alert .modal-footer button",
+  feedbackSkip: ".pfg-skip",
+  confirmSubmit: ".pgrs-gconfirm-modal .btn-success",
 } as const;
 
 // The form enforces both a 2000-character limit (maxlength) and a 250-word limit (its own validation message).

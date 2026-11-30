@@ -124,12 +124,16 @@ const CENTRAL = /\b(passport|railways?|income tax|pension|provident fund|epfo|po
 const CIVIC = /civic|local bod|roads|sanitation|garbage|streetlight|sewage|drain|pothole|urban/i;
 const typeRank = (type: string) => (type.startsWith("WhatsApp") ? 2 : type.includes("Helpline") ? 1 : 0);
 
+/** Whether the agent can fill this channel's form itself (and submit it once the user allows it). */
+export const isAssisted = (channelId: string | null, place: RoutePlace, category: Category): boolean =>
+  channelId === "karnataka_ipgrs" && hasPoint(place) && inBengaluru(place.lat, place.lng) && ASSISTED_CATEGORIES.includes(category);
+
 export function routeComplaint(place: RoutePlace, about: About): Route | null {
   if (place.country && place.country.toUpperCase() !== "IN") return null;
   const words = `${about.summary ?? ""} ${about.description ?? ""}`;
   const route = (channel: Channel): Route => ({
     channel,
-    assisted: channel.id === "karnataka_ipgrs" && hasPoint(place) && inBengaluru(place.lat, place.lng) && ASSISTED_CATEGORIES.includes(about.category),
+    assisted: isAssisted(channel.id, place, about.category),
   });
   if (about.category === "other" && CENTRAL.test(words)) return route(BY_ID.get("in_cpgrams")!);
 

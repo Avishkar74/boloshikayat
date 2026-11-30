@@ -37,7 +37,7 @@
   },
   "done": {
     "title": "समाप्तम्। भवन्तः अनुप्रयोगं पिधातुं शक्नुवन्ति।",
-    "body": "वयं {{portal}} इत्यत्र भववतः तक्रारम् सज्जीकुर्मः। एषः अभ्यासः अस्ति: वयं प्रपत्रं पूरयामः प्रेषणात् पूर्वं च तिष्ठामः।",
+    "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "प्रगतिं पश्यतु",
     "noRouteTitle": "Saved as a draft",
     "noRouteBody": "We could not tell which area this is. Add your location and report it again."
@@ -66,7 +66,7 @@
     "needs_you": "भववतः आवश्यकता अस्ति",
     "filed": "प्रेषितम्",
     "failed": "असफलम्",
-    "dryRunDone": "प्रेषयितुं सज्जम् (अभ्यासः)"
+    "dryRunDone": "Test run: not sent to the government"
   },
   "steps": {
     "confirmed": "दृढीकृतम्",
@@ -77,12 +77,15 @@
     "uploading_photo": "छायाचित्रं अपलोड् कुर्वति",
     "needs_you": "भववतः प्रतीक्षते",
     "resumed": "अग्रगे गच्छति",
-    "dry_run_complete": "प्रेषयितुं सज्जम् (अभ्यासः)",
+    "dry_run_complete": "Form filled, not submitted",
     "submitted": "प्रेषितम्",
     "filed": "प्रेषितम्",
     "failed": "प्रेषितुं न शक्तम्",
     "cancelled": "निरस्तम्",
-    "retry_requested": "पुनः प्रयतते"
+    "retry_requested": "पुनः प्रयतते",
+    "approved": "You allowed the submit",
+    "submitting": "Submitting on the portal",
+    "submit_simulated": "Test submit finished. Nothing was sent"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -110,11 +113,16 @@
     "activity": "वयम् किमकुर्म",
     "noActivity": "किञ्चिदपि न।",
     "screenshot": "पूरितं प्रपत्रम् (अभ्यासः)",
-    "screenshotNote": "वयम् प्रपत्रं पूरितवन्तः मोबाइल ओ.टी.पी. (OTP) चरणात् पूर्वं च स्थिताः। किमपि प्रेषितं नास्ति।",
+    "screenshotNote": "The portal form as we filled it. Nothing was sent to the government.",
     "failed": "वयम् इदं प्रेषितुं न शक्तवन्तः: {{reason}}",
     "retry": "पुनः प्रयतताम्",
     "cancel": "निरस्यताम्",
-    "screenshotStopped": "अत्र एव पोर्टल-प्रपत्रम् अस्मान् अवरोधितवत्। किमपि प्रेषितं नास्ति।"
+    "screenshotStopped": "अत्र एव पोर्टल-प्रपत्रम् अस्मान् अवरोधितवत्। किमपि प्रेषितं नास्ति।",
+    "screenshotSubmitted": "The portal after submitting your complaint.",
+    "screenshotUnknown": "The last thing we saw on the portal.",
+    "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
+    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "prepare": "Prepare the form"
   },
   "reasons": {
     "ipgrs_category_not_mapped": "अस्य प्रकारस्य समस्यायाः पोर्टल् उपरि मेलनविभागः नास्ति",
@@ -127,7 +135,10 @@
     "user_did_not_answer": "अस्माभिः समये पोर्टलस्य कृते आवश्यकं विवरणं न प्राप्तम्। यदा सज्जा भवति तदा 'पुनः प्रयतताम्' इत्यत्र नुदतु।",
     "job_timeout": "the portal took too long to respond",
     "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "portal_refused": "the portal did not accept the submission, so nothing was filed",
+    "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
+    "otp_rejected": "the portal did not accept the code"
   },
   "settings": {
     "profile": "भवतः विवरणम्",
@@ -189,11 +200,11 @@
     "consentTitle": "भवतः कृते कार्यकरणात् पूर्वम्",
     "consent1": "भवता प्रदत्तनाम-चलभाषसङ्ख्याभ्यां वयं सर्वकारीयपोर्टले शिकायतं पूरयामः।",
     "consent2": "यदि पोर्टलकृते खातस्य आवश्यकता भवति, तर्हि वयं भवतः नाम्ना खातं निर्माय प्रवेशद्वारं दर्शयामः।",
-    "consent3": "भवन्तः अस्माकं प्रत्येकं सोपानं पश्यन्ति, भवतः 'निश्चिणं कुर्वतु' विना किञ्चिदपि न प्रेष्यते।",
+    "consent3": "You see every step we take, and nothing is submitted without your permission.",
     "consent4": "भवन्तः 'सेटिंग्स्' इत्यत्र कदापि स्वस्य सर्वाणि दत्तांशणि विलोपयितुं शक्नुवन्ति।",
     "readFull": "पूर्णपाठं पठतु",
     "hideFull": "पूर्णपाठं गोपनं कुर्वतु",
-    "consentFull": "बोलो शिकायत (Bolo Shikayat) कर्नाटक iPGRS इत्यादिविधिपूर्वकपोर्टलेषु भवतः अधिकृतप्रतिनिधिरूपेण कार्यं करोति। वयं केवलं प्रपत्रपूरणाय भवतः नाम, चलभाषसङ्ख्यां, ईमेल च उपयुञ्ज्महे, तानि सुरक्षिततया रક્ષામः, अन्यार्थं च कदापि न प्रेषयामः। OTP इत्यस्य कृते पोर्टलद्वारा निर्दिष्टाः विषयाः भवद्भिः एव क्रियन्ते। वर्तमान्याम् अभ्यासे प्रपत्रं पूर्यते परं न प्रेष्यते। भभवन्तः 'सेटिंग्स्' इत्यत्र अनुमतिं त्यक्त्वा दत्तांशं विलोपयितुं शक्नुवन्ति।",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. We fill the form and show it to you, and submit it only if you allow it. An OTP is always typed by you. You can withdraw consent and delete your data in Settings.",
     "consentCheck": "अहं सहमतः अस्मि यत् बोलो शिकायत (Bolo Shikayat) मदीयाः शिकायतः तथैव प्रेषयेत् यथा उक्तम्।",
     "agree": "सहमताः भवन्तु अग्रे च गच्छन्तु",
     "permissionCount": "अनुमतिः {{n}} यावत् {{total}}",
@@ -218,13 +229,18 @@
     "otpTitle": "स्वस्य OTP प्रविशतु",
     "otpBody": "पोर्टल् भवसः चलभाषाय OTP प्रेषितवान्। प्रवेष्टुं स्पृशतु।",
     "otpPracticeTitle": "अभ्यास OTP",
-    "otpPracticeBody": "अभ्याससत्रम्: OTP सोपानं परीक्षितुं काञ्चन ५ अङ्कानां सङ्ख्यां टंकयतु।",
-    "doneTitle": "भवतीया शिकायत सन्नाह अस्ति",
-    "doneBody": "वयं पोर्टल् प्रपत्रं पूरयित्वा प्रेषणात् प्राक् स्थिताः (अभ्याससत्रम्)। द्रष्टुं स्पृशतु।",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
+    "doneTitle": "Test run finished",
+    "doneBody": "Nothing was sent to the government. Tap to see it.",
     "failedTitle": "वयं भवतः शिकायतं प्रेषयितुम् अशक्ताः",
     "failedBody": "किमर्थम् इति द्रष्टुं पुनः प्रयतितुं च स्पृशतु।",
     "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "approvalTitle": "Check before we submit",
+    "approvalBody": "We filled the portal form. Open it, check it and allow the submit.",
+    "submittedTitle": "Your complaint is submitted",
+    "submittedBody": "Tap to see your grievance number.",
+    "unknownTitle": "Check your SMS"
   },
   "needsYou": {
     "banner": "भवतीयाः शिकायतस्य अनुवृत्तये अस्माकं भवतः कस्यचित् वस्तुनः आवश्यकता वर्तते।",
@@ -259,7 +275,7 @@
       "father_spouse_name": "पोर्टल् पितुः पत्युर्वा नाम अपेक्षते। वयम् एतत् अग्रे कृते अपि स्मरामः अन्यत्र न।",
       "mother_name": "पोर्टल् मातुः नाम अपेक्षते। वयम् एतत् अग्रे कृते अपि स्मरामः अन्यत्र न।",
       "otp": "पोर्टल् भवन्तं ज्ञापयितुम् एतं कोडं दूरभाषे प्रेषितवान्।",
-      "otp_practice": "अयम् अभ्यासः अस्ति, अतो पोर्टल् कोऽपि SMS न प्रेषितवान्। परीक्षणार्थं कञ्चिदपि ५-अङ्कयुतं सङ्ख्यां लिखतु। किमपि न प्रेष्यते।"
+      "otp_practice": "Test run: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government."
     },
     "option": {
       "male": "पुरुषः",
@@ -276,7 +292,7 @@
     "body": "स्वभाषया गर्तस्य, कचरायाः वा भग्नमार्गदीपस्य विषये वदतु। वयम् एतत् उचितशिकायतूपूपे परिवर्तयामः, योग्यविभागं च चिन्वन्तः शासकीयं प्रपत्रं पूरयामः।",
     "cta": "समस्यायाः सूचनां ददातु",
     "ctaSecondary": "पश्यतु कथं कार्यं करोति",
-    "practice": "अद्यतन-अभ्यासाः: वयम् अधिकृतप्रपत्रं पूरयामः प्रेषणात् प्राक् च तिष्ठामः।",
+    "practice": "We fill the official portal form, show it to you, and submit it only when you allow it.",
     "statLanguages": "भाषाः",
     "statSteps": "सूचनार्थं निमेषः",
     "statStored": "सञ्चिताः OTPs",
@@ -293,7 +309,7 @@
     "f1Title": "भवतः वचनानि, भवतः भाषा",
     "f1Body": "आङ्ग्लाय भारतस्य २२ संविधानिकभाषाणां कृते च सर्वम् AI इत्यनेन वाक्-अभिज्ञानम्।",
     "f2Title": "भवता विना किमपि न प्रेषितम्",
-    "f2Body": "भवन्तः प्रत्येकस्य शिकायतस्य पुष्टिं कुर्वन्ति। OTPs सीधा प्रपत्रे गच्छन्ति कभी न च सञ्चिताः भवन्ति।",
+    "f2Body": "You confirm every complaint and allow every submit. OTPs go straight to the form and are never stored.",
     "f3Title": "प्रत्येकं पदं पश्यतु",
     "f3Body": "प्रत्यक्षप्रगतिः, प्रतिरूपेण पूरितं प्रपत्रं, किञ्चित् असफलं चेत् स्पष्टकारणानि च।",
     "f4Title": "डिजाइनद्वारा गुप्तम्",
@@ -302,7 +318,7 @@
     "languagesBody": "अनुप्रयोगः, प्रतिनिधिः, वाक्-अभिज्ञानं च एतासु भाषासु कार्यं कुर्वन्ति।",
     "finalTitle": "मार्गे समस्या दृष्टा?",
     "finalBody": "एतत् लगभग निमेषद्वयम् गृह्लाति। अत्रैव জাले (web) अथवा Android-अनुप्रयोगे उपयुज्यताम्।",
-    "footer": "Bolo Shikayat एकः स्वतन्त्रः मुक्तस्रोतः (open-source) परियोजना अस्ति, न तु शासकीयसेवा। शिकायतस्य पुष्टिं कृत्वा एव अधिकृतपोर्टले प्रेष्यते।",
+    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "स्रोतः (Source code)"
   },
   "otp": {
@@ -441,7 +457,7 @@
     "checkTitle": "Check and confirm",
     "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
     "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
     "trackTitle": "Follow it",
     "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
     "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
@@ -451,5 +467,31 @@
     "address": "100 Feet Road, near Domlur flyover, Bengaluru",
     "showLocation": "Show my location on the map",
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
+  },
+  "approval": {
+    "title": "Check before we submit",
+    "rehearsal": "Test run: this is a saved copy of the portal. Nothing will be sent to the government.",
+    "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
+    "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
+    "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
+    "submit": "Submit complaint",
+    "decline": "Do not submit",
+    "picture": "See the filled form",
+    "yes": "Yes",
+    "field": {
+      "name": "Name",
+      "mobile": "Mobile number",
+      "gender": "Gender",
+      "fatherSpouse": "Father's or spouse's name",
+      "anonymous": "Anonymous",
+      "description": "Complaint",
+      "address": "Address of the problem",
+      "pincode": "PIN code",
+      "district": "District",
+      "taluk": "Taluk",
+      "department": "Department",
+      "category": "Category",
+      "officer": "Officer"
+    }
   }
 }

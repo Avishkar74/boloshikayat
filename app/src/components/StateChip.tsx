@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, Text } from "react-native";
 import { colors, radius, space, type } from "../theme";
 
-// A prepared complaint ends in Filed with no portal ticket; it reads "Ready to file, waiting for your OTP" (TRD 7.2).
+// A rehearsal ends in Filed with no portal ticket; it must not read as filed with the government (TRD decision 33).
 const LOOK: Record<ComplaintState, { bg: string; fg: string; border: string }> = {
   drafted: { bg: colors.surface, fg: colors.muted, border: colors.border },
   filing: { bg: colors.surface, fg: colors.primary, border: colors.primary },

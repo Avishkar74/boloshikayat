@@ -37,7 +37,7 @@
   },
   "done": {
     "title": "होइ गेया। तुस ऐप बंद करी सकदे ओ।",
-    "body": "असी {{portal}} पर तुंदी शिकायत तैयार करी रेदे न। एह इक अभ्यास ऐ: असी फॉर्म भरदे न ते जमा कराने तों पैह्लां रोकदे न।",
+    "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "प्रगति देख्खो",
     "noRouteTitle": "Saved as a draft",
     "noRouteBody": "We could not tell which area this is. Add your location and report it again."
@@ -66,7 +66,7 @@
     "needs_you": "तुंदी लोड़ ऐ",
     "filed": "दर्ज होई गेया",
     "failed": "फेल होइ गेया",
-    "dryRunDone": "जमा कराने आस्तै तैयार (अभ्यास)"
+    "dryRunDone": "Test run: not sent to the government"
   },
   "steps": {
     "confirmed": "पक्का होइ गेया",
@@ -77,12 +77,15 @@
     "uploading_photo": "तुंदी फोटो अपलोड कीती रेदी ऐ",
     "needs_you": "तुंदा इंतज़ार कीता रेदा ऐ",
     "resumed": "जारी रक्खो",
-    "dry_run_complete": "जमा कराने आस्तै तैयार (अभ्यास)",
+    "dry_run_complete": "Form filled, not submitted",
     "submitted": "जमा कराई दिता",
     "filed": "दर्ज होई गेया",
     "failed": "दरखास्त नेइঁ पा होई",
     "cancelled": "रद्द कीता",
-    "retry_requested": "दोबारा कोशिश कीती रेदी ऐ"
+    "retry_requested": "दोबारा कोशिश कीती रेदी ऐ",
+    "approved": "You allowed the submit",
+    "submitting": "Submitting on the portal",
+    "submit_simulated": "Test submit finished. Nothing was sent"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -110,11 +113,16 @@
     "activity": "असां क्या कीता",
     "noActivity": "अभी कन्नै कुछ नी।",
     "screenshot": "फार्म भरिया (अभ्यास चक्कर)",
-    "screenshotNote": "असां पोर्टल दा फार्म भरिया ते मोबाइल ओटीपी चरण कन्नै पैह्‌ले रोकियै। कुछ बी जमा नी होई हा।",
+    "screenshotNote": "The portal form as we filled it. Nothing was sent to the government.",
     "failed": "असां इसा की दर्ज नी करी सकीदे: {{reason}}",
     "retry": "फेंर कोशिश करो",
     "cancel": "रद्द करो",
-    "screenshotStopped": "एह् उह थाਹ ऐ जित्थै पोर्टल दा फार्म असां की रोकिया हा। कुछ बी जमा नी होई हा।"
+    "screenshotStopped": "एह् उह थाਹ ऐ जित्थै पोर्टल दा फार्म असां की रोकिया हा। कुछ बी जमा नी होई हा।",
+    "screenshotSubmitted": "The portal after submitting your complaint.",
+    "screenshotUnknown": "The last thing we saw on the portal.",
+    "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
+    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "prepare": "Prepare the form"
   },
   "reasons": {
     "ipgrs_category_not_mapped": "इसा तरह दी समस्या आस्तै पोर्टल पर अभी कोई मेल खांदा वर्ग नी ऐ",
@@ -127,7 +135,10 @@
     "user_did_not_answer": "साणू वेले पर पोर्टल दी लोड़ोदी जानकारी नी मिली। جدो तुस तैयार होओ तदो 'फेंर कोशिश करो' पर टैप करो",
     "job_timeout": "the portal took too long to respond",
     "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "portal_refused": "the portal did not accept the submission, so nothing was filed",
+    "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
+    "otp_rejected": "the portal did not accept the code"
   },
   "settings": {
     "profile": "तुहाडी जानकारी",
@@ -189,11 +200,11 @@
     "consentTitle": "तुंडे आस्तै कुछ करणा थमां पैह्रै",
     "consent1": "तुस जड़ा नां ते मोबाइल नंबर दिता, उसदी वरतो करीकै असां सरकारी पोर्टलां पर शिकायतें दर्ज करांदे आं।",
     "consent2": "जेकर किसी पोर्टल कु खाते दी लोड़ हुंदी ऐ, असां तुंडे नां पर एक खाता बनाई करी तुसकु लॉगिन दस्सि सकदे आं।",
-    "consent3": "तुस हर कदम दिखदे आं, ते तुंडी पुष्टी बिना कुछ बी दर्ज नी हुंदा।",
+    "consent3": "You see every step we take, and nothing is submitted without your permission.",
     "consent4": "तुस सेटिंग्स च कदों बी आपणा सारा डेटा डिलीट करी सकदे आं।",
     "readFull": "पूरा पाठ पढ़ो",
     "hideFull": "पूरा पाठ लुकाओ",
-    "consentFull": "बोलो शिकायत कर्नाटक iPGRS वरगे सरकारी पोर्टलां पर तुंडी पुष्टी आलियों नागरिक शिकायतें दर्ज करणा आस्तै तुंडा अधिकृत प्रतिनिधि ऐ। असां सिर्फ फार्म भरणा आस्तै तुंडे नां, मोबाइल नंबर ते ईमेल दी वरतो करांदे आं, इन्हूकै सुरक्छित रखदे आं, ते किसी बी होर मकसद आस्तै साझा नी करदे। ओ कदम जिह्ड़े पोर्टल तुस आस्तै रखदा ऐ, मिसाल आस्तै ओटीपी, हमेशा तुस द्वारा कीते जांदे न। मौजूदा अभ्यास दे दौरान फार्म भरया जांदा ऐ पर जमा नी कीता जांदा। तुस सेटिंग्स च सहमति वापिस लेई सकदे आं ते आपणा डेटा डिलीट करी सकदे आं।",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. We fill the form and show it to you, and submit it only if you allow it. An OTP is always typed by you. You can withdraw consent and delete your data in Settings.",
     "consentCheck": "मैं सहमत आं कि बोलो शिकायत दस्से दे मुताबिक मेरी शिकायतें दर्ज करी सकदा ऐ।",
     "agree": "सहमत हो ते अग्गे चलो",
     "permissionCount": "अनुमति {{n}} {{total}} चो",
@@ -218,13 +229,18 @@
     "otpTitle": "आपणा ओटीपी दर्ज करो",
     "otpBody": "पोर्टल ने तुंडे मोबाइल पर ओटीपी भेजी दिता। इसकु दर्ज करणा आस्तै टैप करो।",
     "otpPracticeTitle": "अभ्यास ओटीपी",
-    "otpPracticeBody": "अभ्यास: ओटीपी कदम दी जांच करणा आस्तै कोई बी 5 अंक टाइप करो।",
-    "doneTitle": "तुंडी शिकायत तैयार ऐ",
-    "doneBody": "असां पोर्टल फार्म भरी दिता ते जमा कराने थमां पैह्रै रुकी गे (अभ्यास)। इसकु दिखणा आस्तै टैप करो।",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
+    "doneTitle": "Test run finished",
+    "doneBody": "Nothing was sent to the government. Tap to see it.",
     "failedTitle": "असां तुंडी शिकायत दर्ज नी करी सकदे",
     "failedBody": "केंई ऐ ते दोबारा कोशिश करो, यह दिखणा आस्तै टैप करो।",
     "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "approvalTitle": "Check before we submit",
+    "approvalBody": "We filled the portal form. Open it, check it and allow the submit.",
+    "submittedTitle": "Your complaint is submitted",
+    "submittedBody": "Tap to see your grievance number.",
+    "unknownTitle": "Check your SMS"
   },
   "needsYou": {
     "banner": "तुंडी शिकायत अग्गे चलाणा आस्तै साकू तुंडी तरफै किसी चीज दी लोड़ ऐ।",
@@ -259,7 +275,7 @@
       "father_spouse_name": "पोर्टल जो तुंदे प्यो जां पति दे नां दी लोड़ ऐ। असी इसतुंदा इस्तेमाल सिर्फ तुंदी अग्मी दी शिकायत लेई करने आं, होर कत्तई नेईं।",
       "mother_name": "पोर्टल जो तुंदी मां दे नां दी लोड़ ऐ। असी इसतुंदा इस्तेमाल सिर्फ तुंदी अग्मी दी शिकायत लेई करने आं, होर कत्तई नेईं।",
       "otp": "पोर्टल ने ए पुख्ता करने लेई तुंदे मोबाइल पर ए कोड भेजे दा ऐ जे तुमी ओई ओ।",
-      "otp_practice": "ए इक अभ्यास ऐ, एहतै पोर्टल ने कोई एसएमएस नेईं भेजे दा। इस कदम दी जांच करने लेई कोई बी 5 अंक टंकित करो। कुछ बी जमा नेईं होंदा।"
+      "otp_practice": "Test run: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government."
     },
     "option": {
       "male": "मर्दाना",
@@ -276,7 +292,7 @@
     "body": "अपनी भाषा च गड्डार, कूड़े जां टूटे दे बत्ती दे खंभे आरे च दस्सू। असी इसा जो सही शिकायत च बदलिने आं, सही महकमे दा चुनाव करने आं ते तुंदा सरकारी फार्म भरिने आं।",
     "cta": "समस्या दी रपट दस्सू",
     "ctaSecondary": "देक्खू ए किवें कम्म करा ऐ",
-    "practice": "अज्ज दा अभ्यास: असी सरकारी फार्म भरने आं ते जमा करनें तों पैहले रोक देने आं।",
+    "practice": "We fill the official portal form, show it to you, and submit it only when you allow it.",
     "statLanguages": "बोलियां",
     "statSteps": "रपट करनें लेई मिनट",
     "statStored": "ओटीपी सुरक्षित रक्के दे न",
@@ -293,7 +309,7 @@
     "f1Title": "तुंदे शब्द, तुंदी बोली",
     "f1Body": "अंग्रेजी ते भारत दी 22 अनुसूचित बोलियां लेई सर्वम एआई द्वारा वाणी पहचान।",
     "f2Title": "तुंदे बिना कुछ बी दर्ज नेईं होंदा",
-    "f2Body": "तुमी हर शिकायत दी पुष्टी करने आ। ओटीपी सीधे फार्म च जाने न ते कत्तई सुरक्षित नेईं रक्के दे न।",
+    "f2Body": "You confirm every complaint and allow every submit. OTPs go straight to the form and are never stored.",
     "f3Title": "हर कदम देक्खू",
     "f3Body": "जिउंदी प्रगति, स्क्रीनशॉट दे रूप च भरिया दा फार्म, ते जिकर कूंई गडबड़ होई जां तां साफ कारण।",
     "f4Title": "डिजाइन मुताबिक गुप्त",
@@ -302,7 +318,7 @@
     "languagesBody": "ऐप, एजेंट ते वाणी पहचान सारे इसा बोली च कम्म करने न।",
     "finalTitle": "अपनी गली च कोई समस्या देखी?",
     "finalBody": "इस च इक मिनट लगदा ऐ। वेब पर जां एंड्राइड ऐप च इसा दा इस्तेमाल करो।",
-    "footer": "बोलो शिकायत इक स्वतंत्र ओपन-सोर्स प्रोजेक्ट ऐ, सरकारी सेवा नेईं। शिकायतें तुंदे नां पर सरकारी पोर्टल पर सिरफ तुंदी पुष्टी करने दे बाद ई दर्ज हंदी न।",
+    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "सोर्स कोड"
   },
   "otp": {
@@ -441,7 +457,7 @@
     "checkTitle": "Check and confirm",
     "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
     "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
     "trackTitle": "Follow it",
     "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
     "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
@@ -451,5 +467,31 @@
     "address": "100 Feet Road, near Domlur flyover, Bengaluru",
     "showLocation": "Show my location on the map",
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
+  },
+  "approval": {
+    "title": "Check before we submit",
+    "rehearsal": "Test run: this is a saved copy of the portal. Nothing will be sent to the government.",
+    "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
+    "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
+    "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
+    "submit": "Submit complaint",
+    "decline": "Do not submit",
+    "picture": "See the filled form",
+    "yes": "Yes",
+    "field": {
+      "name": "Name",
+      "mobile": "Mobile number",
+      "gender": "Gender",
+      "fatherSpouse": "Father's or spouse's name",
+      "anonymous": "Anonymous",
+      "description": "Complaint",
+      "address": "Address of the problem",
+      "pincode": "PIN code",
+      "district": "District",
+      "taluk": "Taluk",
+      "department": "Department",
+      "category": "Category",
+      "officer": "Officer"
+    }
   }
 }

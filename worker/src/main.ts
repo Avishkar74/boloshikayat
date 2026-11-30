@@ -50,7 +50,7 @@ async function getBrowser(): Promise<Browser> {
   }
   return browser;
 }
-const filers = new Map([["karnataka_ipgrs", new IpgrsFiler(getBrowser)]]);
+const filers = new Map([["karnataka_ipgrs", new IpgrsFiler(getBrowser, { mode: cfg.submitMode })]]);
 const notifier = createNotifier(env, console.log, (tokens) => queue.dropPushTokens(tokens));
 const send = async (c: ClaimedJob, kind: Parameters<typeof pushMessage>[1], reason?: string) =>
   notifier.send(c.push_tokens ?? [], pushMessage(c.profile?.language ?? "en", kind, `/complaint/${c.complaint.id}`, { reason }));
@@ -60,11 +60,14 @@ const deps: RunnerDeps = {
   citizenFor: (c, signal) => createCitizen(c, {
     queue, notify: (kind) => send(c, kind), signal,
     waitMs: cfg.answerWaitMs, pollMs: 3000,
-    practiceOtp: cfg.practiceOtp,
+    practiceOtp: cfg.submitMode === "rehearsal" && cfg.practiceOtp,
   }),
 };
 
-console.log(`filing worker started (dry run only), polling every ${cfg.pollMs} ms; web push ${env("VAPID_PRIVATE_KEY") ? "on" : "off"}`);
+const modeNote = cfg.submitMode === "live"
+  ? "LIVE: approved complaints are submitted to the government portal"
+  : "rehearsal: recorded portal, nothing is submitted";
+console.log(`filing worker started (${modeNote}), polling every ${cfg.pollMs} ms; web push ${env("VAPID_PRIVATE_KEY") ? "on" : "off"}`);
 
 while (!shutdown.signal.aborted) {
   try {

@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { localeTag } from "@bolo/shared";
+import { isAssisted, localeTag } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,15 +11,15 @@ import { PortalHandoff } from "../../components/PortalHandoff";
 import { StateChip } from "../../components/StateChip";
 import { TicketBlock } from "../../components/TicketBlock";
 import {
-  cancelComplaint, getComplaint, retryComplaint, signedUrl, watchComplaints, type ComplaintRow, type StepRow,
+  cancelComplaint, confirmComplaint, getComplaint, retryComplaint, signedUrl, watchComplaints, type ComplaintRow, type StepRow,
 } from "../../lib/complaints";
 import { currentLanguage } from "../../i18n";
 import { notify } from "../../lib/dialog";
 import { portalName } from "../../lib/portalName";
 import { colors, radius, space, type } from "../../theme";
 
-// Complaint detail (PRD story 5): full text, photo, map, activity log streamed live, the dry-run screenshot,
-// and Retry / Cancel when filing failed.
+// Complaint detail (PRD story 5): full text, photo, map, activity log streamed live, the filled form's picture,
+// Retry / Cancel when filing failed, and nothing to press when nobody knows whether the portal accepted it.
 
 export default function ComplaintScreen() {
   return <AccountGate><ComplaintDetail /></AccountGate>;
@@ -64,6 +64,9 @@ function ComplaintDetail() {
   }
   if (!data) return <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>;
   const c = data.complaint;
+  const failure = (c.failure_reason ?? "").split(":")[0]!;
+  const unknown = failure === "submit_outcome_unknown";
+  const assisted = isAssisted(c.portal_id, { lat: c.lat ?? undefined, lng: c.lng ?? undefined }, c.category);
   const time = (iso: string) => new Date(iso).toLocaleTimeString(localeTag(currentLanguage()), { timeStyle: "short" });
 
   async function act(fn: (id: string) => Promise<void>) {
@@ -89,19 +92,30 @@ function ComplaintDetail() {
 
         {c.state === "needs_you" && <NeedsYouCard complaintId={c.id} />}
 
-        {c.state === "drafted" && c.portal_id && <PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} />}
+        {c.state === "drafted" && c.portal_id && !assisted && <PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} />}
+
+        {c.state === "drafted" && assisted && (
+          <View style={styles.draftBox}>
+            <Text style={styles.failText}>{t("detail.notSubmitted")}</Text>
+            <View style={styles.actions}>
+              <Pressable style={styles.primary} disabled={busy} onPress={() => act(confirmComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.prepare")} accessibilityState={{ disabled: busy }}>
+                <Text style={styles.primaryText}>{t("detail.prepare")}</Text>
+              </Pressable>
+            </View>
+          </View>
+        )}
 
         {c.state === "failed" && (
           <View style={styles.failBox}>
-            <Text style={styles.failText}>{t("detail.failed", { reason: t(`reasons.${(c.failure_reason ?? "").split(":")[0]}`, { defaultValue: c.failure_reason ?? "" }) })}</Text>
-            <View style={styles.actions}>
+            <Text style={styles.failText}>{unknown ? t("detail.unknown") : t("detail.failed", { reason: t(`reasons.${failure}`, { defaultValue: c.failure_reason ?? "" }) })}</Text>
+            {!unknown && <View style={styles.actions}>
               <Pressable style={styles.primary} disabled={busy} onPress={() => act(retryComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.retry")} accessibilityState={{ disabled: busy }}>
                 <Text style={styles.primaryText}>{t("detail.retry")}</Text>
               </Pressable>
               <Pressable style={styles.secondary} disabled={busy} onPress={() => act(cancelComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.cancel")} accessibilityState={{ disabled: busy }}>
                 <Text style={styles.secondaryText}>{t("detail.cancel")}</Text>
               </Pressable>
-            </View>
+            </View>}
           </View>
         )}
 
@@ -121,7 +135,8 @@ function ComplaintDetail() {
 
         {images.screenshot && (
           <Section title={t("detail.screenshot")}>
-            <Text style={styles.muted}>{t(c.state === "filed" ? "detail.screenshotNote" : "detail.screenshotStopped")}</Text>
+            <Text style={styles.muted}>{t(c.state === "filed" ? (c.ticket_number ? "detail.screenshotSubmitted" : "detail.screenshotNote")
+              : unknown ? "detail.screenshotUnknown" : "detail.screenshotStopped")}</Text>
             <Image source={{ uri: images.screenshot }} style={styles.screenshot} resizeMode="contain" accessibilityLabel={t("detail.screenshot")} />
           </Section>
         )}
@@ -174,6 +189,7 @@ const styles = StyleSheet.create({
   photo: { width: 96, height: 96, borderRadius: radius.sm },
   failBox: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.danger, backgroundColor: colors.surface },
   failText: { color: colors.text, fontSize: type.body },
+  draftBox: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.secondary, backgroundColor: colors.surface },
   actions: { flexDirection: "row", gap: space.sm, marginTop: space.md },
   primary: { flex: 1, minHeight: 48, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.onPrimary, fontWeight: "700" },

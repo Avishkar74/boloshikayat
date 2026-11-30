@@ -134,7 +134,7 @@ export function createNotifier(env: (name: string) => string, log: Log = console
 
 // Notification text comes from the app's translations (the "push" namespace), so it is in the user's language.
 const I18N = new URL("../../app/src/i18n/", import.meta.url);
-type PushKey = "needsInfo" | "otp" | "otpPractice" | "done" | "failed" | "noAnswer";
+type PushKey = "needsInfo" | "approval" | "otp" | "otpPractice" | "done" | "submitted" | "failed" | "noAnswer";
 
 export function pushMessage(language: Language | string, key: PushKey, url: string, opts: { reason?: string } = {}): PushMessage {
   const load = (l: string) => {
@@ -149,13 +149,15 @@ export function pushMessage(language: Language | string, key: PushKey, url: stri
   const isOtp = key === "otp" || key === "otpPractice";
   const complaintId = url.split("/").filter(Boolean).pop() ?? url;
   let body = text[`${key}Body`] ?? "";
+  // "We could not file it" would be a guess when nobody knows whether the portal accepted it.
+  const unknown = key === "failed" && opts.reason === "submit_outcome_unknown";
   if (key === "failed" && opts.reason) {
     // A short, localized reason (the same sentences the complaint screen shows), when we have one.
     const reason = reasons[opts.reason.split(":")[0]];
     if (reason) body = reason.charAt(0).toUpperCase() + reason.slice(1);
   }
   return {
-    title: text[`${key}Title`] ?? key, body, url,
+    title: text[unknown ? "unknownTitle" : `${key}Title`] ?? key, body, url,
     event: key, tag: `${complaintId}:${key}`,
     channel: isOtp ? "otp" : "status",
     ...(isOtp ? { ttl: OTP_TTL_SECONDS, urgent: true } : {}),

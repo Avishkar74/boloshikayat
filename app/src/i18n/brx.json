@@ -37,7 +37,7 @@
   },
   "done": {
     "title": "जाबाय। नों आपखौ बन्द खालामनो हागोन।",
-    "body": "जों {{portal}} आव नोंनि उकिलखौ थि खालामगासिनो दं।",
+    "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "गोरखो नाय",
     "noRouteTitle": "Saved as a draft",
     "noRouteBody": "We could not tell which area this is. Add your location and report it again."
@@ -66,7 +66,7 @@
     "needs_you": "नोंनि गोनांथि",
     "filed": "थाइथन जाबाय",
     "failed": "फেইল जाबाय",
-    "dryRunDone": "थाइथननो थियारि (प्राक्टिस रान)"
+    "dryRunDone": "Test run: not sent to the government"
   },
   "steps": {
     "confirmed": "थि जाबाय",
@@ -77,12 +77,15 @@
     "uploading_photo": "नोंनि फोटो आपलोड खालामगासिनो दं",
     "needs_you": "नोंखौ नागिरगासिनो दं",
     "resumed": "गाहायाव थांदों",
-    "dry_run_complete": "थाइथननो थियारि (प्राक्टिस रान)",
+    "dry_run_complete": "Form filled, not submitted",
     "submitted": "थाइथन जाबाय",
     "filed": "थाइथन जाबाय",
     "failed": "थाइथननो हायाखै",
     "cancelled": "बातिल खालामबाय",
-    "retry_requested": "फरायफिनगासिनो दं"
+    "retry_requested": "फरायफिनगासिनो दं",
+    "approved": "You allowed the submit",
+    "submitting": "Submitting on the portal",
+    "submit_simulated": "Test submit finished. Nothing was sent"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -110,11 +113,16 @@
     "activity": "जोङो मा मावदोंमोन",
     "noActivity": "दासिमबो माबो जायाखै",
     "screenshot": "फर्म थि खालामबाय (उदाय खालामनाय)",
-    "screenshotNote": "जोङो पोर्टलनि फर्मखौ थि खालामबाय आरो मोबाइल ओटीपी नि सिगां जुथारबाय। माबो दैथायथाय जायाखै।",
+    "screenshotNote": "The portal form as we filled it. Nothing was sent to the government.",
     "failed": "बेखौ थि खालामनो हायाखै: {{reason}}",
     "retry": "आरो खेबसे चेष्टा खालाम",
     "cancel": "रुक",
-    "screenshotStopped": "बेयाव पोर्टलनि फर्मआ जोंखौ जुथारबाय। माबो दैथायथाय जायाखै।"
+    "screenshotStopped": "बेयाव पोर्टलनि फर्मआ जोंखौ जुथारबाय। माबो दैथायथाय जायाखै।",
+    "screenshotSubmitted": "The portal after submitting your complaint.",
+    "screenshotUnknown": "The last thing we saw on the portal.",
+    "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
+    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "prepare": "Prepare the form"
   },
   "reasons": {
     "ipgrs_category_not_mapped": "बे रोखोमनि मोनथुमनाया पोर्टलआव दासिमबो समान दाफा गैया",
@@ -127,7 +135,10 @@
     "user_did_not_answer": "जों पोर्टलनि गोनांथिथार खौोरखौ समै मोननो हायाखै। नों थियारि जानाय समाव आरो खेबसे चेष्टा खालाम",
     "job_timeout": "the portal took too long to respond",
     "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "portal_refused": "the portal did not accept the submission, so nothing was filed",
+    "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
+    "otp_rejected": "the portal did not accept the code"
   },
   "settings": {
     "profile": "नोंनि खौोर",
@@ -189,11 +200,11 @@
     "consentTitle": "जों नोंनि थाखाय मावनायनि सिगां",
     "consent1": "नोंनि हन्नाय मुंख आरो मुभाइल अनजिमा बाहायनानै जों सरकारी पोर्टलआव बिजों फोरखौ दैखाङो।",
     "consent2": "जुदि पोर्टलजों खाथिया गोनांथि जायो, जों नोंनि मुङाव खाथि खालामनानै लगइनखौ दिन्थिनो हागोन।",
-    "consent3": "नों जोंनि गासै थांखिफोरखौ नायो, आरो जोंनि थिर खालामनाय खौ लाङाब्ला माেব ्रिफावबो दैखांनाय जाया।",
+    "consent3": "You see every step we take, and nothing is submitted without your permission.",
     "consent4": "नों जोंनि 'सेटिंस्' आव जेब्लाबो गासै Detat फोरखौ दानख'नो हागोन।",
     "readFull": "आबुं खौरां खौ फराय",
     "hideFull": "आबुं खौरां खौ थुखो",
-    "consentFull": "Bolo Shikayat यो कर्नाटक iPGRS बादि सरकारी पोर्टलआव नोंनि थिर खालामनाय civic complaints फोरखौ दैखांनो नोंनि थार थिस्रिनै दैखांनाय महरै मावो। जों बेनि थाखाय नोंनि मुंख, मुभाइल अनजिमा आरो इमेलखौ बाहायो, आरो गुबुन मावथायनि थाखाय बाहायनाय जाया। OTP बादि portal नि मावथायफोरखौ जेब्लाबो नोंनो मावो। दा थानाय सावगारि हाबा फारियाव फर्मखौ थिनाय जादोंनाथाय दैखांनाय जाया। नों 'सेटिंस्' आव सहमति आरो datat खौ दानख'नो हागोन।",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. We fill the form and show it to you, and submit it only if you allow it. An OTP is always typed by you. You can withdraw consent and delete your data in Settings.",
     "consentCheck": "आं मानिना लादोंदि Bolo Shikayat या आंनि थाखाय बिजों फोरखौ दैखांनो हागोन।",
     "agree": "मानिना ला आरो दैलाङा",
     "permissionCount": "{{n}} नि {{total}} अनुमति",
@@ -218,13 +229,18 @@
     "otpTitle": "नोंनि OTP खौ थिना",
     "otpBody": "Portal आ नोंनि मुभाइल आव OTP थिदों। थिनायनि थाखाय थुखो।",
     "otpPracticeTitle": "OTP सावगारि",
-    "otpPracticeBody": "सावगारि हाबा फारि: OTP थंखिफोरखौ नायनो 5 digit खौ टाइप खालाम।",
-    "doneTitle": "नोंनि बिजों थतयाव जाबाय",
-    "doneBody": "जों पोर्टल फर्मखौ थिनानै दैखांनायनि सिगां दोनथ'दों (सावगारि हाबा फारि)। नायनो थुखो।",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
+    "doneTitle": "Test run finished",
+    "doneBody": "Nothing was sent to the government. Tap to see it.",
     "failedTitle": "जों नोंनि बिजों खौ दैखांनो हायाखै",
     "failedBody": "मानो नायनो आरो मोनसे खेव नायफिन।",
     "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "approvalTitle": "Check before we submit",
+    "approvalBody": "We filled the portal form. Open it, check it and allow the submit.",
+    "submittedTitle": "Your complaint is submitted",
+    "submittedBody": "Tap to see your grievance number.",
+    "unknownTitle": "Check your SMS"
   },
   "needsYou": {
     "banner": "नोंनि बिजों खौ दैलांनो नोंनिफ्राय मोनसे detail गोनांथि जायो।",
@@ -259,7 +275,7 @@
       "father_spouse_name": "पर्टेला नोंनि बिमा एबा साफायारिनि मुंख्लंखौ गोनांथि खालामो। जों बेखौ नोंनि उननि दाबिथिनि थाखाय याद लाखियो आरो गुबुन सिमाव नखाङा।",
       "mother_name": "पर्टेला नोंनि आयनि मुंख्लंखौ गोनांथि खालामो। जों बेखौ नोंनि उननि दाबिथिनि थाखाय याद लाखियो आरो गुबुन सिमाव नखाङा।",
       "otp": "नों नोंनो होननानै थिरांथि खालामनो पर्टेला बे कोडखौ नोंनि मोबाइलआव दैथायदोंमोन।",
-      "otp_practice": "बेयो मोनसे जाच खालामनाय खान्थि, बेनिखाप्ले पर्टेला जेबो SMS दैथायदों। बे फारिखৌ जाच खालामनो जेबो ५ टा अनजिमा थिसन। जेबो दाफिल खालामनाय जाया।"
+      "otp_practice": "Test run: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government."
     },
     "option": {
       "male": "जोला",
@@ -276,7 +292,7 @@
     "body": "नोंनि गावनि भासायाव लामा गाखोनाय, फोथोर एबा गोदान जाथाइनि मियाखिंखौ बुं। जों बेखौ मोनसे मोनथुमनाय दाबिथियाव थिसनो, गेजेर विभागखौ सायख'यो आरो सरकारनि फारिखৌ नोंनि थाखाय थिसनो।",
     "cta": "समस्यानि दाबिथि खालाम",
     "ctaSecondary": "बेयो माब्रै खामानि मावखो नाय",
-    "practice": "दिनै जाच खालामनाय: जों ओफिसियेल फारिखৌ थिसनो आरो थिसननायनि सिगां दं।",
+    "practice": "We fill the official portal form, show it to you, and submit it only when you allow it.",
     "statLanguages": "भासाय",
     "statSteps": "मिनेतनि गेजेराव दाबिथि खालाम",
     "statStored": "ओ.टि.पि. संचित खालामनाय",
@@ -293,7 +309,7 @@
     "f1Title": "नोंनि बाथ्रा, नोंनि भासा",
     "f1Body": "English आरो भारतनि २२ निमथि खालामनाय भासायफोरनि थाखाय Sarvam AI निजों बाथ्रा मिन्थायनाय।",
     "f2Title": "नोंनि अनगायै जेबो दाफिल खालामनाय जाया",
-    "f2Body": "नों गासैबो दाबिथिखौ थिरांथि खालामो। ओ.टि.पि.फोरा सिधै फारियाव थाङो आरो जेब्लाबो संचित खालामनाय जाया।",
+    "f2Body": "You confirm every complaint and allow every submit. OTPs go straight to the form and are never stored.",
     "f3Title": "गासैबो फारि नाय",
     "f3Body": "जिबौ जौगानाय, थिसननाय फारि स्क্ৰिनसट, आरो जुदि जेबो फेलें जायोब्ला एरैबायदि जाहोन।",
     "f4Title": "डিজাইনनिफ्राय गोथार",
@@ -302,7 +318,7 @@
     "languagesBody": "एप, एजेन्ट आरो बाथ्रा मिन्थायनाय गासैबो बे भासायाव खामानि मावयो।",
     "finalTitle": "नोंनि लामायाव समस्या नुबाय?",
     "finalBody": "बेयो मोनसे मिनेतम बाहायो। वेबआव एबा Android एपआव बेखौ बाहाय।",
-    "footer": "Bolo Shikayat यो मोनसे थामथ्रि गुदि-फिदि प'जेकट, सरकारनि ਸੇवा नङा। दाबिथिफोरा थिरांथि खालामनि उनाव, नोंनि मुङाव ओफिसियेल पर्टेलफोराव दाफिल खालाम।",
+    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "मुंख्लं कोड"
   },
   "otp": {
@@ -441,7 +457,7 @@
     "checkTitle": "Check and confirm",
     "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
     "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
     "trackTitle": "Follow it",
     "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
     "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
@@ -451,5 +467,31 @@
     "address": "100 Feet Road, near Domlur flyover, Bengaluru",
     "showLocation": "Show my location on the map",
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
+  },
+  "approval": {
+    "title": "Check before we submit",
+    "rehearsal": "Test run: this is a saved copy of the portal. Nothing will be sent to the government.",
+    "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
+    "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
+    "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
+    "submit": "Submit complaint",
+    "decline": "Do not submit",
+    "picture": "See the filled form",
+    "yes": "Yes",
+    "field": {
+      "name": "Name",
+      "mobile": "Mobile number",
+      "gender": "Gender",
+      "fatherSpouse": "Father's or spouse's name",
+      "anonymous": "Anonymous",
+      "description": "Complaint",
+      "address": "Address of the problem",
+      "pincode": "PIN code",
+      "district": "District",
+      "taluk": "Taluk",
+      "department": "Department",
+      "category": "Category",
+      "officer": "Officer"
+    }
   }
 }

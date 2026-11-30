@@ -14,6 +14,19 @@ export type InfoRequestSpec = {
   /** A regular expression the answer must match (checked in the app and the database). */
   pattern?: string;
   options?: { value: string; label: string }[];
+  /** For the approval request (field "submit_approval"): what the user is asked to approve. */
+  preview?: SubmitPreview;
+};
+
+/** Rehearsal fills and "submits" against a recorded copy of the portal; live files a real complaint. */
+export type SubmitMode = "rehearsal" | "live";
+
+export type SubmitPreview = {
+  mode: SubmitMode;
+  /** The filled form's picture in the dry-run-screenshots bucket. */
+  screenshotPath: string;
+  /** Field -> value as filled (name, mobile, address, department, officer, …); the app translates the names. */
+  fields: Record<string, string>;
 };
 
 /** Fields the app has its own translated label and reason for. */

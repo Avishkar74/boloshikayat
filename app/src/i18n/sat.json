@@ -37,7 +37,7 @@
   },
   "done": {
     "title": "ᱠᱟᱹᱢᱤ ᱪᱟᱵᱟ ᱭᱮᱱᱟ᱾ ᱟᱢ ᱮᱯᱯ ᱫᱚᱢ ᱵᱚᱸᱫᱽ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ᱾",
-    "body": "{{portal}} ᱨᱮ ᱟᱞᱮ ᱟᱢᱟᱜ ᱥᱤᱠᱟᱭᱚᱛ ᱞᱮ ᱥᱟᱯᱲᱟᱣ ᱮᱫᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱯᱨᱮᱠᱴᱤᱥ ᱠᱟᱱᱟ: ᱞᱮ ᱯᱮᱨᱮᱡ ᱮᱫᱟ ᱟᱨ ᱵᱷᱟᱯᱟᱲ ᱢᱟᱲᱟᱝ ᱨᱮᱜᱮᱞᱮ ᱛᱤᱸᱜᱩ ᱠᱟᱱᱟ᱾",
+    "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "ᱯᱨᱚᱜᱽᱨᱮᱥ ᱧᱮᱞ ᱢᱮ",
     "noRouteTitle": "Saved as a draft",
     "noRouteBody": "We could not tell which area this is. Add your location and report it again."
@@ -66,7 +66,7 @@
     "needs_you": "ᱟᱢᱟᱜ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ",
     "filed": "ᱫᱟᱠᱷᱤᱞ ᱟᱠᱟᱱᱟ",
     "failed": "ᱵᱟᱝ ᱯᱩᱨᱟᱹᱣ ᱞᱮᱱᱟ",
-    "dryRunDone": "ᱫᱟᱠᱷᱤᱞ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱯᱲᱟᱣ (ᱯᱨᱮᱠᱴᱤᱥ)"
+    "dryRunDone": "Test run: not sent to the government"
   },
   "steps": {
     "confirmed": "ᱠᱚᱱᱯᱷᱟᱨᱢ ᱮᱱᱟ",
@@ -77,12 +77,15 @@
     "uploading_photo": "ᱟᱢᱟᱜ ᱢᱩᱴᱷᱟᱹᱱ আপলোড ᱠᱟᱱᱟ",
     "needs_you": "ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱹᱲᱤᱡ ᱛᱟᱦᱮᱸ ᱠᱟᱱᱟ",
     "resumed": "ᱞᱟᱦᱟ ᱥᱮᱫ",
-    "dry_run_complete": "ᱫᱟᱠᱷᱤᱞ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱯᱲᱟᱣ (ᱯᱨᱮᱠᱴᱤᱥ)",
+    "dry_run_complete": "Form filled, not submitted",
     "submitted": "ᱠᱟᱹᱢᱤ ᱥᱟᱹᱛ ᱮᱱᱟ",
     "filed": "ᱫᱟᱠᱷᱤᱞ ᱟᱠᱟᱱᱟ",
     "failed": "ᱵᱟᱝ ᱫᱟᱠᱷᱤᱞ ᱞᱮᱱᱟ",
     "cancelled": "ᱵᱟᱛᱟᱣ ᱮᱱᱟ",
-    "retry_requested": "ᱫᱚᱦᱲᱟ ᱨᱤᱢᱠᱟᱭ ᱢᱮ"
+    "retry_requested": "ᱫᱚᱦᱲᱟ ᱨᱤᱢᱠᱟᱭ ᱢᱮ",
+    "approved": "You allowed the submit",
+    "submitting": "Submitting on the portal",
+    "submit_simulated": "Test submit finished. Nothing was sent"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -110,11 +113,16 @@
     "activity": "ᱞᱤᱧ ᱪᱤᱠᱟᱹ ᱠᱮᱫᱟ",
     "noActivity": "ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱪᱤᱠᱟᱹ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾",
     "screenshot": "ᱯᱷᱚᱨᱚᱢ ᱯᱮᱨᱮᱡ ᱮᱱᱟ ( ਅਭᱭᱟᱥ ᱫᱟᱲᱮ)",
-    "screenshotNote": "ᱞᱤᱧ ᱯᱳᱨᱴᱟᱞ ᱯᱷᱚᱨᱚᱢ ᱯᱮᱨᱮᱡ ᱠᱮᱫᱟ ᱟᱨ ᱢᱚᱵᱟᱭᱤᱞ OTP ᱮᱛᱚᱦᱚᱵ ᱢᱟᱬᱟᱝ ᱨᱮ ᱞᱤᱧ ᱛᱷᱤᱠ ᱠᱮᱫᱟ᱾ ᱚᱠᱟ ᱦᱚᱸ ᱵᱟᱝ ᱡᱚᱢᱟ ᱞᱮᱱᱟ᱾",
+    "screenshotNote": "The portal form as we filled it. Nothing was sent to the government.",
     "failed": "ᱞᱤᱧ ᱱᱚᱣᱟ ᱵᱟᱞᱤᱧ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ: {{reason}}",
     "retry": "ᱦᱚᱲ ᱨᱩᱣᱟᱹᱲ ᱢᱮ",
     "cancel": "ᱵᱟᱛᱟᱣ ᱢᱮ",
-    "screenshotStopped": "ᱱᱚᱣᱟ ᱫᱚ ᱚᱠᱟ ᱯᱳᱨᱴᱟᱞ ᱯᱷᱚᱨᱚᱢ ᱛᱷᱤᱠ ᱠᱮᱫᱟ᱾ ᱚᱠᱟ ᱦᱚᱸ ᱵᱟᱝ ᱡᱚᱢᱟ ᱞᱮᱱᱟ᱾"
+    "screenshotStopped": "ᱱᱚᱣᱟ ᱫᱚ ᱚᱠᱟ ᱯᱳᱨᱴᱟᱞ ᱯᱷᱚᱨᱚᱢ ᱛᱷᱤᱠ ᱠᱮᱫᱟ᱾ ᱚᱠᱟ ᱦᱚᱸ ᱵᱟᱝ ᱡᱚᱢᱟ ᱞᱮᱱᱟ᱾",
+    "screenshotSubmitted": "The portal after submitting your complaint.",
+    "screenshotUnknown": "The last thing we saw on the portal.",
+    "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
+    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "prepare": "Prepare the form"
   },
   "reasons": {
     "ipgrs_category_not_mapped": "ᱱᱚᱣᱟ ᱞᱮᱠᱟᱱ ᱥᱚᱢᱚᱥᱭᱟ ᱨᱮᱱᱟᱜ ᱯᱳᱨᱴᱟᱞ ᱨᱮ ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱚᱠᱟ ᱢᱮᱪᱤᱝ ᱥᱮᱠᱥᱚᱱ ᱵᱟᱹᱱᱩᱜᱼᱟ",
@@ -127,7 +135,10 @@
     "user_did_not_answer": "ᱯᱳᱨᱴᱟᱞ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱵᱤᱵᱚᱨᱚᱱ ᱚᱠᱛᱚ ᱨᱮ ᱵᱟᱞᱤᱧ ᱧᱟᱢ ᱠᱮᱫᱟ᱾ ᱟᱢ तयाᱨ ᱛᱟᱦᱮᱸᱱ ᱨᱮ 'ᱦᱚᱲ ᱨᱩᱣᱟᱹᱲ ᱢᱮ' ᱚᱛᱟᱭ ᱢᱮ",
     "job_timeout": "the portal took too long to respond",
     "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "portal_refused": "the portal did not accept the submission, so nothing was filed",
+    "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
+    "otp_rejected": "the portal did not accept the code"
   },
   "settings": {
     "profile": "ᱟᱢᱟᱜ ᱵᱤᱵᱚᱨᱚᱱ",
@@ -189,11 +200,11 @@
     "consentTitle": "ᱢᱟᱬᱟᱝ ᱨᱮ ᱟᱞᱮ ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱞᱮ ᱠᱟᱹᱢᱤᱭᱟ",
     "consent1": "ᱟᱢ ᱮᱢᱟᱫ ᱧᱩᱛᱩᱢ ᱟᱨ ᱢᱳᱵᱟᱭᱤᱞ ᱱᱚᱢᱵᱚᱨ ᱛᱮ ᱥᱚᱨᱠᱟᱨᱤ ᱯᱳᱨᱴᱟᱞ ᱨᱮ ᱚᱵᱚᱥᱛᱟ ᱞᱮ ᱵᱷᱟᱹᱜᱤᱭᱟ᱾",
     "consent2": "ᱡᱩᱫᱤ ᱯᱳᱨᱴᱟᱞ ᱨᱮ ᱠᱷᱟᱛᱟ ᱞᱟᱹᱠᱛᱤᱜᱼᱟ, ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ ᱛᱮ ᱞᱮ ᱵᱮᱱᱟᱣᱟ ᱟᱨ ᱞᱮ ᱩᱫᱩᱜᱟ᱾",
-    "consent3": "ᱟᱞᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱟᱹᱢᱤ ᱟᱢ ᱧᱮᱞᱟ, ᱟᱨ ᱟᱢᱟᱜ ᱴᱤᱯ ᱵᱟᱝ ᱠᱷᱟᱱ ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱝ ᱵᱷᱟᱹᱜᱤᱜᱼᱟ᱾",
+    "consent3": "You see every step we take, and nothing is submitted without your permission.",
     "consent4": "ᱥᱮᱴᱤᱝᱥ ᱨᱮ ᱡᱟᱦᱟᱸ ᱡᱚᱠᱷᱚᱱ ᱜᱮ ᱟᱢᱟᱜ ᱡᱚᱛᱚ ᱰᱮᱴᱟ ᱢᱮᱴᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾",
     "readFull": "ᱡᱚᱛᱚ ᱚᱞ ᱯᱟᱲᱦᱟᱣ ᱢᱮ",
     "hideFull": "ᱡᱚᱛᱚ ᱚᱞ  έκᱷᱟᱣ",
-    "consentFull": "Bolo Shikayat ᱫᱚ ᱠᱚᱨᱱᱟᱴᱚᱠ iPGRS ᱞᱮᱠᱟᱱ ᱥᱚᱨᱠᱟᱨᱤ ᱯᱳᱨᱴᱟᱞ ᱨᱮ ᱟᱢᱟᱜ ᱠᱟᱛᱷᱟ ᱞᱮᱠᱟᱛᱮ ᱚᱵᱚᱥᱛᱟ ᱵᱷᱟᱹᱜᱤ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱠᱟᱱᱟ᱾ ᱟᱞᱮ ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ, ᱢᱳᱵᱟᱭᱤᱞ ᱱᱚᱢᱵᱚᱨ ᱟᱨ ᱤᱢᱮᱞ ᱠᱷᱟᱹᱞᱤ ᱯᱷᱚᱨᱚᱢ ᱯᱮᱨᱮᱡ ᱞᱟᱹᱜᱤᱫ ᱞᱮ ᱵᱮᱵᱷᱟᱨᱟ, ᱱᱟᱯᱟᱭ ᱛᱮ ᱞᱮ ᱫᱚᱦᱚᱭᱟ, ᱟᱨ ᱮᱴᱟᱜ ᱠᱟᱹᱢᱤ ᱨᱮ ᱵᱟᱞᱮ ᱦᱟᱹᱴᱤᱧᱟ᱾ ᱯᱳᱨᱴᱟᱞ ᱨᱮᱭᱟᱜ ᱠᱟᱹᱢᱤ ᱠᱚ, ᱡᱮᱞᱮᱠᱟ ᱚᱴᱤᱯᱤ (OTP), ᱫᱚ ᱟᱢ ᱜᱮᱢ ᱠᱟᱹᱢᱤᱭᱟ᱾ ᱱᱤᱛᱚᱜᱟᱜ ᱯᱨᱮᱠᱴᱤᱥ ᱚᱠᱛᱚ ᱨᱮ ᱯᱷᱚᱨᱚᱢ ᱯᱮᱨᱮᱡ ᱟᱠᱟᱱᱟ ᱢᱮᱱᱠᱷᱟᱱ ᱵᱟᱝ ᱵᱷᱟᱹᱜᱤ ᱟᱠᱟᱱᱟ᱾ ᱥᱮᱴᱤᱝᱥ ᱨᱮ ᱟᱢᱟᱜ ᱢᱚᱱᱮ ᱵᱟᱫᱚᱞ ᱠᱟᱛᱮ ᱰᱮᱴᱟ ᱢᱮᱴᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. We fill the form and show it to you, and submit it only if you allow it. An OTP is always typed by you. You can withdraw consent and delete your data in Settings.",
     "consentCheck": "ᱤᱧ ᱥᱤᱠᱟᱹᱨ ᱮᱫᱟ ᱡེ་ Bolo Shikayat ᱤᱧᱟᱜ ᱠᱟᱛᱷᱟ ᱞᱮᱠᱟᱛᱮ ᱚᱵᱚᱥᱛᱟ ᱠᱚ ᱵᱷᱟᱹᱜᱤ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾",
     "agree": "ᱥᱤᱠᱟᱹᱨ ᱢᱮ ᱟᱨ ᱞᱟᱦᱟᱜ ᱢᱮ",
     "permissionCount": "{{total}} ᱠᱷᱚᱱ {{n}} ᱚᱱᱚᱢᱚᱛ",
@@ -218,13 +229,18 @@
     "otpTitle": "ᱟᱢᱟᱜ ᱚᱴᱤᱯᱤ (OTP) ᱵᱚᱞᱚᱭ ᱢᱮ",
     "otpBody": "ᱯᱳᱨᱴᱟᱞ ᱟᱢᱟᱜ ᱢᱳᱵᱟᱭᱤᱞ ᱨᱮ ᱚᱴᱤᱯᱤ (OTP) ᱮ ᱵᱷᱟᱹᱜᱤ ᱠᱮᱫᱼᱟ᱾ ᱵᱚᱞᱚᱭ ᱞᱟᱹᱜᱤᱫ ᱴᱤᱯ ᱢᱮ᱾",
     "otpPracticeTitle": "ᱯᱨᱮᱠᱴᱤᱥ ᱚᱴᱤᱯᱤ (OTP)",
-    "otpPracticeBody": "ᱯᱨᱮᱠᱴᱤᱥ: ᱚᱴᱤᱯᱤ (OTP) ᱵᱤᱰᱟᱹᱣ ᱞᱟᱹᱜᱤᱫ ᱡᱟᱦᱟᱸ ᱕ ᱜᱚᱴᱟᱝ ᱮᱞ ᱚᱞ ᱢᱮ᱾",
-    "doneTitle": "ᱟᱢᱟᱜ ᱚᱵᱚᱥᱛᱟ ᱫᱚ ᱥᱟᱯᱲᱟᱣ ᱮᱱᱟ",
-    "doneBody": "ᱯᱳᱨᱴᱟᱞ ᱯᱷᱚᱨᱚᱢ ᱞᱮ ᱯᱮᱨᱮᱡ ᱠᱮᱫᱼᱟ ᱟᱨ ᱵᱷᱟᱹᱜᱤ ᱢᱟᱬᱟᱝ ᱨᱮ ᱞᱮ ᱛᱤᱸᱜᱩ ᱠᱮᱫᱼᱟ (ᱯᱨᱮᱠᱴᱤᱥ)᱾ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱴᱤᱯ ᱢᱮ᱾",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
+    "doneTitle": "Test run finished",
+    "doneBody": "Nothing was sent to the government. Tap to see it.",
     "failedTitle": "ᱟᱞᱮ ᱟᱢᱟᱜ ᱚᱵᱚᱥᱛᱟ ᱵᱟᱞᱮ ᱵᱷᱟᱹᱜᱤ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ",
     "failedBody": "ᱪᱮᱫ ᱠᱷᱟᱹᱛᱤᱨ ᱟᱨ ᱫᱚᱲᱦᱟ ᱪᱷᱟᱠᱷᱟ ᱞᱟᱹᱜᱤᱫ ᱴᱤᱯ ᱢᱮ᱾",
     "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "approvalTitle": "Check before we submit",
+    "approvalBody": "We filled the portal form. Open it, check it and allow the submit.",
+    "submittedTitle": "Your complaint is submitted",
+    "submittedBody": "Tap to see your grievance number.",
+    "unknownTitle": "Check your SMS"
   },
   "needsYou": {
     "banner": "ᱟᱢᱟᱜ ᱚᱵᱚᱥᱛᱟ ᱞᱟᱦᱟ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱴᱷֵᱱ ᱠᱷᱚᱱ ᱪᱮᱫ ᱞᱟᱹᱠᱛᱤᱜ ᱠᱟᱱᱟ᱾",
@@ -259,7 +275,7 @@
       "father_spouse_name": "ᱯᱳᱨᱴᱟᱞ ᱫᱚ ᱟᱢ ᱵᱟᱵᱟ ᱵᱟᱝᱠᱷᱟᱱ ᱡᱟᱶᱟᱭᱟᱜ ᱧᱩᱛᱩᱢ ᱮ ᱠᱷᱚᱡᱚᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱟᱵᱚ ᱛᱟᱭᱱᱚᱢ ᱥᱟᱨᱫᱷᱟ ᱞᱟᱹᱜᱤᱫ ᱵᱚ ᱫᱚᱦᱚᱭᱟ ᱟᱨ ᱮᱴᱟᱜ ᱨᱮ ᱫᱚ ᱵᱟᱝ᱾",
       "mother_name": "ᱯᱳᱨᱴᱟᱞ ᱫᱚ ᱟᱢ ᱟᱭᱳᱣᱟᱜ ᱧᱩᱛᱩᱢ ᱮ ᱠᱷᱚᱡᱚᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱟᱵᱚ ᱛᱟᱭᱱᱚᱢ ᱥᱟᱨᱫᱷᱟ ᱞᱟᱹᱜᱤᱫ ᱵᱚ ᱫᱚᱦᱚᱭᱟ ᱟᱨ ᱮᱴᱟᱜ ᱨᱮ ᱫᱚ ᱵᱟᱝ᱾",
       "otp": "ᱯᱳᱨᱴᱟᱞ ᱫᱚ ᱱᱚᱣᱟ ᱠᱳᱰ ᱟᱢᱟᱜ ᱢᱳᱵᱟᱭᱤᱞ ᱨᱮ ᱵᱷᱟᱯ ᱟᱠᱟᱫᱟᱭ ᱡᱟᱦᱟᱸ ᱛᱮ ᱵᱟᱰᱟᱭᱚᱜᱼᱟ ᱡᱮ ᱚᱱᱟ ᱫੋ ᱟᱢ ᱠᱟᱱ ᱜᱮᱭᱟ᱾",
-      "otp_practice": "ᱱᱚᱣᱟ ᱫᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱯᱚᱨᱤᱠᱷᱟ ᱠᱟᱱᱟ, ᱚᱱᱟᱛᱮ ᱯᱳᱨᱴᱟᱞ ᱫᱚ ᱪᱮᱫ ᱮᱥ.ᱮᱢ.ᱮᱥ. ᱦᱚᱸ ᱵᱟᱭ ᱵᱷᱟᱯ ᱟᱠᱟᱫᱟ᱾ ᱱᱚᱣᱟ ᱛᱷᱚᱠ ᱯᱚᱨᱤᱠᱷᱟ ᱞᱟᱹᱜᱤᱫ ᱡᱟᱦᱟᱸ ᱱᱟᱜ ᱕ ᱜᱚᱴᱟᱝ ᱮᱞ ᱚᱞ ᱢᱮ᱾ ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱝ ᱡᱚᱢᱟᱜᱚᱜ ᱠᱟᱱᱟ᱾"
+      "otp_practice": "Test run: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government."
     },
     "option": {
       "male": "ᱠᱚᱲᱟ",
@@ -276,7 +292,7 @@
     "body": "ᱟᱢᱟᱜ ᱟᱡᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱛᱮ ᱥᱚᱲᱚᱠ ᱨᱮᱱᱟᱜ ᱠᱷᱟᱭ,  σκᱩᱯ, ᱵᱟᱝᱠᱷᱟᱱ ᱵᱚᱸᱫᱚᱜ ᱠᱟᱱ ᱵᱤᱡᱽᱞᱤ ᱵᱟᱹᱛᱤ ᱵᱟᱵᱚᱛ ᱞᱟᱹᱭ ᱢᱮ᱾ ᱟᱵᱚ ᱚᱱᱟ ᱫᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱴᱷᱤᱠ ᱥᱟᱨᱫᱷᱟ ᱨᱮᱵᱚ ᱵᱚᱫᱚᱞᱟ, ᱴᱷᱤᱠ ᱵᱷᱤᱵᱷᱟᱜ ᱵᱚ ᱵᱟᱪᱷᱟᱣᱟ ᱟᱨ ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱥᱚᱨᱠᱟᱨᱤ ᱯᱷᱚᱨᱚᱢ ᱵᱚ ᱯᱮᱨᱮᱡᱟ᱾",
     "cta": "ᱢᱤᱫᱴᱟᱹᱝ ᱥᱚᱢᱚᱥᱭᱟ ᱨᱤᱯᱳᱨᱴ ᱢᱮ",
     "ctaSecondary": "ᱧᱮᱞ ᱢᱮ ᱪᱮᱫ ᱞᱮᱠᱟ ᱠᱟᱹᱢᱤᱭᱟ",
-    "practice": "ᱛᱮᱦᱮᱧᱟᱜ ᱯᱚᱨᱤᱠᱷᱟᱠᱚ: ᱟᱵᱚ ᱥᱚᱨᱠᱟᱨᱤ ᱯᱷᱚᱨᱚᱢ ᱵᱚ ᱯᱮᱨᱮᱡᱟ ᱟᱨ ᱡᱚᱢᱟ ᱢᱟᱲᱟᱝ ᱨᱮᱵᱚ ᱛᱷᱤᱭᱩᱜᱼᱟ᱾",
+    "practice": "We fill the official portal form, show it to you, and submit it only when you allow it.",
     "statLanguages": "ᱯᱟᱹᱨᱥᱤᱠᱚ",
     "statSteps": "ᱨᱤᱯᱳᱨᱴ ᱞᱟᱹᱜᱤᱫ ᱴᱤᱯᱤᱡ",
     "statStored": "ᱳ.ᱴᱤ.ᱯᱤ. ᱠᱚ ᱫᱚᱦᱚ ᱟᱠᱟᱱᱟ",
@@ -293,7 +309,7 @@
     "f1Title": "ᱟᱢᱟᱜ ᱟᱲᱟᱝ, ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ",
     "f1Body": "ᱥᱚᱨᱵᱚᱢ ᱮ.ᱟᱭ. ᱦᱚᱛᱮᱛᱮ ᱤᱝᱞᱤᱥ ᱟᱨ ᱥᱤᱧᱚᱛ ᱨᱮᱱᱟᱜ ᱒᱒ ᱜᱚᱴᱟᱝ ᱥᱟᱹᱠᱷᱭᱟᱹᱛ ᱯᱟᱹᱨᱥᱤ ᱠᱚ ᱨᱮᱱᱟᱜ ᱨᱚᱲ ᱪᱤᱱᱦᱟᱹᱣ᱾",
     "f2Title": "ᱟᱢ ᱵᱟᱪᱷᱟᱣ ᱵᱟᱠᱷᱟᱱ ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱝ ᱚᱞᱚᱜᱼᱟ",
-    "f2Body": "ᱡᱚᱛᱚ ᱥᱟᱨᱫᱷᱟ ᱟᱢ ᱜᱮᱢ ᱴᱷᱤᱠᱟ᱾ ᱳ.ᱴᱤ.ᱯᱤ. ᱠᱚ ᱫᱚ ᱥᱚᱡᱷᱮ ᱯᱷᱚᱨᱚᱢ ᱨᱮ ᱥᱮᱱᱚᱜᱼᱟ ᱟᱨ ᱛᱤᱥᱤᱡ ᱦᱚᱸ ᱵᱟᱝ ᱫᱚᱦᱚᱜᱼᱟ᱾",
+    "f2Body": "You confirm every complaint and allow every submit. OTPs go straight to the form and are never stored.",
     "f3Title": "ᱡᱚᱛᱚ ᱛᱷᱚᱠ ᱧᱮᱞ ᱢᱮ",
     "f3Body": "ᱡᱤᱣᱤᱫ ᱜᱟᱜ ᱢᱟᱲᱟᱝ ᱥᱮᱱ, ᱯᱮᱨᱮᱡ ᱟᱠᱟᱱ ᱯᱷᱚᱨᱚᱢ ᱢᱤᱫᱴᱟᱹᱝ ᱥᱠᱨᱤᱱᱥᱚᱴ ᱞᱮᱠᱟᱛᱮ, ᱟᱨ ᱡᱩᱫᱤ ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱝ ᱜᱟᱱᱚᱜᱼᱟ ᱮᱠᱷᱟᱱ ᱥᱟᱫᱷᱟᱨᱚᱱ ᱠᱟᱨᱚᱱ ᱠᱚ᱾",
     "f4Title": "ᱰᱤᱡᱟᱭᱤᱱ ᱞᱮᱠᱟᱛᱮ ᱜᱩᱯᱛᱚ",
@@ -302,7 +318,7 @@
     "languagesBody": "ᱮᱯ, ᱮᱡᱮᱱᱴ ᱟᱨ ᱨᱚᱲ ᱪᱤᱱᱦᱟᱹᱣ ᱡᱚᱛᱚ ᱱᱚᱣᱟ ᱯᱟᱹᱨᱥᱤ ᱠᱚ ᱨᱮᱠᱚ ᱠᱟᱹᱢᱤᱭᱟ᱾",
     "finalTitle": "ᱟᱢᱟᱜ ᱥᱚᱲᱚᱠ ᱨᱮ ᱪᱮᱫ ᱥᱚᱢᱚᱥᱭᱟᱢ ᱧᱮᱞ ᱠᱮᱫᱟ?",
     "finalBody": "ᱱᱚᱣᱟ ᱫᱚ ᱢᱤᱫ ᱴᱤᱯᱤᱡ ᱜᱟᱱ ᱚᱠᱛᱚ ᱦᱟᱛᱟᱣᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱣᱮᱵᱽ ᱨᱮ ᱵᱟᱝᱠᱷᱟᱱ ᱮᱱᱰᱨᱚᱭᱤᱰ ᱮᱯ ᱨᱮ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾",
-    "footer": "ᱵᱚᱞᱚ ᱥᱤᱠᱟᱭᱚᱛ ᱫᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱯᱷᱩᱨᱜᱟᱹᱞ ᱚᱯᱮᱱ-ᱥᱚᱨᱥ ᱯᱨᱚᱡᱮᱠᱴ ᱠᱟᱱᱟ, ᱥᱚᱨᱠᱟᱨᱤ ᱥᱮᱵᱟ ᱫᱚ ᱵᱟᱝ ᱠᱟᱱᱟ᱾ ᱥᱟᱨᱫᱷᱟ ᱠᱚ ᱫᱚ ᱟᱢ ᱴᱷᱤᱠ ᱠᱮᱫ ᱛᱟᱭᱚᱢ ᱜᱮ ᱥᱚᱨᱠᱟᱨᱤ ᱯᱳᱨᱴᱟᱞ ᱨᱮ ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ ᱛᱮ ᱚᱞᱚᱜᱼᱟ᱾",
+    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "ᱥᱚᱨᱥ ᱠᱳᱰ"
   },
   "otp": {
@@ -441,7 +457,7 @@
     "checkTitle": "Check and confirm",
     "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
     "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
     "trackTitle": "Follow it",
     "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
     "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
@@ -451,5 +467,31 @@
     "address": "100 Feet Road, near Domlur flyover, Bengaluru",
     "showLocation": "Show my location on the map",
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
+  },
+  "approval": {
+    "title": "Check before we submit",
+    "rehearsal": "Test run: this is a saved copy of the portal. Nothing will be sent to the government.",
+    "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
+    "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
+    "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
+    "submit": "Submit complaint",
+    "decline": "Do not submit",
+    "picture": "See the filled form",
+    "yes": "Yes",
+    "field": {
+      "name": "Name",
+      "mobile": "Mobile number",
+      "gender": "Gender",
+      "fatherSpouse": "Father's or spouse's name",
+      "anonymous": "Anonymous",
+      "description": "Complaint",
+      "address": "Address of the problem",
+      "pincode": "PIN code",
+      "district": "District",
+      "taluk": "Taluk",
+      "department": "Department",
+      "category": "Category",
+      "officer": "Officer"
+    }
   }
 }

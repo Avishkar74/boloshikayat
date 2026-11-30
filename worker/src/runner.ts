@@ -1,8 +1,9 @@
-import { NoAnswerError, PermanentError, type Citizen, type ClaimedJob, type DryRunResult, type JobQueue, type PortalFiler } from "./types.ts";
+import { NoAnswerError, PermanentError, type Citizen, type ClaimedJob, type FilingResult, type JobQueue, type PortalFiler } from "./types.ts";
 
-// Processes one claimed job. Dry run is the only mode (TRD decision 1): fill, ask the user for what is
-// missing (TRD decision 24), screenshot, stop before Send OTP and Submit. A dry run ends with the
-// dry_run_complete step and the complaint in Filed with no ticket.
+// Processes one claimed job: fill, ask the user for what is missing (TRD decision 24), show them what was filled
+// and submit only with their permission (TRD decision 33). Once Submit may have been pressed the job is never
+// retried or released: an error from then on means nobody knows whether the portal took it.
+// Only a live submit has a ticket; a rehearsal ends Filed without one.
 
 export type RunnerDeps = {
   queue: JobQueue;
@@ -11,7 +12,7 @@ export type RunnerDeps = {
    *  `signal` aborts when the job times out or the worker shuts down: stop waiting then. */
   citizenFor?: (claimed: ClaimedJob, signal: AbortSignal) => Citizen;
   /** Tells the user how it ended (push notification). */
-  notify?: (claimed: ClaimedJob, kind: "done" | "failed" | "noAnswer", reason?: string) => Promise<void>;
+  notify?: (claimed: ClaimedJob, kind: "done" | "submitted" | "failed" | "noAnswer", reason?: string) => Promise<void>;
   log?: (m: string) => void;
   /** Overall working time per job (default 5 min); time spent waiting for the user does not count. */
   timeoutMs?: number;
@@ -34,7 +35,7 @@ export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise
   const { job, complaint } = claimed;
   const { queue, log = console.log } = deps;
   // Never throws, even when the notifier does so synchronously: a lost push must not change how a job ends.
-  const tell = async (kind: "done" | "failed" | "noAnswer", reason?: string) => {
+  const tell = async (kind: "done" | "submitted" | "failed" | "noAnswer", reason?: string) => {
     try { await deps.notify?.(claimed, kind, reason); } catch (e) { log(`notify: ${(e as Error).message}`); }
   };
   const fail = async (error: string) => {
@@ -56,6 +57,7 @@ export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise
   let waiting = 0; // nesting depth, and the time the current wait began
   let waitStart = 0;
   let completed = false; // the complaint reached its final state: later errors must not undo that
+  let submitting = false; // Submit may have been pressed
   const abort = new AbortController();
   const paused = async <T>(f: () => Promise<T>): Promise<T> => {
     if (waiting++ === 0) waitStart = Date.now();
@@ -73,7 +75,7 @@ export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise
   }, Math.max(10, Math.min(1000, timeoutMs / 4)));
   // Renews the lease (worker_poll_info does) so a long step is not reclaimed while it is still working.
   const beat = setInterval(() => { queue.pollInfo(job.id).catch((e) => log(`heartbeat: ${(e as Error).message}`)); }, deps.heartbeatMs ?? 60_000);
-  let run: Promise<DryRunResult> | undefined;
+  let run: Promise<FilingResult> | undefined;
 
   try {
     const rawCitizen = deps.citizenFor?.(claimed, abort.signal);
@@ -81,30 +83,64 @@ export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise
       ...rawCitizen,
       ask: (specs) => paused(() => rawCitizen.ask(specs)),
       askOtp: (spec) => paused(() => rawCitizen.askOtp(spec)),
+      approve: (review) => paused(() => rawCitizen.approve(review)),
     };
-    run = filer.dryRun(complaint, async (code) => { if (!abort.signal.aborted) await queue.addStep(job.id, code, { portal: filer.portalId }); }, citizen, abort.signal);
+    run = filer.file(complaint, async (code) => {
+      if (code === "submitting") {
+        // The database records this step itself and from now on hands the job to nobody else. A filer that is
+        // told no (cancelled, timed out) must not press Submit, so this throws instead of staying quiet.
+        abort.signal.throwIfAborted();
+        await queue.markSubmitting(job.id);
+        submitting = true;
+        abort.signal.throwIfAborted();
+        return;
+      }
+      if (!abort.signal.aborted) await queue.addStep(job.id, code, { portal: filer.portalId });
+    }, citizen, abort.signal);
     const result = await Promise.race([run, aborted]);
     clearInterval(timer); // the work is over; the time budget no longer applies
-    const shotPath = `${complaint.user_id}/${complaint.id}/${job.id}.png`;
-    if (result.screenshot) await queue.uploadScreenshot(shotPath, result.screenshot);
+    let screenshotPath: string | undefined;
+    if (result.screenshot) {
+      const path = `${complaint.user_id}/${complaint.id}/${job.id}.png`;
+      try {
+        await queue.uploadScreenshot(path, result.screenshot);
+        screenshotPath = path;
+      } catch (e) {
+        if (!submitting) throw e;
+        log(`job ${job.id}: ${(e as Error).message}`); // a picture is evidence, never the outcome
+      }
+    }
     if (!result.ok) {
       await queue.addStep(job.id, "failed", { reason: result.reason });
-      await queue.setState(job.id, "failed", { error: result.reason, screenshotPath: result.screenshot ? shotPath : undefined });
+      await queue.setState(job.id, "failed", { error: result.reason, screenshotPath });
       completed = true;
       await tell("failed", result.reason);
       log(`job ${job.id}: stopped (${result.reason})`);
       return "failed";
     }
-    await queue.addStep(job.id, "dry_run_complete", { portal: filer.portalId });
-    await queue.setState(job.id, "filed", { screenshotPath: shotPath });
+    if (result.submitted === "live") {
+      log(`job ${job.id}: the portal accepted it, ticket ${result.ticket}`); // first, so the number is never lost
+      const record = () => queue.setState(job.id, "filed", { ticket: result.ticket, screenshotPath });
+      await record().catch(record); // shortcut: one immediate retry; the log above is the fallback
+      completed = true;
+      await queue.addStep(job.id, "submitted", { portal: filer.portalId, ticket: result.ticket }).catch((e) => log(`step: ${(e as Error).message}`));
+      await tell("submitted");
+      return "done";
+    }
+    await queue.addStep(job.id, result.submitted === "simulated" ? "submit_simulated" : "dry_run_complete", { portal: filer.portalId });
+    await queue.setState(job.id, "filed", { screenshotPath });
     completed = true;
     await tell("done");
-    log(`job ${job.id}: dry run complete`);
+    log(`job ${job.id}: ${result.submitted === "simulated" ? "rehearsal submitted, nothing was sent" : "form filled, not submitted"}`);
     return "done";
   } catch (e) {
     if (completed) { log(`job ${job.id}: ignored error after completion: ${(e as Error).message}`); return "done"; }
     // Make sure the browser is closed before the job is settled or the next one starts.
     if (abort.signal.aborted) await settleAfterAbort(run, deps.closeGraceMs ?? 10_000);
+    if (submitting) {
+      log(`job ${job.id}: error after Submit may have been pressed (${String((e as Error)?.message ?? e).slice(0, 300)})`);
+      return fail("submit_outcome_unknown");
+    }
     if (e instanceof WorkerShutdown) {
       // SIGTERM: give the job back so another worker (or this one after restart) picks it up at once.
       if (job.attempts < job.max_attempts) {

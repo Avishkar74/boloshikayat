@@ -1,4 +1,4 @@
-import type { Category, ComplaintState, InfoRequestSpec, Language, NeedsYouReason, Severity, StepCode, StepParams } from "@bolo/shared";
+import type { Category, ComplaintState, InfoRequestSpec, Language, NeedsYouReason, Severity, StepCode, StepParams, SubmitMode } from "@bolo/shared";
 
 // Ports the runner depends on. Supabase and Playwright are adapters behind them.
 
@@ -46,8 +46,10 @@ export interface JobQueue {
   claim(): Promise<ClaimedJob | null>;
   addStep(jobId: number, code: StepCode, params?: StepParams): Promise<void>;
   setState(jobId: number, state: Exclude<ComplaintState, "drafted">, extra?: {
-    reason?: NeedsYouReason; error?: string; screenshotPath?: string;
+    reason?: NeedsYouReason; error?: string; screenshotPath?: string; ticket?: string;
   }): Promise<void>;
+  /** Records that Submit is about to be pressed; refuses a second time or a cancelled complaint. */
+  markSubmitting(jobId: number): Promise<void>;
   release(jobId: number, error: string): Promise<void>;
   /** Fails jobs whose worker died on the last attempt (complaint -> failed, worker_lost); returns how many. */
   reapLost(): Promise<number>;
@@ -75,7 +77,7 @@ export interface Notifier {
 
 /** The user stopped the wait (cancelled) or did not answer in time. */
 export class NoAnswerError extends Error {
-  /** "rejected": the (practice) OTP was refused more often than the retry limit allows. */
+  /** "rejected": the OTP was refused more often than the retry limit allows. */
   readonly why: "timeout" | "cancelled" | "rejected";
   constructor(why: "timeout" | "cancelled" | "rejected") {
     super(`no answer: ${why}`);
@@ -99,19 +101,23 @@ export type Citizen = {
   ask(specs: InfoRequestSpec[]): Promise<Record<string, string>>;
   /** Asks for the OTP the portal sent and waits; it arrives over the job's channel, never the database. */
   askOtp(spec: InfoRequestSpec): Promise<string>;
-  /** Dry run: there is no real OTP, so ask for a practice one to exercise the path end to end. */
+  /** Rehearsal: there is no real OTP, so ask for a practice one to exercise the path end to end. */
   practiceOtp: boolean;
+  /** Shows the user what was filled and waits for their permission to submit. Declining cancels the complaint,
+   *  which ends the wait with NoAnswerError("cancelled"). */
+  approve(review: { mode: SubmitMode; fields: Record<string, string>; screenshot: Uint8Array }): Promise<void>;
 };
 
-export type DryRunResult =
-  | { ok: true; screenshot: Uint8Array; filled: Record<string, string> }
-  // A permanent problem with this complaint on this portal: retrying will not help.
+export type FilingResult =
+  /** "none": filled only; "simulated": submitted on the recorded copy; "live": the portal gave `ticket`. */
+  | { ok: true; submitted: "none" | "simulated" | "live"; ticket?: string; screenshot?: Uint8Array; filled: Record<string, string> }
+  // A permanent problem with this complaint on this portal: retrying by itself will not help.
   | { ok: false; reason: string; screenshot?: Uint8Array };
 
 export interface PortalFiler {
   readonly portalId: string;
-  /** Fills the form, asking the citizen for what is missing, and stops before submitting. Never submits.
-   *  Without a citizen it stops at the first page that needs one. When `signal` aborts (job timeout or worker
-   *  shutdown) the filer must close its browser context and stop. */
-  dryRun(complaint: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen, signal?: AbortSignal): Promise<DryRunResult>;
+  /** Fills the form, asking the citizen for what is missing, and submits only after citizen.approve resolves.
+   *  It must await progress("submitting") before pressing Submit. Without a citizen it stops with the form
+   *  filled. When `signal` aborts (job timeout or worker shutdown) it closes its browser context and stops. */
+  file(complaint: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen, signal?: AbortSignal): Promise<FilingResult>;
 }

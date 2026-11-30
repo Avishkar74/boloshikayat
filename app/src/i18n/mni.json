@@ -37,7 +37,7 @@
   },
   "done": {
     "title": "তৌরবনি। নহাক্না এপ অদু থিংদবা য়াগনি।",
-    "body": "ঐখোয়না {{portal}} தா নহাক্কী সিকায়ৎ শেমগৎলি। মসি চহিথোকপনি: ঐখোয়না ফর্মেত মপুং ফানা থাপ্পা মমাংদা লোইশিনগনি।",
+    "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "মাংজিল থাবা য়েংউ",
     "noRouteTitle": "Saved as a draft",
     "noRouteBody": "We could not tell which area this is. Add your location and report it again."
@@ -66,7 +66,7 @@
     "needs_you": "নহাক মথৌ তাই",
     "filed": "থাদোক্লে",
     "failed": "ঙমদ্রে",
-    "dryRunDone": "থাদোক্নবা শেম শারে (চহিথোকপা)"
+    "dryRunDone": "Test run: not sent to the government"
   },
   "steps": {
     "confirmed": "কনফর্ম তৌরবনি",
@@ -77,12 +77,15 @@
     "uploading_photo": "ফটো থাদোক্লি",
     "needs_you": "নহাক্কীদমক্তা ঙাইরি",
     "resumed": "মখা চত্থবা",
-    "dry_run_complete": "থাদোক্নবা শেম শারে (চহিথোকপা)",
+    "dry_run_complete": "Form filled, not submitted",
     "submitted": "থাদোকখ্রে",
     "filed": "থাদোক্লে",
     "failed": "থাদোকপা ঙমদ্রে",
     "cancelled": "শেমথোকখ্রে",
-    "retry_requested": "অমুক হন্না হোৎনবীয়ু"
+    "retry_requested": "অমুক হন্না হোৎনবীয়ু",
+    "approved": "You allowed the submit",
+    "submitting": "Submitting on the portal",
+    "submit_simulated": "Test submit finished. Nothing was sent"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -110,11 +113,16 @@
     "activity": "ঐখোয়না তৌরকপশিং",
     "noActivity": "হৌজিক ফৌবা খরতা লৈতে।",
     "screenshot": "ফর্ম থাপ্পা (হেন্দোকপগী থবক)",
-    "screenshotNote": "ঐখোয়না পোর্‍টল ফর্ম থাপ্লগা মবাইল ওতিপি তাঙ্কক্তা থিংজিন্নখি। করি অমত্তা থাখিদ্রে।",
+    "screenshotNote": "The portal form as we filled it. Nothing was sent to the government.",
     "failed": "অসি থোকহন্দনবা মরমশিং: {{reason}}",
     "retry": "অমুক হন্না হোৎনবীয়ু",
     "cancel": "ত্বাথোকপা",
-    "screenshotStopped": "পোর্‍টল ফর্মনা মফম অসিমক্তদা থিংজিন্নখি। করি অমত্তা থাখিদ্রে।"
+    "screenshotStopped": "পোর্‍টল ফর্মনা মফম অসিমক্তদা থিংজিন্নখি। করি অমত্তা থাখিদ্রে।",
+    "screenshotSubmitted": "The portal after submitting your complaint.",
+    "screenshotUnknown": "The last thing we saw on the portal.",
+    "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
+    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "prepare": "Prepare the form"
   },
   "reasons": {
     "ipgrs_category_not_mapped": "অরুম্বা অসিগী পোর্‍টলদা মান্নবা শরুক লৈহৌরিবো",
@@ -127,7 +135,10 @@
     "user_did_not_answer": "পোর্‍টলনা পনবা মরোলশিং মতম চানা ফংদ্রে। থাজিনফম থিদুনা অমুক হোৎনবীয়ু",
     "job_timeout": "the portal took too long to respond",
     "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "portal_refused": "the portal did not accept the submission, so nothing was filed",
+    "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
+    "otp_rejected": "the portal did not accept the code"
   },
   "settings": {
     "profile": "নগী মরোলশিং",
@@ -189,11 +200,11 @@
     "consentTitle": "নহাক্কীদমক ঐখোয়না থবক তৌদ্রিব্রা",
     "consent1": "নহাক্না পিখিবী মমিং অমদি মবাইল নম্বার শীজিন্নদুনা সরকারগী পোরতেলদা সিকাইত থারগনি।",
     "consent2": "পোরতেল অমনা একাউন্ট মথৌ তারবদি, ঐখোয়না নহাক্কী মমিংদা শাগদবা অমদি লোগিন উৎলগনি।",
-    "consent3": "নহাক্না থবক খুদিংমক উবা ফংগনি, অমদি 'নেনবা' তৌদিবা ফাওবা সিকাইত থারকপতাং লোইদ্রি।",
+    "consent3": "You see every step we take, and nothing is submitted without your permission.",
     "consent4": "নহাক্না 'সেতিংস'তা নুমিৎ খুদিংগী নহাক্কী মরোল পুম্নমক শিন্থোকপা য়াগনি।",
     "readFull": "মপুং ফানা ইমিন্নবা অদু পাবীয়ু",
     "hideFull": "মপুং ফানা ইমিন্নবা অদু লুপ্পীয়ু",
-    "consentFull": "বোল সিকাইতনা কর্নাতক আই.পি.জি.আর.এসকী ওফিসিয়েল পোরতেলদা সিকাইত থাবগী মতিক পীনবা মীহুৎ ওইনা থবক তৌগনি। ঐখোয়না মমিং, মবাইল নম্বার অমদি ইমেল নাতেন ফরম থাপ্পগীদমক খক্তা শীজিন্নই, ঙাকথোক্না থম্মী, অমদি অতোপ্পা মরম অমগীদমক শিয়র তৌদে। ও.টি.পিগুম্বা পোরতেলগী খোঙথাংশিং অদু নহাক্না মঙাল থোক্না তৌগনি। হৌজিক্কী চহি কুহ্থনিগী মতমসিদা ফরম থাপ্পি অদুবু থারুদ্রে। নহাক্না 'সেতিংস'তা য়ানবা থুগাইবা অমদি মরম মতাং শিন্থোকপা য়াগনি।",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. We fill the form and show it to you, and submit it only if you allow it. An OTP is always typed by you. You can withdraw consent and delete your data in Settings.",
     "consentCheck": "বোল সিকাইতনা মখা পোৎহৌনবা হায়রিবা সিকাইতশিং অসি থারকপদা ঐ য়ানখি।",
     "agree": "য়ানখি অমদি মখা চত্থীয়ু",
     "permissionCount": "অনুমতি {{n}} অমদি {{total}}",
@@ -218,13 +229,18 @@
     "otpTitle": "নহাক্কী ও.টি.পি মফমদা থাপ্পীয়ু",
     "otpBody": "পোরতেলনা নহাক্কী মবাইলদা ও.টি.পি অম থাখ্রে। থাপ্পীনবা তপ তৌবিয়ু।",
     "otpPracticeTitle": "চহি কুহ্থনি ও.টি.পি",
-    "otpPracticeBody": "চহি কুহ্থনি: ও.টি.পি খোঙথাং চেক তৌনবা দিজিট ৫ হাপ্পীয়ু।",
-    "doneTitle": "নহাক্কী সিকাইত থারকপা লোইরে",
-    "doneBody": "ঐখোয়না পোরতেল ফরম থাপ্পি অমদি থাবগী মমাংদা থিংখি (চহি কুহ্থনি)। উনবা তপ তৌবিয়ু।",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
+    "doneTitle": "Test run finished",
+    "doneBody": "Nothing was sent to the government. Tap to see it.",
     "failedTitle": "ঐখোয়না নহাক্কী সিকাইত থাবফম থোকদে",
     "failedBody": "মরম অদু উনবা অমদি অমুক হন্না হোৎনবা তপ তৌবিয়ু।",
     "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "approvalTitle": "Check before we submit",
+    "approvalBody": "We filled the portal form. Open it, check it and allow the submit.",
+    "submittedTitle": "Your complaint is submitted",
+    "submittedBody": "Tap to see your grievance number.",
+    "unknownTitle": "Check your SMS"
   },
   "needsYou": {
     "banner": "নহাক্কী সিকাইত মখা চত্থনবা নহাক্কী মফমদগী মথৌ তাই।",
@@ -259,7 +275,7 @@
       "father_spouse_name": "পোর্তাল অসিনা মপাক বা ময়াংথংগী মমিং পীরি। মসিনা মথংগী কমপ্লেনগীদমক থম্লি।",
       "mother_name": "পোর্তাল অসিনা মমাগী মমিং পীরি। মসিনা মথংগী কমপ্লেনগীদমক থম্লি।",
       "otp": "নখোই অমসুং নখোইগী মবাইল কুনফার্ম তৌনবগীদমক ও.তি.পি. থারকই।",
-      "otp_practice": "মসিনা প্রেক্টিস অমনি, এস.এম.এস. থারকদে। ও.তি.পি. ৫ ইথোকউ।"
+      "otp_practice": "Test run: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government."
     },
     "option": {
       "male": "নুপা",
@@ -276,7 +292,7 @@
     "body": "পোলহোল, গার্বেজ বা লম্বীগী মৈথংনা চৎপদা নখোইগী লোনদা হায়সি। ঐখোইনা কমপ্লেন শেম্বা, ডিপার্টমেন্ট খনবা অমসুং ফোর্ম শেম্বা।",
     "cta": "প্রোব্লেম রিপোর্ত তৌ",
     "ctaSecondary": "করিগুম্বা চৎপা উবা",
-    "practice": "ঙসিগী প্রেক্টিস: ঐখোইনা ওফিসিয়েল ফোর্ম থম্লি অমসুং সবিট তৌদ্রি।",
+    "practice": "We fill the official portal form, show it to you, and submit it only when you allow it.",
     "statLanguages": "লোন",
     "statSteps": "মিনিটতা রিপোর্ত তৌ",
     "statStored": "ও.তি.পি. স্তোর তৌবা",
@@ -293,7 +309,7 @@
     "f1Title": "নখোইগী লোন, নখোইগী ৱা",
     "f1Body": "সর্বর এ.আই.গী স্পিচ রিকোগ্নিসন ইংলিস অমসুং ভারতকী লোন ২২গীদমক।",
     "f2Title": "নখোই য়াউদ্রগা করি থমদ্রে",
-    "f2Body": "নখোইনা কমপ্লেন খুদিংমক কুনফার্ম তৌবা। ও.তি.পি. ফোর্মদা চৎপাসু স্তোর তৌদ্রে।",
+    "f2Body": "You confirm every complaint and allow every submit. OTPs go straight to the form and are never stored.",
     "f3Title": "মথৌ পুম্নমক উবা",
     "f3Body": "লাইভ প্রোগ্রেস, শাবা ফোর্ম স্ক্রিনশৎ অমসুং করিগুম্বা থোকপদা মরম।",
     "f4Title": "প，রাইভেট",
@@ -302,7 +318,7 @@
     "languagesBody": "এপ, এজেন্ত অমসুং স্পিচ রিকোগ্নিসন লোয়ননা লোন অসিদা মথৌ তৌবা।",
     "finalTitle": "নখোইগী লম্বীদা প্রোব্লেম উবা?",
     "finalBody": "মিনিট অমনি। ৱেবতা বা এন্দ্রোইদ এপতা শিংথোকই।",
-    "footer": "বোলো শিকায়ত অসিনা ওপন-সোর্স প্রজেক্ট অমনি, লৈঙাক সর্ভিস নত্তে। কমপ্লেন ওফিসিয়েল পোর্তালদা থম্লি, নখোই কুনফার্ম তৌরকপগী মতুংদা।",
+    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "সোর্স কোদ"
   },
   "otp": {
@@ -441,7 +457,7 @@
     "checkTitle": "Check and confirm",
     "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
     "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
     "trackTitle": "Follow it",
     "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
     "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
@@ -451,5 +467,31 @@
     "address": "100 Feet Road, near Domlur flyover, Bengaluru",
     "showLocation": "Show my location on the map",
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
+  },
+  "approval": {
+    "title": "Check before we submit",
+    "rehearsal": "Test run: this is a saved copy of the portal. Nothing will be sent to the government.",
+    "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
+    "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
+    "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
+    "submit": "Submit complaint",
+    "decline": "Do not submit",
+    "picture": "See the filled form",
+    "yes": "Yes",
+    "field": {
+      "name": "Name",
+      "mobile": "Mobile number",
+      "gender": "Gender",
+      "fatherSpouse": "Father's or spouse's name",
+      "anonymous": "Anonymous",
+      "description": "Complaint",
+      "address": "Address of the problem",
+      "pincode": "PIN code",
+      "district": "District",
+      "taluk": "Taluk",
+      "department": "Department",
+      "category": "Category",
+      "officer": "Officer"
+    }
   }
 }
