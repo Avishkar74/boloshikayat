@@ -1,0 +1,32 @@
+import { launch, setup, newWorld, shot, sleep, BASE, aria, audit, tabWalk } from "./lib.mjs";
+import fs from "fs";
+const b = await launch(); const out = {};
+const world = newWorld(); world.profile.onboarded_at = null; world.profile.full_name = null; world.profile.mobile = null; world.profile.father_name = null; world.profile.address = null; world.profile.city = null;
+const { page } = await setup(b, world);
+await page.goto(BASE + "/onboarding"); await sleep(2500);
+await shot(page, "b-1-language"); out.lang_audit = await audit(page); out.lang_aria = await aria(page); out.lang_tab = await tabWalk(page, 30);
+await page.getByRole("button", { name: "Continue" }).click(); await sleep(800);
+for (let i = 1; i <= 5; i++) {
+  await shot(page, `b-2-demo-${i}`); out[`demo${i}_audit`] = await audit(page);
+  if (i === 1) out.demo1_aria = await aria(page);
+  if (i === 3) out.demo3_aria = await aria(page);
+  await page.getByRole("button", { name: /^(Next|Start|Get started|Done|Start using)/i }).last().click({ timeout: 3000 }).catch(async (e) => { out[`demo${i}_nextfail`] = String(e).slice(0, 100); await page.locator('[role=button]').last().click(); });
+  await sleep(700);
+}
+await shot(page, "b-3-details"); out.details_audit = await audit(page); out.details_aria = await aria(page);
+await page.getByRole("button", { name: "Continue" }).click(); await sleep(500); await shot(page, "b-3-details-errors");
+out.details_err_aria = await aria(page);
+await page.getByLabel("Full name").fill("Asha Rao").catch(()=>{});
+const inputs = page.locator("input,textarea"); console.log("inputs", await inputs.count());
+await sleep(200);
+await page.getByLabel(/Mobile/i).fill("12345").catch(e=>console.log("mob",String(e).slice(0,80)));
+await page.getByRole("button", { name: "Continue" }).click(); await sleep(500); await shot(page, "b-3-details-badmobile");
+await page.getByLabel(/Mobile/i).fill("9876543210"); await page.getByRole("button", { name: "Continue" }).click(); await sleep(700);
+await shot(page, "b-4-consent"); out.consent_aria = await aria(page); out.consent_audit = await audit(page);
+await page.getByRole("checkbox").click(); await sleep(200); await shot(page, "b-4-consent-checked");
+await page.getByRole("button", { name: /Read the full|full/i }).first().click().catch(()=>{}); await sleep(300); await shot(page, "b-4-consent-full");
+await page.getByRole("button", { name: /agree/i }).click(); await sleep(1200);
+await shot(page, "b-5-perm-1"); out.perm_aria = await aria(page); out.perm_audit = await audit(page);
+out.log = world.log; out.unhandled = world.unhandled;
+fs.writeFileSync("b.json", JSON.stringify(out, null, 1));
+await b.close();
