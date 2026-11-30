@@ -31,9 +31,11 @@
     "movePin": "ঠাইখন ακ্ৰীভ নহ’লে পিন ড্ৰেগ কৰক বা মানচিত্ৰত টিপ কৰক।",
     "description": "কি দাখিল কৰা হ’ব",
     "anonymous": "আপুনি বেনামী হৈ থাকিবলৈ কৈছিল। এই পৰ্টেলে অনুমতি দিয়ে।",
-    "save": "Save complaint",
-    "handoff": "You file this one yourself. We prepare the text.",
-    "noPortal": "We could not tell which area this is. Add the city."
+    "noPortal": "We could not tell which area this is. Add the city.",
+    "fileForMe": "File it for me",
+    "saveGoto": "Save and go to {{portal}}",
+    "saveDraft": "Save as a draft",
+    "portalYou": "You file it on"
   },
   "done": {
     "title": "সম্পূৰ্ণ হ’ল। আপুনি এপ বন্ধ কৰিব পাৰে।",
@@ -492,6 +494,116 @@
       "department": "Department",
       "category": "Category",
       "officer": "Officer"
+    }
+  },
+  "plan": {
+    "agent": {
+      "title": "Bolo files this for you on {{portal}}",
+      "body": "The agent fills in the portal form, shows you every value and a picture of it, and submits only after you say yes."
+    },
+    "you": {
+      "title": "You file this yourself on {{portal}}",
+      "body": "We prepare the text and show you where to file it. Nothing is sent from our side."
+    },
+    "nobody": {
+      "title": "We have no portal for this yet",
+      "body": "We could not tell which area this is. Add the city and we will choose the portal."
+    },
+    "reason": {
+      "category": "The Bolo agent can only file potholes in Bengaluru for now. It does not guess a department for a {{category}} complaint.",
+      "area": "The Bolo agent only files in Bengaluru for now."
+    }
+  },
+  "progress": {
+    "now": "Now",
+    "next": "What happens next",
+    "eta": "How long",
+    "goto": "Open",
+    "actor": {
+      "agent": "Bolo agent",
+      "you": "You",
+      "portal": "Government portal"
+    },
+    "step": {
+      "queued": "Waiting for the agent",
+      "filling": "Filling in the form",
+      "approval": "Your approval",
+      "code": "Code from the portal",
+      "submitting": "Submitting",
+      "done": "Result"
+    },
+    "stepState": {
+      "done": "done",
+      "now": "now",
+      "later": "not yet"
+    },
+    "gov": {
+      "pending": "Nothing has reached the government yet. We send nothing until you allow it.",
+      "none": "Nothing reached the government.",
+      "practice": "Nothing was sent to the government. This was a test run.",
+      "maybe": "Your complaint may have reached the government. Do not file it again yet.",
+      "yes": "Your complaint has been filed with the government."
+    },
+    "phase": {
+      "ready": {
+        "title": "Ready to be filed",
+        "next": "Tap Prepare the form and the Bolo agent starts filling it in."
+      },
+      "queued": {
+        "title": "Waiting for the Bolo agent to pick this up",
+        "next": "The agent opens the portal and fills in the form.",
+        "eta": "Usually within a minute."
+      },
+      "offline": {
+        "title": "Our filing agent is offline right now",
+        "next": "Your complaint is saved and will be filed as soon as it is back. You do not need to do anything."
+      },
+      "filling": {
+        "title": "The Bolo agent is filling in the form",
+        "next": "Then it shows you everything it filled and asks before submitting.",
+        "eta": "About 1 to 3 minutes."
+      },
+      "details": {
+        "title": "The portal needs a few details from you",
+        "next": "Answer below. The agent keeps the form open and carries on.",
+        "eta": "We keep the form open for 15 minutes."
+      },
+      "approval": {
+        "title": "Check what was filled, then decide",
+        "next": "If you allow it, the portal sends a code to your mobile number. Nothing is submitted without your yes.",
+        "eta": "We keep the form open for 15 minutes."
+      },
+      "code_wait": {
+        "title": "Waiting for the portal to send your code",
+        "next": "The portal sends it by SMS to your mobile. You will be asked for it here.",
+        "eta": "Usually within a minute or two."
+      },
+      "code": {
+        "title": "Enter the code the portal sent you",
+        "next": "Type it below. The agent submits as soon as it is accepted. We never store the code.",
+        "eta": "We keep the form open for 15 minutes."
+      },
+      "submitting": {
+        "title": "Submitting to the portal",
+        "next": "The result appears here as soon as the portal answers. Do not file it again.",
+        "eta": "Usually under a minute."
+      },
+      "filed": {
+        "title": "Filed with the government portal",
+        "next": "Keep the Bolo reference and the grievance number below. The portal also sends the number to your mobile."
+      },
+      "practice_done": {
+        "title": "Test run finished",
+        "next": "The form was filled and every step ran on a saved copy of the portal. Nothing was filed."
+      },
+      "unknown": {
+        "title": "We could not confirm the result",
+        "next": "Check your SMS for a grievance number from the portal before filing it again yourself. We will not retry it for you."
+      },
+      "failed": {
+        "title": "The agent could not finish",
+        "next": "You can try again or cancel. The reason is below."
+      }
     }
   }
 }

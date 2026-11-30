@@ -1,4 +1,4 @@
-import { type InputMode, type StructuredComplaint } from "@bolo/shared";
+import { filingPlan, type InputMode, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import { router, useLocalSearchParams } from "expo-router";
@@ -187,7 +187,8 @@ export default function Home() {
   if (result) {
     return (
       <SafeAreaView style={styles.screen} edges={["top"]}>
-        <SavedView result={result} description={pending?.description ?? ""} place={location?.address || pending?.locationText}
+        <SavedView result={result} category={pending?.category ?? "other"} description={pending?.description ?? ""} place={location?.address || pending?.locationText}
+          plan={filingPlan({ channelId: result.portal, lat: location?.lat, lng: location?.lng, category: pending?.category ?? "other" })}
           onView={() => router.push(`/complaint/${result.complaintId}`)} onNew={reset} />
       </SafeAreaView>
     );

@@ -1,8 +1,9 @@
-import type { GeoLocation, Route, StructuredComplaint } from "@bolo/shared";
+import { filingPlan, type GeoLocation, type Route, type StructuredComplaint } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { portalName } from "../lib/portalName";
 import { colors, radius, space, type } from "../theme";
+import { FilingPlanNotice } from "./FilingPlanNotice";
 import { MapPicker } from "./MapPicker";
 import { PhotoPicker } from "./PhotoPicker";
 
@@ -14,8 +15,12 @@ export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsup
 }) {
   const { t } = useTranslation();
   const blocked = busy || unsupported;
-  const assisted = route?.assisted ?? false;
-  const action = busy ? t("readback.saving") : t(assisted ? "readback.confirm" : "readback.save");
+  const portal = route ? portalName(t, route.channel.id) : null;
+  const plan = filingPlan({ channelId: route?.channel.id ?? null, lat: location?.lat, lng: location?.lng, category: c.category });
+  const assisted = plan.who === "agent";
+  // The button says what will happen: the agent files it, the user files it on the portal, or it is only kept.
+  const label = assisted ? t("readback.fileForMe") : plan.who === "you" ? t("readback.saveGoto", { portal }) : t("readback.saveDraft");
+  const action = busy ? t("readback.saving") : label;
   return (
     <View style={styles.card}>
       <Text style={styles.title}>{t("readback.title")}</Text>
@@ -26,12 +31,12 @@ export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsup
       {location && accuracyM !== null && <Text style={styles.hint}>{t("loc.accuracy", { m: Math.max(1, Math.round(accuracyM)) })}</Text>}
       {location && <Text style={styles.hint}>{t("readback.movePin")}</Text>}
       <Row label={t("readback.severity")} value={t(`severity.${c.severity}`)} />
-      <Row label={t("readback.portal")} value={route ? portalName(t, route.channel.id) : t("readback.noPortal")} />
-      {route && !assisted && <Text style={styles.hint}>{t("readback.handoff")}</Text>}
+      {route && <Row label={t(assisted ? "readback.portal" : "readback.portalYou")} value={portal!} />}
       <Row label={t("readback.description")} value={c.description} />
       <Text style={[styles.rowLabel, { marginTop: space.md }]}>{t("photo.title")}</Text>
       <PhotoPicker uris={photos} onChange={onPhotos} />
       {c.anonymousRequested && assisted && <Text style={styles.hint}>{t("readback.anonymous")}</Text>}
+      {!unsupported && <FilingPlanNotice plan={plan} portal={portal} category={c.category} />}
       {unsupported && <Text style={styles.warning} accessibilityRole="alert">{t("loc.confirmBlocked")}</Text>}
       <Pressable onPress={onConfirm} disabled={blocked} style={[styles.confirm, blocked && { opacity: 0.5 }]} accessibilityRole="button"
         accessibilityLabel={action} accessibilityState={{ disabled: blocked, busy }}>

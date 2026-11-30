@@ -26,6 +26,12 @@ export class SupabaseJobQueue implements JobQueue {
     return (data as ClaimedJob | null) ?? null;
   }
 
+  /** Says this worker is alive (read by the app through filing_agent_age_seconds). */
+  async beat(): Promise<void> {
+    const { error } = await this.db.rpc("worker_beat", { p_worker_id: this.workerId });
+    if (error) throw new Error(`worker_beat: ${error.message}`);
+  }
+
   async addStep(jobId: number, code: string, params: object = {}): Promise<void> {
     const { error } = await this.db.rpc("worker_add_step", { p_job_id: jobId, p_code: code, p_params: params });
     if (error) throw new Error(`worker_add_step: ${error.message}`);

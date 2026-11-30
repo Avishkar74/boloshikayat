@@ -1,4 +1,4 @@
-import type { Category, ComplaintState, NeedsYouReason, Severity, StepCode, StepParams } from "@bolo/shared";
+import type { Category, ComplaintState, JobStatus, NeedsYouReason, Severity, StepCode, StepParams } from "@bolo/shared";
 import { supabase, userId } from "./supabase";
 
 // Read side of My complaints (TRD 4.4), plus the user's Retry and Cancel actions (state RPCs).
@@ -24,6 +24,9 @@ export type ComplaintRow = {
 
 export type StepRow = { id: number; code: StepCode; params: StepParams; created_at: string };
 
+/** The latest filing job: whether it is waiting for a worker, running, or past the point of no return (Submit pressed). */
+export type JobRow = { status: JobStatus; submitStarted: boolean; createdAt: string };
+
 const COLUMNS = "id,state,needs_you_reason,category,summary,description,severity,location_text,address,lat,lng,portal_id,ticket_number,failure_reason,photo_paths,created_at";
 
 export async function listComplaints(): Promise<ComplaintRow[]> {
@@ -33,16 +36,25 @@ export async function listComplaints(): Promise<ComplaintRow[]> {
   return data as ComplaintRow[];
 }
 
-export async function getComplaint(id: string): Promise<{ complaint: ComplaintRow; steps: StepRow[]; screenshotPath: string | null }> {
+export type ComplaintDetail = { complaint: ComplaintRow; steps: StepRow[]; screenshotPath: string | null; job: JobRow | null };
+
+export async function getComplaint(id: string): Promise<ComplaintDetail> {
   const [c, s, j] = await Promise.all([
     supabase.from("complaints").select(COLUMNS).eq("id", id).eq("user_id", await userId()).single(),
     supabase.from("complaint_steps").select("id,code,params,created_at").eq("complaint_id", id).order("id"),
-    supabase.from("filing_jobs").select("screenshot_path").eq("complaint_id", id).not("screenshot_path", "is", null)
-      .order("id", { ascending: false }).limit(1),
+    supabase.from("filing_jobs").select("status,submit_started_at,created_at,screenshot_path").eq("complaint_id", id)
+      .order("id", { ascending: false }).limit(5),
   ]);
   if (c.error) throw c.error;
   if (s.error) throw s.error;
-  return { complaint: c.data as ComplaintRow, steps: (s.data ?? []) as StepRow[], screenshotPath: j.data?.[0]?.screenshot_path ?? null };
+  const jobs = (j.data ?? []) as { status: JobStatus; submit_started_at: string | null; created_at: string; screenshot_path: string | null }[];
+  const latest = jobs[0];
+  return {
+    complaint: c.data as ComplaintRow,
+    steps: (s.data ?? []) as StepRow[],
+    screenshotPath: jobs.find((x) => x.screenshot_path)?.screenshot_path ?? null,
+    job: latest ? { status: latest.status, submitStarted: !!latest.submit_started_at, createdAt: latest.created_at } : null,
+  };
 }
 
 /** Live updates while the app is open (TRD 5.4). Returns an unsubscribe function. */
