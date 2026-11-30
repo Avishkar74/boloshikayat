@@ -86,6 +86,12 @@ test("a city called constructor or __proto__ is unsupported instead of throwing"
   assert.equal(portalForLocation({ city: "constructor" }), null);
 });
 
+test("the city's edge belongs to the nearest ward; farther away is still outside", () => {
+  assert.equal(wardAt(12.8411, 77.6449)?.name, "Begur"); // Electronics City, 1.2 km out
+  assert.equal(wardAt(12.8384, 77.6652)?.name, "Begur"); // 2.3 km out
+  assert.equal(wardAt(12.86, 77.786), null); // Sarjapur, 7.7 km out
+});
+
 test("points just outside the city on all sides are not routed", () => {
   for (const [lat, lng] of [[13.4, 77.6], [12.5, 77.6], [12.97, 77.2], [12.97, 78.0], [0, 0]] as const) {
     assert.equal(portalForCoordinates(lat, lng), null, `${lat},${lng}`);
