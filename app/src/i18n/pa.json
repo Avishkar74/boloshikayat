@@ -25,20 +25,22 @@
     "severity": "ਜ਼ਰੂਰੀ",
     "portal": "ਇਸ 'ਤੇ ਦਾਖਲ ਕੀਤੀ ਜਾਵੇਗੀ",
     "noLocation": "ਟਿਕਾਣਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ",
-    "anonymousNotAllowed": "ਇਸ ਪੋਰਟਲ ਨੂੰ ਤੁਹਾਡੇ نام ਦੀ ਲੋੜ ਹੈ। ਅਸੀਂ ਇੱਥੇ ਗੁਮਨਾਮ ਤੌਰ 'ਤੇ ਦਾਖਲ ਨਹੀਂ ਕਰ ਸਕਦੇ।",
     "confirm": "ਪੁਸ਼ਟੀ ਕਰੋ",
     "edit": "ਕੁਝ ਬਦلو",
     "saving": "ਸੰਭਾਲ ਰਿਹਾ ਹੈ…",
     "movePin": "ਜੇਕਰ ਜਗ੍ਹਾ ਸਹੀ ਨਹੀਂ ਹੈ ਤਾਂ ਪિન ਨੂੰ ਖਿੱਚੋ ਜਾਂ ਨਕਸ਼ੇ 'ਤੇ ਟੈਪ ਕਰੋ।",
     "description": "ਕੀ ਦਾਖਲ ਕੀਤਾ ਜਾਵੇਗਾ",
-    "anonymous": "ਤੁਸੀਂ ਗੁਮਨਾਮ ਰਹਿਣ ਲਈ ਕਿਹਾ ਹੈ। ਇਹ ਪੋਰਟਲ ਇਸਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ।"
+    "anonymous": "ਤੁਸੀਂ ਗੁਮਨਾਮ ਰਹਿਣ ਲਈ ਕਿਹਾ ਹੈ। ਇਹ ਪੋਰਟਲ ਇਸਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ।",
+    "save": "Save complaint",
+    "handoff": "You file this one yourself. We prepare the text.",
+    "noPortal": "We could not tell which area this is. Add the city."
   },
   "done": {
     "title": "ਹੋ ਗਿਆ। ਤੁਸੀਂ ਐਪ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।",
     "body": "ਅਸੀਂ {{portal}} 'ਤੇ ਤੁਹਾਡੀ ਸ਼ਿਕਾਇਤ ਤਿਆਰ ਕਰ ਰਹੇ ਹਾਂ। ਇਹ ਇੱਕ ਅਭਿਆਸ ਦੌੜ ਹੈ: ਅਸੀਂ ਫਾਰਮ ਭਰਦੇ ਹਾਂ ਅਤੇ ਜਮ੍ਹਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰੁਕ ਜਾਂਦੇ ਹਾਂ।",
-    "unsupportedTitle": "ਇੱਥੇ ਅਜੇ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ",
-    "unsupportedBody": "ਅਸੀਂ ਹੁਣੇ ਲਈ ਸਿਰਫ਼ ਬੈਂਗਲੁਰੂ ਵਿੱਚ ਦਾਖਲ ਕਰਦੇ ਹਾਂ। ਤੁਹਾਡੀ ਸ਼ਿਕਾਇਤ ਡ੍ਰਾਫ্ট ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਗਈ ਹੈ।",
-    "viewProgress": "ਪ੍ਰਗਤੀ ਦੇਖੋ"
+    "viewProgress": "ਪ੍ਰਗਤੀ ਦੇਖੋ",
+    "noRouteTitle": "Saved as a draft",
+    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
   },
   "language": {
     "label": "ਭਾਸ਼ਾ"
@@ -101,7 +103,7 @@
   "complaints": {
     "title": "ਮੇਰੀਆਂ ਸ਼ਿਕਾਇਤਾਂ",
     "empty": "ਅਜੇ ਤੱਕ ਕੋਈ ਸ਼ਿਕਾਇਤ ਨਹੀਂ। ਰਿਪોર્ટ ਟੈਬ 'ਤੇ ਸਾਨੂੰ ਕਿਸੇ ਸਮੱਸਿਆ ਬਾਰੇ ਦੱਸੋ।",
-    "noPortal": "ਇੱਥੇ ਅਜੇ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ"
+    "noChannel": "No portal chosen"
   },
   "detail": {
     "back": "ਪਿੱਛੇ",
@@ -335,11 +337,11 @@
     "pickSuggestion": "Use this place: {{label}}",
     "accuracy": "Accurate to about {{m}} m",
     "ward": "Ward: {{ward}}",
-    "unsupportedTitle": "We don't support this area yet",
-    "unsupportedBody": "Right now we file complaints only in Bengaluru. Search for an address inside Bengaluru, or try again later.",
     "confirmBlocked": "Confirm is off because this area is not supported yet.",
     "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin"
+    "mapLabel": "Map with the complaint location pin",
+    "outsideTitle": "This place is outside India",
+    "outsideBody": "We can only help with places in India. Search for an address there."
   },
   "phone": {
     "title": "Verify your phone",
@@ -383,5 +385,19 @@
       "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
       "failed": "Something went wrong. Please try again."
     }
+  },
+  "handoff": {
+    "title": "File this on {{portal}}",
+    "body": "We cannot fill this portal for you yet. Copy your complaint, open the portal and submit it there.",
+    "untested": "We have not tested this portal's form.",
+    "login": "You will need to sign in or create an account there.",
+    "steps": "The portal asks you for: {{steps}}",
+    "place": "Location: {{place}}",
+    "copy": "Copy complaint text",
+    "copied": "Copied",
+    "share": "Share complaint text",
+    "open": "Open the portal",
+    "saved": "Saved. This one you file yourself.",
+    "view": "See complaint"
   }
 }

@@ -6,6 +6,7 @@ import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MapPicker } from "../../components/MapPicker";
 import { NeedsYouCard } from "../../components/NeedsYouCard";
+import { PortalHandoff } from "../../components/PortalHandoff";
 import { StateChip } from "../../components/StateChip";
 import { TicketBlock } from "../../components/TicketBlock";
 import {
@@ -13,6 +14,7 @@ import {
 } from "../../lib/complaints";
 import { currentLanguage } from "../../i18n";
 import { notify } from "../../lib/dialog";
+import { portalName } from "../../lib/portalName";
 import { colors, radius, space, type } from "../../theme";
 
 // Complaint detail (PRD story 5): full text, photo, map, activity log streamed live, the dry-run screenshot,
@@ -75,12 +77,14 @@ export default function ComplaintDetail() {
         <StateChip state={c.state} dryRun={!c.ticket_number} />
         <Text style={styles.summary}>{c.summary}</Text>
         <Text style={styles.meta}>
-          {t(`category.${c.category}`)} · {t(`severity.${c.severity}`)} · {c.portal_id ? t(`portal.${c.portal_id}`) : t("complaints.noPortal")}
+          {t(`category.${c.category}`)} · {t(`severity.${c.severity}`)} · {c.portal_id ? portalName(t, c.portal_id) : t("complaints.noChannel")}
         </Text>
 
         <TicketBlock complaintId={c.id} portalTicket={c.ticket_number} />
 
         {c.state === "needs_you" && <NeedsYouCard complaintId={c.id} />}
+
+        {c.state === "drafted" && c.portal_id && <PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} />}
 
         {c.state === "failed" && (
           <View style={styles.failBox}>
@@ -102,7 +106,7 @@ export default function ComplaintDetail() {
             <View key={s.id} style={styles.step}>
               <View style={[styles.dot, s.code === "failed" && { backgroundColor: colors.danger }]} />
               <Text style={styles.stepText}>
-                {t(`steps.${s.code}`, { portal: s.params.portal ? t(`portal.${s.params.portal}`) : "" })}
+                {t(`steps.${s.code}`, { portal: s.params.portal ? portalName(t, s.params.portal) : "" })}
               </Text>
               <Text style={styles.stepTime}>{time(s.created_at)}</Text>
             </View>
