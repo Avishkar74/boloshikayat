@@ -26,6 +26,9 @@ export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsup
   const reduced = useReducedMotion();
   const mapBox = useRef<ElementRef<typeof View>>(null);
   const [nudge, setNudge] = useState(false);
+  // A hosted bar is only re-sent when its label changes, so it calls the latest onConfirm (photos or the pin may have changed since).
+  const confirm = useRef(onConfirm);
+  confirm.current = onConfirm;
   const portal = route ? portalName(t, route.channel.id) : null;
   const plan = filingPlan({ channelId: route?.channel.id ?? null, lat: location?.lat, lng: location?.lng, category: c.category });
   const assisted = plan.who === "agent";
@@ -40,7 +43,7 @@ export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsup
 
   const bar = (
     <StickyActions>
-      <Button label={label} fullWidth loading={busy} disabled={unsupported} disabledReason={t("loc.confirmBlocked")} onPress={onConfirm} icon={assisted ? "send" : undefined} />
+      <Button label={label} fullWidth loading={busy} disabled={unsupported} disabledReason={t("loc.confirmBlocked")} onPress={() => confirm.current()} icon={assisted ? "send" : undefined} />
     </StickyActions>
   );
   const hosted = useFooter(onFooter, bar, [label, busy, unsupported]);

@@ -1,12 +1,12 @@
-import { filingPlan, type InputMode, type StructuredComplaint } from "@bolo/shared";
+import type { InputMode, StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from "react-native";
 import { currentLanguage } from "../../i18n";
-import { converse, routeFor, saveAndConfirm, type SaveAttempt, type SaveResult, type Turn } from "../../lib/api";
+import { converse, routeFor, saveAndConfirm, type SaveAttempt, type Turn } from "../../lib/api";
 import { readBase64 } from "../../lib/bytes";
 import { currentLocation, describeLocation, type Place } from "../../lib/location";
 import { useOnline } from "../../lib/online";
@@ -19,10 +19,9 @@ import { LanguagePicker } from "../../components/LanguagePicker";
 import { LocationChip, type LocStatus } from "../../components/LocationChip";
 import { ReadBack } from "../../components/ReadBack";
 import { RecordingBar } from "../../components/RecordingBar";
-import { SavedView } from "../../components/SavedView";
 import { VoiceHero } from "../../components/VoiceHero";
 import { spacing, tokens } from "../../theme";
-import { Button, Callout, Column, Heading, Screen, useFont } from "../../ui";
+import { Button, Callout, Column, Heading, Screen, useFont, useReducedMotion } from "../../ui";
 
 type Payload = { text?: string; audioBase64?: string };
 /** A send that did not go through: kept until it succeeds, so Retry never re-records and never adds the message twice. */
@@ -46,7 +45,6 @@ export default function Home() {
   const location = place?.location ?? null;
   const route = pending ? routeFor(location, pending) : null;
   const unsupported = !!location?.country && location.country !== "IN";
-  const [result, setResult] = useState<SaveResult | null>(null);
   const [photos, setPhotos] = useState<string[]>([]);
   const recorder = useAudioRecorder(RECORDING_OPTIONS);
   const { isRecording, metering, durationMillis } = useAudioRecorderState(recorder);
@@ -54,6 +52,10 @@ export default function Home() {
   const attempt = useRef<SaveAttempt>({}); // a failed Confirm continues where it stopped, so Retry never saves a second draft
   const [announce, setAnnounce] = useState("");
   const caption = useFont("caption");
+  const reduced = useReducedMotion();
+  const [bar, setBar] = useState<ReactNode | null>(null); // the read-back's confirm bar, pinned above the composer on Android
+  const follow = useRef(true); // the user is near the end of the conversation, so a new reply may move the view
+  const anchor = useRef(false); // bring the newest agent bubble into view once it has a position
 
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; stopSpeaking(); }; }, []);
@@ -92,7 +94,10 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [injectAudio]);
 
-  const toEnd = () => setTimeout(() => scroll.current?.scrollToEnd({ animated: Platform.OS !== "web" }), 50);
+  const toEnd = () => setTimeout(() => scroll.current?.scrollToEnd({ animated: !reduced }), 50);
+  const onScroll = ({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }: NativeSyntheticEvent<NativeScrollEvent>) => {
+    follow.current = contentSize.height - (contentOffset.y + layoutMeasurement.height) < 96;
+  };
 
   async function send(mode: InputMode, payload: Payload, retrying = false) {
     setBusy(true);
@@ -102,6 +107,7 @@ export default function Home() {
     const history = (retrying && mode === "text" ? turns.slice(0, -1) : turns).map(({ role, text }) => ({ role, text }));
     // A typed message shows at once; a voice message shows when its transcript comes back.
     if (mode === "text" && !retrying) setTurns((prev) => [...prev, { role: "user", text: payload.text!, mode }]);
+    follow.current = true;
     toEnd();
     try {
       const res = await converse({
@@ -110,20 +116,22 @@ export default function Home() {
       });
       const agentTurn: Turn = { role: "agent", text: res.reply, mode };
       if (__DEV__ && mode === "voice") console.log(`[voice] transcript="${res.transcript}" ready=${res.ready} reply="${res.reply}"`);
+      // A reply shows its own first line, never the end of the read-back below it; a user who scrolled up is left where they are.
+      anchor.current = follow.current;
       // Voice with no recognisable speech gets only the agent's "say that again", no empty user bubble.
       setTurns((prev) => mode === "text" || !res.transcript
         ? [...prev, agentTurn]
         : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
       if (mode === "voice" && alive.current) void speakReply(res.reply, lang, res.replyAudio); // reply in the user's mode
       setPending(res.ready ? res.complaint : null);
-      if (res.ready) setAnnounce(t("report.readbackReady"));
+      if (res.ready) { setAnnounce(t("report.readbackReady")); Keyboard.dismiss(); }
       attempt.current = {}; // the draft changed, so an earlier half-saved one no longer applies
     } catch (e) {
       setFailed({ mode, payload, failure: classifySendFailure(e, online) });
+      if (follow.current) toEnd();
     } finally {
       setBusy(false);
       setSendingVoice(false);
-      toEnd();
     }
   }
 
@@ -176,9 +184,13 @@ export default function Home() {
     setBusy(true);
     setSaveError(null);
     try {
-      setResult(await saveAndConfirm({
+      const saved = await saveAndConfirm({
         complaint: pending, location: location && { ...location, accuracyM }, language: lang, turns, photoUris: photos, attempt: attempt.current,
-      }));
+      });
+      if (!alive.current) return;
+      // The complaint's own screen shows every outcome (Bolo files it, you file it, a draft), so the Report tab is clean for the next one.
+      reset();
+      router.push(`/complaint/${saved.complaintId}`);
     } catch (e) {
       setSaveError(classifySendFailure(e, online));
     } finally {
@@ -187,32 +199,27 @@ export default function Home() {
   }
 
   function reset() {
-    setTurns([]); setPending(null); setResult(null); setSaveError(null); setPhotos([]); setFailed(null); attempt.current = {}; setText("");
-  }
-
-  if (result) {
-    return (
-      <View style={styles.saved}>
-        <SavedView result={result} category={pending?.category ?? "other"} description={pending?.description ?? ""} place={location?.address || pending?.locationText}
-          plan={filingPlan({ channelId: result.portal, lat: location?.lat, lng: location?.lng, category: pending?.category ?? "other" })}
-          onView={() => router.push(`/complaint/${result.complaintId}`)} onNew={reset} />
-      </View>
-    );
+    setTurns([]); setPending(null); setSaveError(null); setPhotos([]); setFailed(null); attempt.current = {}; setText("");
   }
 
   const micState = isRecording ? "recording" : busy ? "busy" : "idle";
   const empty = turns.length === 0 && !pending && !failed;
   const retryable = failed && canRetry(failed.failure) && (failed.mode === "text" || !!failed.payload.audioBase64);
+  const lastAgent = turns.map((m) => m.role).lastIndexOf("agent");
   return (
     <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "web" ? undefined : "padding"}>
       <Screen scroll={false} safeTop={false} safeBottom={false}
         footer={(
-          <View style={styles.footer}>
-            <Column style={styles.footerColumn}>
-              {isRecording && <RecordingBar elapsedMs={durationMillis ?? 0} level={meterLevel(metering)} onCancel={() => { void stopRecording(true); }} />}
-              <Composer recording={isRecording} busy={busy} text={text} onText={setText} onMic={() => { void onMic(); }} onSend={onSendText} showMic={!empty} />
-            </Column>
-          </View>
+          <>
+            {pending ? bar : null}
+            <View style={styles.footer}>
+              <Column style={styles.footerColumn}>
+                {isRecording && <RecordingBar elapsedMs={durationMillis ?? 0} level={meterLevel(metering)} onCancel={() => { void stopRecording(true); }} />}
+                <Composer recording={isRecording} busy={busy} text={text} onText={setText} onMic={() => { void onMic(); }} onSend={onSendText} showMic={!empty}
+                  placeholder={pending ? t("readback.edit") : undefined} />
+              </Column>
+            </View>
+          </>
         )}>
         <View style={styles.header}>
           <Heading level={1}>{t("report.title")}</Heading>
@@ -220,10 +227,17 @@ export default function Home() {
         </View>
         <LocationChip status={locStatus} place={place} accuracyM={accuracyM} unsupported={unsupported} onRetry={() => { void locate(); }}
           onPick={(s) => { void movePin(s.lat, s.lng, s.label); }} onMove={(lat, lng) => { void movePin(lat, lng); }} />
-        <ScrollView ref={scroll} style={styles.fill} contentContainerStyle={styles.chat} keyboardShouldPersistTaps="handled">
+        <ScrollView ref={scroll} style={styles.fill} contentContainerStyle={styles.chat} keyboardShouldPersistTaps="handled" onScroll={onScroll} scrollEventThrottle={100}>
           {empty ? <VoiceHero state={micState} denied={micDenied} onMic={() => { void onMic(); }} /> : (
             <View role="log" aria-live="polite" aria-relevant="additions" aria-label={t("a11y.conversation")} style={styles.log}>
-              {turns.map((m, i) => <ChatBubble key={i} role={m.role} text={m.text} />)}
+              {turns.map((m, i) => i === lastAgent ? (
+                // the log is the first child of the scroll content, so the bubble's y inside it is its scroll offset
+                <View key={i} onLayout={(e) => {
+                  if (!anchor.current) return;
+                  anchor.current = false;
+                  scroll.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - spacing[3]), animated: !reduced });
+                }}><ChatBubble role={m.role} text={m.text} /></View>
+              ) : <ChatBubble key={i} role={m.role} text={m.text} />)}
             </View>
           )}
           {busy && (
@@ -235,7 +249,7 @@ export default function Home() {
           {pending && (
             <ReadBack complaint={pending} location={location} ward={place?.ward ?? null} accuracyM={accuracyM} route={route}
               unsupported={unsupported} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={(u) => { attempt.current = {}; setPhotos(u); }}
-              onMovePin={(lat, lng) => { void movePin(lat, lng); }} />
+              onMovePin={(lat, lng) => { void movePin(lat, lng); }} onFooter={Platform.OS === "web" ? undefined : setBar} />
           )}
           {saveError && <Callout tone="danger" title={t("report.saveFailed")}>{t(failureKey(saveError))}</Callout>}
           {failed && (
@@ -254,7 +268,6 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1, backgroundColor: tokens.paper },
-  saved: { flex: 1, backgroundColor: tokens.paper },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[2] },
   chat: { gap: spacing[3], paddingBottom: spacing[6], flexGrow: 1 },
   log: { gap: spacing[3] },
