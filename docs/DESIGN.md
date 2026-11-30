@@ -28,7 +28,7 @@ Decisions where the two views disagreed:
 | paper | #FBF8F1 | page background |
 | sunk | #F1EDE2 (disabled fill #E9E5DA) | recessed areas |
 | surface | #FFFFFF | cards, inputs |
-| edge | #8C9692 | control borders (3:1) |
+| edge | #88928E | control borders (3:1 on paper and white; the first draft #8C9692 measured 2.87:1 on paper) |
 | ink | #1B2321 | primary text |
 | muted | #56605C | secondary text |
 | disabledText | #5E6763 | disabled labels |
@@ -69,3 +69,18 @@ Remove: emoji icons, overlay banner, `window.alert`/`confirm`, hero blobs, upper
 ## Open owner decisions
 1. The public site may show Report while the worker runs in test mode, with a permanent "Test mode" label. (Assumed yes.)
 2. The `react-native-svg` dependency and the Android rebuild it needs. (Assumed yes.)
+
+## Kit API (`app/src/ui`, import from `"../ui"`)
+Tokens live in `app/src/theme.ts`: `tokens` (colours), `fonts` (display, h1, h2, body, label, caption, tab; spread into a Text style), `spacing` (1,2,3,4,6,8,12 = 4..48px), `radii`, `hit` (visual 48, floor 44, large 56), `COLUMN_MAX_WIDTH` 560, `STICKY_MAX_HEIGHT` 112, `motion`, `lineHeightFor(token, lang)` (Indic body 28). The old `colors`, `space`, `radius`, `type` still work as aliases; new code uses the new names. The kit takes already-translated strings as props (it adds no i18n keys).
+- `Button { label, onPress, variant: primary|secondary|danger|quiet, size: md|lg, icon?, loading?, disabled?, disabledReason?, onPressDisabledReason?(reason), fullWidth?, accessibilityHint? }`. A disabled button looks inactive but stays pressable; pressing it shows `disabledReason` under the button (or calls `onPressDisabledReason`). `loading` ignores presses.
+- `LinkButton { label, onPress, icon?, tone: primary|danger|muted }`, 44px target.
+- `Field { label, value, onChangeText, hint?, error?, multiline?, numberOfLines?, keyboardType?, inputMode?, secureTextEntry?, autoComplete?, maxLength?, ... }`. Label is always visible; the error has an icon and is announced.
+- `Card { children, accent?: ToneName, onPress?, accessibilityLabel (required with onPress) }`.
+- `Callout { tone: danger|needsYou|testMode|info, title?, children (string or nodes), action? }`. In flow, icon + text; danger is `alert`, others `status`. Show at most one above the fold.
+- `StatusPill { label, tone, icon }`: spread `pillForPhase(phase)` or `pillForState(state, practice)`, e.g. `<StatusPill label={t(...)} {...pillForState(c.state, isPractice)} />`. A practice run gets the dashed amber `test` look, never green.
+- `Screen { children, scroll?, footer?, title?, safeTop?, safeBottom?, contentStyle? }`: paper, safe areas, 560px centred column, gutter 16 (24 from 600px). `title` sets the browser tab title on web.
+- `StickyActions { children }`: pass as `Screen footer`. At most two stacked 48px buttons; hides while the keyboard is open.
+- `Sheet { visible, onClose, title, closeLabel, children }`, `useConfirm()` returns `{ confirm(opts): Promise<boolean>, dialog }` with the same options as `confirmAction()` in `lib/dialog.ts` (title, body, confirm, cancel, destructive); render `{dialog}` once. `ConfirmDialog` is the presentational part.
+- `Icon { name, size?, color?, strokeWidth? }`: mic, send, check, alert, clock, info, close, chevron, map-pin, camera, globe, lock, user, phone, file, refresh. Hidden from screen readers; chevron and send mirror in RTL. Always put words next to it.
+- `useFocusRing()` returns `{ handlers, ring }` for any custom Pressable: spread `handlers`, add `ring` to the style (two-tone, keyboard focus only on web). `useReducedMotion()`, `useKeyboardOpen()`, `useIsRtl()` (react-native-web does not flip start/end styles from `<html dir>`, so edge-specific styles pick the physical side from this).
+- Contrast: `app/test/contrast.test.ts` checks every token pair the kit uses (text 4.5:1, primary text 7:1, borders and icons 3:1). Add a pair there when you add a colour combination.
