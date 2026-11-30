@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { MapPicker } from "../components/MapPicker";
-import { StateChip } from "../components/StateChip";
+import { pillForState, StatusPill } from "../ui";
 import {
   adminSignIn, adminSignOut, adminSignedUrl, adminWho, loadComplaintDetail, loadOverview, watchEverything,
   type AdminComplaint, type AdminJob, type AdminMessages, type AdminProfile, type AdminSteps,
@@ -169,7 +169,7 @@ function Complaints({ rows, jobs, names }: { rows: AdminComplaint[]; jobs: Admin
                   {" · "}{user?.full_name || `user ${short(c.user_id)}`}{c.anonymous_requested ? " (asked anonymous)" : ""} · {when(c.created_at)}
                 </Text>
               </View>
-              <StateChip state={c.state} dryRun={!c.ticket_number} />
+              <StatusPill label={t(c.state === "filed" && !c.ticket_number ? "state.dryRunDone" : `state.${c.state}`)} {...pillForState(c.state, !c.ticket_number)} />
             </Pressable>
             {open === c.id && <ComplaintDetail c={c} jobs={jobs.filter((j) => j.complaint_id === c.id)} user={user} />}
           </View>

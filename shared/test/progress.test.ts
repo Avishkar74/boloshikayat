@@ -141,6 +141,18 @@ test("list phase: a filing row is the agent working; a test run with no ticket i
   assert.equal(listPhase({ state: "failed", assisted: true, failureReason: "submit_outcome_unknown" }), "unknown");
 });
 
+test("needs you is ordered by urgency: approval, code, details, then failures, then drafts; ties keep the given order", () => {
+  const rows = [
+    { id: "draft", c: { state: "drafted" as const, assisted: false } },
+    { id: "failed", c: { state: "failed" as const, assisted: true, failureReason: "x" } },
+    { id: "details1", c: { state: "needs_you" as const, assisted: true, needsYouReason: "missing_info" as const } },
+    { id: "approval", c: { state: "needs_you" as const, assisted: true, open: [{ field: "submit_approval", kind: "choice" }] } },
+    { id: "details2", c: { state: "needs_you" as const, assisted: true, needsYouReason: "missing_info" as const } },
+    { id: "code", c: { state: "needs_you" as const, assisted: true, needsYouReason: "otp" as const } },
+  ];
+  assert.deepEqual(sectionRows(rows, (r) => listPhase(r.c)).needsYou.map((r) => r.id), ["approval", "code", "details1", "details2", "failed", "draft"]);
+});
+
 test("sectioning keeps order within each section and keeps empty sections", () => {
   const rows = [
     { id: "a", c: { state: "filed" as const, assisted: true, ticket: "T" } },
@@ -149,7 +161,7 @@ test("sectioning keeps order within each section and keeps empty sections", () =
     { id: "d", c: { state: "failed" as const, assisted: true, failureReason: "x" } },
   ];
   const out = sectionRows(rows, (r) => listPhase(r.c));
-  assert.deepEqual(out.needsYou.map((r) => r.id), ["b", "d"]);
+  assert.deepEqual(out.needsYou.map((r) => r.id), ["b", "d"]); // details before a failure
   assert.deepEqual(out.inProgress.map((r) => r.id), ["c"]);
   assert.deepEqual(out.done.map((r) => r.id), ["a"]);
   assert.deepEqual(sectionRows([], () => "failed"), { needsYou: [], inProgress: [], done: [] });

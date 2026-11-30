@@ -176,6 +176,10 @@ export function sectionOf(phase: FilingPhase): ComplaintSection {
   return "inProgress";
 }
 
+/** Within Needs you, what is waiting on a deadline comes first (the portal form closes), then failures, then drafts and hand-offs. */
+const NEEDS_YOU_ORDER: readonly FilingPhase[] = ["approval", "code", "details", "unknown", "failed", "ready", "handoff"];
+export const needsYouRank = (phase: FilingPhase): number => { const i = NEEDS_YOU_ORDER.indexOf(phase); return i < 0 ? NEEDS_YOU_ORDER.length : i; };
+
 /**
  * The phase a row of the list stands in, from the complaint row alone (the list does not load jobs). A filing complaint reads
  * as the agent working; the finer queued / offline / code-wait phases are only known on the detail screen.
@@ -188,10 +192,12 @@ export function listPhase(c: {
   return filingPhase({ state: c.state, needsYouReason: c.needsYouReason, assisted: c.assisted, ticket: c.ticket, failureReason: c.failureReason, open: c.open });
 }
 
-/** Rows grouped into the three sections (empty ones are kept, in order), each keeping the order it was given. */
+/** Rows grouped into the three sections (empty ones are kept, in order), each keeping the order it was given; Needs you is ordered by urgency (see needsYouRank), ties keep the given order. */
 export function sectionRows<T>(rows: readonly T[], phaseOf: (row: T) => FilingPhase): Record<ComplaintSection, T[]> {
   const out: Record<ComplaintSection, T[]> = { needsYou: [], inProgress: [], done: [] };
-  for (const r of rows) out[sectionOf(phaseOf(r))].push(r);
+  const rank = new Map<T, number>();
+  for (const r of rows) { const p = phaseOf(r); out[sectionOf(p)].push(r); rank.set(r, needsYouRank(p)); }
+  out.needsYou = out.needsYou.map((r, i) => ({ r, i })).sort((a, b) => rank.get(a.r)! - rank.get(b.r)! || a.i - b.i).map((x) => x.r);
   return out;
 }
 
