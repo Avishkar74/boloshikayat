@@ -168,6 +168,7 @@ export function NeedsYouCard({ complaintId, onFooter, onChanged, onDiscarded }: 
         <Button label={busy ? t("needsYou.sending") : t(failedSend ? "needsYou.sendAgain" : otpOnly ? "needsYou.sendCode" : "needsYou.send")} fullWidth loading={busy} onPress={() => { void submit(); }} />
         {otp ? <CodeHelp request={otp} now={now} lang={i18n.language} onRestart={restart} /> : <Window request={watched!} now={now} lang={i18n.language} />}
       </Card>
+      <Button label={t("approval.cancel")} variant="danger" fullWidth onPress={() => { void cancelAll(); }} accessibilityHint={t("approval.cancelHint")} />
       {dialog}
     </View>
   );
