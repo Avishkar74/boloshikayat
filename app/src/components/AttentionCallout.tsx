@@ -39,7 +39,7 @@ export function AttentionCallout({ ids, firstSummary }: { ids: string[]; firstSu
       <Column>
         {kind === "offline" && <Callout tone="danger" title={t("errors.offlineTitle")}>{t("errors.offline")}</Callout>}
         {kind === "needsYou" && (
-          <Callout tone="needsYou" title={t("state.needs_you")}
+          <Callout tone="needsYou"
             action={<LinkButton label={ids.length > 1 ? t("shell.needsYou.review") : t("needsYou.open")} icon="chevron"
               onPress={() => router.push(ids.length > 1 ? "/complaints" : `/complaint/${ids[0]}`)} />}>
             {ids.length > 1 ? t("shell.needsYou.many", { count: ids.length }) : firstSummary ? t("shell.needsYou.one", { summary: firstSummary }) : t("needsYou.banner")}

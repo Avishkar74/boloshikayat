@@ -95,7 +95,7 @@ export function Tour({ onDone, doneLabel }: { onDone: () => void; doneLabel: str
               </>
             )}
             {step === "check" && (
-              <ReadBack complaint={complaint} location={place.location} ward={place.ward} accuracyM={mine?.accuracyM ?? null} route={route}
+              <ReadBack complaint={complaint} location={place.location} route={route}
                 unsupported={false} busy={false} onConfirm={next} photos={[]} onPhotos={() => {}} onMovePin={() => {}} />
             )}
             {step === "track" && (

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Image, Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { cancelComplaint, confirmComplaint, discardComplaint, signedUrl } from "../lib/complaints";
 import { otpErrorKey } from "../lib/errors";
-import { filingModeOf, type FilingMode } from "../lib/filingMode";
+import { filingModeOf } from "../lib/filingMode";
 import { answerRequest, openRequests, sendOtp, watchRequests, type InfoRequest } from "../lib/requests";
 import { CODE_HELP_AFTER_SECONDS, CODE_RESTART_AFTER_SECONDS, requestWindow, secondsSince } from "../lib/requestWindow";
 import { hit, radii, spacing, tokens } from "../theme";
@@ -15,7 +15,7 @@ import { Heading, useTextStyle } from "./typo";
 
 // What the filing worker is waiting for on this complaint (TRD decision 24): each detail with the reason the portal
 // needs it, the code, or permission to submit the filled form (decision 33). Answers go back while the worker keeps
-// the portal form open. This is the complaint screen's one action area. In a rehearsal every screen of it says so.
+// the portal form open. This is the complaint screen's one action area; the screen's government line says whether it is a test.
 
 /** Maps a send failure to a message key (send-otp answers {error} with 409/502; answer_info_request fails with the code as its message). */
 async function errorKey(e: unknown): Promise<string> {
@@ -109,12 +109,9 @@ export function NeedsYouCard({ complaintId, onFooter, onChanged, onDiscarded }: 
     return <>{msg ? <Callout tone="info">{t(msg)}</Callout> : null}{dialog}</>;
   }
 
-  const notice = <ModeNotice mode={mode} />;
-
   if (approval) {
     return (
       <View style={{ gap: spacing[4] }}>
-        {notice}
         <Approval preview={approval.preview!} error={error} onCancel={cancelAll} busy={busy} until={<Window request={approval} now={now} lang={i18n.language} />} />
         {hosted ? null : footerNode}
         {dialog}
@@ -149,16 +146,13 @@ export function NeedsYouCard({ complaintId, onFooter, onChanged, onDiscarded }: 
   const failedSend = error === "otp.workerUnreachable" || error === "otp.requestClosed";
   return (
     <View style={{ gap: spacing[4] }}>
-      {notice}
       <Card accent="needsYou">
-        <Heading level={2}>{otpOnly ? t("needsYou.otpTitle") : t("needsYou.title")}</Heading>
-        <Body>{otpOnly ? t("needsYou.otpLead") : t("needsYou.lead")}</Body>
         {requests.map((r) => r.kind === "choice" ? (
           <Choice key={r.id} label={label(r)} why={reason(r)} options={r.options ?? []} value={values[r.id]} error={invalid[r.id] ? t("needsYou.choose") : undefined}
             onChange={(v) => { setValues((x) => ({ ...x, [r.id]: v })); setInvalid((x) => ({ ...x, [r.id]: false })); }} />
         ) : (
           <Field key={r.id} label={label(r)} value={values[r.id] ?? ""}
-            hint={r.kind === "otp" ? `${t("needsYou.why")}: ${reason(r)} ${t("needsYou.otpHint")}` : `${t("needsYou.why")}: ${reason(r)}`}
+            hint={reason(r)}
             error={invalid[r.id] ? t(r.kind === "otp" ? "needsYou.otpInvalid" : "needsYou.invalid") : undefined}
             onChangeText={(v) => { setValues((x) => ({ ...x, [r.id]: r.kind === "otp" ? v.replace(/\D/g, "") : v })); setInvalid((x) => ({ ...x, [r.id]: false })); }}
             keyboardType={r.kind === "otp" || r.field === "mobile" ? "number-pad" : "default"} inputMode={r.kind === "otp" || r.field === "mobile" ? "numeric" : "text"}
@@ -168,22 +162,10 @@ export function NeedsYouCard({ complaintId, onFooter, onChanged, onDiscarded }: 
         <Button label={busy ? t("needsYou.sending") : t(failedSend ? "needsYou.sendAgain" : otpOnly ? "needsYou.sendCode" : "needsYou.send")} fullWidth loading={busy} onPress={() => { void submit(); }} />
         {otp ? <CodeHelp request={otp} now={now} lang={i18n.language} onRestart={restart} /> : <Window request={watched!} now={now} lang={i18n.language} />}
       </Card>
-      <Button label={t("approval.cancel")} variant="danger" fullWidth onPress={() => { void cancelAll(); }} accessibilityHint={t("approval.cancelHint")} />
+      <LinkButton label={t("approval.cancel")} tone="danger" onPress={() => { void cancelAll(); }} accessibilityHint={t("approval.cancelHint")} />
       {dialog}
     </View>
   );
-}
-
-function Body({ children }: { children: string }) {
-  const text = useTextStyle();
-  return <Text style={text("body")}>{children}</Text>;
-}
-
-/** A rehearsal says so on every screen of the approval flow; a real submission says that instead. */
-function ModeNotice({ mode }: { mode: FilingMode | null }) {
-  const { t } = useTranslation();
-  if (mode === "rehearsal") return <Callout tone="testMode" title={t("approval.testModeTitle")}>{t("approval.rehearsal")}</Callout>;
-  return null;
 }
 
 function SendError({ code }: { code: string }) {
@@ -202,7 +184,7 @@ function Window({ request, now, lang }: { request: InfoRequest; now: number; lan
   return <Text style={text("caption", tokens.muted)}>{t("needsYou.openUntil", { time: time(w.closesAt, lang) })}</Text>;
 }
 
-/** After a minute without a code: what to expect. After two: a way to ask for a new one (the portal form is reopened from the start). */
+/** After a minute without a code: what to expect. After two: a way to ask for a new one (the portal form is reopened from the start). A test sends no SMS, so it has neither. */
 function CodeHelp({ request, now, lang, onRestart }: { request: InfoRequest; now: number; lang: string; onRestart: () => void }) {
   const { t } = useTranslation();
   const text = useTextStyle();
@@ -210,7 +192,7 @@ function CodeHelp({ request, now, lang, onRestart }: { request: InfoRequest; now
   return (
     <View style={{ gap: spacing[2] }}>
       <Window request={request} now={now} lang={lang} />
-      {waited >= CODE_HELP_AFTER_SECONDS ? (
+      {waited >= CODE_HELP_AFTER_SECONDS && request.field !== "otp_practice" ? (
         <View style={{ gap: spacing[2] }}>
           <Text style={text("label")}>{t("needsYou.noCodeTitle")}</Text>
           <Text style={text("body")}>{t("needsYou.noCodeBody")}</Text>
@@ -229,7 +211,7 @@ function Choice({ label, why, options, value, error, onChange }: {
   return (
     <View style={{ gap: spacing[2] }}>
       <Text style={text("label")}>{label}</Text>
-      <Text style={text("caption", tokens.muted)}>{t("needsYou.why")}: {why}</Text>
+      <Text style={text("caption", tokens.muted)}>{why}</Text>
       <View role="radiogroup" accessibilityLabel={label} style={styles.options}>
         {options.map((o) => <Option key={o.value} name={t(`needsYou.option.${o.label.toLowerCase()}`, { defaultValue: o.label })} on={value === o.value} onPress={() => onChange(o.value)} />)}
       </View>
@@ -259,7 +241,7 @@ const GROUPS: { id: "you" | "problem" | "portal"; keys: string[] }[] = [
 ];
 const LONG_TEXT = 180;
 
-/** The filled form, shown before anything is submitted: your details first and open, then the problem, then the portal's own fields, then a picture. The decision is in the sticky bar. */
+/** The filled form, shown before anything is submitted: what goes in your name and the problem, open; the portal's own fields and its picture behind "See the filled form". The decision is in the sticky bar. */
 function Approval({ preview, error, busy, onCancel, until }: { preview: SubmitPreview; error: string | null; busy: boolean; onCancel: () => void; until: ReactNode }) {
   const { t } = useTranslation();
   const text = useTextStyle();
@@ -268,34 +250,35 @@ function Approval({ preview, error, busy, onCancel, until }: { preview: SubmitPr
   const live = preview.mode === "live";
   const known = new Set(GROUPS.flatMap((g) => g.keys));
   const extra = Object.keys(preview.fields).filter((k) => !known.has(k));
+  const group = (g: (typeof GROUPS)[number]) => {
+    const keys = [...g.keys, ...(g.id === "portal" ? extra : [])].filter((k) => preview.fields[k] !== undefined);
+    if (!keys.length) return null;
+    return (
+      <Card key={g.id}>
+        <Heading level={3}>{t(`approval.group.${g.id}`)}</Heading>
+        {keys.map((k) => <Row key={k} label={t(`approval.field.${k}`, { defaultValue: k })} value={k === "anonymous" ? t("approval.yes") : preview.fields[k]!} />)}
+      </Card>
+    );
+  };
+  // department, category and officer: values a citizen cannot judge, so they sit with the picture of the form
+  const portal = group(GROUPS.find((g) => g.id === "portal")!);
 
   return (
     <View style={{ gap: spacing[4] }}>
-      <Heading level={2}>{t("approval.title")}</Heading>
       {live ? <Callout tone="needsYou" title={t("approval.liveTitle")}>{t("approval.live")}</Callout> : null}
-      {GROUPS.map((g) => {
-        const keys = [...g.keys, ...(g.id === "portal" ? extra : [])].filter((k) => preview.fields[k] !== undefined);
-        if (!keys.length) return null;
-        return (
-          <Card key={g.id}>
-            <Heading level={3}>{t(`approval.group.${g.id}`)}</Heading>
-            {g.id === "you" ? <Text style={text("caption", tokens.muted)}>{t("approval.youNote")}</Text> : null}
-            {keys.map((k) => <Row key={k} label={t(`approval.field.${k}`, { defaultValue: k })} value={k === "anonymous" ? t("approval.yes") : preview.fields[k]!} />)}
-          </Card>
-        );
-      })}
-      {picture ? (
+      {GROUPS.map((g) => g.id === "portal" ? null : group(g))}
+      {portal || picture ? (
         <Disclosure title={t("approval.picture")}>
-          <Image source={{ uri: picture }} style={styles.picture} resizeMode="contain" accessibilityLabel={t("approval.pictureAlt")} />
-          <LinkButton label={t("approval.pictureOpen")} icon="file" onPress={() => { Linking.openURL(picture).catch(() => {}); }} />
+          {portal}
+          {picture ? <Image source={{ uri: picture }} style={styles.picture} resizeMode="contain" accessibilityLabel={t("approval.pictureAlt")} /> : null}
+          {picture ? <LinkButton label={t("approval.pictureOpen")} icon="file" onPress={() => { Linking.openURL(picture).catch(() => {}); }} /> : null}
         </Disclosure>
       ) : null}
       <Text style={text("body")}>{t(live ? "approval.otpNext" : "approval.otpNextRehearsal")}</Text>
       {until}
       {error ? <SendError code={error} /> : null}
       <View style={{ gap: spacing[1] }}>
-        <Text style={text("caption", tokens.muted)}>{t("approval.keepDraftHint")}</Text>
-        <Button label={t("approval.cancel")} variant="danger" fullWidth onPress={onCancel} accessibilityHint={t("approval.cancelHint")} />
+        <LinkButton label={t("approval.cancel")} tone="danger" onPress={onCancel} accessibilityHint={t("approval.cancelHint")} />
         {busy ? <Text role="status" style={text("caption", tokens.muted)}>{t("needsYou.sending")}</Text> : null}
       </View>
     </View>

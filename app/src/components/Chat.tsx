@@ -56,10 +56,11 @@ export function MicButton({ state, onPress, label, hero }: { state: MicState; on
 }
 const HERO_MIC = 96;
 
-export function Composer({ busy, text, onText, onMic, onSend, showMic = true, recording = false }: {
-  busy: boolean; text: string; onText: (v: string) => void; onMic: () => void; onSend: () => void; showMic?: boolean; recording?: boolean;
+export function Composer({ busy, text, onText, onMic, onSend, showMic = true, recording = false, placeholder }: {
+  busy: boolean; text: string; onText: (v: string) => void; onMic: () => void; onSend: () => void; showMic?: boolean; recording?: boolean; placeholder?: string;
 }) {
   const { t } = useTranslation();
+  const hintText = placeholder ?? t("home.placeholder");
   const { width } = useWindowDimensions();
   const body = useFont("body");
   const label = useFont("label");
@@ -74,9 +75,9 @@ export function Composer({ busy, text, onText, onMic, onSend, showMic = true, re
     <View>
       <View style={styles.bar}>
         {showMic && <MicButton state={recording ? "recording" : busy ? "busy" : "idle"} onPress={onMic} label={t(recording ? "home.listening" : "home.prompt")} />}
-        <TextInput {...input.handlers} style={[body, styles.input, input.focused && FOCUS_RING]} value={text} onChangeText={onText} placeholder={t("home.placeholder")}
+        <TextInput {...input.handlers} style={[body, styles.input, input.focused && FOCUS_RING]} value={text} onChangeText={onText} placeholder={hintText}
           placeholderTextColor={tokens.muted} onSubmitEditing={() => { if (empty) setHint(true); else onSend(); }} returnKeyType="send" editable={!recording}
-          accessibilityLabel={t("home.placeholder")} />
+          accessibilityLabel={hintText} />
         <Pressable {...send.handlers} onPress={() => { if (empty) setHint(true); else if (!busy) onSend(); }} accessibilityRole="button" accessibilityLabel={t("home.send")}
           accessibilityState={{ disabled: inactive, busy }}
           style={[styles.send, compact && styles.sendCompact, { backgroundColor: inactive ? tokens.sunkDisabled : tokens.primary }, send.ring]}>

@@ -3,8 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { currentLanguage } from "../i18n";
 import type { ComplaintRow } from "../lib/complaints";
-import { portalName } from "../lib/portalName";
-import { spacing, tokens } from "../theme";
+import { tokens } from "../theme";
 import { Card, pillForPhase, StatusPill } from "../ui";
 import { useTextStyle } from "./typo";
 
@@ -17,25 +16,19 @@ export function phaseOfRow(item: CardComplaint, open?: { field: string; kind: st
   return listPhase({ state: item.state, needsYouReason: item.needs_you_reason, assisted, ticket: item.ticket_number, failureReason: item.failure_reason, open });
 }
 
-// One row of My complaints: what it is, one sentence on where it stands, and its status pill. No stepper here (that is on the complaint's own screen).
+// One row of My complaints: its status pill, what it is, and when (plus the portal's ticket once filed). The pill is the
+// whole status; the sentence and the steps are on the complaint's own screen.
 export function ComplaintCard({ item, onPress, open }: { item: CardComplaint; onPress: () => void; open?: { field: string; kind: string }[] }) {
   const { t } = useTranslation();
   const text = useTextStyle();
   const phase = phaseOfRow(item, open);
   const status = t(`status.${phase}`);
-  const line = t(`list.line.${phase}`);
-  const when = new Date(item.created_at).toLocaleString(localeTag(currentLanguage()), { dateStyle: "medium", timeStyle: "short" });
+  const when = new Date(item.created_at).toLocaleDateString(localeTag(currentLanguage()), { dateStyle: "medium" });
   return (
-    <Card onPress={onPress} accent={pillForPhase(phase).tone} accessibilityLabel={`${t(`category.${item.category}`)}: ${item.summary}. ${status}. ${line}`}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[2], flexWrap: "wrap" }}>
-        <Text style={text("label", tokens.primary)}>{t(`category.${item.category}`)}</Text>
-        <StatusPill label={status} {...pillForPhase(phase)} />
-      </View>
+    <Card onPress={onPress} accent={pillForPhase(phase).tone} accessibilityLabel={`${item.summary}. ${status}`}>
+      <View style={{ alignItems: "flex-start" }}><StatusPill label={status} {...pillForPhase(phase)} /></View>
       <Text style={text("body")} numberOfLines={2}>{item.summary}</Text>
-      <Text style={text("body")}>{line}</Text>
-      <Text style={text("caption", tokens.muted)}>
-        {item.portal_id ? portalName(t, item.portal_id) : t("complaints.noChannel")}{" · "}{when}{item.ticket_number ? ` · ${item.ticket_number}` : ""}
-      </Text>
+      <Text style={text("caption", tokens.muted)}>{when}{item.ticket_number ? ` · ${item.ticket_number}` : ""}</Text>
     </Card>
   );
 }

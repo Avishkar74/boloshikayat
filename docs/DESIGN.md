@@ -48,7 +48,7 @@ Focus ring: two-tone (white inner, ink outer) so it shows on teal. Android icon 
 
 ## Status vocabulary (must work in 23 languages)
 Draft, Your turn, Waiting for agent, Agent working, Check and approve, Enter OTP, Submitting, Filed, Test finished (not sent), Not filed, You file this.
-FilingStatus shows: phase pill; "Right now: who + what"; "Next"; time estimate (including "no agent available" with cancel or file-yourself); a fixed "Reached the government?" line; a labelled 5-step rail with `aria-current`; one action area.
+FilingStatus shows: phase pill (it says who acts); a short title with the complaint summary under it; a "next" line and time estimate only while Bolo or the portal acts (and on filed or unknown); one government statement in a fixed place (in a test run always "Test mode: nothing is sent to the government."); one action area; the 5-step rail with `aria-current` only while the user waits, its done/now words for screen readers only. Everything else sits in one closed "Your complaint" block. Each fact is said once per screen.
 
 ## Accessibility rules the visuals must satisfy
 Text 4.5:1 (primary text 7:1), borders and non-text 3:1; real headings, landmarks and a per-route title; chat as `role=log` and one polite live region; roving radio groups and keyboard alternatives for the map; logical start/end for RTL, bidi isolates around Latin tokens, +50% label budget; nothing colour-only.

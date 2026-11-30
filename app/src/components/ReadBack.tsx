@@ -12,11 +12,11 @@ import { MapPicker } from "./MapPicker";
 import { PhotoPicker } from "./PhotoPicker";
 import { Heading, useTextStyle } from "./typo";
 
-// The complaint read back before anything is saved (TRD 4.2). Who files it comes first, with the reason when the agent
-// cannot; then where (with the map, because the place decides who can file), what, and a pinned action that names what
-// will happen. Pass `onFooter` to draw the action bar as the screen's footer; without it the bar sticks to the bottom of the page.
-export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsupported, busy, onConfirm, photos, onPhotos, onMovePin, onFooter }: {
-  complaint: StructuredComplaint; location: GeoLocation | null; ward: string | null; accuracyM: number | null;
+// The complaint read back before anything is saved (TRD 4.2). Who files it comes first (a title and one line), with the
+// test-mode line under it; then "Is this right?": where (the map, because the place decides who can file), what, photos,
+// and a pinned action that names what will happen. Pass `onFooter` to draw the action bar as the screen's footer; without it the bar sticks to the bottom of the page.
+export function ReadBack({ complaint: c, location, route, unsupported, busy, onConfirm, photos, onPhotos, onMovePin, onFooter }: {
+  complaint: StructuredComplaint; location: GeoLocation | null;
   route: Route | null; unsupported: boolean; busy: boolean; onConfirm: () => void;
   photos: string[]; onPhotos: (uris: string[]) => void; onMovePin: (lat: number, lng: number) => void;
   onFooter?: FooterHost;
@@ -26,6 +26,9 @@ export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsup
   const reduced = useReducedMotion();
   const mapBox = useRef<ElementRef<typeof View>>(null);
   const [nudge, setNudge] = useState(false);
+  // A hosted bar is only re-sent when its label changes, so it calls the latest onConfirm (photos or the pin may have changed since).
+  const confirm = useRef(onConfirm);
+  confirm.current = onConfirm;
   const portal = route ? portalName(t, route.channel.id) : null;
   const plan = filingPlan({ channelId: route?.channel.id ?? null, lat: location?.lat, lng: location?.lng, category: c.category });
   const assisted = plan.who === "agent";
@@ -40,7 +43,7 @@ export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsup
 
   const bar = (
     <StickyActions>
-      <Button label={label} fullWidth loading={busy} disabled={unsupported} disabledReason={t("loc.confirmBlocked")} onPress={onConfirm} icon={assisted ? "send" : undefined} />
+      <Button label={label} fullWidth loading={busy} disabled={unsupported} disabledReason={t("loc.confirmBlocked")} onPress={() => confirm.current()} icon={assisted ? "send" : undefined} />
     </StickyActions>
   );
   const hosted = useFooter(onFooter, bar, [label, busy, unsupported]);
@@ -50,28 +53,22 @@ export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsup
   return (
     <View style={{ gap: spacing[4], marginTop: spacing[4] }}>
       <FilingPlanNotice plan={plan} portal={portal} category={c.category} onAdjustPin={location ? adjustPin : undefined} />
-      {assisted && BUILD_FILING_MODE === "rehearsal" ? <Callout tone="testMode" title={t("approval.testModeTitle")}>{t("readback.testModeNote")}</Callout> : null}
+      {assisted && BUILD_FILING_MODE === "rehearsal" ? <Callout tone="testMode" title={t("progress.gov.testMode")} /> : null}
       {unsupported ? <Callout tone="danger">{t("loc.confirmBlocked")}</Callout> : null}
 
       <Heading level={2}>{t("readback.title")}</Heading>
       <View ref={mapBox} style={{ gap: spacing[2] }}>
         <Card>
-          <Row label={t("readback.location")} value={location?.address || c.locationText || t("readback.noLocation")} />
+          <Text style={text("body")}>{location?.address || c.locationText || t("readback.noLocation")}</Text>
           {location ? <MapPicker lat={location.lat} lng={location.lng} onMove={onMovePin} /> : null}
-          {location && ward && plan.reason !== "gap" ? <Text style={text("caption", tokens.muted)}>{t("loc.ward", { ward })}</Text> : null}
-          {location && accuracyM !== null ? <Text style={text("caption", tokens.muted)}>{t("loc.accuracy", { m: Math.max(1, Math.round(accuracyM)) })}</Text> : null}
           {location ? <Text style={text("caption", nudge ? tokens.ink : tokens.muted)} role={nudge ? "status" : undefined}>{t(nudge ? "readback.movePinNudge" : "readback.movePin")}</Text> : null}
         </Card>
       </View>
       <Card>
-        <Row label={t("readback.category")} value={`${t(`category.${c.category}`)} · ${c.summary}`} />
-        <Row label={t("readback.severity")} value={t(`severity.${c.severity}`)} />
+        {/* the summary was just said in the reply, so only the kind and urgency, then what goes to the portal */}
+        <Text style={text("label", tokens.muted)}>{t(`category.${c.category}`)} · {t(`severity.${c.severity}`)}</Text>
         <Row label={t("readback.description")} value={c.description} />
-        {route && !assisted ? <Row label={t("readback.portalYou")} value={portal!} /> : null}
         {c.anonymousRequested && assisted ? <Text style={text("caption", tokens.muted)}>{t("readback.anonymous")}</Text> : null}
-      </Card>
-      <Card>
-        <Heading level={3}>{t("photo.title")}</Heading>
         <PhotoPicker uris={photos} onChange={onPhotos} />
       </Card>
       {hosted ? null : <View style={sticky}>{bar}</View>}

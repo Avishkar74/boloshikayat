@@ -20,12 +20,8 @@
   },
   "readback": {
     "title": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਸ਼ਿਕਾਇਤ ਦੀ ਜਾਂਚ ਕਰੋ",
-    "category": "ਸਮੱਸਿਆ",
     "location": "ਕਿੱਥੇ",
-    "severity": "ਜ਼ਰੂਰੀ",
-    "portal": "ਇਸ 'ਤੇ ਦਾਖਲ ਕੀਤੀ ਜਾਵੇਗੀ",
     "noLocation": "ਟਿਕਾਣਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ",
-    "confirm": "ਪੁਸ਼ਟੀ ਕਰੋ",
     "edit": "ਕੁਝ ਬਦلو",
     "saving": "ਸੰਭਾਲ ਰਿਹਾ ਹੈ…",
     "movePin": "ਜੇਕਰ ਜਗ੍ਹਾ ਸਹੀ ਨਹੀਂ ਹੈ ਤਾਂ ਪિન ਨੂੰ ਖਿੱਚੋ ਜਾਂ ਨਕਸ਼ੇ 'ਤੇ ਟੈਪ ਕਰੋ।",
@@ -35,17 +31,14 @@
     "fileForMe": "File it for me",
     "saveGoto": "Save and go to {{portal}}",
     "saveDraft": "Save as a draft",
-    "portalYou": "You file it on",
-    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is.",
-    "testModeNote": "The agent fills a saved copy of the portal. Nothing is sent to the government."
+    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is."
   },
   "done": {
     "title": "ਹੋ ਗਿਆ। ਤੁਸੀਂ ਐਪ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।",
     "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "ਪ੍ਰਗਤੀ ਦੇਖੋ",
     "noRouteTitle": "Saved as a draft",
-    "noRouteBody": "We could not tell which area this is. Add your location and report it again.",
-    "testModeBody": "In test mode the agent works on a saved copy of the portal. Nothing is sent to the government and you will not get a portal ticket."
+    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
   },
   "language": {
     "label": "ਭਾਸ਼ਾ",
@@ -122,16 +115,10 @@
     "activity": "ਅਸੀਂ ਕੀ ਕੀਤਾ",
     "noActivity": "ਅਜੇ ਕੁਝ ਨਹੀਂ।",
     "screenshot": "ਭਰਿਆ ਫਾਰਮ (ਅਭਿਆਸ ਰਨ)",
-    "screenshotNote": "The portal form as we filled it. Nothing was sent to the government.",
     "failed": "ਅਸੀਂ ਇਸਨੂੰ ਦਾਖਲ ਨਹੀਂ ਕਰ ਸਕੇ: {{reason}}",
     "retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
     "cancel": "ਰੱਦ ਕਰੋ",
-    "screenshotStopped": "ਇਹ ਉਹ ਥਾਂ ਹੈ ਜਿੱਥੇ ਪੋਰਟਲ ਫਾਰਮ ਨੇਾਨੂੰ ਰੋਕਿਆ। ਕੁਝ ਵੀ ਦਰਜ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਸੀ।",
-    "screenshotSubmitted": "The portal after submitting your complaint.",
-    "screenshotUnknown": "The last thing we saw on the portal.",
-    "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
     "notSubmitted": "Not submitted. Nothing was sent to the government.",
-    "prepare": "Prepare the form",
     "documentTitle": "My complaint",
     "whatFiled": "What was filed",
     "show": "Show",
@@ -139,8 +126,6 @@
     "showMore": "Show all",
     "showLess": "Show less",
     "close": "Close",
-    "failedTitle": "What went wrong",
-    "unknownTitle": "Check the portal before anything else",
     "fixAddress": "Fix the address",
     "addressNow": "Address now: {{address}}",
     "addressHelp": "Search for the street or a landmark and pick the right place.",
@@ -284,19 +269,12 @@
   },
   "needsYou": {
     "banner": "ਆਪਣੀ ਸ਼ਿਕਾਇਤ ਜਾਰੀ ਰੱਖਣ ਲਈ ਸਾਨੂੰ ਤੁਹਾਡੇ ਵੱਲੋਂ ਕਿਸੇ ਚੀਜ਼ ਦੀ ਲੋੜ ਹੈ।",
-    "bannerMany": "{{count}} ਸ਼ਿਕਾਇਤਾਂ ਲਈ ਸਾਨੂੰ ਤੁਹਾਡੇ ਵੱਲੋਂ ਕਿਸੇ ਚੀਜ਼ ਦੀ ਲੋੜ ਹੈ।",
     "open": "ਜਵਾਬ",
-    "title": "ਸਾਨੂੰ ਕੁਝ ਵੇਰਵਿਆਂ ਦੀ ਲੋੜ ਹੈ",
-    "lead": "ਅਸੀਂ ਤੁਹਾਡੇ ਲਈ ਪੋਰਟਲ ਫਾਰਮ ਭਰ ਰਹੇ ਹਾਂ ਅਤੇ ਇਹ ਇਨ੍ਹਾਂ ਦੀ ਮੰג ਕਰਦਾ ਹੈ। ਜਦੋਂ ਤੁਸੀਂ ਜਵਾਬ ਦਿੰਦੇ ਹੋ ਤਾਂ ਅਸੀਂ ਫਾਰਮ ਨੂੰ ਖੁੱ੍ਹਾ ਰੱਖਦੇ ਹਾਂ।",
-    "why": "ਅਸੀਂ ਕਿਉਂ ਪੁੱਛਦੇ ਹਾਂ",
     "send": "ਭੇਜੋ",
     "sending": "ਭੇਜ ਰਿਹਾ ਹੈ…",
     "sent": "ਧੰਨਵਾਦ। ਅਸੀਂ ਜਾਰੀ ਰੱਖ ਰਹੇ ਹਾਂ।",
     "invalid": "ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਜਵਾਬ ਦੀ ਜਾਂਚ ਕਰੋ।",
     "choose": "ਇੱਕ ਚੁਣੋ",
-    "otpTitle": "OTP ਦਾਖਲ ਕਰੋ",
-    "otpLead": "ਇਹ ਸਿੱਧਾ ਪੋਰਟਲ ਫਾਰਮ ਵਿੱਚ ਜਾਂਦਾ ਹੈ। ਅਸੀਂ ਇਸਨੂੰ ਕਦੇ ਵੀ ਸਟੋਰ ਨਹੀਂ ਕਰਦੇ।",
-    "otpPlaceholder": "OTP",
     "field": {
       "full_name": "ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਮ",
       "full_name_english": "ਤੁਹਾਡਾ ਨਾਮ ਅੰਗਰੇਜ਼ੀ ਅੱਖਰਾਂ ਵਿੱਚ",
@@ -324,7 +302,6 @@
     },
     "sendCode": "Send code",
     "sendAgain": "Send again",
-    "otpHint": "Digits only, 4 to 8 of them.",
     "otpInvalid": "Enter the 4 to 8 digits from the SMS.",
     "otpSent": "Code sent to the agent. Waiting for the portal to accept it.",
     "sentApproval": "Approved. Next the portal sends a code to your mobile.",
@@ -338,14 +315,7 @@
     "restart": "Start again with a new code",
     "restartTitle": "Start again?",
     "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
-    "restartYes": "Start again",
-    "review": "Review",
-    "bannerTitle": "Reply needed: {{complaint}}",
-    "bannerThis": "your complaint",
-    "bannerManyTitle": "{{count}} complaints need you",
-    "bannerApproval": "Check what the agent filled, then approve or keep it as a draft.",
-    "bannerCode": "The portal sent you a code. Enter it to finish.",
-    "bannerAnswer": "The portal needs: {{field}}."
+    "restartYes": "Start again"
   },
   "landing": {
     "open": "ਐਪ ਖੋਲ੍ਹੋ",
@@ -468,7 +438,6 @@
   },
   "handoff": {
     "title": "File this on {{portal}}",
-    "body": "We cannot fill this portal for you yet. Copy your complaint, open the portal and submit it there.",
     "untested": "We have not tested this portal's form.",
     "login": "You will need to sign in or create an account there.",
     "steps": "The portal asks you for: {{steps}}",
@@ -478,9 +447,6 @@
     "share": "Share complaint text",
     "open": "Open the portal",
     "view": "See complaint",
-    "notFiled": "Not filed yet: you submit this on {{portal}}",
-    "nothingSentTitle": "Nothing has been sent",
-    "nothingSent": "We prepared the text. Open the portal, paste it and submit it there.",
     "opensNew": "Opens the portal in a new tab"
   },
   "auth": {
@@ -541,8 +507,6 @@
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
   },
   "approval": {
-    "title": "Check before we submit",
-    "rehearsal": "Test run: this is a saved copy of the portal. Nothing will be sent to the government.",
     "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
     "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
     "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
@@ -564,7 +528,6 @@
       "category": "Category",
       "officer": "Officer"
     },
-    "testModeTitle": "Test mode: nothing is sent to the government",
     "liveTitle": "This files a real complaint",
     "submitTest": "Approve the test run",
     "keepDraft": "Keep as draft",
@@ -580,7 +543,6 @@
       "problem": "The problem",
       "portal": "How the portal files it"
     },
-    "youNote": "These go to the portal in your name.",
     "pictureAlt": "Picture of the filled portal form",
     "pictureOpen": "Open the picture full size"
   },
@@ -590,8 +552,7 @@
       "body": "The agent fills in the portal form, shows you every value and a picture of it, and submits only after you say yes."
     },
     "you": {
-      "title": "You file this yourself on {{portal}}",
-      "body": "We prepare the text and show you where to file it. Nothing is sent from our side."
+      "title": "You file this yourself on {{portal}}"
     },
     "nobody": {
       "title": "We have no portal for this yet",
@@ -602,27 +563,9 @@
       "area": "The Bolo agent only files in Bengaluru for now.",
       "gap": "We could not match this spot to a Bengaluru ward, so the agent cannot file it yet. The pin may only need a small move onto the street. You can also file it yourself."
     },
-    "heading": "Who files this",
     "adjustPin": "Adjust the pin"
   },
   "progress": {
-    "now": "Now",
-    "next": "What happens next",
-    "eta": "How long",
-    "goto": "Open",
-    "actor": {
-      "agent": "Bolo agent",
-      "you": "You",
-      "portal": "Government portal"
-    },
-    "step": {
-      "queued": "Waiting for the agent",
-      "filling": "Filling in the form",
-      "approval": "Your approval",
-      "code": "Code from the portal",
-      "submitting": "Submitting",
-      "done": "Result"
-    },
     "stepState": {
       "done": "done",
       "now": "now",
@@ -634,13 +577,11 @@
       "practice": "Nothing was sent to the government. This was a test run.",
       "maybe": "Your complaint may have reached the government. Do not file it again yet.",
       "yes": "Your complaint has been filed with the government.",
-      "testMode": "Test mode: nothing is sent to the government.",
-      "testSubmitting": "Test mode: the test submit runs on a saved copy of the portal. Nothing is sent."
+      "testMode": "Test mode: nothing is sent to the government."
     },
     "phase": {
       "ready": {
-        "title": "Ready to be filed",
-        "next": "Tap Prepare the form and the Bolo agent starts filling it in."
+        "title": "Ready to be filed"
       },
       "queued": {
         "title": "Waiting for the Bolo agent to pick this up",
@@ -657,14 +598,10 @@
         "eta": "About 1 to 3 minutes."
       },
       "details": {
-        "title": "The portal needs a few details from you",
-        "next": "Answer below. The agent keeps the form open and carries on.",
-        "eta": "We keep the form open for 15 minutes."
+        "title": "The portal needs a few details from you"
       },
       "approval": {
-        "title": "Check what was filled, then decide",
-        "next": "If you allow it, the portal sends a code to your mobile number. Nothing is submitted without your yes.",
-        "eta": "We keep the form open for 15 minutes."
+        "title": "Check what was filled, then decide"
       },
       "code_wait": {
         "title": "Waiting for the portal to send your code",
@@ -672,9 +609,7 @@
         "eta": "Usually within a minute or two."
       },
       "code": {
-        "title": "Enter the code the portal sent you",
-        "next": "Type it below. The agent submits as soon as it is accepted. We never store the code.",
-        "eta": "We keep the form open for 15 minutes."
+        "title": "Enter the code the portal sent you"
       },
       "submitting": {
         "title": "Submitting to the portal",
@@ -686,26 +621,15 @@
         "next": "Keep the Bolo reference and the grievance number below. The portal also sends the number to your mobile."
       },
       "practice_done": {
-        "title": "Test run finished",
-        "next": "The form was filled and every step ran on a saved copy of the portal. Nothing was filed."
+        "title": "Test run finished"
       },
       "unknown": {
         "title": "We could not confirm the result",
         "next": "Check your SMS for a grievance number from the portal before filing it again yourself. We will not retry it for you."
       },
       "failed": {
-        "title": "The agent could not finish",
-        "next": "You can try again or cancel. The reason is below."
+        "title": "The agent could not finish"
       }
-    },
-    "reachedLabel": "Reached the government?",
-    "reached": {
-      "pending": "Not yet",
-      "none": "No",
-      "practice": "No, a test",
-      "test": "No, test mode",
-      "maybe": "Maybe",
-      "yes": "Yes"
     },
     "railTitle": "Progress in 5 steps",
     "rail": {
@@ -713,8 +637,7 @@
       "approval": "You check and approve",
       "code": "You enter the portal's code",
       "submit": "The agent submits",
-      "result": "Result",
-      "resultTest": "Test finished, not sent"
+      "result": "Result"
     },
     "answerNow": "Open and answer",
     "updating": "Updating live"
@@ -758,9 +681,7 @@
     "title": "Report a problem",
     "you": "You",
     "agent": "Bolo",
-    "micIdle": "Tap the microphone and speak",
     "example": "For example: “Big pothole near the metro station.”",
-    "orType": "Or type your message below.",
     "micOffTitle": "Microphone is off",
     "recording": "Recording",
     "limit": "You can speak for up to {{s}} seconds.",
@@ -798,22 +719,6 @@
     "failed": "Not filed"
   },
   "list": {
-    "line": {
-      "handoff": "Not filed yet. You submit this on the portal.",
-      "ready": "A draft. Prepare it and the agent files it for you.",
-      "queued": "Waiting for the agent to pick it up.",
-      "offline": "Saved. The agent files it when it is back.",
-      "filling": "The agent is filling in the portal form.",
-      "details": "The portal needs a few details from you.",
-      "approval": "Check what was filled, then decide.",
-      "code_wait": "Waiting for the portal to send your code.",
-      "code": "Enter the code the portal sent you.",
-      "submitting": "Submitting to the portal now.",
-      "filed": "Filed with the government portal.",
-      "practice_done": "Test finished. Nothing was sent.",
-      "unknown": "We could not confirm it. Check your SMS first.",
-      "failed": "The agent could not finish. Open it to fix or retry."
-    },
     "section": {
       "needsYou": "Needs you",
       "inProgress": "In progress",
