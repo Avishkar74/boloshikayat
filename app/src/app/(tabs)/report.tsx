@@ -94,7 +94,8 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [injectAudio]);
 
-  const toEnd = () => setTimeout(() => scroll.current?.scrollToEnd({ animated: !reduced }), 50);
+  const endTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const toEnd = () => { clearTimeout(endTimer.current); endTimer.current = setTimeout(() => scroll.current?.scrollToEnd({ animated: !reduced }), 50); };
   const onScroll = ({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }: NativeSyntheticEvent<NativeScrollEvent>) => {
     follow.current = contentSize.height - (contentOffset.y + layoutMeasurement.height) < 96;
   };
@@ -235,6 +236,7 @@ export default function Home() {
                 <View key={i} onLayout={(e) => {
                   if (!anchor.current) return;
                   anchor.current = false;
+                  clearTimeout(endTimer.current); // a fast reply must not be overtaken by the scroll-to-end of the send
                   scroll.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - spacing[3]), animated: !reduced });
                 }}><ChatBubble role={m.role} text={m.text} /></View>
               ) : <ChatBubble key={i} role={m.role} text={m.text} />)}
