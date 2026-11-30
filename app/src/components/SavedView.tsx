@@ -1,64 +1,75 @@
 import type { Category, FilingPlan } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import type { SaveResult } from "../lib/api";
+import { BUILD_FILING_MODE } from "../lib/filingMode";
 import { useComplaintLive } from "../lib/useComplaintLive";
 import { portalName } from "../lib/portalName";
-import { colors, radius, space, type } from "../theme";
+import { COLUMN_MAX_WIDTH, gutter, spacing, tokens } from "../theme";
+import { Button, Callout, pillForPhase, StatusPill } from "../ui";
 import { FilingPlanNotice } from "./FilingPlanNotice";
 import { FilingProgress } from "./FilingProgress";
 import { PortalHandoff } from "./PortalHandoff";
 import { TicketBlock } from "./TicketBlock";
+import { Heading, useTextStyle } from "./typo";
 
-// What happened to a saved complaint: the agent is filing it (live progress), or here is the portal to file it on.
+// What happened to a saved complaint, in one of three outcomes by who acts next:
+//   agent: the Bolo agent files it (live progress; this is not "done")
+//   you:   not filed, the user submits it on the portal (no success tick: nothing has been sent)
+//   draft: saved, but no portal could be chosen yet
 export function SavedView({ result, plan, category, description, place, onView, onNew }: {
   result: SaveResult; plan?: FilingPlan; category?: Category; description: string; place?: string | null; onView: () => void; onNew: () => void;
 }) {
   const { t } = useTranslation();
-  const ok = result.assisted;
+  const text = useTextStyle();
+  const { width } = useWindowDimensions();
+  const outcome: "agent" | "you" | "draft" = result.assisted ? "agent" : result.portal ? "you" : "draft";
   const portal = result.portal ? portalName(t, result.portal) : null;
-  const title = ok ? t("done.title") : result.portal ? t("handoff.saved") : t("done.noRouteTitle");
-  const body = ok ? t("done.body", { portal }) : result.portal ? null : t("done.noRouteBody");
+
   return (
-    <ScrollView contentContainerStyle={styles.done}>
-      <View style={[styles.badge, { backgroundColor: ok ? colors.successBg : colors.surface, borderColor: ok ? colors.successBg : colors.secondary }]}>
-        <Text style={[styles.icon, { color: ok ? colors.onSuccess : colors.secondary }]}>{ok || result.portal ? "✓" : "!"}</Text>
+    <ScrollView contentContainerStyle={styles.scroll}>
+      <View style={[styles.column, { paddingHorizontal: gutter(width) }]}>
+        {outcome === "agent" ? (
+          <>
+            <Heading level={1}>{t("done.title")}</Heading>
+            <Text style={text("body")}>{t("done.body", { portal })}</Text>
+            {BUILD_FILING_MODE === "rehearsal" ? <Callout tone="testMode" title={t("approval.testModeTitle")}>{t("done.testModeBody")}</Callout> : null}
+            <Progress complaintId={result.complaintId} onOpen={onView} />
+          </>
+        ) : outcome === "you" ? (
+          <>
+            <StatusPill label={t("status.handoff")} {...pillForPhase("handoff")} />
+            <Heading level={1}>{t("handoff.notFiled", { portal })}</Heading>
+            <Callout tone="needsYou" title={t("handoff.nothingSentTitle")}>{t("handoff.nothingSent")}</Callout>
+            {plan?.reason === "gap" && category ? <FilingPlanNotice plan={plan} portal={portal} category={category} /> : null}
+            <PortalHandoff channelId={result.portal!} description={description} place={place} />
+            {plan && category && plan.reason !== "gap" ? <FilingPlanNotice plan={plan} portal={portal} category={category} /> : null}
+          </>
+        ) : (
+          <>
+            <StatusPill label={t("status.ready")} {...pillForPhase("ready")} />
+            <Heading level={1}>{t("done.noRouteTitle")}</Heading>
+            <Text style={text("body")}>{t("done.noRouteBody")}</Text>
+          </>
+        )}
+        {result.portal ? <TicketBlock complaintId={result.complaintId} /> : null}
+        {result.portal && outcome !== "agent" ? <Button label={t("handoff.view")} variant="secondary" fullWidth onPress={onView} /> : null}
+        <Button label={t("home.newComplaint")} variant={result.portal ? "quiet" : "primary"} fullWidth onPress={onNew} />
       </View>
-      <Text style={styles.title} accessibilityRole="header">{title}</Text>
-      {body && <Text style={styles.body}>{body}</Text>}
-      {ok && <Progress complaintId={result.complaintId} />}
-      {!ok && result.portal && plan && category && <FilingPlanNotice plan={plan} portal={portal} category={category} />}
-      {result.portal && <TicketBlock complaintId={result.complaintId} />}
-      {!ok && result.portal && <PortalHandoff channelId={result.portal} description={description} place={place} />}
-      {result.portal && (
-        <Pressable onPress={onView} style={[styles.primary, { marginTop: space.xl }]}
-          accessibilityRole="button" accessibilityLabel={t(ok ? "done.viewProgress" : "handoff.view")}>
-          <Text style={styles.primaryText}>{t(ok ? "done.viewProgress" : "handoff.view")}</Text>
-        </Pressable>
-      )}
-      <Pressable onPress={onNew} style={[styles.secondary, { marginTop: result.portal ? space.md : space.xl }]} accessibilityRole="button"
-        accessibilityLabel={t("home.newComplaint")}>
-        <Text style={styles.secondaryText}>{t("home.newComplaint")}</Text>
-      </Pressable>
     </ScrollView>
   );
 }
 
-// The same live view the complaint's own screen shows, so the saved screen never says less than it does.
-function Progress({ complaintId }: { complaintId: string }) {
+// The same live view the complaint's own screen shows (without the rail), so the saved screen never says less than it does.
+function Progress({ complaintId, onOpen }: { complaintId: string; onOpen: () => void }) {
+  const { t } = useTranslation();
   const { data, open, loadError } = useComplaintLive(complaintId);
-  if (!data) return loadError ? null : <ActivityIndicator style={{ marginTop: space.lg }} color={colors.primary} />; // the first-time demo has no real complaint
-  return <FilingProgress detail={data} open={open} assisted />;
+  // the first-time demo has no real complaint: no status to read, so only the way on
+  if (!data) return loadError ? <Button label={t("done.viewProgress")} fullWidth onPress={onOpen} /> : <ActivityIndicator style={{ marginTop: spacing[4] }} color={tokens.primary} />;
+  return <FilingProgress detail={data} open={open} assisted compact onOpen={onOpen} headingLevel={2} />;
 }
 
 const styles = StyleSheet.create({
-  done: { flexGrow: 1, justifyContent: "center", padding: space.xl },
-  badge: { alignSelf: "center", width: 72, height: 72, borderRadius: 36, borderWidth: 3, alignItems: "center", justifyContent: "center" },
-  icon: { fontSize: 36, fontWeight: "700" },
-  title: { fontSize: type.hero, fontWeight: "700", color: colors.text, textAlign: "center", marginTop: space.lg },
-  body: { fontSize: type.body, color: colors.muted, textAlign: "center", marginTop: space.md },
-  primary: { minHeight: 52, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  primaryText: { color: colors.onPrimary, fontSize: type.body, fontWeight: "700" },
-  secondary: { minHeight: 52, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  secondaryText: { color: colors.primary, fontSize: type.body, fontWeight: "700" },
+  scroll: { flexGrow: 1, alignItems: "center", paddingVertical: spacing[6] },
+  column: { width: "100%", maxWidth: COLUMN_MAX_WIDTH, gap: spacing[4] },
 });
