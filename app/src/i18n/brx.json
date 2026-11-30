@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "पोर्टलआ जायगाखौ लानाय जायाखै",
     "ipgrs_step2_rejected": "पोर्टलआ थाखो खालामनायखौ लानाय जायाखै",
     "unexpected_error": "जोंनिथिउ माब्लाबा गोरोन्थि जादों",
-    "user_did_not_answer": "जों पोर्टलनि गोनांथिथार खौोरखौ समै मोननो हायाखै। नों थियारि जानाय समाव आरो खेबसे चेष्टा खालाम"
+    "user_did_not_answer": "जों पोर्टलनि गोनांथिथार खौोरखौ समै मोननो हायाखै। नों थियारि जानाय समाव आरो खेबसे चेष्टा खालाम",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "नोंनि खौोर",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} खौ थि खालामाखै, बेখौनि थाखाय बे खामानिया बन्द दं। .env.example नाय।",
     "backendUnavailable": "बेकेंड गैयाब्ला मावगासिनो दं: {{reason}}",
-    "anonymousDisabled": "नांथिनाय मुंख्लायखौ Supabase प्रजेकटआव बन्द खालामनाय दं (खामानि मावनाय सिटिंङ्स)।"
+    "anonymousDisabled": "नांथिनाय मुंख्लायखौ Supabase प्रजेकटआव बन्द खालामनाय दं (खामानि मावनाय सिटिंङ्स)।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{step}} नि {{total}} दिन्थिफुं",

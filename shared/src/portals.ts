@@ -11,7 +11,7 @@ export const PORTALS = {
 // shortcut: Pune PMC anonymousAllowed stays false until its form is verified.
 export type PortalId = keyof typeof PORTALS;
 
-const enabled = (p: PortalId | undefined): PortalId | null => (p && PORTALS[p].enabled ? p : null);
+const enabled = (p: PortalId | undefined): PortalId | null => (p && Object.hasOwn(PORTALS, p) && PORTALS[p].enabled ? p : null);
 
 const CITY_TO_PORTAL: Record<string, PortalId> = {
   bengaluru: "karnataka_ipgrs",
@@ -21,7 +21,9 @@ const CITY_TO_PORTAL: Record<string, PortalId> = {
 };
 
 export function portalForCity(city: string): PortalId | null {
-  return enabled(CITY_TO_PORTAL[city.trim().toLowerCase()]);
+  const key = String(city ?? "").trim().toLowerCase();
+  // hasOwn: a city called "constructor" or "__proto__" must not resolve to an Object.prototype member.
+  return Object.hasOwn(CITY_TO_PORTAL, key) ? enabled(CITY_TO_PORTAL[key]) : null;
 }
 
 // Bengaluru is decided by the BBMP ward polygons (geo.ts), so Hosur, Anekal and Ramanagara are not routed to

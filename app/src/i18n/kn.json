@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "ಪೋರ್ಟಲ್ ಸ್ಥಳದ ವಿವರಗಳನ್ನು ಸ್ವೀಕರಿಸಿಲ್ಲ",
     "ipgrs_step2_rejected": "ಪೋರ್ಟಲ್ ವರ್ಗೀಕರಣವನ್ನು ಸ್ವೀಕರಿಸಿಲ್ಲ",
     "unexpected_error": "ನಮ್ಮ ಕಡೆಯಿಂದ ಏನಾದರೂ ತಪ್ಪಾಗಿದೆ",
-    "user_did_not_answer": "ಪೋರ್ಟಲ್ ಗೆ ಅಗತ್ಯವಿರುವ ವಿವರಗಳು ನಮಗೆ ಸರಿಯಾದ ಸಮಯದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ. ನೀವು ಸಿದ್ಧರಾದಾಗ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ"
+    "user_did_not_answer": "ಪೋರ್ಟಲ್ ಗೆ ಅಗತ್ಯವಿರುವ ವಿವರಗಳು ನಮಗೆ ಸರಿಯಾದ ಸಮಯದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ. ನೀವು ಸಿದ್ಧರಾದಾಗ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "ನಿಮ್ಮ ವಿವರಗಳು",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} ಅನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ವೈಶಿಷ್ಟ್ಯವು ಆಫ್ ಆಗಿದೆ. .env.example ನೋಡಿ.",
     "backendUnavailable": "ಬ್ಯಾಕೆಂಡ್ ಇಲ್ಲದೆ ಚಾಲನೆ ಮಾಡಲಾಗುತ್ತಿದೆ: {{reason}}",
-    "anonymousDisabled": "ಸುಪೇಸ್ ಪ್ರಾಜೆಕ್ಟ್ ನಲ್ಲಿ ಅನಾಮಧೇಯ ಸೈನ್-ಇನ್ ಆಫ್ ಆಗಿದೆ (ದೃಢೀಕರಣ ಸೆಟ್ಟಿಂಗ್ ಗಳು)."
+    "anonymousDisabled": "ಸುಪೇಸ್ ಪ್ರಾಜೆಕ್ಟ್ ನಲ್ಲಿ ಅನಾಮಧೇಯ ಸೈನ್-ಇನ್ ಆಫ್ ಆಗಿದೆ (ದೃಢೀಕರಣ ಸೆಟ್ಟಿಂಗ್ ಗಳು).",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "ಹಂತ {{step}}, ಒಟ್ಟು {{total}} ರಲ್ಲಿ",

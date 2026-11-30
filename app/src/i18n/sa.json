@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "पोर्टल् स्थानस्य विवरणं न स्वीकृतवान्",
     "ipgrs_step2_rejected": "पोर्टल् वर्गीकरणं न स्वीकृतवान्",
     "unexpected_error": "अस्माकं पक्षे किञ्चित् दोषः जातः",
-    "user_did_not_answer": "अस्माभिः समये पोर्टलस्य कृते आवश्यकं विवरणं न प्राप्तम्। यदा सज्जा भवति तदा 'पुनः प्रयतताम्' इत्यत्र नुदतु।"
+    "user_did_not_answer": "अस्माभिः समये पोर्टलस्य कृते आवश्यकं विवरणं न प्राप्तम्। यदा सज्जा भवति तदा 'पुनः प्रयतताम्' इत्यत्र नुदतु।",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "भवतः विवरणम्",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} न सेट् कृतम्, अतः इदं वैशिष्ट्यम् बन्दम् अस्ति। .env.example पश्यतु।",
     "backendUnavailable": "बेकेण्ड् (backend) विना चलति: {{reason}}",
-    "anonymousDisabled": "सुपाबेस् (Supabase) प्रकल्पे अनामसाइन-इन् बन्दम् अस्ति (Authentication settings)।"
+    "anonymousDisabled": "सुपाबेस् (Supabase) प्रकल्पे अनामसाइन-इन् बन्दम् अस्ति (Authentication settings)।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{total}} मध्ये चरणः {{step}}",

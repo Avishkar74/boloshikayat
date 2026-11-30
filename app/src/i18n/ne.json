@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "पोर्टलले स्थान विवरण स्वीकार गरेन",
     "ipgrs_step2_rejected": "पोर्टलले वर्गीकरण स्वीकार गरेन",
     "unexpected_error": "हाम्रो तर्फबाट केही गडबड भयो",
-    "user_did_not_answer": "हामीले पोर्टललाई चाहिने विवरण समयमै पाएनौं। तयार भएपछि फेरि प्रयास गर्नुहोस् मा ट्याप गर्नुहोस्"
+    "user_did_not_answer": "हामीले पोर्टललाई चाहिने विवरण समयमै पाएनौं। तयार भएपछि फेरि प्रयास गर्नुहोस् मा ट्याप गर्नुहोस्",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "तपाईंका विवरणहरू",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} सेट गरिएको छैन, त्यसैले यो सुविधा बन्द छ। .env.example हेर्नुहोस्।",
     "backendUnavailable": "ब्याकएन्ड बिना चलिरहेको छ: {{reason}}",
-    "anonymousDisabled": "सुपाबेस प्रोजेक्ट (प्रमाणिकरण सेटिङ्हरू) मा बेनामी साइन-इन बन्द गरिएको छ।"
+    "anonymousDisabled": "सुपाबेस प्रोजेक्ट (प्रमाणिकरण सेटिङ्हरू) मा बेनामी साइन-इन बन्द गरिएको छ।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "चरण {{step}}, जम्मा {{total}} मध्ये",

@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "پورٽل مقام جي تفصيلن کي قبول نه ڪيو",
     "ipgrs_step2_rejected": "پورٽل درجه بندي کي قبول نه ڪيو",
     "unexpected_error": "اسان جي پاسي کان ڪجهه غلط ٿي ويو",
-    "user_did_not_answer": "اسان کي اهي تفصيل وقت تي نه مليا جيڪي پورٽل کي گهربل آهن. جڏهن توهان تيار آهيو ته ٻيهر ڪوشش ڪريو ٽيپ ڪريو"
+    "user_did_not_answer": "اسان کي اهي تفصيل وقت تي نه مليا جيڪي پورٽل کي گهربل آهن. جڏهن توهان تيار آهيو ته ٻيهر ڪوشش ڪريو ٽيپ ڪريو",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "توهان جا تفصيل",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} سيٽ ٿيل ناهي، تنهن ڪري هي فيچر بند آهي. .env.example ڏسو.",
     "backendUnavailable": "بيڪ اينڊ کان سواءِ هلي رهيو آهي: {{reason}}",
-    "anonymousDisabled": "Supabase پروجيڪٽ تي گمنام سائن ان بند آهي (آٿنٽيڪيشن سيٽنگز)."
+    "anonymousDisabled": "Supabase پروجيڪٽ تي گمنام سائن ان بند آهي (آٿنٽيڪيشن سيٽنگز).",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "قدم {{step}} جو {{total}}",

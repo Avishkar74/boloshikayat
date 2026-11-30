@@ -18,3 +18,20 @@ for (const lang of LANGUAGES.filter((l) => l !== "en")) {
     for (const [key, text] of en) assert.equal(placeholders(other.get(key)!), placeholders(text), `${lang}: ${key}`);
   });
 }
+
+// Every literal t("...") key used in the source exists in English (dynamic keys like `category.${x}` are skipped).
+import { readdirSync, statSync } from "node:fs";
+const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(`${d}/${f}`).isDirectory() ? walk(`${d}/${f}`) : [`${d}/${f}`]));
+
+test("every literal t() key in the source exists in en.json", () => {
+  const root = new URL("../src", import.meta.url).pathname;
+  const missing: string[] = [];
+  for (const file of walk(root).filter((f) => /\.tsx?$/.test(f))) {
+    for (const m of readFileSync(file, "utf8").matchAll(/\bt\(\s*(["'])([\w.]+)\1/g)) if (!en.has(m[2]!)) missing.push(`${file}: ${m[2]}`);
+  }
+  assert.deepEqual(missing, []);
+});
+
+test("the English and Hindi texts no longer call a ready-to-file complaint a practice run", () => {
+  for (const lang of ["en", "hi"]) for (const [key, text] of load(lang)) assert.ok(!/practice run|अभ्यास/i.test(text), `${lang}: ${key}`);
+});

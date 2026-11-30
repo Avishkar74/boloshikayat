@@ -51,7 +51,7 @@ export async function currentLocation(): Promise<LocationResult> {
 export async function describeLocation(lat: number, lng: number): Promise<Place> {
   try {
     const r = await reverseGeocode(lat, lng);
-    return { location: { lat, lng, address: r.address ?? "", city: r.city ?? "" }, ward: r.ward ?? null, portal: r.portal ?? null, geocoded: true };
+    return { location: { lat, lng, address: r.address ?? "", city: r.city ?? "", pincode: r.pincode ?? null, ward: r.ward ?? null }, ward: r.ward ?? null, portal: r.portal ?? null, geocoded: true };
   } catch {
     return { location: { lat, lng, address: "", city: "" }, ward: null, portal: null, geocoded: false };
   }

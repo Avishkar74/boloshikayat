@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "the portal did not accept the location details",
     "ipgrs_step2_rejected": "the portal did not accept the classification",
     "unexpected_error": "something went wrong on our side",
-    "user_did_not_answer": "we did not get the details the portal needs in time. Tap Try again when you are ready"
+    "user_did_not_answer": "we did not get the details the portal needs in time. Tap Try again when you are ready",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "Your details",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} is not set, so this feature is off. See .env.example.",
     "backendUnavailable": "Running without the backend: {{reason}}",
-    "anonymousDisabled": "anonymous sign-in is turned off on the Supabase project (Authentication settings)."
+    "anonymousDisabled": "anonymous sign-in is turned off on the Supabase project (Authentication settings).",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "Step {{step}} of {{total}}",
@@ -213,8 +218,8 @@
     "needsInfoBody": "The portal asks for something we do not know. Tap to see what and why.",
     "otpTitle": "Enter your OTP",
     "otpBody": "The portal sent an OTP to your mobile. Tap to enter it.",
-    "otpPracticeTitle": "Practice OTP",
-    "otpPracticeBody": "Practice run: type any 5 digits to test the OTP step.",
+    "otpPracticeTitle": "Demo OTP",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Your complaint stays ready to file.",
     "doneTitle": "Your complaint is ready",
     "doneBody": "We prepared the portal form. It is ready to file, waiting for your OTP. Tap to see it.",
     "failedTitle": "We could not file your complaint",
@@ -245,7 +250,7 @@
       "father_spouse_name": "Father's or spouse's name",
       "mother_name": "Mother's name",
       "otp": "OTP",
-      "otp_practice": "Practice OTP"
+      "otp_practice": "Demo OTP"
     },
     "reason": {
       "full_name": "The portal files every complaint in the complainant's real name.",
@@ -255,7 +260,7 @@
       "father_spouse_name": "The portal requires the name of your father or spouse. We remember it for your next complaint and nowhere else.",
       "mother_name": "The portal requires your mother's name. We remember it for your next complaint and nowhere else.",
       "otp": "The portal sent this code to your mobile to confirm it is you.",
-      "otp_practice": "This is a practice run, so the portal sent no SMS. Type any 5 digits to test this step. Nothing is submitted."
+      "otp_practice": "The portal sent no SMS here, so type any 5 digits to continue. Your complaint stays ready to file; the final submit is yours."
     },
     "option": {
       "male": "Male",

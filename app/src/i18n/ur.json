@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "پورٹل نے مقام کی تفصیلات قبول نہیں کیں",
     "ipgrs_step2_rejected": "پورٹل نے درجہ بندی قبول نہیں کی",
     "unexpected_error": "ہماری طرف سے کچھ غلط ہو گیا",
-    "user_did_not_answer": "ہمیں وہ تفصیلات وقت پر نہیں ملیں جو پورٹل کو درکار ہیں۔ جب آپ تیار ہوں تو دوبارہ کوشش کریں پر ٹیپ کریں"
+    "user_did_not_answer": "ہمیں وہ تفصیلات وقت پر نہیں ملیں جو پورٹل کو درکار ہیں۔ جب آپ تیار ہوں تو دوبارہ کوشش کریں پر ٹیپ کریں",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "آپ کی تفصیلات",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} سیٹ نہیں ہے، اس لیے یہ فیچر بند ہے۔ .env.example دیکھیں۔",
     "backendUnavailable": "بیک اینڈ کے بغیر چل رہا ہے: {{reason}}",
-    "anonymousDisabled": "سُپابیس پروجیکٹ (تصدیق کی ترتیبات) پر گمنام سائن ان بند ہے۔"
+    "anonymousDisabled": "سُپابیس پروجیکٹ (تصدیق کی ترتیبات) پر گمنام سائن ان بند ہے۔",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "مرحلہ {{step}} کا {{total}}",

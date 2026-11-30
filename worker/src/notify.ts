@@ -139,7 +139,8 @@ type PushKey = "needsInfo" | "otp" | "otpPractice" | "done" | "failed" | "noAnsw
 export function pushMessage(language: Language | string, key: PushKey, url: string, opts: { reason?: string } = {}): PushMessage {
   const load = (l: string) => {
     const file = new URL(`${l}.json`, I18N);
-    return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) as { push?: Record<string, string>; reasons?: Record<string, string> } : {};
+    type Pack = { push?: Record<string, string>; reasons?: Record<string, string> };
+    try { return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) as Pack : {}; } catch { return {}; } // a broken pack must not stop a notification
   };
   const en = load("en");
   const own = (LANGUAGES as readonly string[]).includes(language) && language !== "en" ? load(language) : {};

@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "போர்டல் இருப்பிட விவரங்களை ஏற்கவில்லை",
     "ipgrs_step2_rejected": "போர்டல் வகைப்பாட்டை ஏற்கவில்லை",
     "unexpected_error": "எங்கள் தரப்பில் ஏதோ தவறு நடந்துள்ளது",
-    "user_did_not_answer": "போர்டலுக்குத் தேவையான விவரங்கள் எங்களுக்கு நேரத்தில் கிடைக்கவில்லை. நீங்கள் தயாரானதும் 'மீண்டும் முயற்சிக்கவும்' என்பதைத் தட்டவும்"
+    "user_did_not_answer": "போர்டலுக்குத் தேவையான விவரங்கள் எங்களுக்கு நேரத்தில் கிடைக்கவில்லை. நீங்கள் தயாரானதும் 'மீண்டும் முயற்சிக்கவும்' என்பதைத் தட்டவும்",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "உங்கள் விவரங்கள்",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} அமைக்கப்படவில்லை, எனவே இந்த அம்சம் முடக்கப்பட்டுள்ளது. .env.example-ஐப் பார்க்கவும்.",
     "backendUnavailable": "பின்னணி இல்லாமல் இயங்குகிறது: {{reason}}",
-    "anonymousDisabled": "Supabase திட்டத்தில் அநாமதேய உள்நுழைவு முடக்கப்பட்டுள்ளது (உள்நுழைவு அமைப்புகள்)."
+    "anonymousDisabled": "Supabase திட்டத்தில் அநாமதேய உள்நுழைவு முடக்கப்பட்டுள்ளது (உள்நுழைவு அமைப்புகள்).",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "படி {{step}} / {{total}}",

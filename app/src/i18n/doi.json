@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "पोर्टल ने ठिकाने दी जानकारी स्वीकार नी कीती",
     "ipgrs_step2_rejected": "पोर्टल ने वर्गीकरण स्वीकार नी कीता",
     "unexpected_error": "साडे पासे कुछ गलत होई गेया",
-    "user_did_not_answer": "साणू वेले पर पोर्टल दी लोड़ोदी जानकारी नी मिली। جدो तुस तैयार होओ तदो 'फेंर कोशिश करो' पर टैप करो"
+    "user_did_not_answer": "साणू वेले पर पोर्टल दी लोड़ोदी जानकारी नी मिली। جدो तुस तैयार होओ तदो 'फेंर कोशिश करो' पर टैप करो",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "तुहाडी जानकारी",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} सेट नी ऐ, एस् आस्तै एह् फीचर बंद ऐ। .env.example वेक्खो।",
     "backendUnavailable": "बैकेंड बिना चलदा पया ऐ: {{reason}}",
-    "anonymousDisabled": "सुपाबेस प्रोजेक्ट (प्रमाणीकरण सेटिंग्स) पर अज्ञात साइन-इन बंद ऐ।"
+    "anonymousDisabled": "सुपाबेस प्रोजेक्ट (प्रमाणीकरण सेटिंग्स) पर अज्ञात साइन-इन बंद ऐ।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "कदम {{step}} दा {{total}}",

@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "ପୋର୍ଟାଲ ସ୍ଥାନ ବିବରଣୀ ଗ୍ରହଣ କଲା ନାହିଁ",
     "ipgrs_step2_rejected": "ପୋର୍ଟାଲ ବର୍ଗୀକରଣ ଗ୍ରହଣ କଲା ନାହିଁ",
     "unexpected_error": "ଆମ ପଟେ କିଛି ଭୁଲ୍ ହୋଇଗଲା",
-    "user_did_not_answer": "ପୋର୍ଟାଲର ଆବଶ୍ୟକୀୟ ବିବରଣୀ ଆମେ ସମୟ ମଧ୍ୟରେ ପାଇଲୁ ନାହିଁ। ଆପଣ ପ୍ରସ୍ତୁତ ଥିବାବେଳେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ ଟ୍ୟାପ୍ କରନ୍ତୁ"
+    "user_did_not_answer": "ପୋର୍ଟାଲର ଆବଶ୍ୟକୀୟ ବିବରଣୀ ଆମେ ସମୟ ମଧ୍ୟରେ ପାଇଲୁ ନାହିଁ। ଆପଣ ପ୍ରସ୍ତୁତ ଥିବାବେଳେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ ଟ୍ୟାପ୍ କରନ୍ତୁ",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "ଆପଣଙ୍କର ବିବରଣୀ",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} ସେଟ୍ ହୋଇନାହିଁ, ତେଣୁ ଏହି ଫିଚର୍ ବନ୍ଦ ଅଛି। .env.example ଦେଖନ୍ତୁ।",
     "backendUnavailable": "ବ୍ୟାକ୍‌ଏଣ୍ଡ୍ ବିନା ଚାଲୁଛି: {{reason}}",
-    "anonymousDisabled": "Supabase ପ୍ରୋଜେକ୍ଟରେ (ଅଥେଣ୍ଟିକେସନ୍ ସେଟିଂସ୍) ଅନାମଧେୟ ସାଇନ୍-ଇନ୍ ବନ୍ଦ ଅଛି।"
+    "anonymousDisabled": "Supabase ପ୍ରୋଜେକ୍ଟରେ (ଅଥେଣ୍ଟିକେସନ୍ ସେଟିଂସ୍) ଅନାମଧେୟ ସାଇନ୍-ଇନ୍ ବନ୍ଦ ଅଛି।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{total}} ରୁ ପଦକ୍ଷେପ {{step}}",

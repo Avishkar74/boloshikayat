@@ -2,7 +2,7 @@ import { formatIpgrsAddress, formatIpgrsDescription, type InfoRequestSpec, type 
 import type { Browser, BrowserContext, Page } from "playwright";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import type { Citizen, ClaimedComplaint, DryRunResult, PortalFiler } from "../../types.ts";
+import { PermanentError, type Citizen, type ClaimedComplaint, type DryRunResult, type PortalFiler } from "../../types.ts";
 import {
   BENGALURU_URBAN_DISTRICT, IPGRS_CLASSIFICATION, IPGRS_PATTERNS as P, IPGRS_SELECTORS as S, IPGRS_URL, nearestTaluk, pickOfficer,
   type Option,
@@ -16,8 +16,45 @@ import {
 const HAR = fileURLToPath(new URL("../../../fixtures/ipgrs/flow.har", import.meta.url));
 const PORTAL_HOST = /ipgrs\.karnataka\.gov\.in/;
 
+// A dry run never presses these. Enforced three ways: the filer's code does not click them, the page object
+// throws if asked to (guardDryRun), and the page itself swallows any click that lands on them.
+const FORBIDDEN_SELECTORS: string[] = [S.sendOtp, S.submit];
+const FORBIDDEN_IDS = FORBIDDEN_SELECTORS.map((s) => s.replace(/^#/, ""));
+export class DryRunBoundaryError extends PermanentError {
+  constructor(selector: string) { super(`dry_run_boundary: refused to click ${selector}`); }
+}
+
+export function guardDryRun(page: Page) {
+  const refuse = (selector: unknown) => {
+    if (typeof selector === "string" && FORBIDDEN_IDS.some((id) => selector.includes(id))) throw new DryRunBoundaryError(selector);
+  };
+  for (const method of ["click", "dblclick", "tap", "dispatchEvent"] as const) {
+    const original = page[method].bind(page) as (...a: unknown[]) => Promise<void>;
+    (page as unknown as Record<string, unknown>)[method] = (selector: unknown, ...rest: unknown[]) => {
+      try { refuse(selector); } catch (e) { return Promise.reject(e); }
+      return original(selector, ...rest);
+    };
+  }
+}
+
 async function offlineContext(browser: Browser): Promise<BrowserContext> {
   const context = await browser.newContext({ locale: "en-IN", viewport: { width: 1280, height: 1400 } });
+  try {
+    await configureOffline(context);
+  } catch (e) {
+    await context.close().catch(() => {}); // do not leak the context when setup fails
+    throw e;
+  }
+  return context;
+}
+
+async function configureOffline(context: BrowserContext): Promise<void> {
+  await context.addInitScript((ids: string[]) => {
+    document.addEventListener("click", (e) => {
+      const t = e.target as Element | null;
+      if (t && ids.some((id) => t.closest?.(`#${id}`))) { e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
+  }, FORBIDDEN_IDS);
   await context.route("**/*", (route) => route.abort()); // nothing goes to the network
   await context.routeFromHAR(HAR, { url: PORTAL_HOST, notFound: "abort" });
   // The step-1 summary call is a POST keyed on the description, so it never matches the HAR exactly;
@@ -30,7 +67,6 @@ async function offlineContext(browser: Browser): Promise<BrowserContext> {
     const body = JSON.stringify({ ...JSON.parse(summary.response.content.text), recommendation: null });
     await context.route("**/GrievanceFiling/Summary", (route) => route.fulfill({ status: 200, contentType: "application/json", body }));
   }
-  return context;
 }
 
 async function selectWhenLoaded(page: Page, sel: string, value: string) {
@@ -41,24 +77,45 @@ async function selectWhenLoaded(page: Page, sel: string, value: string) {
 }
 
 const currentStep = (page: Page) => page.$eval(S.currentStep, (b) => b.textContent!.replace(/\D/g, "").charAt(0)).catch(() => "");
+/** The 10 digit mobile number from what people type: "+91 98765-43210", "09876543210". Anything else is returned as is. */
+export function normalizeMobile(v: string | null | undefined): string {
+  const digits = (v ?? "").replace(/[\s().-]/g, "");
+  const m = /^(?:\+?91|0)?([0-9]{10})$/.exec(digits);
+  return m ? m[1]! : (v ?? "").trim();
+}
 const pincodeOf = (text: string) => text.match(/\b(5[0-9]{5})\b/)?.[1] ?? "";
 
 export class IpgrsFiler implements PortalFiler {
   readonly portalId = "karnataka_ipgrs";
-  private readonly browser: Browser;
+  private readonly browser: Browser | (() => Promise<Browser>);
 
-  constructor(browser: Browser) {
+  /** A function lets the caller hand out a fresh browser after Chromium crashed. */
+  constructor(browser: Browser | (() => Promise<Browser>)) {
     this.browser = browser;
   }
 
-  async dryRun(c: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen): Promise<DryRunResult> {
+  async dryRun(c: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen, signal?: AbortSignal): Promise<DryRunResult> {
     const path = IPGRS_CLASSIFICATION[c.category];
     if (!path) return { ok: false, reason: `ipgrs_category_not_mapped:${c.category}` };
-    if (c.lat == null || c.lng == null) return { ok: false, reason: "location_missing" };
+    if (typeof c.lat !== "number" || typeof c.lng !== "number" || !Number.isFinite(c.lat) || !Number.isFinite(c.lng)) return { ok: false, reason: "location_missing" };
+    const { lat, lng } = c as { lat: number; lng: number };
+    // The ward polygons are the routing authority: a point outside them (Hosur, Anekal, a swapped lat/lng)
+    // must not be filed with a Bengaluru taluk and officer.
+    const polygonWard = wardAt(lat, lng);
+    if (!polygonWard) return { ok: false, reason: "location_outside_bengaluru" };
+    signal?.throwIfAborted();
 
-    const context = await offlineContext(this.browser);
-    const page = await context.newPage();
+    const browser = typeof this.browser === "function" ? await this.browser() : this.browser;
+    let context: BrowserContext | undefined;
+    // On abort (job timeout, shutdown) close the browser context at once, which also unblocks every pending
+    // Playwright call, so nothing keeps running in Chromium after the runner gave up on this job.
+    const onAbort = () => { void context?.close().catch(() => {}); };
+    signal?.addEventListener("abort", onAbort, { once: true });
     try {
+      context = await offlineContext(browser);
+      if (signal?.aborted) throw signal.reason;
+      const page = await context.newPage();
+      guardDryRun(page);
       await progress("opening_portal");
       await page.goto(IPGRS_URL, { waitUntil: "networkidle", timeout: 60_000 });
       if ((await page.inputValue(S.languageToggle).catch(() => "")) === "English") await page.click(S.languageToggle);
@@ -69,9 +126,9 @@ export class IpgrsFiler implements PortalFiler {
       const filled: Record<string, string> = { description, address };
       await page.fill(S.description, description);
       await selectWhenLoaded(page, S.district, BENGALURU_URBAN_DISTRICT);
-      filled.taluk = nearestTaluk(c.lat, c.lng);
+      filled.taluk = nearestTaluk(lat, lng);
       await selectWhenLoaded(page, S.taluk, filled.taluk);
-      filled.pincode = pincodeOf(`${c.address} ${c.location_text}`);
+      filled.pincode = pincodeOf(`${c.address ?? ""} ${c.location_text ?? ""}`);
       if (filled.pincode) await page.fill(S.pincode, filled.pincode);
       await page.fill(S.address, address);
       await page.click(S.next);
@@ -87,9 +144,8 @@ export class IpgrsFiler implements PortalFiler {
       await page.waitForFunction((s) => [...(document.querySelector(s) as HTMLSelectElement | null)?.options ?? []].some((o) => o.value), S.officer, { timeout: 15_000 });
       const officers: Option[] = await page.$$eval(`${S.officer} option`, (os) =>
         os.map((o) => ({ value: (o as HTMLOptionElement).value, text: o.textContent!.trim() })));
-      const polygonWard = c.lat != null && c.lng != null ? wardAt(c.lat, c.lng) : null;
       const officer = pickOfficer(officers, path.officerRole, `${c.address ?? ""} ${c.location_text ?? ""}`,
-        { no: polygonWard?.no, name: c.ward ?? polygonWard?.name });
+        { no: polygonWard.no, name: c.ward ?? polygonWard.name });
       if (!officer) return { ok: false, reason: "ipgrs_ward_officer_not_found", screenshot: await page.screenshot({ fullPage: true }) };
       await page.selectOption(S.officer, officer.value);
       filled.officer = officer.text;
@@ -109,7 +165,8 @@ export class IpgrsFiler implements PortalFiler {
       // STOP: the next actions would be Send OTP and Submit, which a dry run never takes.
       return { ok: true, screenshot: await page.screenshot({ fullPage: true }), filled };
     } finally {
-      await context.close();
+      signal?.removeEventListener("abort", onAbort);
+      await context?.close().catch(() => {}); // a failing close must not hide the real error
     }
   }
 }
@@ -126,7 +183,7 @@ async function fillCitizen(page: Page, c: ClaimedComplaint, citizen: Citizen, fi
   const known = { ...citizen.answers };
   const profileName = citizen.profile.full_name?.trim() ?? "";
   const name = [known.full_name_english, profileName].find((v) => matches(P.name, v));
-  const mobile = [citizen.profile.mobile, known.mobile].find((v) => matches(P.mobile, v));
+  const mobile = [citizen.profile.mobile, known.mobile].map(normalizeMobile).find((v) => matches(P.mobile, v));
   const genders = await page.$$eval(`${S.gender} option`, (os) =>
     os.map((o) => ({ value: (o as HTMLOptionElement).value, label: o.textContent!.split("/").pop()!.trim() })).filter((o) => o.value));
   const gender = genders.find((g) => g.value === known.gender)?.value;
@@ -148,7 +205,7 @@ async function fillCitizen(page: Page, c: ClaimedComplaint, citizen: Citizen, fi
   const got = ask.length ? await citizen.ask(ask) : {};
   const value = (field: string, fallback?: string) => (got[field] ?? fallback ?? "").trim();
   filled.name = value(profileName && !name ? "full_name_english" : "full_name", name);
-  filled.mobile = value("mobile", mobile);
+  filled.mobile = normalizeMobile(value("mobile", mobile));
   filled.gender = value("gender", gender);
   filled.fatherSpouse = value("father_spouse_name", fatherSpouse);
 

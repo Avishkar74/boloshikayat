@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "పోర్టల్ స్థాన వివరాలను అంగీకరించలేదు",
     "ipgrs_step2_rejected": "పోర్టల్ వర్గీకరణను అంగీకరించలేదు",
     "unexpected_error": "మా వైపు ఏదో తప్పు జరిగింది",
-    "user_did_not_answer": "పోర్టల్‌కు కావలసిన వివరాలు మాకు సమయంలోపు అందలేదు. మీరు సిద్ధంగా ఉన్నప్పుడు మళ్లీ ప్రయత్నించండి నొక్కండి"
+    "user_did_not_answer": "పోర్టల్‌కు కావలసిన వివరాలు మాకు సమయంలోపు అందలేదు. మీరు సిద్ధంగా ఉన్నప్పుడు మళ్లీ ప్రయత్నించండి నొక్కండి",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "మీ వివరాలు",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} సెట్ చేయబడలేదు, కాబట్టి ఈ ఫీచర్ ఆఫ్‌లో ఉంది. .env.exampleని చూడండి.",
     "backendUnavailable": "బ్యాకెండ్ లేకుండా నడుస్తోంది: {{reason}}",
-    "anonymousDisabled": "Supabase ప్రాజెక్ట్‌లో అనామక సైన్-ఇన్ ఆఫ్‌ చేయబడింది (ధృవీకరణ సెట్టింగ్‌లు)."
+    "anonymousDisabled": "Supabase ప్రాజెక్ట్‌లో అనామక సైన్-ఇన్ ఆఫ్‌ చేయబడింది (ధృవీకరణ సెట్టింగ్‌లు).",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{total}}లో {{step}} వ అడుగు",

@@ -19,6 +19,7 @@ export async function consumeGeocodeUsage(
     method: "POST",
     headers: { apikey: config.serviceKey, authorization: `Bearer ${config.serviceKey}`, "content-type": "application/json" },
     body: JSON.stringify({ p_user: userId, p_limit: limit }),
+    signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`consume_geocode_usage ${res.status}`);
   const [row] = await res.json() as { allowed: boolean }[];

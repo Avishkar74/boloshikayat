@@ -10,7 +10,7 @@ import { colors, radius, space, type } from "../theme";
 // "compact" is a header button that opens the same list in a sheet.
 
 async function choose(l: Language) {
-  await setLanguage(l);
+  await setLanguage(l).catch(() => {});
   await saveProfile({ language: l }).catch(() => {}); // signed out or offline: the device keeps the choice
 }
 
@@ -40,7 +40,7 @@ export function LanguagePicker({ compact }: { compact?: boolean }) {
       </Pressable>
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setOpen(false)} accessibilityLabel={t("detail.back")}>
-          <Pressable style={styles.sheet} onPress={() => {}}>
+          <Pressable style={styles.sheet} onPress={() => {}} accessible={false}>
             <Text style={styles.title}>{t("language.label")}</Text>
             <ScrollView>{list}</ScrollView>
           </Pressable>

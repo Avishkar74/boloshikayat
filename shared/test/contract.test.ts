@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { AgentTurn, ConverseRequest, STATES, canTransition, portalForCity, portalForLocation } from "../src/index.ts";
+import { AgentTurn, ConverseRequest, STATES, canTransition, TRANSITIONS, portalForCity, portalForLocation } from "../src/index.ts";
 
 test("state machine: actors and terminal state", () => {
   assert.ok(canTransition("drafted", "filing", "app"));
@@ -43,4 +43,14 @@ test("agent turn: rejects unknown category", () => {
   };
   assert.ok(AgentTurn.safeParse(turn).success);
   assert.ok(!AgentTurn.safeParse({ ...turn, complaint: { ...turn.complaint, category: "aliens" } }).success);
+});
+
+
+test("canTransition ignores unknown and inherited keys", () => {
+  assert.equal(canTransition("constructor" as never, "filing", "app"), false);
+  assert.equal(canTransition("drafted", "toString" as never, "app"), false);
+  assert.equal(canTransition("drafted", "filing", "app"), true);
+  assert.equal(canTransition("drafted", "filing", "worker"), false);
+  assert.equal(canTransition("filed", "failed", "worker"), false); // filed is terminal
+  assert.deepEqual(TRANSITIONS.filed, {});
 });

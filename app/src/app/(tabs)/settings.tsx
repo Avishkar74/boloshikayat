@@ -2,13 +2,14 @@ import { getRecordingPermissionsAsync } from "expo-audio";
 import { getCameraPermissionsAsync } from "expo-image-picker";
 import * as Location from "expo-location";
 import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Alert, KeyboardAvoidingView, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { PhoneSignIn } from "../../components/PhoneSignIn";
-import { enablePush, pushPermission } from "../../lib/push";
+import { confirmAction, notify } from "../../lib/dialog";
+import { enablePush, forgetPush, pushPermission } from "../../lib/push";
 import { onboardingEnabled, resetOnboarding } from "../../lib/onboarding";
 import { getPhoneStatus, type PhoneStatus } from "../../lib/phoneLink";
 import { deleteMyData, getProfile, saveProfile, type Profile } from "../../lib/profile";
@@ -26,6 +27,8 @@ export default function Settings() {
   const [saved, setSaved] = useState(false);
   const [perms, setPerms] = useState<Record<string, boolean>>({});
   const [phone, setPhone] = useState<PhoneStatus>({ verified: false, mobile: null });
+  const savedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(savedTimer.current), []);
   const refreshPhone = useCallback(() => { getPhoneStatus().then(setPhone).catch(() => {}); }, []);
 
   useFocusEffect(useCallback(() => {
@@ -40,32 +43,36 @@ export default function Settings() {
     if (!profile) return;
     const input = { full_name: profile.full_name ?? "", mobile: profile.mobile ?? "", email: profile.email ?? "", city: profile.city ?? "" };
     const errors = validateProfile(input);
-    if (errors.full_name) return Alert.alert(t(`onboarding.error.${errors.full_name}`, { field: t("settings.name") }));
-    if (errors.mobile) return Alert.alert(t("settings.invalidMobile"));
-    if (errors.email) return Alert.alert(t("settings.invalidEmail"));
-    await saveProfile(normalizeProfile(input));
+    if (errors.full_name) return notify(t(`onboarding.error.${errors.full_name}`, { field: t("settings.name") }));
+    if (errors.mobile) return notify(t("settings.invalidMobile"));
+    if (errors.email) return notify(t("settings.invalidEmail"));
+    try {
+      await saveProfile(normalizeProfile(input));
+    } catch {
+      return notify(t("home.error"));
+    }
     setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    clearTimeout(savedTimer.current);
+    savedTimer.current = setTimeout(() => setSaved(false), 2000);
   }
 
-  function onDelete() {
-    Alert.alert(t("settings.deleteTitle"), t("settings.deleteBody"), [
-      { text: t("detail.cancel"), style: "cancel" },
-      {
-        text: t("settings.deleteConfirm"), style: "destructive", onPress: async () => {
-          try {
-            await deleteMyData();
-            await supabase.auth.signOut();
-            await supabase.auth.signInAnonymously(); // MVP: a fresh development user
-            setProfile(await getProfile());
-            refreshPhone();
-            Alert.alert(t("settings.deleted"));
-          } catch {
-            Alert.alert(t("home.error"));
-          }
-        },
-      },
-    ]);
+  async function onDelete() {
+    const yes = await confirmAction({
+      title: t("settings.deleteTitle"), body: t("settings.deleteBody"), confirm: t("settings.deleteConfirm"), cancel: t("detail.cancel"), destructive: true,
+    });
+    if (!yes) return;
+    try {
+      await forgetPush(); // stop push to this device before the account goes
+      await deleteMyData();
+      await supabase.auth.signOut();
+      const { error } = await supabase.auth.signInAnonymously(); // MVP: a fresh development user
+      if (error) throw error;
+      setProfile(await getProfile());
+      refreshPhone();
+      notify(t("settings.deleted"));
+    } catch {
+      notify(t("home.error"));
+    }
   }
 
   const field = (key: Field, label: string, keyboard: "default" | "phone-pad" | "email-address" = "default") => (
@@ -92,7 +99,7 @@ export default function Settings() {
             {field("mobile", t("settings.mobile"), "phone-pad")}
             {field("email", t("settings.email"), "email-address")}
             {field("city", t("settings.city"))}
-            <Pressable style={styles.primary} onPress={onSave} accessibilityRole="button">
+            <Pressable style={styles.primary} onPress={onSave} accessibilityRole="button" accessibilityLabel={t("settings.save")}>
               <Text style={styles.primaryText}>{saved ? t("settings.saved") : t("settings.save")}</Text>
             </Pressable>
           </Section>
@@ -116,7 +123,8 @@ export default function Settings() {
               <View key={p} style={styles.permRow}>
                 <Text style={styles.permName}>{t(`settings.perm.${p}`)}</Text>
                 {p === "notifications" && !perms[p] ? (
-                  <Pressable onPress={() => enablePush(true).then((on) => setPerms((x) => ({ ...x, notifications: on })))} accessibilityRole="button">
+                  <Pressable onPress={() => enablePush(true).then((on) => setPerms((x) => ({ ...x, notifications: on })))} accessibilityRole="button"
+                    accessibilityLabel={`${t(`settings.perm.${p}`)}: ${t("onboarding.allow")}`}>
                     <Text style={styles.link}>{t("onboarding.allow")}</Text>
                   </Pressable>
                 ) : (
@@ -126,21 +134,21 @@ export default function Settings() {
                 )}
               </View>
             ))}
-            <Pressable onPress={() => Linking.openSettings().catch(() => {})} accessibilityRole="button" style={{ marginTop: space.sm }}>
+            <Pressable onPress={() => Linking.openSettings().catch(() => {})} accessibilityRole="button" accessibilityLabel={t("settings.openSystem")} style={{ marginTop: space.sm }}>
               <Text style={styles.link}>{t("settings.openSystem")}</Text>
             </Pressable>
           </Section>
 
           {onboardingEnabled && (
             <Section title={t("onboarding.againTitle")}>
-              <Pressable onPress={async () => { await resetOnboarding(); router.replace("/onboarding"); }} accessibilityRole="button">
+              <Pressable onPress={async () => { await resetOnboarding(); router.replace("/onboarding"); }} accessibilityRole="button" accessibilityLabel={t("onboarding.again")}>
                 <Text style={styles.link}>{t("onboarding.again")}</Text>
               </Pressable>
             </Section>
           )}
 
           <Section title={t("settings.privacy")}>
-            <Pressable style={styles.danger} onPress={onDelete} accessibilityRole="button">
+            <Pressable style={styles.danger} onPress={onDelete} accessibilityRole="button" accessibilityLabel={t("settings.deleteTitle")}>
               <Text style={styles.dangerText}>{t("settings.deleteTitle")}</Text>
             </Pressable>
           </Section>

@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "پورٹلس نٛہِ قبوٗل کوٚر جایٕہ مُتلِق تفصیل",
     "ipgrs_step2_rejected": "پورٹلس نٛہِ قبوٗل کوٚر زٲژ بندی",
     "unexpected_error": "کانٛہہ گۄلتی گیٚہ اسہِ طرفہٕ",
-    "user_did_not_answer": "اسہِ نٛہِ میٚولِو وہِ تفصیل یوٚس پورٹلس چھُ ضروٗری. دوبارہ کوٚشش کٔرِھو ٹَیپ کٔرِھو ییلہِ توہِ تیار چھِوی"
+    "user_did_not_answer": "اسہِ نٛہِ میٚولِو وہِ تفصیل یوٚس پورٹلس چھُ ضروٗری. دوبارہ کوٚشش کٔرِھو ٹَیپ کٔرِھو ییلہِ توہِ تیار چھِوی",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "توهِ مُتلِق تفصیل",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} چھُ نہٕ سیٹ، اَمہِ سۭتۍ چھُ یہِ فیچر بَنْد. وُچِھو .env.example.",
     "backendUnavailable": "بیک اینڈ بغٲر چلاوُن: {{reason}}",
-    "anonymousDisabled": "anonymous sign-in چھُ Supabase پروجیکٹس پؠٹھ بَنْد (Authentication settings)."
+    "anonymousDisabled": "anonymous sign-in چھُ Supabase پروجیکٹس پؠٹھ بَنْد (Authentication settings).",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "قدم {{step}} پؠٹھ {{total}}",

@@ -75,10 +75,19 @@ export interface Notifier {
 
 /** The user stopped the wait (cancelled) or did not answer in time. */
 export class NoAnswerError extends Error {
-  readonly why: "timeout" | "cancelled";
-  constructor(why: "timeout" | "cancelled") {
+  /** "rejected": the (practice) OTP was refused more often than the retry limit allows. */
+  readonly why: "timeout" | "cancelled" | "rejected";
+  constructor(why: "timeout" | "cancelled" | "rejected") {
     super(`no answer: ${why}`);
     this.why = why;
+  }
+}
+
+/** A failure that retrying cannot fix (bad input, portal changed shape): the job fails at once. */
+export class PermanentError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PermanentError";
   }
 }
 
@@ -102,6 +111,7 @@ export type DryRunResult =
 export interface PortalFiler {
   readonly portalId: string;
   /** Fills the form, asking the citizen for what is missing, and stops before submitting. Never submits.
-   *  Without a citizen it stops at the first page that needs one. */
-  dryRun(complaint: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen): Promise<DryRunResult>;
+   *  Without a citizen it stops at the first page that needs one. When `signal` aborts (job timeout or worker
+   *  shutdown) the filer must close its browser context and stop. */
+  dryRun(complaint: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen, signal?: AbortSignal): Promise<DryRunResult>;
 }

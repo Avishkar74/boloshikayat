@@ -419,6 +419,7 @@ import_map = "./functions/deno.json"
 
 [functions.send-otp]
 verify_jwt = true
+import_map = "./functions/deno.json"
 
 [functions.geocode]
 verify_jwt = true
@@ -426,3 +427,4 @@ import_map = "./functions/deno.json"
 
 [functions.link-phone]
 verify_jwt = true
+import_map = "./functions/deno.json"

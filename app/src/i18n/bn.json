@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "পোর্টালটি অবস্থানের বিবরণ গ্রহণ করেনি।",
     "ipgrs_step2_rejected": "পোর্টালটি শ্রেণীবিভাগ গ্রহণ করেনি।",
     "unexpected_error": "আমাদের দিক থেকে কিছু ভুল হয়েছে।",
-    "user_did_not_answer": "আমরা সময়মতো পোর্টালে প্রয়োজনীয় বিবরণ পাইনি। প্রস্তুত হলে আবার চেষ্টা করুন-এ ট্যাপ করুন।"
+    "user_did_not_answer": "আমরা সময়মতো পোর্টালে প্রয়োজনীয় বিবরণ পাইনি। প্রস্তুত হলে আবার চেষ্টা করুন-এ ট্যাপ করুন।",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "আপনার বিবরণ",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} সেট করা নেই, তাই এই বৈশিষ্ট্যটি বন্ধ আছে। .env.example দেখুন।",
     "backendUnavailable": "Running without the backend: {{reason}}",
-    "anonymousDisabled": "Supabase প্রকল্পে (Authentication settings) বেনামী সাইন-ইন বন্ধ করা হয়েছে।"
+    "anonymousDisabled": "Supabase প্রকল্পে (Authentication settings) বেনামী সাইন-ইন বন্ধ করা হয়েছে।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "Step {{step}} of {{total}}",

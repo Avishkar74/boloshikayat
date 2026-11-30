@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "પોર્ટાલે લોકેશનની વિગતો સ્વીકારી નથી",
     "ipgrs_step2_rejected": "પોર્ટાલે વર્ગીકરણ સ્વીકાર્યું નથી",
     "unexpected_error": "અમારી બાજુ કંઈક ખોટું થયું",
-    "user_did_not_answer": "અમને પોર્ટલને જોઈતી વિગતો સમયસર મળી નથી. જ્યારે તમે તૈયાર હોવ ત્યારે ફરી પ્રયાસ કરો પર ટેપ કરો"
+    "user_did_not_answer": "અમને પોર્ટલને જોઈતી વિગતો સમયસર મળી નથી. જ્યારે તમે તૈયાર હોવ ત્યારે ફરી પ્રયાસ કરો પર ટેપ કરો",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "તમારી વિગતો",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} સેટ નથી, તેથી આ સુવિધા બંધ છે. .env.example જુઓ.",
     "backendUnavailable": "બેકએન્ડ વગર ચાલી રહ્યું છે: {{reason}}",
-    "anonymousDisabled": "સુપાબેસ પ્રોજેક્ટ પર અનામી સાઇન-ઇન બંધ છે (ઓથેન્ટિકેશન સેટિંગ્સ)."
+    "anonymousDisabled": "સુપાબેસ પ્રોજેક્ટ પર અનામી સાઇન-ઇન બંધ છે (ઓથેન્ટિકેશન સેટિંગ્સ).",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{total}} માંથી સ્ટેપ {{step}}",

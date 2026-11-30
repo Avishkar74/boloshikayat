@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "ᱯᱳᱨᱴᱟᱞ ᱴᱷᱟᱶ ᱨᱮᱱᱟᱜ ᱵᱤᱵᱚᱨᱚᱱ ᱵᱟᱭ ᱦᱟᱛᱟᱣ ᱞᱮᱫᱟ",
     "ipgrs_step2_rejected": "ᱯᱳᱨᱴᱟᱞ ᱠᱞᱟᱥᱤᱯᱷᱤᱠᱮᱥᱚᱱ ᱵᱟᱭ ᱦᱟᱛᱟᱣ ᱞᱮᱫᱟ",
     "unexpected_error": "ᱟᱞᱮᱭᱟᱜ ᱥᱮᱫ ᱨᱮ ᱪᱮᱫ ᱠᱷᱚᱱ ᱵᱷᱩᱞ ᱮᱱᱟ",
-    "user_did_not_answer": "ᱯᱳᱨᱴᱟᱞ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱵᱤᱵᱚᱨᱚᱱ ᱚᱠᱛᱚ ᱨᱮ ᱵᱟᱞᱤᱧ ᱧᱟᱢ ᱠᱮᱫᱟ᱾ ᱟᱢ तयाᱨ ᱛᱟᱦᱮᱸᱱ ᱨᱮ 'ᱦᱚᱲ ᱨᱩᱣᱟᱹᱲ ᱢᱮ' ᱚᱛᱟᱭ ᱢᱮ"
+    "user_did_not_answer": "ᱯᱳᱨᱴᱟᱞ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱵᱤᱵᱚᱨᱚᱱ ᱚᱠᱛᱚ ᱨᱮ ᱵᱟᱞᱤᱧ ᱧᱟᱢ ᱠᱮᱫᱟ᱾ ᱟᱢ तयाᱨ ᱛᱟᱦᱮᱸᱱ ᱨᱮ 'ᱦᱚᱲ ᱨᱩᱣᱟᱹᱲ ᱢᱮ' ᱚᱛᱟᱭ ᱢᱮ",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "ᱟᱢᱟᱜ ᱵᱤᱵᱚᱨᱚᱱ",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} ᱫᱚ ᱵᱟᱝ ᱥᱮᱴ ᱟᱠᱟᱱᱟ, ᱚᱱᱟᱛᱮ ᱱᱚᱣᱟ ᱯᱷᱤᱪᱚᱨ ᱫᱚ ᱵᱚᱸᱫᱽ ᱜᱮᱭᱟ᱾ .env.example ᱧᱮᱞ ᱢᱮ᱾",
     "backendUnavailable": "ᱵᱮᱠᱮᱱᱰ ᱵᱟᱹᱱᱩᱜ ᱠᱟᱛᱮ ᱪᱟᱹᱞᱩᱜ ᱠᱟᱱᱟ: {{reason}}",
-    "anonymousDisabled": "Supabase ᱯᱨᱳᱡᱮᱠᱴ (Authentication settings) ᱨᱮ ᱵᱮᱱᱟᱣᱤᱡ ᱵᱟᱝ ᱩᱯᱨᱩᱢ ᱥᱤᱱ-ᱤᱱ ᱵᱚᱸᱫᱽ ᱟᱠᱟᱱᱟ᱾"
+    "anonymousDisabled": "Supabase ᱯᱨᱳᱡᱮᱠᱴ (Authentication settings) ᱨᱮ ᱵᱮᱱᱟᱣᱤᱡ ᱵᱟᱝ ᱩᱯᱨᱩᱢ ᱥᱤᱱ-ᱤᱱ ᱵᱚᱸᱫᱽ ᱟᱠᱟᱱᱟ᱾",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{step}} ᱨᱮᱱᱟᱜ {{total}} ᱫᱷᱟᱯ",

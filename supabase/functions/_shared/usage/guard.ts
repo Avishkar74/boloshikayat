@@ -45,6 +45,7 @@ export async function consumeUsage(
     method: "POST",
     headers: { apikey: config.serviceKey, authorization: `Bearer ${config.serviceKey}`, "content-type": "application/json" },
     body: JSON.stringify({ p_user: userId, p_audio: audio, p_limit: limits.daily, p_audio_limit: limits.audio }),
+    signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`consume_usage ${res.status}`);
   const [row] = await res.json() as { allowed: boolean; converse_calls: number; audio_calls: number }[];

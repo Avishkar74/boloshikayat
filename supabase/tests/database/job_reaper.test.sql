@@ -1,5 +1,5 @@
 begin;
-select plan(11);
+select plan(9);
 
 delete from public.filing_jobs; -- isolate from dev rows (rolled back)
 insert into auth.users (id, email) values ('44444444-4444-4444-4444-444444444444', 'r@test.local');
@@ -28,21 +28,25 @@ select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-4444444
 select throws_ok($$ select public.worker_reap_jobs() $$, '42501', null, 'users cannot run the reaper');
 reset role;
 
-grant usage on schema extensions to filing_worker; -- test only: pgTAP lives there
+-- filing_worker has no access to schema extensions (pgTAP): it only runs the calls, results are checked as the owner.
 set local role filing_worker;
-select is(public.worker_reap_jobs(), 1, 'the reaper fails exactly the lost job');
+select set_config('t.reaped1', public.worker_reap_jobs()::text, true);
 reset role;
+select is(current_setting('t.reaped1')::int, 1, 'the reaper fails exactly the lost job');
 select is((select status::text from public.filing_jobs where id = current_setting('t.lost')::bigint), 'failed', 'lost job is failed');
 select is((select state::text || '/' || failure_reason from public.complaints where id = 'cccccccc-0000-0000-0000-000000000001'),
   'failed/worker_lost', 'its complaint failed with worker_lost');
 select is((select status::text from public.filing_jobs where id = current_setting('t.alive')::bigint), 'running', 'a live lease is left alone');
 select is((select status::text from public.filing_jobs where id = current_setting('t.retry')::bigint), 'running', 'a job with attempts left is left for claim_filing_job');
 set local role filing_worker;
-select is(public.worker_reap_jobs(), 0, 'reaping again does nothing');
+select set_config('t.reaped2', public.worker_reap_jobs()::text, true);
+reset role;
+select is(current_setting('t.reaped2')::int, 0, 'reaping again does nothing');
 
 -- release guard: a failed job cannot be requeued; a running one can
-select lives_ok($$ select public.worker_release_job(current_setting('t.lost')::bigint, 'late') $$, 'releasing a failed job is a no-op');
-select lives_ok($$ select public.worker_release_job(current_setting('t.retry')::bigint, 'crash') $$, 'releasing a running job works');
+set local role filing_worker;
+select public.worker_release_job(current_setting('t.lost')::bigint, 'late'); -- no-op on a failed job
+select public.worker_release_job(current_setting('t.retry')::bigint, 'crash');
 reset role;
 select is((select status::text from public.filing_jobs where id = current_setting('t.lost')::bigint), 'failed', 'a failed job stays failed after release');
 select is((select status::text from public.filing_jobs where id = current_setting('t.retry')::bigint), 'queued', 'a running job is requeued by release');

@@ -56,3 +56,38 @@ test("GeoLocation: new fields are optional and validated", () => {
   assert.equal(GeoLocation.safeParse({ ...base, pincode: "56001" }).success, false);
   assert.equal(GeoLocation.safeParse({ ...base, accuracyM: -1 }).success, false);
 });
+
+test("wardAt rejects NaN, null, strings, Infinity, out-of-range and swapped coordinates", () => {
+  const bad: [unknown, unknown][] = [[NaN, 77.6], [12.9, NaN], [null, null], [undefined, 77.6], ["12.97", "77.59"], [Infinity, 77.6],
+    [12.97, -Infinity], [91, 77.6], [12.97, 181], [77.6408, 12.9784] /* lat/lng swapped */];
+  for (const [lat, lng] of bad) {
+    assert.equal(wardAt(lat as number, lng as number), null, `${lat},${lng}`);
+    assert.equal(inBengaluru(lat as number, lng as number), false);
+    assert.equal(portalForCoordinates(lat as number, lng as number), null);
+  }
+});
+
+test("a point exactly on a ward vertex or edge is inside, and never throws", () => {
+  const [, , rings] = BENGALURU_WARDS[0]!;
+  const ring = rings[0]!;
+  const [lng, lat] = [ring[0]!, ring[1]!]; // a vertex
+  assert.ok(wardAt(lat, lng), "vertex");
+  const mid = [(ring[0]! + ring[2]!) / 2, (ring[1]! + ring[3]!) / 2] as const; // the middle of an edge
+  assert.ok(wardAt(mid[1], mid[0]), "edge midpoint");
+});
+
+test("every ward's first vertex is inside the city (the boundary is inclusive)", () => {
+  for (const [no, , rings] of BENGALURU_WARDS) assert.ok(wardAt(rings[0]![1]!, rings[0]![0]!), `ward ${no}`);
+});
+
+test("a city called constructor or __proto__ is unsupported instead of throwing", () => {
+  for (const city of ["constructor", "__proto__", "toString", "hasOwnProperty"]) assert.equal(portalForCity(city), null, city);
+  assert.equal(portalForCity(undefined as unknown as string), null);
+  assert.equal(portalForLocation({ city: "constructor" }), null);
+});
+
+test("points just outside the city on all sides are not routed", () => {
+  for (const [lat, lng] of [[13.4, 77.6], [12.5, 77.6], [12.97, 77.2], [12.97, 78.0], [0, 0]] as const) {
+    assert.equal(portalForCoordinates(lat, lng), null, `${lat},${lng}`);
+  }
+});

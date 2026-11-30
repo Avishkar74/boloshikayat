@@ -1,4 +1,4 @@
-import { maskPhone, nationalNumber, phoneAlias } from "./alias.ts";
+import { nationalNumber, phoneAlias } from "./alias.ts";
 import { type FetchJwks, TokenError, verifyFirebasePhoneToken } from "./firebase.ts";
 
 // The decision logic of link-phone, behind a port so it is tested without Supabase.
@@ -47,10 +47,13 @@ export async function linkPhone(
   }
   const alias = phoneAlias(phone);
   if (!alias || !nationalNumber(phone)) return { status: 400, body: { error: "unsupported_number" } };
-  log(`link-phone: verified ${maskPhone(phone)}`);
 
   const existing = await deps.admin.findByAlias(alias);
-  if (existing?.id === caller.id) return { status: 200, body: { mode: "linked" } };
+  if (existing?.id === caller.id) {
+    // A retry after a half-finished upgrade (alias set, profile not finalized) completes it; both steps are idempotent.
+    if (caller.isAnonymous) await deps.admin.upgrade(caller.id, alias, phone);
+    return { status: 200, body: { mode: "linked" } };
+  }
 
   if (existing) {
     // Recovery on a new device: sign in as the permanent account. The anonymous account's data stays behind.

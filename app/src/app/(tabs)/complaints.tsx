@@ -45,7 +45,8 @@ export default function Complaints() {
           onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}
         ListEmptyComponent={<Text style={styles.empty}>{t("complaints.empty")}</Text>}
         renderItem={({ item }) => (
-          <Pressable style={styles.row} onPress={() => router.push(`/complaint/${item.id}`)} accessibilityRole="button">
+          <Pressable style={styles.row} onPress={() => router.push(`/complaint/${item.id}`)} accessibilityRole="button"
+            accessibilityLabel={`${t(`category.${item.category}`)}: ${item.summary}`}>
             <View style={styles.rowTop}>
               <Text style={styles.category}>{t(`category.${item.category}`)}</Text>
               <StateChip state={item.state} dryRun={!item.ticket_number} />

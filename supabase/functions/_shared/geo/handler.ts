@@ -47,7 +47,7 @@ export async function handleGeocode(userId: string, body: unknown, deps: Geocode
     return guarded(userId, deps, async () => {
       const geo = await deps.throttle.run("nominatim", () => deps.reverse.reverse(lat, lng));
       const result = withWard({ address: geo.address, city: geo.city, pincode: geo.pincode, sublocality: geo.sublocality }, lat, lng);
-      await deps.cache.put(lat, lng, result);
+      if (result.address) await deps.cache.put(lat, lng, result); // "unable to geocode" answers are not worth 30 days
       return respond(result);
     });
   }

@@ -74,9 +74,17 @@ export default function Onboarding() {
 
   // Fast path: a demo profile and recorded consent, permissions asked later when a feature needs them.
   // All saves are best effort, like the normal flow.
+  const demoing = useRef(false);
   async function demo() {
+    if (demoing.current) return; // a double tap or a re-render must not run it twice
+    demoing.current = true;
+    // Someone repeating the introduction ("Show it again") keeps their real details; only a blank profile gets the demo one.
+    const existing = await getProfile().catch(() => null);
+    const hasDetails = !!existing?.full_name && !!existing?.mobile;
     await Promise.all([
-      best(saveProfile({ ...normalizeProfile(DEMO_PROFILE), consent_at: new Date().toISOString() })),
+      best(saveProfile(hasDetails
+        ? { consent_at: new Date().toISOString() }
+        : { ...normalizeProfile(DEMO_PROFILE), consent_at: new Date().toISOString() })),
       finishOnboarding(),
     ]);
     router.replace("/report");
@@ -113,7 +121,7 @@ export default function Onboarding() {
 
 function Primary({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) {
   return (
-    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityState={{ disabled }}
+    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }}
       style={[styles.primary, disabled && { opacity: 0.4 }]}>
       <Text style={styles.primaryText}>{label}</Text>
     </Pressable>
@@ -173,7 +181,7 @@ function Demo({ onNext }: { onNext: () => void }) {
       <View style={{ height: space.xl }} />
       <Primary label={i < SLIDES.length - 1 ? t("onboarding.next") : t("onboarding.continue")}
         onPress={() => (i < SLIDES.length - 1 ? setI(i + 1) : onNext())} />
-      <Pressable onPress={onNext} accessibilityRole="button" style={{ marginTop: space.md }}>
+      <Pressable onPress={onNext} accessibilityRole="button" accessibilityLabel={t("onboarding.skip")} style={{ marginTop: space.md }}>
         <Text style={styles.link}>{t("onboarding.skip")}</Text>
       </Pressable>
     </View>
@@ -188,7 +196,9 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
 
   useEffect(() => {
     getProfile()
-      .then((p) => setForm({ full_name: p.full_name ?? "", mobile: p.mobile ?? "", email: p.email ?? "", city: p.city ?? "" }))
+      .then((p) => setForm((f) => ({ // only fill blanks: the person may already be typing
+        full_name: f.full_name || (p.full_name ?? ""), mobile: f.mobile || (p.mobile ?? ""), email: f.email || (p.email ?? ""), city: f.city || (p.city ?? ""),
+      })))
       .catch(() => {});
   }, []);
 
@@ -221,7 +231,7 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
       {field("email", "email-address")}
       {field("city")}
       {/* Optional: verify the number now (keeps complaints safe across devices). Never blocks Continue. */}
-      <Pressable onPress={() => setVerifying((v) => !v)} accessibilityRole="button" style={{ marginTop: space.md, minHeight: 44, justifyContent: "center" }}>
+      <Pressable onPress={() => setVerifying((v) => !v)} accessibilityRole="button" accessibilityLabel={verifying ? t("phone.hide") : t("phone.verifyNow")} accessibilityState={{ expanded: verifying }} style={{ marginTop: space.md, minHeight: 44, justifyContent: "center" }}>
         <Text style={styles.link}>{verifying ? t("phone.hide") : t("phone.verifyNow")}</Text>
       </Pressable>
       {verifying && (
@@ -257,11 +267,11 @@ function Consent({ onNext }: { onNext: () => void }) {
           <Text style={styles.pointText}>{t(`onboarding.${p}`)}</Text>
         </View>
       ))}
-      <Pressable onPress={() => setFull((v) => !v)} accessibilityRole="button" style={{ marginTop: space.sm }}>
+      <Pressable onPress={() => setFull((v) => !v)} accessibilityRole="button" accessibilityLabel={full ? t("onboarding.hideFull") : t("onboarding.readFull")} style={{ marginTop: space.sm }}>
         <Text style={styles.link}>{full ? t("onboarding.hideFull") : t("onboarding.readFull")}</Text>
       </Pressable>
       {full && <Text style={styles.fullText}>{t("onboarding.consentFull")}</Text>}
-      <Pressable onPress={() => setAgreed((v) => !v)} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }}
+      <Pressable onPress={() => setAgreed((v) => !v)} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }} accessibilityLabel={t("onboarding.consentCheck")}
         style={styles.checkRow}>
         <View style={[styles.box, agreed && styles.boxOn]}>{agreed && <Text style={styles.boxTick}>✓</Text>}</View>
         <Text style={styles.checkText}>{t("onboarding.consentCheck")}</Text>
@@ -289,7 +299,7 @@ function Permissions({ onDone }: { onDone: () => void }) {
       </View>
       <View style={{ height: space.xl }} />
       <Primary label={t("onboarding.allow")} onPress={async () => { await ask(permission); advance(); }} />
-      <Pressable onPress={advance} accessibilityRole="button" style={{ marginTop: space.md }}>
+      <Pressable onPress={advance} accessibilityRole="button" accessibilityLabel={t("onboarding.notNow")} style={{ marginTop: space.md }}>
         <Text style={styles.link}>{t("onboarding.notNow")}</Text>
       </Pressable>
       <Text style={[styles.hint, { textAlign: "center", marginTop: space.lg }]}>{t("onboarding.permissionNote")}</Text>

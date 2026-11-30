@@ -299,6 +299,8 @@ grant execute on function public.confirm_complaint, public.cancel_complaint, pub
 -- grants: it can only call the functions below.
 create role filing_worker nologin;
 grant filing_worker to authenticator;
+-- PG16+: the creator only gets ADMIN on a new role; take SET too so `set role filing_worker` works for the migration user (tests).
+grant filing_worker to current_user;
 grant usage on schema public to filing_worker;
 
 create or replace function public.claim_filing_job(p_worker_id text, p_lease_seconds int default 600)

@@ -45,13 +45,16 @@ select is((select count(*)::int from public.filing_jobs), 0, 'user B cannot see 
 -- act as the worker
 reset role;
 select set_config('t.job', (select id::text from public.filing_jobs limit 1), true);
-grant usage on schema extensions to filing_worker; -- test only: pgTAP lives there
+-- filing_worker has no access to schema extensions (pgTAP), so it only runs the calls; results are checked as the owner.
 set local role filing_worker;
-select is((public.claim_filing_job('w1') -> 'complaint' ->> 'id'), 'aaaaaaaa-0000-0000-0000-000000000001',
+select set_config('t.claim1', public.claim_filing_job('w1')::text, true);
+select set_config('t.claim2', coalesce(public.claim_filing_job('w2')::text, 'null'), true);
+select public.worker_set_state(current_setting('t.job')::bigint, 'filed', p_screenshot_path => 'u/1.png');
+reset role;
+select is(current_setting('t.claim1')::jsonb -> 'complaint' ->> 'id', 'aaaaaaaa-0000-0000-0000-000000000001',
   'worker claims the queued job with its complaint');
-select is(public.claim_filing_job('w2'), null, 'a claimed job is not handed out twice');
-select lives_ok($$ select public.worker_set_state(
-    current_setting('t.job')::bigint, 'filed', p_screenshot_path => 'u/1.png') $$,
+select is(current_setting('t.claim2'), 'null', 'a claimed job is not handed out twice');
+select is((select status::text from public.filing_jobs where id = current_setting('t.job')::bigint), 'done',
   'worker can finish the job');
 
 -- needs-you requests: the worker asks, the user answers, an OTP is never stored
@@ -63,11 +66,12 @@ insert into public.complaints (id, category, summary, description, severity, cit
 select set_config('t.job2', public.confirm_complaint('bbbbbbbb-0000-0000-0000-000000000001')::text, true);
 reset role;
 set local role filing_worker;
-select lives_ok($$ select public.worker_request_info(current_setting('t.job2')::bigint,
+select public.worker_request_info(current_setting('t.job2')::bigint,
   '[{"field":"father_spouse_name","kind":"text","label":"Father or spouse name","reason":"The portal requires it.","pattern":"^[A-Za-z .-]{2,50}$"},
-    {"field":"otp","kind":"otp","label":"OTP","reason":"The portal sent it to your mobile."}]'::jsonb, 'otp-test') $$,
-  'worker can ask the user for details');
+    {"field":"otp","kind":"otp","label":"OTP","reason":"The portal sent it to your mobile."}]'::jsonb, 'otp-test');
 reset role;
+select is((select count(*)::int from public.info_requests where job_id = current_setting('t.job2')::bigint), 2,
+  'worker can ask the user for details');
 select is((select state::text || '/' || needs_you_reason::text from public.complaints where id = 'bbbbbbbb-0000-0000-0000-000000000001'),
   'needs_you/otp', 'asking moves the complaint to needs you');
 select set_config('t.text', (select id::text from public.info_requests where job_id = current_setting('t.job2')::bigint and kind = 'text'), true);
@@ -86,7 +90,9 @@ select throws_ok($$ select public.answer_info_request(current_setting('t.otp')::
 reset role;
 update public.filing_jobs set status = 'queued', lease_until = null where id = current_setting('t.job2')::bigint;
 set local role filing_worker;
-select is(public.claim_filing_job('w3') -> 'answers' ->> 'father_spouse_name', 'Ravi Kumar', 'the next claim carries the answer');
+select set_config('t.claim3', public.claim_filing_job('w3')::text, true);
+reset role;
+select is(current_setting('t.claim3')::jsonb -> 'answers' ->> 'father_spouse_name', 'Ravi Kumar', 'the next claim carries the answer');
 
 -- admins: read everything, change nothing, and cannot be self-appointed
 reset role;

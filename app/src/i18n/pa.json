@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "ਪੋਰਟਲ ਨੇ ਸਥਾਨ ਦੇ ਵੇਰਵੇ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤੇ",
     "ipgrs_step2_rejected": "ਪੋਰਟਲ ਨੇ ਸ਼੍ਰੇਣੀਕਰਨ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ",
     "unexpected_error": "ਸਾਡੇ ਪਾਸੇ ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ ਹੈ",
-    "user_did_not_answer": "ਸਾਨੂੰ ਉਹ ਵੇਰਵੇ ਸਮੇਂ ਸਿਰ ਨਹੀਂ ਮਿਲੇ ਜਿਨ੍ਹਾਂ ਦੀ ਪੋਰਟਲ ਨੂੰ ਲੋੜ ਹੈ। ਤਿਆਰ ਹੋਣ 'ਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ 'ਤੇ ਟੈਪ ਕਰੋ"
+    "user_did_not_answer": "ਸਾਨੂੰ ਉਹ ਵੇਰਵੇ ਸਮੇਂ ਸਿਰ ਨਹੀਂ ਮਿਲੇ ਜਿਨ੍ਹਾਂ ਦੀ ਪੋਰਟਲ ਨੂੰ ਲੋੜ ਹੈ। ਤਿਆਰ ਹੋਣ 'ਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ 'ਤੇ ਟੈਪ ਕਰੋ",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "ਤੁਹਾਡੇ ਵੇਰਵੇ",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} ਸੈੱਟ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਵਿਸ਼ੇਸ਼ਤਾ ਬੰਦ ਹੈ। .env.example ਦੇਖੋ।",
     "backendUnavailable": "ਬੈਕਐਂਡ ਤੋਂ ਬਿਨਾਂ ਚੱਲ ਰਿਹਾ ਹੈ: {{reason}}",
-    "anonymousDisabled": "ਸੁਪਾਬੇਸ ਪ੍ਰੋਜੈਕਟ (ਪ੍ਰਮਾਣੀਕਰਨ ਸੈਟਿੰਗਾਂ) 'ਤੇ ਅਗਿਆਤ ਸਾਈਨ-ਇਨ ਬੰਦ ਹੈ।"
+    "anonymousDisabled": "ਸੁਪਾਬੇਸ ਪ੍ਰੋਜੈਕਟ (ਪ੍ਰਮਾਣੀਕਰਨ ਸੈਟਿੰਗਾਂ) 'ਤੇ ਅਗਿਆਤ ਸਾਈਨ-ਇਨ ਬੰਦ ਹੈ।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "ਕਦਮ {{step}} ਦਾ {{total}}",

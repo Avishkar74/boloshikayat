@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "പോർട്ടൽ ലൊക്കേഷൻ വിശദാംശങ്ങൾ സ്വീകരിച്ചില്ല",
     "ipgrs_step2_rejected": "പോർട്ടൽ വർഗ്ഗീകരണം സ്വീകരിച്ചില്ല",
     "unexpected_error": "ഞങ്ങളുടെ ഭാഗത്ത് എന്തോ കുഴപ്പം സംഭവിച്ചു",
-    "user_did_not_answer": "പോർട്ടലിന് ആവശ്യമായ വിശദാംശങ്ങൾ കൃത്യസമയത്ത് ഞങ്ങൾക്ക് ലഭിച്ചില്ല. നിങ്ങൾ തയ്യാറാകുമ്പോൾ വീണ്ടും ശ്രമിക്കുക ടാപ്പ് ചെയ്യുക"
+    "user_did_not_answer": "പോർട്ടലിന് ആവശ്യമായ വിശദാംശങ്ങൾ കൃത്യസമയത്ത് ഞങ്ങൾക്ക് ലഭിച്ചില്ല. നിങ്ങൾ തയ്യാറാകുമ്പോൾ വീണ്ടും ശ്രമിക്കുക ടാപ്പ് ചെയ്യുക",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "നിങ്ങളുടെ വിശദാംശങ്ങൾ",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} സജ്ജീകരിച്ചിട്ടില്ല, അതിനാൽ ഈ ഫീച്ചർ ഓഫാണ്. .env.example കാണുക.",
     "backendUnavailable": "ബാക്ക്‌എൻഡ് ഇല്ലാതെ പ്രവർത്തിക്കുന്നു: {{reason}}",
-    "anonymousDisabled": "Supabase പ്രോജക്റ്റിൽ (ആധികാരികത ക്രമീകരണങ്ങൾ) അജ്ഞാത സൈൻ-ഇൻ ഓഫാക്കിയിരിക്കുന്നു."
+    "anonymousDisabled": "Supabase പ്രോജക്റ്റിൽ (ആധികാരികത ക്രമീകരണങ്ങൾ) അജ്ഞാത സൈൻ-ഇൻ ഓഫാക്കിയിരിക്കുന്നു.",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{total}}-ൽ {{step}}-ാം ഘട്ടം",

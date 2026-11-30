@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "पोर्टल स्थानक विवरण स्वीकार नै केलक",
     "ipgrs_step2_rejected": "पोर्टल वर्गीकरण स्वीकार नै केलक",
     "unexpected_error": "हमर कात किछु गड़बड़ भेल",
-    "user_did_not_answer": "हमरा समय पर पोर्टलक आवश्यक विवरण नै भेटल। जखन अहाँ तैयार छी तँ 'फेरि प्रयास करू' पर टैप करू"
+    "user_did_not_answer": "हमरा समय पर पोर्टलक आवश्यक विवरण नै भेटल। जखन अहाँ तैयार छी तँ 'फेरि प्रयास करू' पर टैप करू",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "अहाँक विवरण",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} सेट नै अछि, तें ई सुविधवा बन्द अछि। .env.example देखू।",
     "backendUnavailable": "बेकएन्ड बिना चलि रहल अछि: {{reason}}",
-    "anonymousDisabled": "सुपाबेस प्रोजेक्ट (प्रमाणीकरण सिटिङ्ग्स) पर बेनामी साईन-इन बन्द अछि।"
+    "anonymousDisabled": "सुपाबेस प्रोजेक्ट (प्रमाणीकरण सिटिङ्ग्स) पर बेनामी साईन-इन बन्द अछि।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{step}}, {{total}} मेसँ",

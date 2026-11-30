@@ -1,6 +1,7 @@
 import type { InfoRequestSpec } from "@bolo/shared";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
+import { isPlausibleOtp } from "./citizen.ts";
 import type { ClaimedJob, JobQueue, OtpChannel, PolledRequest } from "./types.ts";
 
 // JobQueue over Supabase. The worker's JWT carries role=filing_worker, which can only call the worker
@@ -87,21 +88,36 @@ export class SupabaseJobQueue implements JobQueue {
     // (worker_ack_otp); that same call is the ack send-otp waits for. A late code for a request that was
     // reopened or expired is dropped. Never log the code.
     const channel = this.db.channel(name).on("broadcast", { event: "otp" }, async ({ payload }) => {
-      const p = payload as { otp?: unknown; requestId?: unknown };
-      const otp = String(p.otp ?? "");
-      const { data, error } = await this.db.rpc("worker_ack_otp", { p_request_id: Number(p.requestId), p_channel: name });
-      if (error || data !== true) return;
-      const next = waiting.shift();
-      if (next) next(otp); else received.push(otp);
+      try {
+        const p = (payload ?? {}) as { otp?: unknown; requestId?: unknown };
+        const otp = typeof p.otp === "string" || typeof p.otp === "number" ? String(p.otp).trim() : "";
+        const requestId = Number(p.requestId);
+        // Junk must not use up the request's single ack, so check it before asking the database.
+        if (!isPlausibleOtp(otp) || !Number.isSafeInteger(requestId)) return;
+        const { data, error } = await this.db.rpc("worker_ack_otp", { p_request_id: requestId, p_channel: name });
+        if (error || data !== true) return;
+        const next = waiting.shift();
+        if (next) next(otp); else received.push(otp);
+      } catch {
+        // A failed ack drops this code; the user can resend. Never log the payload: it is the OTP.
+      }
     });
-    await new Promise<void>((resolve, reject) => channel.subscribe((status) => {
-      if (status === "SUBSCRIBED") resolve();
-      else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") reject(new Error(`otp channel: ${status}`));
-    }));
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const t = setTimeout(() => reject(new Error("otp channel: subscribe timed out")), 15_000);
+        channel.subscribe((status) => {
+          if (status === "SUBSCRIBED") { clearTimeout(t); resolve(); }
+          else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") { clearTimeout(t); reject(new Error(`otp channel: ${status}`)); }
+        });
+      });
+    } catch (e) {
+      await this.db.removeChannel(channel).catch(() => {}); // do not leave a half-open subscription behind
+      throw e;
+    }
     return {
       name,
       next: () => (received.length ? Promise.resolve(received.shift()!) : new Promise<string>((r) => waiting.push(r))),
-      close: async () => { await this.db.removeChannel(channel); },
+      close: async () => { waiting.length = 0; received.length = 0; await this.db.removeChannel(channel); },
     };
   }
 }

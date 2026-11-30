@@ -14,11 +14,15 @@ export function PhotoPicker({ uris, onChange }: { uris: string[]; onChange: (uri
   async function add(source: "camera" | "gallery") {
     // The gallery opens the system photo picker (Android 13+, iOS, a file chooser on the web), which needs no
     // permission, so a refused media permission can no longer silently block choosing a photo.
-    if (source === "camera" && !(await ImagePicker.requestCameraPermissionsAsync()).granted) return;
-    const res = source === "camera"
-      ? await ImagePicker.launchCameraAsync(OPTIONS)
-      : await ImagePicker.launchImageLibraryAsync({ ...OPTIONS, allowsMultipleSelection: true, selectionLimit: MAX_PHOTOS - uris.length });
-    if (!res.canceled) onChange([...uris, ...res.assets.map((a) => a.uri)].slice(0, MAX_PHOTOS));
+    try {
+      if (source === "camera" && !(await ImagePicker.requestCameraPermissionsAsync()).granted) return;
+      const res = source === "camera"
+        ? await ImagePicker.launchCameraAsync(OPTIONS)
+        : await ImagePicker.launchImageLibraryAsync({ ...OPTIONS, allowsMultipleSelection: true, selectionLimit: MAX_PHOTOS - uris.length });
+      if (!res.canceled) onChange([...uris, ...res.assets.map((a) => a.uri)].slice(0, MAX_PHOTOS));
+    } catch {
+      // the camera or gallery could not open (no camera on this device, picker killed): nothing to add
+    }
   }
 
   return (
@@ -36,10 +40,10 @@ export function PhotoPicker({ uris, onChange }: { uris: string[]; onChange: (uri
       </View>
       {uris.length < MAX_PHOTOS && (
         <View style={styles.row}>
-          <Pressable style={styles.button} onPress={() => add("gallery")} accessibilityRole="button">
+          <Pressable style={styles.button} onPress={() => add("gallery")} accessibilityRole="button" accessibilityLabel={t("photo.gallery")}>
             <Text style={styles.buttonText}>🖼️ {t("photo.gallery")}</Text>
           </Pressable>
-          <Pressable style={styles.button} onPress={() => add("camera")} accessibilityRole="button">
+          <Pressable style={styles.button} onPress={() => add("camera")} accessibilityRole="button" accessibilityLabel={t("photo.camera")}>
             <Text style={styles.buttonText}>📷 {t("photo.camera")}</Text>
           </Pressable>
         </View>

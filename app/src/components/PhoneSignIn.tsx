@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { confirmAction } from "../lib/dialog";
 import { confirmCode, phoneUnavailable, sendCode } from "../lib/phone";
 import { linkVerifiedPhone, type LinkOutcome } from "../lib/phoneLink";
 import { cleanNumberInput, cooldownLeft, errorKey, PhoneAuthError, RESEND_COOLDOWN_S, toE164India } from "../lib/phoneShared";
@@ -52,6 +53,7 @@ export function PhoneSignIn({ initialNumber = "", onDone }: { initialNumber?: st
 
   const send = () => run(async () => {
     if (!e164) throw new PhoneAuthError("invalid_number");
+    token.current = null; // a new code means a new proof
     await sendCode(e164);
     setSentAt(Date.now());
     setNow(Date.now());
@@ -63,10 +65,10 @@ export function PhoneSignIn({ initialNumber = "", onDone }: { initialNumber?: st
     const outcome = await linkVerifiedPhone(token.current!, confirmSwitch);
     if (outcome === "needs_confirm") {
       // Same number already has an account: switching leaves this device's anonymous complaints behind.
-      Alert.alert(t("phone.switchTitle"), t("phone.switchBody"), [
-        { text: t("phone.switchCancel"), style: "cancel" },
-        { text: t("phone.switchConfirm"), onPress: () => void run(() => finish(true)) },
-      ]);
+      // The token is kept so a confirmed switch needs no new SMS code (the code can be used only once).
+      if (await confirmAction({ title: t("phone.switchTitle"), body: t("phone.switchBody"), confirm: t("phone.switchConfirm"), cancel: t("phone.switchCancel") })) {
+        return finish(true);
+      }
       return;
     }
     token.current = null;
@@ -77,7 +79,7 @@ export function PhoneSignIn({ initialNumber = "", onDone }: { initialNumber?: st
 
   const verify = () => run(async () => {
     if (!/^\d{6}$/.test(code)) throw new PhoneAuthError("invalid_code");
-    token.current = await confirmCode(code);
+    token.current ??= await confirmCode(code); // kept when linking failed after the code was accepted, so Verify can be retried
     await finish(false);
   });
 

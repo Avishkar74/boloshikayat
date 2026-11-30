@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "पोर्टलान थळाची म्हायती स्वीकारली ना",
     "ipgrs_step2_rejected": "पोर्टलान वर्गवारी स्वीकारली ना",
     "unexpected_error": "आमच्या वाटेन कांयतरी चूक जाल्या",
-    "user_did_not_answer": "वेळेर पोर्टलची म्हायती मेळूंक ना. तयार जाल्यार परत प्रीयत्न करात टॅप करात"
+    "user_did_not_answer": "वेळेर पोर्टलची म्हायती मेळूंक ना. तयार जाल्यार परत प्रीयत्न करात टॅप करात",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "तुमची म्हायती",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} सेट केल्लो ना, म्हुणून ही सुविधा बंद आसा. .env.example पळेयात.",
     "backendUnavailable": "बॅकएंड वरी चलना: {{reason}}",
-    "anonymousDisabled": "सुपाबेस प्रोजेक्टार निनावी सायन-इन बंद आसा (ऑथेंटिकेशन सिटिंग्स)."
+    "anonymousDisabled": "सुपाबेस प्रोजेक्टार निनावी सायन-इन बंद आसा (ऑथेंटिकेशन सिटिंग्स).",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "पायरी {{step}} पैकी {{total}}",

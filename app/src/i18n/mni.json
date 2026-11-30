@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "পোর্‍টলনা মফমগী মরোলশিং মশক খঙদ্রে",
     "ipgrs_step2_rejected": "পোর্‍টলনা কাংলুপ মশক খঙদ্রে",
     "unexpected_error": "ঐখোয়গী থৌওংদা খুদ্থোকখি",
-    "user_did_not_answer": "পোর্‍টলনা পনবা মরোলশিং মতম চানা ফংদ্রে। থাজিনফম থিদুনা অমুক হোৎনবীয়ু"
+    "user_did_not_answer": "পোর্‍টলনা পনবা মরোলশিং মতম চানা ফংদ্রে। থাজিনফম থিদুনা অমুক হোৎনবীয়ু",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "নগী মরোলশিং",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} শেমদ্রি, মরম অদুনা থবক অসি থিংল্লে। .env.example য়েংবীয়ু।",
     "backendUnavailable": "বেকএন্দ লৈতনা চৎলি: {{reason}}",
-    "anonymousDisabled": "সুদাবিজ প্রজেক্ত (ওথেনটিকেসন সেটিংস) তা মমিং লৈতনা চঙবা থিংল্লে।"
+    "anonymousDisabled": "সুদাবিজ প্রজেক্ত (ওথেনটিকেসন সেটিংস) তা মমিং লৈতনা চঙবা থিংল্লে।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{total}} গী মতাংদা {{step}}",

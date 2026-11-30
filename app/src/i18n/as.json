@@ -122,7 +122,10 @@
     "ipgrs_step1_rejected": "প'ৰ্টেলে স্থানৰ বিৱৰণ গ্ৰহণ নকৰিলে",
     "ipgrs_step2_rejected": "প'ৰ্টেলে শ্ৰেণীবিভাজন গ্ৰহণ নকرিলে",
     "unexpected_error": "আমাৰ ফালৰ পৰা কিবা ভুল হৈছে",
-    "user_did_not_answer": "আমি প'ৰ্টেলক প্ৰয়োজনীয় বিৱৰণ সময়মতে নাপালোঁ। আপুনি সাজু হ'লে পুনৰ চেষ্টা কৰক টিপক"
+    "user_did_not_answer": "আমি প'ৰ্টেলক প্ৰয়োজনীয় বিৱৰণ সময়মতে নাপালোঁ। আপুনি সাজু হ'লে পুনৰ চেষ্টা কৰক টিপক",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "আপোনাৰ বিৱৰণ",
@@ -154,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} সংহতি কৰা নাই, গতিকে এই ফিচাৰটো বন্ধ আছে। .env.example চাওক।",
     "backendUnavailable": "বেকেণ্ড অবিহনে চলি আছে: {{reason}}",
-    "anonymousDisabled": "Supabase প্ৰজেক্টত (প্ৰমাণীকৰণ ছেটিংছ) বেনামী ছাইন-ইন বন্ধ কৰা হৈছে।"
+    "anonymousDisabled": "Supabase প্ৰজেক্টত (প্ৰমাণীকৰণ ছেটিংছ) বেনামী ছাইন-ইন বন্ধ কৰা হৈছে।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "পদক্ষেপ {{step}}, মুঠ {{total}} টাৰ",

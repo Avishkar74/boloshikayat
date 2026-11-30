@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { localeTag } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MapPicker } from "../../components/MapPicker";
 import { NeedsYouCard } from "../../components/NeedsYouCard";
@@ -12,6 +12,7 @@ import {
   cancelComplaint, getComplaint, retryComplaint, signedUrl, watchComplaints, type ComplaintRow, type StepRow,
 } from "../../lib/complaints";
 import { currentLanguage } from "../../i18n";
+import { notify } from "../../lib/dialog";
 import { colors, radius, space, type } from "../../theme";
 
 // Complaint detail (PRD story 5): full text, photo, map, activity log streamed live, the dry-run screenshot,
@@ -30,10 +31,13 @@ export default function ComplaintDetail() {
 
   useEffect(() => {
     if (!data) return;
+    let stale = false;
     Promise.all([
       Promise.all(data.complaint.photo_paths.map((p) => signedUrl("complaint-photos", p))),
       data.screenshotPath ? signedUrl("dry-run-screenshots", data.screenshotPath) : Promise.resolve(null),
-    ]).then(([photos, screenshot]) => setImages({ photos: photos.filter(Boolean) as string[], screenshot }));
+    ]).then(([photos, screenshot]) => { if (!stale) setImages({ photos: photos.filter(Boolean) as string[], screenshot }); })
+      .catch(() => {}); // a missing image only hides it
+    return () => { stale = true; };
   }, [data?.complaint.photo_paths.join(","), data?.screenshotPath]);
 
   if (!data && loadError) {
@@ -57,7 +61,7 @@ export default function ComplaintDetail() {
 
   async function act(fn: (id: string) => Promise<void>) {
     setBusy(true);
-    try { await fn(c.id); await load(); } catch { Alert.alert(t("home.error")); } finally { setBusy(false); }
+    try { await fn(c.id); await load(); } catch { notify(t("home.error")); } finally { setBusy(false); }
   }
 
   return (
@@ -82,10 +86,10 @@ export default function ComplaintDetail() {
           <View style={styles.failBox}>
             <Text style={styles.failText}>{t("detail.failed", { reason: t(`reasons.${(c.failure_reason ?? "").split(":")[0]}`, { defaultValue: c.failure_reason ?? "" }) })}</Text>
             <View style={styles.actions}>
-              <Pressable style={styles.primary} disabled={busy} onPress={() => act(retryComplaint)} accessibilityRole="button">
+              <Pressable style={styles.primary} disabled={busy} onPress={() => act(retryComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.retry")} accessibilityState={{ disabled: busy }}>
                 <Text style={styles.primaryText}>{t("detail.retry")}</Text>
               </Pressable>
-              <Pressable style={styles.secondary} disabled={busy} onPress={() => act(cancelComplaint)} accessibilityRole="button">
+              <Pressable style={styles.secondary} disabled={busy} onPress={() => act(cancelComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.cancel")} accessibilityState={{ disabled: busy }}>
                 <Text style={styles.secondaryText}>{t("detail.cancel")}</Text>
               </Pressable>
             </View>
@@ -123,7 +127,7 @@ export default function ComplaintDetail() {
         {images.photos.length > 0 && (
           <Section title={t("photo.title")}>
             <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap" }}>
-              {images.photos.map((u) => <Image key={u} source={{ uri: u }} style={styles.photo} />)}
+              {images.photos.map((u) => <Image key={u} source={{ uri: u }} style={styles.photo} accessibilityLabel={t("photo.thumbnail")} />)}
             </View>
           </Section>
         )}

@@ -14,12 +14,25 @@ import { readArrayBuffer } from "./bytes";
 import { KeyNotSetError } from "./errors";
 import { supabase } from "./supabase";
 
+/** A converse failure with the HTTP status and the function's error code (see describeError for the messages). */
+export class ConverseError extends Error {
+  readonly status: number;
+  readonly code: string | undefined;
+  constructor(status: number, code?: string) {
+    super(`converse failed (${status}${code ? ` ${code}` : ""})`);
+    this.name = "ConverseError";
+    this.status = status;
+    this.code = code;
+  }
+}
+
 export async function converse(req: ConverseRequest): Promise<ConverseResponse> {
   const { data, error } = await supabase.functions.invoke<ConverseResponse>("converse", { body: req });
   if (error instanceof FunctionsHttpError) {
     // The function answers 503 {error: "key_not_set", missing: "GEMINI_API_KEY"} when a server secret is missing.
     const body = await error.context.json().catch(() => null) as { error?: string; missing?: string } | null;
     if (body?.error === "key_not_set" && body.missing) throw new KeyNotSetError(body.missing);
+    throw new ConverseError(error.context.status, body?.error);
   }
   if (error || !data) throw error ?? new Error("empty converse response");
   return data;
@@ -31,17 +44,44 @@ export type SaveResult = { complaintId: string; portal: PortalId | null };
 
 // Saves the draft with its conversation. If the location has a portal, confirms it (Drafted -> Filing,
 // which queues a dry-run filing job); otherwise it stays Drafted (TRD decision 6).
+/** Progress of one save, kept by the caller between tries so a retry continues instead of inserting a second draft. */
+export type SaveAttempt = { complaintId?: string; photoPaths?: string[]; messagesSaved?: boolean };
+
 export async function saveAndConfirm(args: {
   complaint: StructuredComplaint;
   location: GeoLocation | null;
   language: Language;
   turns: Turn[];
   photoUris: string[];
+  attempt?: SaveAttempt;
 }): Promise<SaveResult> {
   const { complaint: c, location, language, turns, photoUris } = args;
+  const attempt = args.attempt ?? {};
   const portal = location ? portalForLocation(location) : null;
-  const photoPaths = await Promise.all(photoUris.map(uploadPhoto));
+  if (!attempt.complaintId) {
+    attempt.photoPaths ??= await Promise.all(photoUris.map(uploadPhoto));
+    attempt.complaintId = await insertDraft(c, location, language, portal, attempt.photoPaths);
+  }
+  const complaintId = attempt.complaintId;
 
+  if (!attempt.messagesSaved) {
+    const { error: msgError } = await supabase.from("conversation_messages").insert(
+      turns.map((t) => ({ complaint_id: complaintId, role: t.role, mode: t.mode, language, text: t.text })),
+    );
+    if (msgError) throw msgError;
+    attempt.messagesSaved = true;
+  }
+
+  if (portal) {
+    const { error: rpcError } = await supabase.rpc("confirm_complaint", { p_complaint_id: complaintId });
+    if (rpcError) throw rpcError;
+  }
+  return { complaintId, portal };
+}
+
+async function insertDraft(
+  c: StructuredComplaint, location: GeoLocation | null, language: Language, portal: PortalId | null, photoPaths: string[],
+): Promise<string> {
   const { data, error } = await supabase
     .from("complaints")
     .insert({
@@ -66,18 +106,7 @@ export async function saveAndConfirm(args: {
     .select("id")
     .single();
   if (error) throw error;
-  const complaintId = data.id as string;
-
-  const { error: msgError } = await supabase.from("conversation_messages").insert(
-    turns.map((t) => ({ complaint_id: complaintId, role: t.role, mode: t.mode, language, text: t.text })),
-  );
-  if (msgError) throw msgError;
-
-  if (portal) {
-    const { error: rpcError } = await supabase.rpc("confirm_complaint", { p_complaint_id: complaintId });
-    if (rpcError) throw rpcError;
-  }
-  return { complaintId, portal };
+  return data.id as string;
 }
 
 // Photos live under complaint-photos/<user id>/ (Storage policy "own photos write").

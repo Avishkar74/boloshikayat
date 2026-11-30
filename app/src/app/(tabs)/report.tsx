@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { currentLanguage } from "../../i18n";
-import { converse, saveAndConfirm, type AddressSuggestion, type SaveResult, type Turn } from "../../lib/api";
+import { converse, saveAndConfirm, type AddressSuggestion, type SaveAttempt, type SaveResult, type Turn } from "../../lib/api";
 import { readBase64 } from "../../lib/bytes";
 import { describeError } from "../../lib/errors";
 import { AddressSearch } from "../../components/AddressSearch";
@@ -57,10 +57,15 @@ export default function Home() {
   const recorder = useAudioRecorder(RECORDING_OPTIONS);
   const { isRecording, metering, durationMillis } = useAudioRecorderState(recorder);
   const scroll = useRef<ScrollViewInstance>(null);
+  const attempt = useRef<SaveAttempt>({}); // a failed Confirm continues where it stopped, so Retry never saves a second draft
+
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; Speech.stop(); }; }, []);
 
   async function locate() {
     setLocStatus("locating");
     const r = await currentLocation().catch(() => ({ reason: "unavailable" as const }));
+    if (!alive.current) return;
     if (r.reason === "ok") { setPlace(r.place); setAccuracyM(r.accuracyM); setLocStatus("found"); }
     else setLocStatus(r.reason === "denied" ? "denied" : "unavailable"); // a timeout reads as "unavailable"
   }
@@ -69,7 +74,9 @@ export default function Home() {
   // Pin moved or address picked: the accuracy hint no longer applies to the new point.
   async function movePin(lat: number, lng: number, label?: string) {
     const p = await describeLocation(lat, lng);
+    if (!alive.current) return;
     if (label && !p.location.address) p.location.address = label;
+    attempt.current = {};
     setPlace(p); setAccuracyM(null); setLocStatus("found");
   }
 
@@ -110,6 +117,7 @@ export default function Home() {
         : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
       if (mode === "voice") void speak(res.reply, lang); // reply in the user's mode
       setPending(res.ready ? res.complaint : null);
+      attempt.current = {}; // the draft changed, so an earlier half-saved one no longer applies
       setFailedAudio(null);
     } catch (e) {
       if (mode === "voice" && payload.audioBase64) setFailedAudio(payload.audioBase64);
@@ -171,7 +179,9 @@ export default function Home() {
     setBusy(true);
     setError(null);
     try {
-      setResult(await saveAndConfirm({ complaint: pending, location, language: lang, turns, photoUris: photos }));
+      setResult(await saveAndConfirm({
+        complaint: pending, location: location && { ...location, accuracyM }, language: lang, turns, photoUris: photos, attempt: attempt.current,
+      }));
     } catch (e) {
       setError(describeError(e, t));
     } finally {
@@ -180,7 +190,7 @@ export default function Home() {
   }
 
   function reset() {
-    setTurns([]); setPending(null); setResult(null); setError(null); setPhotos([]);
+    setTurns([]); setPending(null); setResult(null); setError(null); setPhotos([]); setFailedAudio(null); attempt.current = {}; setText("");
   }
 
   if (result) return <Done result={result} onNew={reset} />;
@@ -210,7 +220,7 @@ export default function Home() {
           )}
           {pending && (
             <ReadBack complaint={pending} location={location} ward={place?.ward ?? null} accuracyM={accuracyM} portal={portal}
-              unsupported={unsupported} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={setPhotos}
+              unsupported={unsupported} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={(u) => { attempt.current = {}; setPhotos(u); }}
               onMovePin={(lat, lng) => { void movePin(lat, lng); }} />
           )}
           {error && <Text style={styles.error} accessibilityRole="alert">{error}</Text>}
@@ -386,7 +396,8 @@ function Done({ result, onNew }: { result: SaveResult; onNew: () => void }) {
           <Text style={styles.confirmText}>{t("done.viewProgress")}</Text>
         </Pressable>
       )}
-      <Pressable onPress={onNew} style={[styles.secondaryButton, { marginTop: ok ? space.md : space.xxl }]} accessibilityRole="button">
+      <Pressable onPress={onNew} style={[styles.secondaryButton, { marginTop: ok ? space.md : space.xxl }]} accessibilityRole="button"
+        accessibilityLabel={t("home.newComplaint")}>
         <Text style={styles.secondaryButtonText}>{t("home.newComplaint")}</Text>
       </Pressable>
     </SafeAreaView>

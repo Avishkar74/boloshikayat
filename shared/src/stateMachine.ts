@@ -26,5 +26,7 @@ export const TRANSITIONS: Record<ComplaintState, Partial<Record<ComplaintState, 
 };
 
 export function canTransition(from: ComplaintState, to: ComplaintState, actor: Actor): boolean {
-  return TRANSITIONS[from][to] === actor;
+  if (!Object.hasOwn(TRANSITIONS, from)) return false;
+  const row = TRANSITIONS[from];
+  return Object.hasOwn(row, to) && row[to] === actor;
 }

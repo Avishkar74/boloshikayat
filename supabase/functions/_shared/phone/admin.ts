@@ -6,7 +6,7 @@ export function supabasePhoneAdmin(cfg: { url: string; serviceKey: string; daily
   const f = cfg.fetch ?? fetch;
   const headers = { apikey: cfg.serviceKey, authorization: `Bearer ${cfg.serviceKey}`, "content-type": "application/json" };
   const call = async (path: string, init: RequestInit = {}) => {
-    const res = await f(`${cfg.url}${path}`, { ...init, headers: { ...headers, ...init.headers } });
+    const res = await f(`${cfg.url}${path}`, { ...init, headers: { ...headers, ...init.headers }, signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error(`${path.split("?")[0]} ${res.status}`);
     return res;
   };

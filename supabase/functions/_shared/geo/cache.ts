@@ -4,6 +4,7 @@ import type { Fetch } from "./types.ts";
 // (about 11 m), 30 day TTL. A cache failure never fails the request: it only costs a provider call.
 
 export const CACHE_TTL_DAYS = 30;
+const CACHE_TIMEOUT_MS = 3000;
 export type CachedReverse = { address: string; city: string; pincode: string | null; sublocality: string | null; ward: string | null };
 
 export type ReverseCache = {
@@ -22,7 +23,7 @@ export function dbReverseCache(config: { url: string; serviceKey: string; fetch?
       try {
         const k = cacheKey(lat, lng);
         const q = `lat_e4=eq.${k.lat_e4}&lng_e4=eq.${k.lng_e4}&expires_at=gt.${encodeURIComponent(now().toISOString())}&select=result`;
-        const res = await f(`${config.url}/rest/v1/geocode_cache?${q}`, { headers });
+        const res = await f(`${config.url}/rest/v1/geocode_cache?${q}`, { headers, signal: AbortSignal.timeout(CACHE_TIMEOUT_MS) });
         if (!res.ok) return null;
         const [row] = await res.json() as { result: CachedReverse }[];
         return row?.result ?? null;
@@ -38,6 +39,7 @@ export function dbReverseCache(config: { url: string; serviceKey: string; fetch?
           method: "POST",
           headers: { ...headers, prefer: "resolution=merge-duplicates,return=minimal" },
           body: JSON.stringify({ ...cacheKey(lat, lng), result: value, fetched_at: t.toISOString(), expires_at: expires.toISOString() }),
+          signal: AbortSignal.timeout(CACHE_TIMEOUT_MS),
         });
       } catch { /* the cache is best effort */ }
     },

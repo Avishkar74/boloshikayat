@@ -92,7 +92,8 @@ const optionWardNo = (o: Option): number | null => {
  */
 export function pickOfficer(options: Option[], role: string, placeText: string, ward?: WardHint): Option | null {
   const candidates = options.filter((o) => o.value && o.text.toLowerCase().startsWith(role.toLowerCase()));
-  const wardName = (o: Option) => normalize(o.text.split("-").slice(-2, -1)[0] ?? "");
+  // "<Role>-BBMP -<no>-<ward name>-Bengaluru Urban": the name may itself contain hyphens ("Kempe-Gowda").
+  const wardName = (o: Option) => normalize(/BBMP\s*-\s*\d+\s*-\s*(.+?)\s*-\s*[^-]*$/.exec(o.text)?.[1] ?? o.text.split("-").slice(-2, -1)[0] ?? "");
 
   if (ward?.no != null) {
     const byNo = candidates.find((o) => optionWardNo(o) === ward.no);

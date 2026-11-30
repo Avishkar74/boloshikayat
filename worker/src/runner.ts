@@ -1,4 +1,4 @@
-import { NoAnswerError, type Citizen, type ClaimedJob, type JobQueue, type PortalFiler } from "./types.ts";
+import { NoAnswerError, PermanentError, type Citizen, type ClaimedJob, type DryRunResult, type JobQueue, type PortalFiler } from "./types.ts";
 
 // Processes one claimed job. Dry run is the only mode (TRD decision 1): fill, ask the user for what is
 // missing (TRD decision 24), screenshot, stop before Send OTP and Submit. A dry run ends with the
@@ -7,8 +7,9 @@ import { NoAnswerError, type Citizen, type ClaimedJob, type JobQueue, type Porta
 export type RunnerDeps = {
   queue: JobQueue;
   filers: Map<string, PortalFiler>;
-  /** The citizen a filer may ask; without it the filer stops at the first page that needs them. */
-  citizenFor?: (claimed: ClaimedJob) => Citizen;
+  /** The citizen a filer may ask; without it the filer stops at the first page that needs them.
+   *  `signal` aborts when the job times out or the worker shuts down: stop waiting then. */
+  citizenFor?: (claimed: ClaimedJob, signal: AbortSignal) => Citizen;
   /** Tells the user how it ended (push notification). */
   notify?: (claimed: ClaimedJob, kind: "done" | "failed" | "noAnswer", reason?: string) => Promise<void>;
   log?: (m: string) => void;
@@ -16,16 +17,26 @@ export type RunnerDeps = {
   timeoutMs?: number;
   /** How often the lease is renewed during long browser steps (default 60 s). */
   heartbeatMs?: number;
+  /** Aborts when the worker is shutting down: the job is released back to the queue. */
+  shutdown?: AbortSignal;
+  /** How long to wait for the filer to close its browser after an abort (default 10 s). */
+  closeGraceMs?: number;
 };
 
 class JobTimeout extends Error {
   constructor() { super("job_timeout"); }
 }
+class WorkerShutdown extends Error {
+  constructor() { super("worker_shutdown"); }
+}
 
 export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise<"done" | "failed" | "retry"> {
   const { job, complaint } = claimed;
   const { queue, log = console.log } = deps;
-  const tell = (kind: "done" | "failed" | "noAnswer", reason?: string) => deps.notify?.(claimed, kind, reason).catch((e) => log(`notify: ${(e as Error).message}`));
+  // Never throws, even when the notifier does so synchronously: a lost push must not change how a job ends.
+  const tell = async (kind: "done" | "failed" | "noAnswer", reason?: string) => {
+    try { await deps.notify?.(claimed, kind, reason); } catch (e) { log(`notify: ${(e as Error).message}`); }
+  };
   const fail = async (error: string) => {
     await queue.addStep(job.id, "failed", { reason: error });
     await queue.setState(job.id, "failed", { error });
@@ -42,55 +53,77 @@ export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise
   const timeoutMs = deps.timeoutMs ?? 5 * 60_000;
   const started = Date.now();
   let waited = 0;
-  let waitStart: number | null = null;
-  let over = false;
+  let waiting = 0; // nesting depth, and the time the current wait began
+  let waitStart = 0;
+  let completed = false; // the complaint reached its final state: later errors must not undo that
+  const abort = new AbortController();
   const paused = async <T>(f: () => Promise<T>): Promise<T> => {
-    waitStart = Date.now();
-    try { return await f(); } finally { waited += Date.now() - waitStart!; waitStart = null; }
+    if (waiting++ === 0) waitStart = Date.now();
+    try { return await f(); } finally { if (--waiting === 0) waited += Date.now() - waitStart; }
   };
-  const rawCitizen = deps.citizenFor?.(claimed);
-  const citizen: Citizen | undefined = rawCitizen && {
-    ...rawCitizen,
-    ask: (specs) => paused(() => rawCitizen.ask(specs)),
-    askOtp: (spec) => paused(() => rawCitizen.askOtp(spec)),
-  };
-  let timer: ReturnType<typeof setInterval> | undefined;
-  const deadline = new Promise<never>((_, reject) => {
-    timer = setInterval(() => {
-      if ((waitStart ?? Date.now()) - started - waited > timeoutMs) { over = true; reject(new JobTimeout()); }
-    }, Math.max(10, Math.min(1000, timeoutMs / 4)));
+  const onShutdown = () => abort.abort(new WorkerShutdown());
+  if (deps.shutdown?.aborted) onShutdown(); else deps.shutdown?.addEventListener("abort", onShutdown, { once: true });
+  const aborted = new Promise<never>((_, reject) => {
+    const settle = () => reject(abort.signal.reason);
+    if (abort.signal.aborted) settle(); else abort.signal.addEventListener("abort", settle, { once: true });
   });
-  deadline.catch(() => {});
+  aborted.catch(() => {}); // only ever observed through the race below
+  const timer = setInterval(() => {
+    if ((waiting ? waitStart : Date.now()) - started - waited > timeoutMs) abort.abort(new JobTimeout());
+  }, Math.max(10, Math.min(1000, timeoutMs / 4)));
   // Renews the lease (worker_poll_info does) so a long step is not reclaimed while it is still working.
   const beat = setInterval(() => { queue.pollInfo(job.id).catch((e) => log(`heartbeat: ${(e as Error).message}`)); }, deps.heartbeatMs ?? 60_000);
+  let run: Promise<DryRunResult> | undefined;
 
   try {
-    const result = await Promise.race([
-      filer.dryRun(complaint, async (code) => { if (!over) await queue.addStep(job.id, code, { portal: filer.portalId }); }, citizen),
-      deadline,
-    ]);
+    const rawCitizen = deps.citizenFor?.(claimed, abort.signal);
+    const citizen: Citizen | undefined = rawCitizen && {
+      ...rawCitizen,
+      ask: (specs) => paused(() => rawCitizen.ask(specs)),
+      askOtp: (spec) => paused(() => rawCitizen.askOtp(spec)),
+    };
+    run = filer.dryRun(complaint, async (code) => { if (!abort.signal.aborted) await queue.addStep(job.id, code, { portal: filer.portalId }); }, citizen, abort.signal);
+    const result = await Promise.race([run, aborted]);
+    clearInterval(timer); // the work is over; the time budget no longer applies
     const shotPath = `${complaint.user_id}/${complaint.id}/${job.id}.png`;
     if (result.screenshot) await queue.uploadScreenshot(shotPath, result.screenshot);
     if (!result.ok) {
       await queue.addStep(job.id, "failed", { reason: result.reason });
       await queue.setState(job.id, "failed", { error: result.reason, screenshotPath: result.screenshot ? shotPath : undefined });
+      completed = true;
       await tell("failed", result.reason);
       log(`job ${job.id}: stopped (${result.reason})`);
       return "failed";
     }
     await queue.addStep(job.id, "dry_run_complete", { portal: filer.portalId });
     await queue.setState(job.id, "filed", { screenshotPath: shotPath });
+    completed = true;
     await tell("done");
     log(`job ${job.id}: dry run complete`);
     return "done";
   } catch (e) {
+    if (completed) { log(`job ${job.id}: ignored error after completion: ${(e as Error).message}`); return "done"; }
+    // Make sure the browser is closed before the job is settled or the next one starts.
+    if (abort.signal.aborted) await settleAfterAbort(run, deps.closeGraceMs ?? 10_000);
+    if (e instanceof WorkerShutdown) {
+      // SIGTERM: give the job back so another worker (or this one after restart) picks it up at once.
+      if (job.attempts < job.max_attempts) {
+        await queue.release(job.id, "worker_shutdown");
+        log(`job ${job.id}: released on shutdown`);
+        return "retry";
+      }
+      return fail("worker_shutdown");
+    }
     if (e instanceof JobTimeout) return fail("job_timeout");
     if (e instanceof NoAnswerError) {
       // Cancelled: the app already moved the complaint back to drafted and closed the job.
       if (e.why === "cancelled") { log(`job ${job.id}: cancelled by the user while waiting`); return "failed"; }
+      if (e.why === "rejected") return fail("otp_rejected");
       return fail("user_did_not_answer");
     }
-    // Unexpected (browser crash, timeout): retry while attempts remain, then fail (PRD: at most two retries).
+    // Permanent: retrying cannot help (bad data, the portal's form changed). Fail right away.
+    if (e instanceof PermanentError) return fail(e.message.slice(0, 300));
+    // Unexpected (browser crash, network): retry while attempts remain, then fail (PRD: at most two retries).
     const error = String((e as Error)?.message ?? e).slice(0, 300);
     if (job.attempts < job.max_attempts) {
       await queue.release(job.id, error);
@@ -101,5 +134,14 @@ export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise
   } finally {
     clearInterval(timer);
     clearInterval(beat);
+    deps.shutdown?.removeEventListener("abort", onShutdown);
   }
+}
+
+/** After an abort the filer closes its browser context; wait (bounded) so it is gone before moving on. */
+async function settleAfterAbort(run: Promise<unknown> | undefined, graceMs: number): Promise<void> {
+  if (!run) return;
+  let t: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([run.catch(() => {}), new Promise<void>((r) => { t = setTimeout(r, graceMs); })]);
+  clearTimeout(t);
 }
