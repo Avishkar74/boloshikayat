@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { processJob } from "../src/runner.ts";
+import { pollJobs, processJob } from "../src/runner.ts";
 import { NoAnswerError, PermanentError } from "../src/types.ts";
 import type { ClaimedComplaint, ClaimedJob, FilingResult, JobQueue, PortalFiler } from "../src/types.ts";
 
@@ -261,4 +261,52 @@ test("when the database refuses to start the submit, the filer is stopped before
   await processJob(claimed(), { queue, filers: only(submits(async () => { pressed = true; return accepted; })), log: quiet });
   assert.equal(pressed, false);
   assert.ok(!calls.some((c) => c.includes("submit_outcome_unknown") || c.startsWith("state:filed")));
+});
+
+test("a job waiting on its user does not hold up the next ones, and the limit is respected", async () => {
+  const waiting = [1, 2, 3, 4].map((id) => ({ ...claimed(), job: { ...claimed().job, id } }));
+  const stop = new AbortController();
+  const finish = new Map<number, () => void>();
+  const started: number[] = [];
+  let most = 0, now = 0;
+  const run = pollJobs({
+    concurrency: 2, pollMs: 5, shutdown: stop.signal, log: quiet,
+    claim: async () => waiting.shift() ?? null,
+    process: (c) => new Promise<void>((resolve) => {
+      started.push(c.job.id);
+      most = Math.max(most, ++now);
+      finish.set(c.job.id, () => { now--; resolve(); });
+      if (c.job.id === 3) finish.get(3)!(); // job 1 keeps waiting; the others come and go
+    }),
+  });
+  await wait(30);
+  assert.deepEqual(started, [1, 2]);
+  finish.get(2)!();
+  await wait(30);
+  assert.deepEqual(started, [1, 2, 3, 4], "jobs 3 and 4 ran while job 1 still waited");
+  assert.equal(most, 2);
+  stop.abort();
+  let ended = false;
+  void run.then(() => { ended = true; });
+  await wait(20);
+  assert.equal(ended, false, "shutdown waits for running jobs");
+  finish.get(1)!();
+  finish.get(4)!();
+  await run;
+});
+
+test("a failed claim or job is logged and polling goes on", async () => {
+  const stop = new AbortController();
+  const logs: string[] = [];
+  let calls = 0;
+  const run = pollJobs({
+    concurrency: 1, pollMs: 2, shutdown: stop.signal, log: (m) => logs.push(m),
+    claim: async () => { calls++; if (calls === 1) throw new Error("net down"); return calls === 2 ? claimed() : null; },
+    process: async () => { throw new Error("boom"); },
+  });
+  await wait(40);
+  stop.abort();
+  await run;
+  assert.ok(calls > 3);
+  assert.deepEqual(logs.slice(0, 2), ["poll error: net down", "job 7: boom"]);
 });
