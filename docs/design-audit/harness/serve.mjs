@@ -1,0 +1,3 @@
+import http from "http"; import fs from "fs"; import path from "path";
+const root="/tmp/audit-ux-out/web"; const types={".js":"text/javascript",".html":"text/html",".css":"text/css",".json":"application/json",".png":"image/png",".ico":"image/x-icon",".ttf":"font/ttf",".svg":"image/svg+xml"};
+http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);let f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(root,"index.html");r.writeHead(200,{"content-type":types[path.extname(f)]||"application/octet-stream"});fs.createReadStream(f).pipe(r)}).listen(8099);
