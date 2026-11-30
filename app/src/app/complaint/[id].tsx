@@ -1,18 +1,18 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
-import { isAssisted, localeTag } from "@bolo/shared";
+import { useEffect, useState } from "react";
+import { filingPlan, localeTag } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { AccountGate } from "../../components/AccountGate";
 import { MapPicker } from "../../components/MapPicker";
-import { NeedsYouCard } from "../../components/NeedsYouCard";
+import { FilingPlanNotice } from "../../components/FilingPlanNotice";
+import { FilingProgress } from "../../components/FilingProgress";
 import { PortalHandoff } from "../../components/PortalHandoff";
 import { StateChip } from "../../components/StateChip";
 import { TicketBlock } from "../../components/TicketBlock";
-import {
-  cancelComplaint, confirmComplaint, getComplaint, retryComplaint, signedUrl, watchComplaints, type ComplaintRow, type StepRow,
-} from "../../lib/complaints";
+import { cancelComplaint, confirmComplaint, retryComplaint, signedUrl } from "../../lib/complaints";
+import { useComplaintLive } from "../../lib/useComplaintLive";
 import { currentLanguage } from "../../i18n";
 import { notify } from "../../lib/dialog";
 import { portalName } from "../../lib/portalName";
@@ -28,13 +28,9 @@ export default function ComplaintScreen() {
 function ComplaintDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTranslation(); // re-renders on a language change
-  const [data, setData] = useState<{ complaint: ComplaintRow; steps: StepRow[]; screenshotPath: string | null } | null>(null);
   const [images, setImages] = useState<{ photos: string[]; screenshot: string | null }>({ photos: [], screenshot: null });
   const [busy, setBusy] = useState(false);
-  const [loadError, setLoadError] = useState(false);
-
-  const load = useCallback(() => getComplaint(id).then((d) => { setData(d); setLoadError(false); }).catch(() => setLoadError(true)), [id]);
-  useEffect(() => { load(); return watchComplaints(load, id); }, [id, load]);
+  const { data, open, loadError, reload: load, clearError } = useComplaintLive(id);
 
   useEffect(() => {
     if (!data) return;
@@ -51,7 +47,7 @@ function ComplaintDetail() {
     return (
       <SafeAreaView style={[styles.screen, styles.center, { padding: space.xl }]}>
         <Text style={styles.text} accessibilityRole="alert">{t("home.error")}</Text>
-        <Pressable style={[styles.primary, { flex: 0, alignSelf: "stretch", marginTop: space.lg }]} onPress={() => { setLoadError(false); void load(); }}
+        <Pressable style={[styles.primary, { flex: 0, alignSelf: "stretch", marginTop: space.lg }]} onPress={() => { clearError(); void load(); }}
           accessibilityRole="button" accessibilityLabel={t("detail.retry")}>
           <Text style={styles.primaryText}>{t("detail.retry")}</Text>
         </Pressable>
@@ -66,7 +62,8 @@ function ComplaintDetail() {
   const c = data.complaint;
   const failure = (c.failure_reason ?? "").split(":")[0]!;
   const unknown = failure === "submit_outcome_unknown";
-  const assisted = isAssisted(c.portal_id, { lat: c.lat ?? undefined, lng: c.lng ?? undefined }, c.category);
+  const plan = filingPlan({ channelId: c.portal_id, lat: c.lat, lng: c.lng, category: c.category });
+  const assisted = plan.who === "agent";
   const time = (iso: string) => new Date(iso).toLocaleTimeString(localeTag(currentLanguage()), { timeStyle: "short" });
 
   async function act(fn: (id: string) => Promise<void>) {
@@ -90,13 +87,15 @@ function ComplaintDetail() {
 
         <TicketBlock complaintId={c.id} portalTicket={c.ticket_number} />
 
-        {c.state === "needs_you" && <NeedsYouCard complaintId={c.id} />}
-
+        {c.state === "drafted" && !assisted && (
+          <FilingPlanNotice plan={plan} portal={c.portal_id ? portalName(t, c.portal_id) : null} category={c.category} />
+        )}
         {c.state === "drafted" && c.portal_id && !assisted && <PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} />}
+
+        {c.portal_id && (assisted || c.state !== "drafted") && <FilingProgress detail={data} open={open} assisted={assisted} />}
 
         {c.state === "drafted" && assisted && (
           <View style={styles.draftBox}>
-            <Text style={styles.failText}>{t("detail.notSubmitted")}</Text>
             <View style={styles.actions}>
               <Pressable style={styles.primary} disabled={busy} onPress={() => act(confirmComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.prepare")} accessibilityState={{ disabled: busy }}>
                 <Text style={styles.primaryText}>{t("detail.prepare")}</Text>
@@ -130,7 +129,6 @@ function ComplaintDetail() {
               <Text style={styles.stepTime}>{time(s.created_at)}</Text>
             </View>
           ))}
-          {c.state === "filing" && <ActivityIndicator style={{ marginTop: space.sm, alignSelf: "flex-start" }} color={colors.primary} />}
         </Section>
 
         {images.screenshot && (

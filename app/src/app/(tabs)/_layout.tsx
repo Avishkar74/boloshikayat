@@ -14,6 +14,7 @@ export default function TabsLayout() {
   return (
     <AccountGate>
     <View style={{ flex: 1 }}>
+    <NeedsYouBanner />
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -27,7 +28,6 @@ export default function TabsLayout() {
       <Tabs.Screen name="complaints" options={{ title: t("tabs.complaints"), tabBarIcon: icon("📋") }} />
       <Tabs.Screen name="settings" options={{ title: t("tabs.settings"), tabBarIcon: icon("⚙️") }} />
     </Tabs>
-    <NeedsYouBanner />
     </View>
     </AccountGate>
   );
