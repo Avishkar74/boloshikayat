@@ -39,7 +39,8 @@ test("the URL and the JWT shape are checked", () => {
 test("explicit values are used", () => {
   const r = loadConfig({ ...good, POLL_MS: "500", HEADLESS: "false", PRACTICE_OTP: "off", WORKER_ID: "w9" });
   assert.equal(r.status, "ok");
-  if (r.status === "ok") assert.deepEqual([r.config.pollMs, r.config.headless, r.config.practiceOtp, r.config.workerId], [500, false, false, "w9"]);
+  if (r.status === "ok") assert.deepEqual([r.config.pollMs, r.config.headless, r.config.practiceOtp, r.config.workerId, r.config.concurrency], [500, false, false, "w9", 3]);
+  assert.equal(loadConfig({ ...good, CONCURRENCY: "0" }).status, "invalid");
 });
 
 test("submitting to the real portal is opt-in: rehearsal unless SUBMIT_MODE says live, and nothing else passes", () => {

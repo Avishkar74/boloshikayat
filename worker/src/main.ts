@@ -5,7 +5,7 @@ import { loadConfig } from "./config.ts";
 import { createNotifier, pushMessage } from "./notify.ts";
 import { IpgrsFiler } from "./portals/ipgrs/filer.ts";
 import { SupabaseJobQueue } from "./queue.ts";
-import { processJob, type RunnerDeps } from "./runner.ts";
+import { pollJobs, processJob, type RunnerDeps } from "./runner.ts";
 import type { ClaimedJob } from "./types.ts";
 
 // Composition root: the only file that reads the environment. Polls filing_jobs (TRD decision 4).
@@ -33,22 +33,18 @@ if (loaded.status === "disabled") {
 }
 const cfg = loaded.config;
 
-const sleep = (ms: number) => new Promise<void>((resolve) => {
-  const t = setTimeout(done, ms);
-  function done() { clearTimeout(t); shutdown.signal.removeEventListener("abort", done); resolve(); }
-  shutdown.signal.addEventListener("abort", done, { once: true });
-});
-
 const queue = new SupabaseJobQueue(cfg.supabaseUrl, cfg.publishableKey, cfg.workerJwt, cfg.workerId);
 
 // One Chromium for all jobs, relaunched if it crashed or was killed (the next job would otherwise fail forever).
 let browser: Browser | undefined;
+let launching: Promise<Browser> | undefined; // jobs asking at the same time share one launch
 async function getBrowser(): Promise<Browser> {
-  if (!browser?.isConnected()) {
-    browser = await chromium.launch({ headless: cfg.headless });
-    browser.on("disconnected", () => console.error("browser disconnected"));
-  }
-  return browser;
+  if (browser?.isConnected()) return browser;
+  launching ??= chromium.launch({ headless: cfg.headless }).then((b) => {
+    b.on("disconnected", () => console.error("browser disconnected"));
+    return (browser = b);
+  }).finally(() => { launching = undefined; });
+  return launching;
 }
 const filers = new Map([["karnataka_ipgrs", new IpgrsFiler(getBrowser, { mode: cfg.submitMode })]]);
 const notifier = createNotifier(env, console.log, (tokens) => queue.dropPushTokens(tokens));
@@ -67,24 +63,20 @@ const deps: RunnerDeps = {
 const modeNote = cfg.submitMode === "live"
   ? "LIVE: approved complaints are submitted to the government portal"
   : "rehearsal: recorded portal, nothing is submitted";
-console.log(`filing worker started (${modeNote}), polling every ${cfg.pollMs} ms; web push ${env("VAPID_PRIVATE_KEY") ? "on" : "off"}`);
+console.log(`filing worker started (${modeNote}), polling every ${cfg.pollMs} ms, up to ${cfg.concurrency} at once; web push ${env("VAPID_PRIVATE_KEY") ? "on" : "off"}`);
 
-while (!shutdown.signal.aborted) {
-  try {
+await pollJobs({
+  concurrency: cfg.concurrency, pollMs: cfg.pollMs, shutdown: shutdown.signal,
+  before: async () => {
     const reaped = await queue.reapLost().catch((e) => { console.error("reaper error:", (e as Error).message); return 0; });
     if (reaped) console.log(`reaper: failed ${reaped} lost job(s)`);
-    if (shutdown.signal.aborted) break;
-    const claimed = await queue.claim();
-    if (claimed) {
-      console.log(`job ${claimed.job.id}: complaint ${claimed.complaint.id} (${claimed.complaint.category})`);
-      await processJob(claimed, deps);
-      continue;
-    }
-  } catch (e) {
-    console.error("poll error:", (e as Error).message);
-  }
-  await sleep(cfg.pollMs);
-}
+  },
+  claim: () => queue.claim(),
+  process: (claimed) => {
+    console.log(`job ${claimed.job.id}: complaint ${claimed.complaint.id} (${claimed.complaint.category})`);
+    return processJob(claimed, deps);
+  },
+});
 await browser?.close().catch(() => {});
 console.log("filing worker stopped");
 process.exit(0); // realtime sockets may keep the event loop alive

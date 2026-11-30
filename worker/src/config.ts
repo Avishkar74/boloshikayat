@@ -9,6 +9,8 @@ export type WorkerConfig = {
   workerJwt: string;
   workerId: string;
   pollMs: number;
+  /** Complaints worked on at once: one waiting for its user's answer must not hold up the others. */
+  concurrency: number;
   jobTimeoutMs: number;
   answerWaitMs: number;
   headless: boolean;
@@ -71,6 +73,7 @@ export function loadConfig(env: Record<string, string | undefined>, hostname = "
     workerJwt: jwt,
     workerId: get("WORKER_ID") || `worker-${hostname}`,
     pollMs: int("POLL_MS", 3000, 100, 600_000),
+    concurrency: int("CONCURRENCY", 3, 1, 10),
     jobTimeoutMs: int("JOB_TIMEOUT_MS", 5 * 60_000, 1000, 6 * 60 * 60_000),
     answerWaitMs: int("ANSWER_WAIT_MS", 15 * 60_000, 1000, 24 * 60 * 60_000),
     headless: flag("HEADLESS", true, "false", "true"),

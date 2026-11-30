@@ -31,6 +31,48 @@ class WorkerShutdown extends Error {
   constructor() { super("worker_shutdown"); }
 }
 
+export type PollDeps = {
+  claim: () => Promise<ClaimedJob | null>;
+  process: (claimed: ClaimedJob) => Promise<unknown>;
+  /** Runs before each claim, e.g. failing jobs whose worker died. */
+  before?: () => Promise<void>;
+  concurrency: number;
+  pollMs: number;
+  shutdown: AbortSignal;
+  log?: (m: string) => void;
+};
+
+/** Claims and works on up to `concurrency` jobs at once until shutdown, then waits for the running ones to settle. */
+export async function pollJobs({ claim, process: work, before, concurrency, pollMs, shutdown, log = console.error }: PollDeps): Promise<void> {
+  const running = new Set<Promise<void>>();
+  while (!shutdown.aborted) {
+    if (running.size < concurrency) {
+      try {
+        await before?.();
+        const claimed = shutdown.aborted ? null : await claim();
+        if (claimed) {
+          const job: Promise<void> = work(claimed)
+            .then(() => {}, (e) => log(`job ${claimed.job.id}: ${(e as Error).message}`))
+            .finally(() => running.delete(job));
+          running.add(job);
+          continue;
+        }
+      } catch (e) {
+        log(`poll error: ${(e as Error).message}`);
+      }
+    }
+    // wake for the next poll, for a freed slot, or for shutdown
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let wake = () => {};
+    const pause = new Promise<void>((resolve) => { wake = resolve; timer = setTimeout(resolve, pollMs); });
+    shutdown.addEventListener("abort", wake, { once: true });
+    if (!shutdown.aborted) await Promise.race([pause, ...(running.size >= concurrency ? running : [])]);
+    clearTimeout(timer);
+    shutdown.removeEventListener("abort", wake);
+  }
+  await Promise.all(running);
+}
+
 export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise<"done" | "failed" | "retry"> {
   const { job, complaint } = claimed;
   const { queue, log = console.log } = deps;
