@@ -1,68 +1,90 @@
 import { filingPlan, type GeoLocation, type Route, type StructuredComplaint } from "@bolo/shared";
+import { useRef, useState, type ElementRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
+import { BUILD_FILING_MODE } from "../lib/filingMode";
 import { portalName } from "../lib/portalName";
-import { colors, radius, space, type } from "../theme";
+import { spacing, tokens } from "../theme";
+import { Button, Callout, Card, StickyActions, useReducedMotion } from "../ui";
+import { useFooter, type FooterHost } from "./footerHost";
 import { FilingPlanNotice } from "./FilingPlanNotice";
 import { MapPicker } from "./MapPicker";
 import { PhotoPicker } from "./PhotoPicker";
+import { Heading, useTextStyle } from "./typo";
 
-// The complaint read back before anything is saved (TRD 4.2): what, where on the map, which portal, and Confirm.
-export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsupported, busy, onConfirm, photos, onPhotos, onMovePin }: {
+// The complaint read back before anything is saved (TRD 4.2). Who files it comes first, with the reason when the agent
+// cannot; then where (with the map, because the place decides who can file), what, and a pinned action that names what
+// will happen. Pass `onFooter` to draw the action bar as the screen's footer; without it the bar sticks to the bottom of the page.
+export function ReadBack({ complaint: c, location, ward, accuracyM, route, unsupported, busy, onConfirm, photos, onPhotos, onMovePin, onFooter }: {
   complaint: StructuredComplaint; location: GeoLocation | null; ward: string | null; accuracyM: number | null;
   route: Route | null; unsupported: boolean; busy: boolean; onConfirm: () => void;
   photos: string[]; onPhotos: (uris: string[]) => void; onMovePin: (lat: number, lng: number) => void;
+  onFooter?: FooterHost;
 }) {
   const { t } = useTranslation();
-  const blocked = busy || unsupported;
+  const text = useTextStyle();
+  const reduced = useReducedMotion();
+  const mapBox = useRef<ElementRef<typeof View>>(null);
+  const [nudge, setNudge] = useState(false);
   const portal = route ? portalName(t, route.channel.id) : null;
   const plan = filingPlan({ channelId: route?.channel.id ?? null, lat: location?.lat, lng: location?.lng, category: c.category });
   const assisted = plan.who === "agent";
-  // The button says what will happen: the agent files it, the user files it on the portal, or it is only kept.
-  const label = assisted ? t("readback.fileForMe") : plan.who === "you" ? t("readback.saveGoto", { portal }) : t("readback.saveDraft");
-  const action = busy ? t("readback.saving") : label;
+  // The button names the action: the agent files it, the user files it on the portal, or it is only kept as a draft.
+  const label = busy ? t("readback.saving") : assisted ? t("readback.fileForMe") : plan.who === "you" ? t("readback.saveGoto", { portal }) : t("readback.saveDraft");
+
+  function adjustPin() {
+    setNudge(true);
+    const el = mapBox.current as unknown as { scrollIntoView?: (o: object) => void } | null;
+    if (Platform.OS === "web") el?.scrollIntoView?.({ block: "center", behavior: reduced ? "auto" : "smooth" });
+  }
+
+  const bar = (
+    <StickyActions>
+      <Button label={label} fullWidth loading={busy} disabled={unsupported} disabledReason={t("loc.confirmBlocked")} onPress={onConfirm} icon={assisted ? "send" : undefined} />
+    </StickyActions>
+  );
+  const hosted = useFooter(onFooter, bar, [label, busy, unsupported]);
+  // Without a screen footer the bar sticks to the bottom of the scrolling page (web); on Android it ends the card.
+  const sticky = Platform.OS === "web" ? ({ position: "sticky", bottom: 0, marginHorizontal: -spacing[4] } as object) : undefined;
+
   return (
-    <View style={styles.card}>
-      <Text style={styles.title}>{t("readback.title")}</Text>
-      <Row label={t("readback.category")} value={`${t(`category.${c.category}`)} · ${c.summary}`} />
-      <Row label={t("readback.location")} value={location?.address || c.locationText || t("readback.noLocation")} />
-      {location && <MapPicker lat={location.lat} lng={location.lng} onMove={onMovePin} />}
-      {location && ward && <Text style={styles.hint}>{t("loc.ward", { ward })}</Text>}
-      {location && accuracyM !== null && <Text style={styles.hint}>{t("loc.accuracy", { m: Math.max(1, Math.round(accuracyM)) })}</Text>}
-      {location && <Text style={styles.hint}>{t("readback.movePin")}</Text>}
-      <Row label={t("readback.severity")} value={t(`severity.${c.severity}`)} />
-      {route && <Row label={t(assisted ? "readback.portal" : "readback.portalYou")} value={portal!} />}
-      <Row label={t("readback.description")} value={c.description} />
-      <Text style={[styles.rowLabel, { marginTop: space.md }]}>{t("photo.title")}</Text>
-      <PhotoPicker uris={photos} onChange={onPhotos} />
-      {c.anonymousRequested && assisted && <Text style={styles.hint}>{t("readback.anonymous")}</Text>}
-      {!unsupported && <FilingPlanNotice plan={plan} portal={portal} category={c.category} />}
-      {unsupported && <Text style={styles.warning} accessibilityRole="alert">{t("loc.confirmBlocked")}</Text>}
-      <Pressable onPress={onConfirm} disabled={blocked} style={[styles.confirm, blocked && { opacity: 0.5 }]} accessibilityRole="button"
-        accessibilityLabel={action} accessibilityState={{ disabled: blocked, busy }}>
-        <Text style={styles.confirmText}>{action}</Text>
-      </Pressable>
+    <View style={{ gap: spacing[4], marginTop: spacing[4] }}>
+      <FilingPlanNotice plan={plan} portal={portal} category={c.category} onAdjustPin={location ? adjustPin : undefined} />
+      {assisted && BUILD_FILING_MODE === "rehearsal" ? <Callout tone="testMode" title={t("approval.testModeTitle")}>{t("readback.testModeNote")}</Callout> : null}
+      {unsupported ? <Callout tone="danger">{t("loc.confirmBlocked")}</Callout> : null}
+
+      <Heading level={2}>{t("readback.title")}</Heading>
+      <View ref={mapBox} style={{ gap: spacing[2] }}>
+        <Card>
+          <Row label={t("readback.location")} value={location?.address || c.locationText || t("readback.noLocation")} />
+          {location ? <MapPicker lat={location.lat} lng={location.lng} onMove={onMovePin} /> : null}
+          {location && ward && plan.reason !== "gap" ? <Text style={text("caption", tokens.muted)}>{t("loc.ward", { ward })}</Text> : null}
+          {location && accuracyM !== null ? <Text style={text("caption", tokens.muted)}>{t("loc.accuracy", { m: Math.max(1, Math.round(accuracyM)) })}</Text> : null}
+          {location ? <Text style={text("caption", nudge ? tokens.ink : tokens.muted)} role={nudge ? "status" : undefined}>{t(nudge ? "readback.movePinNudge" : "readback.movePin")}</Text> : null}
+        </Card>
+      </View>
+      <Card>
+        <Row label={t("readback.category")} value={`${t(`category.${c.category}`)} · ${c.summary}`} />
+        <Row label={t("readback.severity")} value={t(`severity.${c.severity}`)} />
+        <Row label={t("readback.description")} value={c.description} />
+        {route && !assisted ? <Row label={t("readback.portalYou")} value={portal!} /> : null}
+        {c.anonymousRequested && assisted ? <Text style={text("caption", tokens.muted)}>{t("readback.anonymous")}</Text> : null}
+      </Card>
+      <Card>
+        <Heading level={3}>{t("photo.title")}</Heading>
+        <PhotoPicker uris={photos} onChange={onPhotos} />
+      </Card>
+      {hosted ? null : <View style={sticky}>{bar}</View>}
     </View>
   );
 }
 
 function Row({ label, value }: { label: string; value: string }) {
+  const text = useTextStyle();
   return (
-    <View style={{ marginTop: space.sm }}>
-      <Text style={styles.rowLabel}>{label}</Text>
-      <Text style={styles.rowValue}>{value}</Text>
+    <View style={{ gap: 2 }}>
+      <Text style={text("caption", tokens.muted)}>{label}</Text>
+      <Text style={text("body")}>{value}</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-  title: { fontSize: type.title, fontWeight: "700", color: colors.text },
-  hint: { color: colors.muted, fontSize: type.small, marginTop: space.xs },
-  rowLabel: { fontSize: type.small, color: colors.muted },
-  rowValue: { fontSize: type.body, color: colors.text },
-  // saffron text on ivory is too low-contrast, so warnings are charcoal on white with a saffron edge
-  warning: { color: colors.text, backgroundColor: colors.surface, borderLeftWidth: 4, borderColor: colors.secondary, marginTop: space.sm, padding: space.sm, fontWeight: "600" },
-  confirm: { marginTop: space.lg, minHeight: 52, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  confirmText: { color: colors.onPrimary, fontSize: type.body, fontWeight: "700" },
-});

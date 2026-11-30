@@ -1,35 +1,41 @@
+import { failureRecovery, filingPlan, inWardGap, localeTag, type FilingPlan } from "@bolo/shared";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
-import { filingPlan, localeTag } from "@bolo/shared";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
 import { AccountGate } from "../../components/AccountGate";
-import { MapPicker } from "../../components/MapPicker";
+import { AddressSearch } from "../../components/AddressSearch";
+import { Disclosure } from "../../components/Disclosure";
 import { FilingPlanNotice } from "../../components/FilingPlanNotice";
 import { FilingProgress } from "../../components/FilingProgress";
+import { MapPicker } from "../../components/MapPicker";
+import { NeedsYouCard } from "../../components/NeedsYouCard";
 import { PortalHandoff } from "../../components/PortalHandoff";
-import { StateChip } from "../../components/StateChip";
-import { TicketBlock } from "../../components/TicketBlock";
-import { cancelComplaint, confirmComplaint, retryComplaint, signedUrl } from "../../lib/complaints";
-import { useComplaintLive } from "../../lib/useComplaintLive";
+import { PortalStamp, TicketBlock } from "../../components/TicketBlock";
+import { Heading, useTextStyle } from "../../components/typo";
 import { currentLanguage } from "../../i18n";
-import { notify } from "../../lib/dialog";
+import { confirmComplaint, discardComplaint, fixAddressAndRetry, retryComplaint, signedUrl, type ComplaintRow } from "../../lib/complaints";
 import { portalName } from "../../lib/portalName";
-import { colors, radius, space, type } from "../../theme";
+import { useComplaintLive } from "../../lib/useComplaintLive";
+import { radii, spacing, tokens } from "../../theme";
+import { Button, Callout, Card, LinkButton, pillForPhase, Screen, Sheet, StatusPill, useConfirm } from "../../ui";
 
-// Complaint detail (PRD story 5): full text, photo, map, activity log streamed live, the filled form's picture,
-// Retry / Cancel when filing failed, and nothing to press when nobody knows whether the portal accepted it.
+// Complaint detail (PRD story 5), status first: where it stands, who acts, what comes next, whether anything reached the
+// government; then the one thing to do; then what was filed, the form's picture and the activity log. Opened from a
+// notification or a link there is nothing to go back to, so Back falls back to the list.
 
 export default function ComplaintScreen() {
   return <AccountGate><ComplaintDetail /></AccountGate>;
 }
 
+const goBack = () => { if (router.canGoBack()) router.back(); else router.replace("/complaints"); };
+
 function ComplaintDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTranslation(); // re-renders on a language change
+  const text = useTextStyle();
   const [images, setImages] = useState<{ photos: string[]; screenshot: string | null }>({ photos: [], screenshot: null });
-  const [busy, setBusy] = useState(false);
+  const [footer, setFooter] = useState<ReactNode | null>(null);
   const { data, open, loadError, reload: load, clearError } = useComplaintLive(id);
 
   useEffect(() => {
@@ -45,152 +51,189 @@ function ComplaintDetail() {
 
   if (!data && loadError) {
     return (
-      <SafeAreaView style={[styles.screen, styles.center, { padding: space.xl }]}>
-        <Text style={styles.text} accessibilityRole="alert">{t("home.error")}</Text>
-        <Pressable style={[styles.primary, { flex: 0, alignSelf: "stretch", marginTop: space.lg }]} onPress={() => { clearError(); void load(); }}
-          accessibilityRole="button" accessibilityLabel={t("detail.retry")}>
-          <Text style={styles.primaryText}>{t("detail.retry")}</Text>
-        </Pressable>
-        <Pressable style={[styles.secondary, { flex: 0, alignSelf: "stretch", marginTop: space.sm }]} onPress={() => router.back()}
-          accessibilityRole="button" accessibilityLabel={t("detail.back")}>
-          <Text style={styles.secondaryText}>{t("detail.back")}</Text>
-        </Pressable>
-      </SafeAreaView>
+      <Screen title={t("complaints.title")}>
+        <Callout tone="danger">{t("list.loadError")}</Callout>
+        <Button label={t("detail.retry")} fullWidth onPress={() => { clearError(); void load(); }} />
+        <Button label={t("detail.back")} variant="secondary" fullWidth onPress={goBack} />
+      </Screen>
     );
   }
-  if (!data) return <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>;
+  if (!data) return <Screen title={t("complaints.title")}><View accessibilityLiveRegion="polite" style={styles.loading}><ActivityIndicator color={tokens.primary} /><Text style={text("body", tokens.muted)}>{t("list.loading")}</Text></View></Screen>;
+
   const c = data.complaint;
-  const failure = (c.failure_reason ?? "").split(":")[0]!;
-  const unknown = failure === "submit_outcome_unknown";
   const plan = filingPlan({ channelId: c.portal_id, lat: c.lat, lng: c.lng, category: c.category });
   const assisted = plan.who === "agent";
+  const unknown = (c.failure_reason ?? "").split(":")[0] === "submit_outcome_unknown";
+  const portal = c.portal_id ? portalName(t, c.portal_id) : null;
   const time = (iso: string) => new Date(iso).toLocaleTimeString(localeTag(currentLanguage()), { timeStyle: "short" });
-
-  async function act(fn: (id: string) => Promise<void>) {
-    setBusy(true);
-    try { await fn(c.id); await load(); } catch { notify(t("home.error")); } finally { setBusy(false); }
-  }
+  const progress = !!c.portal_id && (assisted || c.state !== "drafted");
+  const action = <ActionArea c={c} plan={plan} assisted={assisted} unknown={unknown} portal={portal} reload={load} setFooter={setFooter} />;
 
   return (
-    <SafeAreaView style={styles.screen}>
-      <View style={styles.header}>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t("detail.back")} hitSlop={12}>
-          <Text style={styles.back}>‹ {t("detail.back")}</Text>
-        </Pressable>
-      </View>
-      <ScrollView contentContainerStyle={styles.body}>
-        <StateChip state={c.state} dryRun={!c.ticket_number} />
-        <Text style={styles.summary}>{c.summary}</Text>
-        <Text style={styles.meta}>
-          {t(`category.${c.category}`)} · {t(`severity.${c.severity}`)} · {c.portal_id ? portalName(t, c.portal_id) : t("complaints.noChannel")}
-        </Text>
+    <Screen title={`${c.summary} · ${t("detail.documentTitle")}`} footer={footer}>
+      <View style={{ alignItems: "flex-start" }}><LinkButton label={t("detail.back")} onPress={goBack} /></View>
 
-        <TicketBlock complaintId={c.id} portalTicket={c.ticket_number} />
-
-        {c.state === "drafted" && !assisted && (
-          <FilingPlanNotice plan={plan} portal={c.portal_id ? portalName(t, c.portal_id) : null} category={c.category} />
-        )}
-        {c.state === "drafted" && c.portal_id && !assisted && <PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} />}
-
-        {c.portal_id && (assisted || c.state !== "drafted") && <FilingProgress detail={data} open={open} assisted={assisted} />}
-
-        {c.state === "drafted" && assisted && (
-          <View style={styles.draftBox}>
-            <View style={styles.actions}>
-              <Pressable style={styles.primary} disabled={busy} onPress={() => act(confirmComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.prepare")} accessibilityState={{ disabled: busy }}>
-                <Text style={styles.primaryText}>{t("detail.prepare")}</Text>
-              </Pressable>
-            </View>
+      {progress ? <FilingProgress detail={data} open={open} assisted={assisted} actions={action} /> : (
+        <>
+          <View style={{ gap: spacing[2] }}>
+            <StatusPill label={t(c.portal_id ? "status.handoff" : "status.ready")} {...pillForPhase(c.portal_id ? "handoff" : "ready")} />
+            <Heading level={1}>{c.portal_id ? t("handoff.notFiled", { portal }) : t("done.noRouteTitle")}</Heading>
+            {c.portal_id ? <Text style={text("body")}>{t("handoff.nothingSent")}</Text> : <Text style={text("body")}>{t("done.noRouteBody")}</Text>}
           </View>
-        )}
+          {action}
+        </>
+      )}
 
-        {c.state === "failed" && (
-          <View style={styles.failBox}>
-            <Text style={styles.failText}>{unknown ? t("detail.unknown") : t("detail.failed", { reason: t(`reasons.${failure}`, { defaultValue: c.failure_reason ?? "" }) })}</Text>
-            {!unknown && <View style={styles.actions}>
-              <Pressable style={styles.primary} disabled={busy} onPress={() => act(retryComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.retry")} accessibilityState={{ disabled: busy }}>
-                <Text style={styles.primaryText}>{t("detail.retry")}</Text>
-              </Pressable>
-              <Pressable style={styles.secondary} disabled={busy} onPress={() => act(cancelComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.cancel")} accessibilityState={{ disabled: busy }}>
-                <Text style={styles.secondaryText}>{t("detail.cancel")}</Text>
-              </Pressable>
-            </View>}
+      <Card>
+        <Heading level={2}>{t("detail.whatFiled")}</Heading>
+        <Text style={text("label", tokens.primary)}>{t(`category.${c.category}`)} · {t(`severity.${c.severity}`)}{portal ? ` · ${portal}` : ` · ${t("complaints.noChannel")}`}</Text>
+        <Text style={text("h2")}>{c.summary}</Text>
+        <Text style={text("body")}>{c.description}</Text>
+        <Text style={text("caption", tokens.muted)}>{t("readback.location")}</Text>
+        <Text style={text("body")}>{c.address || c.location_text || t("readback.noLocation")}</Text>
+        {c.lat != null && c.lng != null ? <MapPicker lat={c.lat} lng={c.lng} height={160} /> : null}
+        {images.photos.length > 0 ? (
+          <View style={styles.photos}>{images.photos.map((u) => <Image key={u} source={{ uri: u }} style={styles.photo} accessibilityLabel={t("photo.thumbnail")} />)}</View>
+        ) : null}
+      </Card>
+
+      {images.screenshot ? (
+        <Disclosure title={t("detail.screenshot")}>
+          <Text style={text("body", tokens.muted)}>{t(c.state === "filed" ? (c.ticket_number ? "detail.screenshotSubmitted" : "detail.screenshotNote") : unknown ? "detail.screenshotUnknown" : "detail.screenshotStopped")}</Text>
+          <Image source={{ uri: images.screenshot }} style={styles.screenshot} resizeMode="contain" accessibilityLabel={t("detail.screenshot")} />
+        </Disclosure>
+      ) : null}
+
+      <Disclosure title={t("detail.activity")}>
+        {data.steps.length === 0 ? <Text style={text("body", tokens.muted)}>{t("detail.noActivity")}</Text> : null}
+        {data.steps.map((s) => (
+          <View key={s.id} style={styles.step}>
+            <View style={[styles.dot, s.code === "failed" && { backgroundColor: tokens.danger }]} />
+            <Text style={[text("body"), { flex: 1 }]}>{t(`steps.${s.code}`, { portal: s.params.portal ? portalName(t, s.params.portal) : "" })}</Text>
+            <Text style={text("caption", tokens.muted)}>{time(s.created_at)}</Text>
           </View>
-        )}
+        ))}
+      </Disclosure>
 
-        <Section title={t("detail.activity")}>
-          {data.steps.length === 0 && <Text style={styles.muted}>{t("detail.noActivity")}</Text>}
-          {data.steps.map((s) => (
-            <View key={s.id} style={styles.step}>
-              <View style={[styles.dot, s.code === "failed" && { backgroundColor: colors.danger }]} />
-              <Text style={styles.stepText}>
-                {t(`steps.${s.code}`, { portal: s.params.portal ? portalName(t, s.params.portal) : "" })}
-              </Text>
-              <Text style={styles.stepTime}>{time(s.created_at)}</Text>
-            </View>
-          ))}
-        </Section>
-
-        {images.screenshot && (
-          <Section title={t("detail.screenshot")}>
-            <Text style={styles.muted}>{t(c.state === "filed" ? (c.ticket_number ? "detail.screenshotSubmitted" : "detail.screenshotNote")
-              : unknown ? "detail.screenshotUnknown" : "detail.screenshotStopped")}</Text>
-            <Image source={{ uri: images.screenshot }} style={styles.screenshot} resizeMode="contain" accessibilityLabel={t("detail.screenshot")} />
-          </Section>
-        )}
-
-        <Section title={t("readback.description")}><Text style={styles.text}>{c.description}</Text></Section>
-
-        <Section title={t("readback.location")}>
-          <Text style={styles.text}>{c.address || c.location_text || t("readback.noLocation")}</Text>
-          {c.lat != null && c.lng != null && <MapPicker lat={c.lat} lng={c.lng} height={160} />}
-        </Section>
-
-        {images.photos.length > 0 && (
-          <Section title={t("photo.title")}>
-            <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap" }}>
-              {images.photos.map((u) => <Image key={u} source={{ uri: u }} style={styles.photo} accessibilityLabel={t("photo.thumbnail")} />)}
-            </View>
-          </Section>
-        )}
-      </ScrollView>
-    </SafeAreaView>
+      <TicketBlock complaintId={c.id} />
+    </Screen>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/** The one place the user acts on this complaint: the hand-off, the first step, the agent's question, or the way out of a failure. */
+function ActionArea({ c, plan, assisted, unknown, portal, reload, setFooter }: {
+  c: ComplaintRow; plan: FilingPlan; assisted: boolean; unknown: boolean; portal: string | null; reload: () => Promise<void>; setFooter: (n: ReactNode | null) => void;
+}) {
+  const { t } = useTranslation();
+  const { confirm, dialog } = useConfirm();
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState(false);
+
+  async function act(fn: () => Promise<void>) {
+    setBusy(true); setProblem(false);
+    try { await fn(); await reload(); } catch { setProblem(true); } finally { setBusy(false); }
+  }
+  const leave = () => router.replace("/complaints");
+  async function discard(title: string, body: string) {
+    if (await confirm({ title, body, confirm: t("approval.cancelYes"), cancel: t("approval.cancelNo"), destructive: true })) await act(async () => { await discardComplaint(c.id); leave(); });
+  }
+  const error = problem ? <Callout tone="danger">{t("home.error")}</Callout> : null;
+
+  if (c.state === "needs_you") return <NeedsYouCard complaintId={c.id} onFooter={setFooter} onChanged={() => { void reload(); }} onDiscarded={leave} />;
+
+  if (c.state === "drafted") {
+    return (
+      <View style={{ gap: spacing[4] }}>
+        {assisted ? <Button label={t("detail.prepare")} icon="send" fullWidth loading={busy} onPress={() => act(() => confirmComplaint(c.id))} /> : null}
+        {!assisted && c.portal_id ? (
+          // a spot that fell between ward polygons is fixed by the pin, so the reason comes first; otherwise the way in comes first
+          plan.reason === "gap" ? <>
+            <FilingPlanNotice plan={plan} portal={portal} category={c.category} />
+            <PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} headingLevel={2} />
+          </> : <>
+            <PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} headingLevel={2} />
+            <FilingPlanNotice plan={plan} portal={portal} category={c.category} />
+          </>
+        ) : null}
+        {error}
+        <Button label={t("detail.deleteDraft")} variant="danger" fullWidth onPress={() => { void discard(t("detail.deleteDraftTitle"), t("detail.deleteDraftBody")); }} />
+        {dialog}
+      </View>
+    );
+  }
+
+  if (c.state === "failed") {
+    if (unknown) return <Callout tone="needsYou" title={t("detail.unknownTitle")}>{t("detail.unknown")}</Callout>;
+    return (
+      <FailedRecovery c={c} busy={busy} problem={error} onRetry={() => act(() => retryComplaint(c.id))} onFix={(place, refile) => act(() => fixAddressAndRetry(c.id, place, refile))}
+        onCancel={() => { void discard(t("approval.cancelTitle"), t("approval.cancelBody")); }} dialog={dialog} />
+    );
+  }
+
+  // filed for real: the number the government portal issued comes first, as the stamp
+  if (c.state === "filed" && c.ticket_number) return <PortalStamp ticket={c.ticket_number} />;
+  return error ? <>{error}</> : null;
+}
+
+/** A failed filing is never a dead end: fix the address, try again, or file it yourself on the portal; the first of these follows from why it failed. */
+function FailedRecovery({ c, busy, problem, onRetry, onFix, onCancel, dialog }: {
+  c: ComplaintRow; busy: boolean; problem: ReactNode; onRetry: () => void; onFix: (place: { address: string; lat: number; lng: number }, refile: boolean) => void; onCancel: () => void; dialog: ReactNode;
+}) {
+  const { t } = useTranslation();
+  const [sheet, setSheet] = useState(false);
+  const failure = (c.failure_reason ?? "").split(":")[0]!;
+  const first = failureRecovery(c.failure_reason);
+  const fix = <Button key="fix" label={t("detail.fixAddress")} icon="map-pin" fullWidth variant={first === "edit_address" ? "primary" : "secondary"} onPress={() => setSheet(true)} />;
+  const retry = <Button key="retry" label={t("detail.retry")} icon="refresh" fullWidth loading={busy} variant={first === "retry" ? "primary" : "secondary"} onPress={onRetry} />;
   return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      {children}
+    <View style={{ gap: spacing[4] }}>
+      <Callout tone="danger" title={t("detail.failedTitle")}>{t("detail.failed", { reason: t(`reasons.${failure}`, { defaultValue: c.failure_reason ?? "" }) })}</Callout>
+      {problem}
+      {first === "edit_address" ? [fix, retry] : first === "retry" ? [retry, fix] : [retry]}
+      {c.portal_id ? (first === "file_yourself"
+        ? <PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} headingLevel={2} />
+        : <Disclosure title={t("detail.fileYourself", { portal: portalName(t, c.portal_id) })}><PortalHandoff channelId={c.portal_id} description={c.description} place={c.address || c.location_text} headingLevel={3} /></Disclosure>) : null}
+      <Button label={t("approval.cancel")} variant="danger" fullWidth onPress={onCancel} />
+      <AddressSheet visible={sheet} onClose={() => setSheet(false)} current={c.address || c.location_text} category={c.category} portalId={c.portal_id} busy={busy}
+        onSave={(place, refile) => { setSheet(false); onFix(place, refile); }} />
+      {dialog}
     </View>
   );
 }
 
+/** Pick a better address from the search, then save it and file again. If the new spot is outside what the agent files, it is saved as a draft with the hand-off. */
+function AddressSheet({ visible, onClose, current, category, portalId, busy, onSave }: {
+  visible: boolean; onClose: () => void; current: string | null; category: ComplaintRow["category"]; portalId: string | null; busy: boolean;
+  onSave: (place: { address: string; lat: number; lng: number }, refile: boolean) => void;
+}) {
+  const { t } = useTranslation();
+  const text = useTextStyle();
+  const [pick, setPick] = useState<{ label: string; lat: number; lng: number } | null>(null);
+  const plan = pick ? filingPlan({ channelId: portalId, lat: pick.lat, lng: pick.lng, category }) : null;
+  const refile = plan?.who === "agent";
+  return (
+    <Sheet visible={visible} onClose={onClose} title={t("detail.fixAddress")} closeLabel={t("detail.close")}>
+      <View style={{ gap: spacing[3] }}>
+        {current ? <Text style={text("body", tokens.muted)}>{t("detail.addressNow", { address: current })}</Text> : null}
+        <Text style={text("body")}>{t("detail.addressHelp")}</Text>
+        <AddressSearch onPick={(s) => setPick(s)} />
+        {pick ? (
+          <View style={{ gap: spacing[2] }}>
+            <Text style={text("label")}>{t("detail.addressNew", { address: pick.label })}</Text>
+            {!refile ? <Callout tone="needsYou">{t(plan && inWardGap(pick.lat, pick.lng) ? "plan.reason.gap" : "detail.addressOutside")}</Callout> : null}
+            <Button label={t(refile ? "detail.saveAndRetry" : "detail.saveAddress")} fullWidth loading={busy} onPress={() => onSave({ address: pick.label, lat: pick.lat, lng: pick.lng }, refile)} />
+          </View>
+        ) : null}
+      </View>
+    </Sheet>
+  );
+}
+
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.bg },
-  center: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg },
-  header: { paddingHorizontal: space.lg, paddingVertical: space.md },
-  back: { color: colors.primary, fontSize: type.body, fontWeight: "600" },
-  body: { padding: space.lg, paddingTop: 0, paddingBottom: space.xxl },
-  summary: { fontSize: type.title, fontWeight: "700", color: colors.text, marginTop: space.sm },
-  meta: { color: colors.muted, fontSize: type.small, marginTop: space.xs },
-  section: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.lg, marginTop: space.lg },
-  sectionTitle: { fontSize: type.small, color: colors.muted, fontWeight: "700", textTransform: "uppercase", marginBottom: space.sm },
-  text: { color: colors.text, fontSize: type.body, lineHeight: 22 },
-  muted: { color: colors.muted, fontSize: type.small },
-  step: { flexDirection: "row", alignItems: "center", gap: space.sm, paddingVertical: space.xs },
-  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.primary },
-  stepText: { flex: 1, color: colors.text, fontSize: type.body },
-  stepTime: { color: colors.muted, fontSize: type.small },
-  screenshot: { width: "100%", height: 420, marginTop: space.sm, borderRadius: radius.sm, backgroundColor: colors.bg },
-  photo: { width: 96, height: 96, borderRadius: radius.sm },
-  failBox: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.danger, backgroundColor: colors.surface },
-  failText: { color: colors.text, fontSize: type.body },
-  draftBox: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.secondary, backgroundColor: colors.surface },
-  actions: { flexDirection: "row", gap: space.sm, marginTop: space.md },
-  primary: { flex: 1, minHeight: 48, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  primaryText: { color: colors.onPrimary, fontWeight: "700" },
-  secondary: { flex: 1, minHeight: 48, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  secondaryText: { color: colors.primary, fontWeight: "700" },
+  loading: { flexDirection: "row", alignItems: "center", gap: spacing[2] },
+  photos: { flexDirection: "row", gap: spacing[2], flexWrap: "wrap" },
+  photo: { width: 96, height: 96, borderRadius: radii.field },
+  screenshot: { width: "100%", height: 420, borderRadius: radii.field, backgroundColor: tokens.sunk },
+  step: { flexDirection: "row", alignItems: "center", gap: spacing[2], minHeight: 28 },
+  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: tokens.primary },
 });

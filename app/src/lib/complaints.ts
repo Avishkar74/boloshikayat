@@ -57,6 +57,14 @@ export async function getComplaint(id: string): Promise<ComplaintDetail> {
   };
 }
 
+/** The one-line titles of some complaints, by id (for the banner that names which complaint needs the user). */
+export async function complaintTitles(ids: string[]): Promise<Record<string, string>> {
+  if (!ids.length) return {};
+  const { data, error } = await supabase.from("complaints").select("id,summary").in("id", ids).eq("user_id", await userId());
+  if (error) throw error;
+  return Object.fromEntries((data ?? []).map((r: { id: string; summary: string }) => [r.id, r.summary]));
+}
+
 /** Live updates while the app is open (TRD 5.4). Returns an unsubscribe function. */
 export function watchComplaints(onChange: () => void, complaintId?: string): () => void {
   const filter = complaintId ? `complaint_id=eq.${complaintId}` : undefined;
@@ -84,7 +92,33 @@ export async function retryComplaint(id: string) {
   if (error) throw error;
 }
 
+/** Stops the agent and puts the complaint back to a draft ("Keep as draft"). Nothing is sent. */
 export async function cancelComplaint(id: string) {
   const { error } = await supabase.rpc("cancel_complaint", { p_complaint_id: id });
   if (error) throw error;
+}
+
+/** Removes a draft for good (the policy lets an owner delete a drafted complaint only). Used after cancelComplaint for "Cancel this complaint". */
+export async function deleteDraft(id: string) {
+  const { error } = await supabase.from("complaints").delete().eq("id", id).eq("state", "drafted");
+  if (error) throw error;
+}
+
+/** Cancels the complaint: the agent stops, the portal form closes, nothing is sent and the complaint is removed from My complaints. */
+export async function discardComplaint(id: string) {
+  await cancelComplaint(id);
+  await deleteDraft(id);
+}
+
+/** A drafted complaint's place can be corrected (edit policy: drafts only). */
+export async function updateDraftLocation(id: string, place: { address: string; lat: number; lng: number }) {
+  const { error } = await supabase.from("complaints").update({ address: place.address, location_text: place.address, lat: place.lat, lng: place.lng }).eq("id", id);
+  if (error) throw error;
+}
+
+/** Corrects the address of a failed complaint and files it again: back to a draft (the only state that may be edited), edit, confirm. */
+export async function fixAddressAndRetry(id: string, place: { address: string; lat: number; lng: number }, refile: boolean) {
+  await cancelComplaint(id);
+  await updateDraftLocation(id, place);
+  if (refile) await confirmComplaint(id);
 }

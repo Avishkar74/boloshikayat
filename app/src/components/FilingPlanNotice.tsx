@@ -1,30 +1,42 @@
 import type { Category, FilingPlan } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
-import { StyleSheet, Text, View } from "react-native";
-import { colors, radius, space, type } from "../theme";
+import { Text, View } from "react-native";
+import { spacing } from "../theme";
+import { Button, Card, Icon, type IconName, type ToneName } from "../ui";
+import { Heading, useTextStyle } from "./typo";
 
 // Who files this complaint, said before and after the user confirms: the Bolo agent, or the user themselves
 // and the plain reason (the agent files one kind of complaint in one city today; nothing else is guessed).
-export function FilingPlanNotice({ plan, portal, category }: { plan: FilingPlan; portal: string | null; category: Category }) {
+const LOOK: Record<FilingPlan["who"], { accent: ToneName; icon: IconName }> = {
+  agent: { accent: "info", icon: "refresh" },
+  you: { accent: "needsYou", icon: "user" },
+  nobody: { accent: "neutral", icon: "info" },
+};
+
+export function FilingPlanNotice({ plan, portal, category, onAdjustPin }: {
+  plan: FilingPlan; portal: string | null; category: Category;
+  /** Offered when the point fell between ward polygons: the pin may only need a nudge. */
+  onAdjustPin?: () => void;
+}) {
   const { t } = useTranslation();
+  const text = useTextStyle();
   const agent = plan.who === "agent";
   const title = plan.who === "nobody" ? t("plan.nobody.title") : t(agent ? "plan.agent.title" : "plan.you.title", { portal });
   const body = t(`plan.${plan.who}.body`);
   const reason = plan.reason === "category" ? t("plan.reason.category", { category: t(`category.${category}`) })
-    : plan.reason === "area" ? t("plan.reason.area") : null;
+    : plan.reason === "area" ? t("plan.reason.area")
+    : plan.reason === "gap" ? t("plan.reason.gap") : null;
+  const look = LOOK[plan.who];
   return (
-    <View style={[styles.box, agent && styles.agent]} accessibilityRole="summary">
-      <Text style={styles.title} accessibilityRole="header">{title}</Text>
-      <Text style={styles.body}>{body}</Text>
-      {reason && <Text style={styles.reason}>{reason}</Text>}
-    </View>
+    <Card accent={look.accent}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }}>
+        <Icon name={look.icon} size={20} />
+        <Heading level={2}>{t("plan.heading")}</Heading>
+      </View>
+      <Heading level={3}>{title}</Heading>
+      <Text style={text("body")}>{body}</Text>
+      {reason ? <Text style={text("body")}>{reason}</Text> : null}
+      {plan.reason === "gap" && onAdjustPin ? <View style={{ alignItems: "flex-start" }}><Button label={t("plan.adjustPin")} variant="secondary" onPress={onAdjustPin} icon="map-pin" /></View> : null}
+    </Card>
   );
 }
-
-const styles = StyleSheet.create({
-  box: { marginTop: space.md, padding: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.secondary, backgroundColor: colors.bg },
-  agent: { borderColor: colors.primary },
-  title: { color: colors.text, fontSize: type.body, fontWeight: "700" },
-  body: { color: colors.text, fontSize: type.small, marginTop: space.xs, lineHeight: 18 },
-  reason: { color: colors.muted, fontSize: type.small, marginTop: space.xs, lineHeight: 18 },
-});

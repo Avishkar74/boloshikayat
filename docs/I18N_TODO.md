@@ -78,6 +78,150 @@ Keys to translate:
 - `readback.portalYou`
 - `readback.saveDraft`
 - `readback.saveGoto`
+
+## Design batch B (status-first filing screens)
+
+English and Hindi are written; the other 21 language files hold the English text as a stand-in. Do not run the
+machine-translation script for these.
+
+Wording that changed meaning in English and Hindi only, so the other 21 files still carry the old wording and must be
+re-translated: `approval.picture`, `approval.rehearsal`, `approval.submit`, `done.title`, `needsYou.open`, `plan.agent.body`, `plan.reason.area`, `plan.reason.category`, `plan.you.body`, `progress.phase.failed.next`, `readback.fileForMe`, `readback.saveGoto`, `reasons.otp_rejected`, `state.dryRunDone`; also `complaints.empty` and `approval.otpNextRehearsal`
+(English only).
+
+Removed from every file: `handoff.saved`, `approval.decline` (the first became `handoff.notFiled`, which needs the portal name; the second became `approval.keepDraft` and `approval.cancel`).
+
+The status words and the reached-the-government line decide whether a citizen believes a complaint was filed, so translate
+`status.*`, `list.line.*`, `progress.reached.*`, `progress.gov.*`, `progress.rail.*`, `approval.*` and `needsYou.*` first.
+
+Keys to translate:
+
+- `approval.cancel`
+- `approval.cancelBody`
+- `approval.cancelHint`
+- `approval.cancelNo`
+- `approval.cancelTitle`
+- `approval.cancelYes`
+- `approval.group.portal`
+- `approval.group.problem`
+- `approval.group.you`
+- `approval.keepDraft`
+- `approval.keepDraftHint`
+- `approval.liveTitle`
+- `approval.pictureAlt`
+- `approval.pictureOpen`
+- `approval.submitTest`
+- `approval.testModeTitle`
+- `approval.youNote`
+- `detail.addressHelp`
+- `detail.addressNew`
+- `detail.addressNow`
+- `detail.addressOutside`
+- `detail.close`
+- `detail.deleteDraft`
+- `detail.deleteDraftBody`
+- `detail.deleteDraftTitle`
+- `detail.documentTitle`
+- `detail.failedTitle`
+- `detail.fileYourself`
+- `detail.fixAddress`
+- `detail.hide`
+- `detail.saveAddress`
+- `detail.saveAndRetry`
+- `detail.show`
+- `detail.showLess`
+- `detail.showMore`
+- `detail.unknownTitle`
+- `detail.whatFiled`
+- `done.testModeBody`
+- `handoff.notFiled`
+- `handoff.nothingSent`
+- `handoff.nothingSentTitle`
+- `handoff.opensNew`
+- `list.emptyAction`
+- `list.emptyTitle`
+- `list.line.approval`
+- `list.line.code`
+- `list.line.code_wait`
+- `list.line.details`
+- `list.line.failed`
+- `list.line.filed`
+- `list.line.filling`
+- `list.line.handoff`
+- `list.line.offline`
+- `list.line.practice_done`
+- `list.line.queued`
+- `list.line.ready`
+- `list.line.submitting`
+- `list.line.unknown`
+- `list.loadError`
+- `list.loading`
+- `list.nothingNeedsYou`
+- `list.section.done`
+- `list.section.inProgress`
+- `list.section.needsYou`
+- `needsYou.bannerAnswer`
+- `needsYou.bannerApproval`
+- `needsYou.bannerCode`
+- `needsYou.bannerManyTitle`
+- `needsYou.bannerThis`
+- `needsYou.bannerTitle`
+- `needsYou.closingIn`
+- `needsYou.expiredTitle`
+- `needsYou.mayHaveClosed`
+- `needsYou.noCodeBody`
+- `needsYou.noCodeTitle`
+- `needsYou.offlineTitle`
+- `needsYou.openUntil`
+- `needsYou.otpHint`
+- `needsYou.otpInvalid`
+- `needsYou.otpSent`
+- `needsYou.restart`
+- `needsYou.restartBody`
+- `needsYou.restartTitle`
+- `needsYou.restartYes`
+- `needsYou.review`
+- `needsYou.sendAgain`
+- `needsYou.sendCode`
+- `needsYou.sentApproval`
+- `plan.adjustPin`
+- `plan.heading`
+- `plan.reason.gap`
+- `progress.answerNow`
+- `progress.gov.testMode`
+- `progress.gov.testSubmitting`
+- `progress.rail.approval`
+- `progress.rail.code`
+- `progress.rail.fill`
+- `progress.rail.result`
+- `progress.rail.resultTest`
+- `progress.rail.submit`
+- `progress.railTitle`
+- `progress.reached.maybe`
+- `progress.reached.none`
+- `progress.reached.pending`
+- `progress.reached.practice`
+- `progress.reached.test`
+- `progress.reached.yes`
+- `progress.reachedLabel`
+- `progress.updating`
+- `readback.movePinNudge`
+- `readback.testModeNote`
+- `status.approval`
+- `status.code`
+- `status.code_wait`
+- `status.details`
+- `status.failed`
+- `status.filed`
+- `status.filling`
+- `status.handoff`
+- `status.offline`
+- `status.practice_done`
+- `status.queued`
+- `status.ready`
+- `status.submitting`
+- `status.unknown`
+
+- `readback.saveGoto`
 ## Design batch A (shell, Report, entry screens)
 
 English and Hindi are written; the other 21 language files hold the English text as a stand-in. Do not run the machine-translation script.

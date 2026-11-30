@@ -96,3 +96,82 @@ test("agent presence: unknown without a reading, offline after a minute, online 
   assert.equal(agentPresence(60), "online");
   assert.equal(agentPresence(61), "offline");
 });
+
+// ---------------------------------------------------------------- design batch B additions
+import { COMPLAINT_SECTIONS, failureRecovery, inWardGap, listPhase, railIndex, railStep, RAIL_STEPS, sectionOf, sectionRows } from "../src/index.ts";
+
+test("who files: a pothole in a gap between ward polygons says the area could not be matched, not 'outside the area'", () => {
+  const gap = { lat: 12.9719, lng: 77.6412 }; // inside Indiranagar's neighbourhood, between two ward polygons
+  assert.equal(inWardGap(gap.lat, gap.lng), true);
+  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...gap, category: "pothole" }), { who: "you", reason: "gap" });
+  // a wrong kind of complaint is still about the category, and a far-away point is still about the area
+  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...gap, category: "garbage" }), { who: "you", reason: "category" });
+  assert.equal(inWardGap(PUNE.lat, PUNE.lng), false);
+  assert.equal(inWardGap(BLR.lat, BLR.lng), false); // inside a ward: not a gap
+  assert.equal(inWardGap(Number.NaN, 77), false);
+});
+
+test("rail: five labelled steps and every filing phase lands on one, in order", () => {
+  assert.equal(RAIL_STEPS.length, 5);
+  const order = ["queued", "filling", "details", "approval", "code_wait", "code", "submitting", "filed"] as const;
+  const idx = order.map((p) => railIndex(p));
+  assert.deepEqual(idx, [...idx].sort((a, b) => a - b));
+  assert.equal(railStep("practice_done"), "result");
+  for (const p of ["handoff", "ready", "failed"] as const) assert.equal(railStep(p), null, p);
+  assert.equal(railIndex("failed"), -1);
+});
+
+test("sections: needs you / in progress / done by phase", () => {
+  const want: Record<string, string> = {
+    handoff: "needsYou", ready: "needsYou", details: "needsYou", approval: "needsYou", code: "needsYou", unknown: "needsYou", failed: "needsYou",
+    queued: "inProgress", offline: "inProgress", filling: "inProgress", code_wait: "inProgress", submitting: "inProgress",
+    filed: "done", practice_done: "done",
+  };
+  for (const p of FILING_PHASES) assert.equal(sectionOf(p), want[p], p);
+  assert.deepEqual([...COMPLAINT_SECTIONS], ["needsYou", "inProgress", "done"]);
+});
+
+test("list phase: a filing row is the agent working; a test run with no ticket is finished, not filed", () => {
+  assert.equal(listPhase({ state: "filing", assisted: true }), "filling");
+  assert.equal(listPhase({ state: "filed", assisted: true, ticket: null }), "practice_done");
+  assert.equal(listPhase({ state: "filed", assisted: true, ticket: "BBMP/9" }), "filed");
+  assert.equal(listPhase({ state: "drafted", assisted: false }), "handoff");
+  assert.equal(listPhase({ state: "needs_you", assisted: true, open: [{ field: "submit_approval", kind: "choice" }] }), "approval");
+  assert.equal(listPhase({ state: "needs_you", assisted: true, needsYouReason: "otp" }), "code");
+  assert.equal(listPhase({ state: "failed", assisted: true, failureReason: "submit_outcome_unknown" }), "unknown");
+});
+
+test("needs you is ordered by urgency: approval, code, details, then failures, then drafts; ties keep the given order", () => {
+  const rows = [
+    { id: "draft", c: { state: "drafted" as const, assisted: false } },
+    { id: "failed", c: { state: "failed" as const, assisted: true, failureReason: "x" } },
+    { id: "details1", c: { state: "needs_you" as const, assisted: true, needsYouReason: "missing_info" as const } },
+    { id: "approval", c: { state: "needs_you" as const, assisted: true, open: [{ field: "submit_approval", kind: "choice" }] } },
+    { id: "details2", c: { state: "needs_you" as const, assisted: true, needsYouReason: "missing_info" as const } },
+    { id: "code", c: { state: "needs_you" as const, assisted: true, needsYouReason: "otp" as const } },
+  ];
+  assert.deepEqual(sectionRows(rows, (r) => listPhase(r.c)).needsYou.map((r) => r.id), ["approval", "code", "details1", "details2", "failed", "draft"]);
+});
+
+test("sectioning keeps order within each section and keeps empty sections", () => {
+  const rows = [
+    { id: "a", c: { state: "filed" as const, assisted: true, ticket: "T" } },
+    { id: "b", c: { state: "needs_you" as const, assisted: true, needsYouReason: "missing_info" as const } },
+    { id: "c", c: { state: "filing" as const, assisted: true } },
+    { id: "d", c: { state: "failed" as const, assisted: true, failureReason: "x" } },
+  ];
+  const out = sectionRows(rows, (r) => listPhase(r.c));
+  assert.deepEqual(out.needsYou.map((r) => r.id), ["b", "d"]); // details before a failure
+  assert.deepEqual(out.inProgress.map((r) => r.id), ["c"]);
+  assert.deepEqual(out.done.map((r) => r.id), ["a"]);
+  assert.deepEqual(sectionRows([], () => "failed"), { needsYou: [], inProgress: [], done: [] });
+});
+
+test("failure recovery: an address problem offers the address first, an unmapped category the portal, the rest a retry", () => {
+  assert.equal(failureRecovery("ipgrs_ward_officer_not_found"), "edit_address");
+  assert.equal(failureRecovery("location_missing"), "edit_address");
+  assert.equal(failureRecovery("ipgrs_category_not_mapped"), "file_yourself");
+  assert.equal(failureRecovery("portal_not_supported:x"), "file_yourself");
+  assert.equal(failureRecovery("job_timeout"), "retry");
+  assert.equal(failureRecovery(null), "retry");
+});

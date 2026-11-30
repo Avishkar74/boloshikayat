@@ -1,17 +1,21 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, Pressable, Share, StyleSheet, Text, View } from "react-native";
-import { colors, radius, space, type } from "../theme";
+import { Platform, Share, StyleSheet, Text, View } from "react-native";
+import { radii, spacing, tokens } from "../theme";
+import { Button } from "../ui";
+import { useTextStyle } from "./typo";
 
 /** Our own reference, derived from the complaint id (never a portal ticket): BS-XXXXXXXX. */
 export const boloReference = (complaintId: string): string => `BS-${complaintId.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
 
 const canCopy = () => Platform.OS === "web" && typeof navigator !== "undefined" && !!navigator.clipboard;
 
-// The reference to keep: large and copyable, with Share. A real portal ticket (only once the portal gave one)
-// is shown separately; we never invent one.
+// Two different things, drawn differently on purpose. A real portal ticket (only once the portal gave one) is a stamp: it
+// means an authority received the complaint. Our own reference is a plain chip: it only lets the user find the complaint here.
+// We never invent a portal ticket.
 export function TicketBlock({ complaintId, portalTicket }: { complaintId: string; portalTicket?: string | null }) {
   const { t } = useTranslation();
+  const text = useTextStyle();
   const [copied, setCopied] = useState(false);
   const ref = boloReference(complaintId);
 
@@ -36,36 +40,39 @@ export function TicketBlock({ complaintId, portalTicket }: { complaintId: string
   }
 
   return (
-    <View style={styles.box} accessibilityRole="summary">
-      <Text style={styles.label}>{t("ticket.reference")}</Text>
-      <Text style={styles.ref} selectable accessibilityLabel={`${t("ticket.reference")} ${ref.split("").join(" ")}`}>{ref}</Text>
-      <View style={styles.actions}>
-        {canCopy() && (
-          <Pressable onPress={copy} style={styles.btn} accessibilityRole="button" accessibilityLabel={t("ticket.copy")}>
-            <Text style={styles.btnText}>{copied ? t("ticket.copied") : t("ticket.copy")}</Text>
-          </Pressable>
-        )}
-        <Pressable onPress={share} style={styles.btn} accessibilityRole="button" accessibilityLabel={t("ticket.share")}>
-          <Text style={styles.btnText}>{t("ticket.share")}</Text>
-        </Pressable>
-      </View>
-      {portalTicket ? (
-        <View style={styles.portal}>
-          <Text style={styles.label}>{t("ticket.portalTicket")}</Text>
-          <Text style={styles.portalRef} selectable>{portalTicket}</Text>
+    <View style={{ gap: spacing[3] }}>
+      {portalTicket ? <PortalStamp ticket={portalTicket} /> : null}
+      <View style={styles.row}>
+        <View style={styles.chip} accessible accessibilityLabel={`${t("ticket.reference")} ${ref.split("").join(" ")}`}>
+          <Text style={text("caption", tokens.muted)}>{t("ticket.reference")}</Text>
+          <Text style={[text("label"), styles.ref]} selectable>{ref}</Text>
         </View>
-      ) : null}
+        {canCopy() ? <Button label={copied ? t("ticket.copied") : t("ticket.copy")} onPress={copy} icon="file" variant="quiet" /> : null}
+        <Button label={t("ticket.share")} onPress={share} icon="send" variant="quiet" />
+      </View>
+    </View>
+  );
+}
+
+// The only stamp in the app: a double rule around the number the government portal itself issued.
+export function PortalStamp({ ticket }: { ticket: string }) {
+  const { t } = useTranslation();
+  const text = useTextStyle();
+  return (
+    <View style={styles.stampOuter} accessible accessibilityLabel={`${t("ticket.portalTicket")} ${ticket}`}>
+      <View style={styles.stampInner}>
+        <Text style={text("label", tokens.success)}>{t("ticket.portalTicket")}</Text>
+        <Text style={[text("h2", tokens.ink), styles.stampNo]} selectable>{ticket}</Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  box: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: "center" },
-  label: { color: colors.muted, fontSize: type.small, fontWeight: "700", textTransform: "uppercase" },
-  ref: { color: colors.text, fontSize: 32, fontWeight: "800", letterSpacing: 2, marginTop: space.xs },
-  actions: { flexDirection: "row", gap: space.sm, marginTop: space.md },
-  btn: { minHeight: 44, minWidth: 44, paddingHorizontal: space.lg, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  btnText: { color: colors.primary, fontWeight: "700", fontSize: type.body },
-  portal: { marginTop: space.lg, alignItems: "center" },
-  portalRef: { color: colors.text, fontSize: type.title, fontWeight: "700", marginTop: space.xs },
+  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing[2] },
+  chip: { flexDirection: "row", alignItems: "center", gap: spacing[2], minHeight: 32, paddingHorizontal: spacing[3], paddingVertical: spacing[1], borderRadius: radii.field, backgroundColor: tokens.sunk, borderWidth: 1, borderColor: tokens.rule },
+  ref: { letterSpacing: 0.5 },
+  stampOuter: { alignSelf: "flex-start", maxWidth: "100%", borderWidth: 2, borderColor: tokens.success, borderRadius: radii.field, padding: 3, backgroundColor: tokens.surface },
+  stampInner: { borderWidth: 1, borderColor: tokens.success, borderRadius: 4, paddingHorizontal: spacing[4], paddingVertical: spacing[2], gap: spacing[1] },
+  stampNo: { letterSpacing: 1 },
 });

@@ -1,60 +1,78 @@
+import { COMPLAINT_SECTIONS, sectionRows, type ComplaintSection } from "@bolo/shared";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { ComplaintCard } from "../../components/ComplaintCard";
+import { ActivityIndicator, Text, View } from "react-native";
+import { ComplaintCard, phaseOfRow } from "../../components/ComplaintCard";
+import { Heading, useTextStyle } from "../../components/typo";
 import { listComplaints, watchComplaints, type ComplaintRow } from "../../lib/complaints";
-import { colors, radius, space, type } from "../../theme";
+import { openRequests, watchRequests, type InfoRequest } from "../../lib/requests";
+import { spacing, tokens } from "../../theme";
+import { Button, Callout, Card, Screen } from "../../ui";
 
-// My complaints (TRD 4.4): newest first, with portal, date, ticket and a live state chip.
+// My complaints (TRD 4.4), sectioned by what the user has to do: Needs you, In progress, Done. Each row is one sentence and a status pill.
 
 export default function Complaints() {
   const { t } = useTranslation(); // re-renders on a language change
+  const text = useTextStyle();
   const [rows, setRows] = useState<ComplaintRow[] | null>(null);
+  const [open, setOpen] = useState<Record<string, { field: string; kind: string }[]>>({});
   const [error, setError] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
 
-  const load = useCallback(() => listComplaints().then((r) => { setRows(r); setError(false); }).catch(() => setError(true)), []);
+  const load = useCallback(() => Promise.all([listComplaints(), openRequests().catch(() => [] as InfoRequest[])])
+    .then(([r, reqs]) => {
+      const byComplaint: Record<string, { field: string; kind: string }[]> = {};
+      for (const q of reqs) (byComplaint[q.complaint_id] ??= []).push({ field: q.field, kind: q.kind });
+      setRows(r); setOpen(byComplaint); setError(false);
+    }).catch(() => setError(true)), []);
 
   useFocusEffect(useCallback(() => {
-    load();
-    return watchComplaints(load);
+    void load();
+    const stopComplaints = watchComplaints(() => { void load(); });
+    const stopRequests = watchRequests(() => { void load(); });
+    return () => { stopComplaints(); stopRequests(); };
   }, [load]));
 
-  if (!rows && !error) return <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>;
+  const sections = sectionRows(rows ?? [], (r) => phaseOfRow(r, open[r.id]));
+  const loading = !rows && !error;
 
   return (
-    <SafeAreaView style={styles.screen} edges={["top"]}>
-      <Text style={styles.title}>{t("complaints.title")}</Text>
-      {error && (
-        <View style={styles.errorRow} accessibilityRole="alert">
-          <Text style={[styles.error, { flex: 1, marginTop: 0, paddingHorizontal: 0 }]}>{t("home.error")}</Text>
-          <Pressable style={styles.retry} onPress={() => { void load(); }} accessibilityRole="button" accessibilityLabel={t("detail.retry")}>
-            <Text style={styles.retryText}>{t("detail.retry")}</Text>
-          </Pressable>
+    <Screen title={t("complaints.title")} safeBottom={false}>
+      <Heading level={1}>{t("complaints.title")}</Heading>
+      {error ? (
+        <Callout tone="danger" action={<Button label={t("detail.retry")} variant="secondary" onPress={() => { void load(); }} />}>{t("list.loadError")}</Callout>
+      ) : null}
+      {loading ? (
+        <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }} accessibilityLiveRegion="polite">
+          <ActivityIndicator color={tokens.primary} /><Text style={text("body", tokens.muted)}>{t("list.loading")}</Text>
         </View>
-      )}
-      <FlatList
-        data={rows ?? []}
-        keyExtractor={(r) => r.id}
-        contentContainerStyle={{ padding: space.lg, gap: space.md, flexGrow: 1 }}
-        refreshControl={<RefreshControl refreshing={refreshing} colors={[colors.primary]}
-          onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}
-        ListEmptyComponent={<Text style={styles.empty}>{t("complaints.empty")}</Text>}
-        renderItem={({ item }) => <ComplaintCard item={item} onPress={() => router.push(`/complaint/${item.id}`)} />}
-      />
-    </SafeAreaView>
+      ) : null}
+      {rows && rows.length === 0 ? (
+        <Card>
+          <Heading level={2}>{t("list.emptyTitle")}</Heading>
+          <Text style={text("body")}>{t("complaints.empty")}</Text>
+          <Button label={t("list.emptyAction")} icon="mic" fullWidth onPress={() => router.push("/report")} />
+        </Card>
+      ) : null}
+      {rows && rows.length > 0 ? COMPLAINT_SECTIONS.map((s) => <Section key={s} id={s} items={sections[s]}
+        onOpen={(id) => router.push(`/complaint/${id}`)} open={open} />) : null}
+    </Screen>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.bg },
-  center: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg },
-  title: { fontSize: type.title, fontWeight: "700", color: colors.primary, paddingHorizontal: space.lg, paddingTop: space.md },
-  errorRow: { flexDirection: "row", alignItems: "center", gap: space.sm, paddingHorizontal: space.lg, marginTop: space.sm },
-  retry: { minHeight: 44, minWidth: 44, paddingHorizontal: space.lg, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  retryText: { color: colors.primary, fontWeight: "700" },
-  error: { color: colors.danger, paddingHorizontal: space.lg, marginTop: space.sm },
-  empty: { color: colors.muted, textAlign: "center", marginTop: space.xxl * 2, fontSize: type.body },
-});
+function Section({ id, items, open, onOpen }: { id: ComplaintSection; items: ComplaintRow[]; open: Record<string, { field: string; kind: string }[]>; onOpen: (id: string) => void }) {
+  const { t } = useTranslation();
+  const text = useTextStyle();
+  // Needs you is always there, so "nothing to do" is something the user can see; the others only when they hold something.
+  if (!items.length && id !== "needsYou") return null;
+  return (
+    <View style={{ gap: spacing[3] }}>
+      <Heading level={2}>{t(`list.section.${id}`)}{items.length ? ` (${items.length})` : ""}</Heading>
+      {items.length === 0 ? <Text style={text("body", tokens.muted)}>{t("list.nothingNeedsYou")}</Text> : (
+        <View role="list" style={{ gap: spacing[3] }}>
+          {items.map((r) => <View key={r.id} role="listitem"><ComplaintCard item={r} open={open[r.id]} onPress={() => onOpen(r.id)} /></View>)}
+        </View>
+      )}
+    </View>
+  );
+}
