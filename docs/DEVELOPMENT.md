@@ -288,6 +288,9 @@ and upgrades the anonymous user in place (alias e-mail `91<number>@phone.bolo.in
 new device, the same number signs into that account (`verifyOtp` with a magic-link token); if the new device
 already has complaints the app asks first, because they are left behind.
 
+Only `link-phone` can give an account an alias e-mail: it sets `app_metadata.phone_alias` (admin API only), and a
+database trigger rejects any sign-up or e-mail change to a `@phone.bolo.invalid` address without that mark.
+
 | Where | Setting |
 |---|---|
 | Supabase function secret | `FIREBASE_PROJECT_ID=bolo-shikayat-2501d` (`supabase secrets set ...`); optional `PHONE_LINK_DAILY_LIMIT` (default 10) |

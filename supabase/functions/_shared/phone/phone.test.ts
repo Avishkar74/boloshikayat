@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { maskPhone, nationalNumber, phoneAlias } from "./alias.ts";
+import { supabasePhoneAdmin } from "./admin.ts";
 import { cachedJwks, type Jwk, JWKS_URL, TokenError, verifyFirebasePhoneToken } from "./firebase.ts";
 import { type Caller, linkPhone, type PhoneAdmin } from "./link.ts";
 
@@ -132,4 +133,14 @@ test("linkPhone rejects rate-limited callers, bad tokens, bad requests and non-I
   const down = await linkPhone({ admin: fakeAdmin().admin, projectId: PROJECT, fetchJwks: async () => { throw new Error("net"); }, now },
     { id: "a", isAnonymous: true }, { idToken: await sign((await keypair("k1")).priv, good()) });
   assert.equal(down.status, 502);
+});
+
+test("upgrading marks the account as the owner of its alias", async () => {
+  const bodies: Record<string, unknown>[] = [];
+  const admin = supabasePhoneAdmin({
+    url: "http://sb", serviceKey: "k", dailyLimit: 5,
+    fetch: async (_url, init) => { bodies.push(JSON.parse(String(init?.body))); return new Response(null, { status: 204 }); }, // what a void RPC returns
+  });
+  await admin.upgrade("u1", "918007006017@phone.bolo.invalid", "+918007006017");
+  assert.deepEqual(bodies[0]!.app_metadata, { phone_alias: "918007006017@phone.bolo.invalid" });
 });

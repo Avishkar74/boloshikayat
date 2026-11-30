@@ -1,5 +1,5 @@
 begin;
-select plan(13);
+select plan(17);
 
 -- no is_anonymous here: a db-only image may not have gotrue's column set
 insert into auth.users (id, email) values
@@ -47,6 +47,17 @@ set local role service_role;
 select is(public.consume_phone_link_attempt('62222222-2222-2222-2222-222222222222', 1), true, 'first attempt counted');
 select is(public.consume_phone_link_attempt('62222222-2222-2222-2222-222222222222', 1), false, 'over the limit is blocked');
 reset role;
+
+-- only link-phone's mark lets an account hold a phone alias (the check is deferred to commit; run it now)
+set constraints all immediate;
+select throws_ok($$ insert into auth.users (id, email) values ('63333333-3333-3333-3333-333333333333', '919000000001@phone.bolo.invalid') $$,
+  '42501', null, 'a sign-up cannot take a phone alias');
+select lives_ok($$ insert into auth.users (id, email, raw_app_meta_data) values ('64444444-4444-4444-4444-444444444444',
+  '919000000002@phone.bolo.invalid', '{"phone_alias":"919000000002@phone.bolo.invalid"}') $$, 'a marked account holds its alias');
+select throws_ok($$ update auth.users set email = '919000000001@phone.bolo.invalid' where id = '64444444-4444-4444-4444-444444444444' $$,
+  '42501', null, 'a phone account cannot move to another number''s alias');
+select is(public.find_user_by_alias('919000000002@phone.bolo.invalid'), '64444444-4444-4444-4444-444444444444'::uuid,
+  'the marked account is found by its alias');
 
 select * from finish();
 rollback;
