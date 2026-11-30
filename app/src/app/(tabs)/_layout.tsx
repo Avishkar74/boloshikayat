@@ -1,8 +1,9 @@
 import { Redirect } from "expo-router";
 import Tabs from "expo-router/tabs";
 import { useTranslation } from "react-i18next";
-import { Text, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 import { NeedsYouBanner } from "../../components/NeedsYouBanner";
+import { accountRequired, useAccount } from "../../lib/account";
 import { needsOnboarding } from "../../lib/onboarding";
 import { colors } from "../../theme";
 
@@ -12,6 +13,11 @@ const icon = (glyph: string) => ({ focused }: { focused: boolean }) => (
 
 export default function TabsLayout() {
   const { t } = useTranslation();
+  const account = useAccount();
+  // The web app is for account holders once phone sign-in is set up (TRD decision 31).
+  if (accountRequired() && account !== "account") {
+    return account === "loading" ? <ActivityIndicator style={{ flex: 1 }} color={colors.primary} /> : <Redirect href="/signin" />;
+  }
   // First launch (or "Show the introduction again"): onboarding comes before the tabs.
   if (needsOnboarding()) return <Redirect href="/onboarding" />;
   return (

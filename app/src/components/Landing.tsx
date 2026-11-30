@@ -1,5 +1,6 @@
 import { LANGUAGE_INFO, LANGUAGES } from "@bolo/shared";
 import { router } from "expo-router";
+import { accountRequired, useAccount } from "../lib/account";
 import { needsOnboarding } from "../lib/onboarding";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,8 +22,14 @@ export function Landing() {
   const sections = useRef<Record<string, number>>({});
   const mark = (id: string) => ({ onLayout: (e: { nativeEvent: { layout: { y: number } } }) => { sections.current[id] = e.nativeEvent.layout.y; } });
   const go = (id: string) => scroll.current?.scrollTo({ y: (sections.current[id] ?? 0) - 16, animated: true });
-  // First-time visitors take the demo fast path (demo profile, consent, straight to Report); returning users go to Report.
-  const start = () => (needsOnboarding() ? router.push({ pathname: "/onboarding", params: { demo: "1" } }) : router.push("/report"));
+  const account = useAccount();
+  const signedIn = account === "account";
+  // With phone sign-in set up, a guest signs up first. Without it, first-time visitors take the demo fast path
+  // (demo profile, consent, straight to Report) and returning ones go to Report.
+  const start = () => {
+    if (accountRequired() && !signedIn) return router.push("/signup");
+    return needsOnboarding() && !signedIn ? router.push({ pathname: "/onboarding", params: { demo: "1" } }) : router.push("/report");
+  };
 
   return (
     <ScrollView ref={scroll} style={styles.page} contentContainerStyle={{ minHeight: "100%" }}>
@@ -37,7 +44,9 @@ export function Landing() {
             {wide && <NavLink label={t("landing.how")} onPress={() => go("how")} />}
             {wide && <NavLink label={t("landing.languages")} onPress={() => go("languages")} />}
             <LanguagePicker compact />
-            {wide && <Button label={t("landing.open")} onPress={start} small />}
+            {!signedIn && <NavLink label={t("auth.signIn")} onPress={() => router.push("/signin")} />}
+            {wide && <Button label={t(signedIn ? "landing.open" : "auth.signUp")} onPress={signedIn ? start : () => router.push("/signup")} small />}
+            {!wide && signedIn && <NavLink label={t("landing.open")} onPress={start} />}
           </View>
         </View>
       </View>

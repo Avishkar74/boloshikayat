@@ -154,7 +154,11 @@
     "deleteTitle": "నా డేటాను తొలగించండి",
     "deleteBody": "ఇది మీ ఫిర్యాదులు, ఫోటోలు మరియు వివరాలన్నింటినీ Bolo Shikayat నుండి తొలగిస్తుంది. దీన్ని వెనక్కి తీసుకోలేము. పోర్టల్‌లో ఇప్పటికే ఫైల్ చేసిన ఫిర్యాదులు అక్కడే ఉంటాయి.",
     "deleteConfirm": "తొలగించు",
-    "deleted": "మీ డేటా తొలగించబడింది."
+    "deleted": "మీ డేటా తొలగించబడింది.",
+    "account": "Account",
+    "signedInAs": "Signed in with {{mobile}}",
+    "signOut": "Sign out",
+    "mobileLocked": "Your mobile number is your account and cannot be changed."
   },
   "errors": {
     "keyNotSet": "{{key}} సెట్ చేయబడలేదు, కాబట్టి ఈ ఫీచర్ ఆఫ్‌లో ఉంది. .env.exampleని చూడండి.",
@@ -399,5 +403,22 @@
     "open": "Open the portal",
     "saved": "Saved. This one you file yourself.",
     "view": "See complaint"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signInTitle": "Welcome back",
+    "signInLead": "Sign in with your mobile number. We send a code to it.",
+    "signUpTitle": "Create your account",
+    "signUpLead": "One mobile number, one account. We send a code to your number to confirm it is yours.",
+    "name": "Full name",
+    "consent": "I agree that Bolo Shikayat may prepare complaints for me.",
+    "nameFirst": "Enter your name and tick the box to continue.",
+    "haveAccount": "Already have an account? Sign in",
+    "noAccount": "New here? Sign up",
+    "unavailable": "Sign-in is not switched on yet. You can still try the app without an account.",
+    "guest": "Continue without an account",
+    "alreadyExists": "This number already had an account, so we signed you into it.",
+    "home": "Home"
   }
 }

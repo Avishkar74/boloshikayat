@@ -12,6 +12,7 @@ import { LanguagePicker } from "../components/LanguagePicker";
 import { PhoneSignIn } from "../components/PhoneSignIn";
 import { enablePush } from "../lib/push";
 import { finishOnboarding } from "../lib/onboarding";
+import { getPhoneStatus } from "../lib/phoneLink";
 import { getProfile, saveProfile } from "../lib/profile";
 import { normalizeProfile, validateProfile, type ProfileErrors, type ProfileInput } from "../lib/validation";
 import { colors, radius, space, type } from "../theme";
@@ -193,6 +194,9 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
   const [form, setForm] = useState<ProfileInput>({ full_name: "", mobile: "", email: "", city: "" });
   const [errors, setErrors] = useState<ProfileErrors>({});
   const [verifying, setVerifying] = useState(false);
+  const [locked, setLocked] = useState(false); // a verified number is the account and cannot be edited
+  const refreshLocked = () => { getPhoneStatus().then((p) => setLocked(p.verified)).catch(() => {}); };
+  useEffect(refreshLocked, []);
 
   useEffect(() => {
     getProfile()
@@ -213,7 +217,7 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
   const field = (key: keyof ProfileInput, keyboard: "default" | "phone-pad" | "email-address" = "default", required = false) => (
     <View style={{ marginTop: space.md }}>
       <Text style={styles.label}>{t(`onboarding.field.${key}`)}{required ? " *" : ""}</Text>
-      <TextInput value={form[key]} keyboardType={keyboard}
+      <TextInput value={form[key]} keyboardType={keyboard} editable={!(key === "mobile" && locked)}
         onChangeText={(v) => { setForm((f) => ({ ...f, [key]: v })); setErrors((e) => ({ ...e, [key]: undefined })); }}
         autoCapitalize={key === "email" ? "none" : "words"} accessibilityLabel={t(`onboarding.field.${key}`)}
         style={[styles.input, errors[key] && { borderColor: colors.danger }]} />
@@ -236,6 +240,7 @@ function ProfileStep({ onNext }: { onNext: () => void }) {
       </Pressable>
       {verifying && (
         <PhoneSignIn initialNumber={form.mobile} onDone={() => {
+          refreshLocked();
           getProfile().then((p) => setForm((f) => ({ // keep what was typed; only fill blanks (a recovered account has details)
             full_name: f.full_name || (p.full_name ?? ""), mobile: p.mobile ?? f.mobile, email: f.email || (p.email ?? ""), city: f.city || (p.city ?? ""),
           }))).catch(() => {});

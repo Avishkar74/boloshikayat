@@ -105,7 +105,7 @@ test("linkPhone recovers an existing permanent account with a magic-link token",
   const { admin, calls } = fakeAdmin({ alias: ALIAS });
   const r = await harness(admin, { id: "anon1", isAnonymous: true });
   assert.deepEqual(r, { status: 200, body: { mode: "recovered", token_hash: "hash123" } });
-  assert.deepEqual(calls, [`magic ${ALIAS}`]);
+  assert.deepEqual(calls, [`upgrade perm ${ALIAS} +918007006017`, `magic ${ALIAS}`]);
 });
 
 test("linkPhone warns before leaving complaints behind, then recovers after confirmation", async () => {
@@ -118,8 +118,10 @@ test("linkPhone warns before leaving complaints behind, then recovers after conf
 });
 
 test("linkPhone is idempotent for the owner and refuses a permanent caller taking another phone", async () => {
-  const same = await harness(fakeAdmin({ alias: ALIAS, owner: "me" }).admin, { id: "me", isAnonymous: false });
+  const mine = fakeAdmin({ alias: ALIAS, owner: "me" });
+  const same = await harness(mine.admin, { id: "me", isAnonymous: false });
   assert.deepEqual(same, { status: 200, body: { mode: "linked" } });
+  assert.deepEqual(mine.calls, [`upgrade me ${ALIAS} +918007006017`]);
   const clash = await harness(fakeAdmin().admin, { id: "perm2", isAnonymous: false });
   assert.deepEqual(clash, { status: 409, body: { error: "already_permanent" } });
 });

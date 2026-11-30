@@ -4,10 +4,11 @@ import * as Location from "expo-location";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { KeyboardAvoidingView, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { PhoneSignIn } from "../../components/PhoneSignIn";
+import { useAccount } from "../../lib/account";
 import { confirmAction, notify } from "../../lib/dialog";
 import { enablePush, forgetPush, pushPermission } from "../../lib/push";
 import { onboardingEnabled, resetOnboarding } from "../../lib/onboarding";
@@ -30,6 +31,7 @@ export default function Settings() {
   const savedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(savedTimer.current), []);
   const refreshPhone = useCallback(() => { getPhoneStatus().then(setPhone).catch(() => {}); }, []);
+  const signedIn = useAccount() === "account";
 
   useFocusEffect(useCallback(() => {
     getProfile().then(setProfile).catch(() => {});
@@ -75,10 +77,27 @@ export default function Settings() {
     }
   }
 
+  // Only this device is signed out. The web goes to the landing page; the app carries on as a fresh guest.
+  async function onSignOut() {
+    try {
+      await forgetPush();
+      if (Platform.OS === "web") router.replace("/");
+      await supabase.auth.signOut({ scope: "local" });
+      if (Platform.OS === "web") return;
+      const { error } = await supabase.auth.signInAnonymously();
+      if (error) throw error;
+      setProfile(await getProfile());
+      refreshPhone();
+    } catch {
+      notify(t("home.error"));
+    }
+  }
+
   const field = (key: Field, label: string, keyboard: "default" | "phone-pad" | "email-address" = "default") => (
     <View style={{ marginTop: space.md }}>
       <Text style={styles.label}>{label}</Text>
       <TextInput style={styles.input} value={profile?.[key] ?? ""} keyboardType={keyboard} autoCapitalize={key === "email" ? "none" : "words"}
+        editable={!(key === "mobile" && phone.verified)}
         onChangeText={(v) => setProfile((p) => (p ? { ...p, [key]: v } : p))} accessibilityLabel={label} />
     </View>
   );
@@ -97,6 +116,7 @@ export default function Settings() {
             <Text style={styles.hint}>{t("settings.profileNote")}</Text>
             {field("full_name", t("settings.name"))}
             {field("mobile", t("settings.mobile"), "phone-pad")}
+            {phone.verified && <Text style={styles.hint}>{t("settings.mobileLocked")}</Text>}
             {field("email", t("settings.email"), "email-address")}
             {field("city", t("settings.city"))}
             <Pressable style={styles.primary} onPress={onSave} accessibilityRole="button" accessibilityLabel={t("settings.save")}>
@@ -117,6 +137,15 @@ export default function Settings() {
               </>
             )}
           </Section>
+
+          {signedIn && (
+            <Section title={t("settings.account")}>
+              {phone.mobile && <Text style={styles.hint}>{t("settings.signedInAs", { mobile: `+91 ${phone.mobile}` })}</Text>}
+              <Pressable style={styles.danger} onPress={onSignOut} accessibilityRole="button" accessibilityLabel={t("settings.signOut")}>
+                <Text style={styles.dangerText}>{t("settings.signOut")}</Text>
+              </Pressable>
+            </Section>
+          )}
 
           <Section title={t("settings.permissions")}>
             {(["microphone", "location", "camera", "notifications"] as const).map((p) => (

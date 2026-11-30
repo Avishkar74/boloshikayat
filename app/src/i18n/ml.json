@@ -154,7 +154,11 @@
     "deleteTitle": "എന്റെ ഡാറ്റ ഇല്ലാതാക്കുക",
     "deleteBody": "ഇത് Bolo Shikayat-ൽ നിന്നുള്ള നിങ്ങളുടെ എല്ലാ പരാതികളും ഫോട്ടോകളും വിശദാംശങ്ങളും ഇല്ലാതാക്കുന്നു. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല. ഒരു പോർട്ടലിൽ ഇതിനകം ഫയൽ ചെയ്ത പരാതികൾ അവിടെ തന്നെ തുടരും.",
     "deleteConfirm": "ഇല്ലാതാക്കുക",
-    "deleted": "നിങ്ങളുടെ ഡാറ്റ ഇല്ലാതാക്കി."
+    "deleted": "നിങ്ങളുടെ ഡാറ്റ ഇല്ലാതാക്കി.",
+    "account": "Account",
+    "signedInAs": "Signed in with {{mobile}}",
+    "signOut": "Sign out",
+    "mobileLocked": "Your mobile number is your account and cannot be changed."
   },
   "errors": {
     "keyNotSet": "{{key}} സജ്ജീകരിച്ചിട്ടില്ല, അതിനാൽ ഈ ഫീച്ചർ ഓഫാണ്. .env.example കാണുക.",
@@ -399,5 +403,22 @@
     "open": "Open the portal",
     "saved": "Saved. This one you file yourself.",
     "view": "See complaint"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signInTitle": "Welcome back",
+    "signInLead": "Sign in with your mobile number. We send a code to it.",
+    "signUpTitle": "Create your account",
+    "signUpLead": "One mobile number, one account. We send a code to your number to confirm it is yours.",
+    "name": "Full name",
+    "consent": "I agree that Bolo Shikayat may prepare complaints for me.",
+    "nameFirst": "Enter your name and tick the box to continue.",
+    "haveAccount": "Already have an account? Sign in",
+    "noAccount": "New here? Sign up",
+    "unavailable": "Sign-in is not switched on yet. You can still try the app without an account.",
+    "guest": "Continue without an account",
+    "alreadyExists": "This number already had an account, so we signed you into it.",
+    "home": "Home"
   }
 }

@@ -50,8 +50,8 @@ export async function linkPhone(
 
   const existing = await deps.admin.findByAlias(alias);
   if (existing?.id === caller.id) {
-    // A retry after a half-finished upgrade (alias set, profile not finalized) completes it; both steps are idempotent.
-    if (caller.isAnonymous) await deps.admin.upgrade(caller.id, alias, phone);
+    // A retry after a half-finished upgrade, or after "delete my data" cleared the number, completes it again.
+    await deps.admin.upgrade(caller.id, alias, phone);
     return { status: 200, body: { mode: "linked" } };
   }
 
@@ -60,6 +60,7 @@ export async function linkPhone(
     if (caller.isAnonymous && input.confirmSwitch !== true && (await deps.admin.hasComplaints(caller.id))) {
       return { status: 200, body: { mode: "merge_not_supported", has_complaints: true } };
     }
+    await deps.admin.upgrade(existing.id, alias, phone); // puts the verified number back if the profile lost it
     return { status: 200, body: { mode: "recovered", token_hash: await deps.admin.magicLinkHash(alias) } };
   }
 

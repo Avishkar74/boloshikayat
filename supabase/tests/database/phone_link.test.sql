@@ -1,5 +1,5 @@
 begin;
-select plan(17);
+select plan(18);
 
 -- no is_anonymous here: a db-only image may not have gotrue's column set
 insert into auth.users (id, email) values
@@ -28,15 +28,16 @@ reset role;
 select is((select mobile_verified from public.profiles where id = '61111111-1111-1111-1111-111111111111'), true, 'the profile carries the verified number');
 select isnt((select to_jsonb(u) ->> 'is_anonymous' from auth.users u where id = '61111111-1111-1111-1111-111111111111'), 'true', 'the user is no longer anonymous');
 
--- editing a verified number as the user clears the flag
+-- a verified number is the account: its owner cannot change it, other details stay editable
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"61111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
-update public.profiles set mobile = '9000000000' where id = '61111111-1111-1111-1111-111111111111';
+select throws_ok($$ update public.profiles set mobile = '9000000000' where id = '61111111-1111-1111-1111-111111111111' $$,
+  '23514', null, 'a verified number cannot be changed by its owner');
+select lives_ok($$ update public.profiles set full_name = 'B', mobile = '9876543210' where id = '61111111-1111-1111-1111-111111111111' $$,
+  'saving the same number with other details still works');
 reset role;
-select is((select mobile_verified from public.profiles where id = '61111111-1111-1111-1111-111111111111'), false, 'editing the number clears verification');
 
 -- a verified number belongs to one account
-update public.profiles set mobile = '9876543210', mobile_verified = true where id = '61111111-1111-1111-1111-111111111111';
 set local role service_role;
 select throws_ok($$ select public.finalize_phone_link('62222222-2222-2222-2222-222222222222', '9876543210') $$,
   '23505', null, 'a second account cannot verify the same number');
