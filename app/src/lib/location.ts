@@ -2,7 +2,7 @@ import * as Location from "expo-location";
 import type { GeoLocation, PortalId } from "@bolo/shared";
 import { reverseGeocode } from "./api";
 
-// GPS + reverse geocode through the geocode proxy (works on web too). A failed geocode only loses the
+// GPS + reverse geocode through Photon (works on web too). A failed geocode only loses the
 // address text: routing still works from coordinates alone, so it never blocks the complaint.
 
 const LAST_KNOWN_MAX_AGE_MS = 60_000;
@@ -12,9 +12,9 @@ const FIX_TIMEOUT_MS = 15_000;
 export type Place = {
   location: GeoLocation;
   ward: string | null;
-  /** From the geocode proxy. Meaningful only when `geocoded` is true. */
+  /** From the lookup. Meaningful only when `geocoded` is true. */
   portal: PortalId | null;
-  /** False when the proxy failed, so the area could not be checked. */
+  /** False when the lookup failed, so the area could not be checked. */
   geocoded: boolean;
 };
 

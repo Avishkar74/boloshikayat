@@ -74,7 +74,10 @@ async function guarded(userId: string, deps: GeocodeDeps, run: () => Promise<Rep
   try {
     return await run();
   } catch (e) {
-    if (e instanceof GeoProviderError) return reply(503, { error: "provider_busy" });
+    if (e instanceof GeoProviderError) {
+      console.error(`geocode: ${e.provider} answered ${e.status}`); // no message: it can echo the user's query
+      return reply(503, { error: "provider_busy" });
+    }
     throw e;
   }
 }

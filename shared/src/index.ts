@@ -7,3 +7,4 @@ export * from "./ipgrs.ts";
 export * from "./languages.ts";
 export * from "./requests.ts";
 export * from "./geo.ts";
+export * from "./photon.ts";
