@@ -1,3 +1,4 @@
+import { usePathname } from "expo-router";
 import Tabs from "expo-router/tabs";
 import { useTranslation } from "react-i18next";
 import { Platform, View } from "react-native";
@@ -15,10 +16,12 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const waiting = useWaiting();
   const count = waiting.ids.length;
+  // My complaints opens on its own "Needs you" section, so the callout there would only repeat it (with a different count)
+  const onList = usePathname() === "/complaints";
   return (
     <AccountGate>
       <View style={{ flex: 1, backgroundColor: tokens.paper, paddingTop: insets.top }}>
-        <AttentionCallout ids={waiting.ids} firstSummary={waiting.firstSummary} />
+        <AttentionCallout ids={onList ? [] : waiting.ids} firstSummary={waiting.firstSummary} />
         <Tabs
           screenOptions={{
             headerShown: false,
