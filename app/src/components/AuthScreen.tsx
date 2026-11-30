@@ -1,54 +1,64 @@
-import { Redirect, router } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAccount } from "../lib/account";
-import { notify } from "../lib/dialog";
-import { describeError } from "../lib/errors";
-import { finishOnboarding, needsOnboarding } from "../lib/onboarding";
-import { phoneUnavailable } from "../lib/phone";
-import type { LinkOutcome } from "../lib/phoneLink";
-import { saveProfile } from "../lib/profile";
-import { ensureSession } from "../lib/supabase";
-import { validateProfile } from "../lib/validation";
+import { authSettings, finishRedirect, signIn, signInWithGoogle, signUp } from "../lib/auth";
+import { authErrorKey } from "../lib/errors";
+import { missingBackendKey } from "../lib/supabase";
 import { colors, radius, space, type } from "../theme";
 import { LanguagePicker } from "./LanguagePicker";
-import { PhoneSignIn } from "./PhoneSignIn";
 
-// Sign in and sign up (TRD decision 31). Both prove the mobile number with a code; link-phone then makes the
-// account for a new number or signs into the number's one account. Sign up also takes the name and consent.
+// Sign in and sign up (TRD decision 32): Google, or e-mail and password. Anyone can sign up; onboarding follows.
+
+const MIN_PASSWORD = 8;
 
 export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
   const { t } = useTranslation();
   const signup = mode === "signup";
   const account = useAccount();
-  const [name, setName] = useState("");
-  const [agreed, setAgreed] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { code, error_description: refused } = useLocalSearchParams<{ code?: string; error_description?: string }>();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(refused ? "auth.error.failed" : null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [google, setGoogle] = useState<boolean | null>(null);
 
-  // link-phone needs a signed-in caller: a visitor gets the anonymous session that the number is then added to.
-  useEffect(() => { ensureSession().catch((e) => setError(describeError(e, t))); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { authSettings().then((s) => setGoogle(s.google)).catch(() => setGoogle(false)); }, []);
+  useEffect(() => {
+    if (Platform.OS !== "web" && code) finishRedirect(code).catch((e) => setError(authErrorKey(e)));
+  }, [code]);
 
-  // Redirect only someone who arrived signed in; signing in here finishes in onDone, after the name is saved.
-  const arrived = useRef<boolean | null>(null);
-  if (arrived.current === null && account !== "loading") arrived.current = account === "account";
-  if (arrived.current) return <Redirect href="/report" />;
+  if (account.status === "ready") return <Redirect href="/report" />;
+  if (account.status === "new" || account.status === "offline") return <Redirect href="/onboarding" />;
 
-  const unavailable = phoneUnavailable() !== null;
-  const nameOk = !validateProfile({ full_name: name, mobile: "9000000000", email: "", city: "" }).full_name;
-  const ready = !signup || (nameOk && agreed);
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) && password.length >= (signup ? MIN_PASSWORD : 1);
 
-  async function onDone(outcome: LinkOutcome) {
-    if (signup && outcome === "linked") {
-      await saveProfile({ full_name: name.trim(), consent_at: new Date().toISOString() }).catch(() => {}); // editable in Settings
+  async function run(work: () => Promise<void>) {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      if (missingBackendKey) throw new Error(missingBackendKey);
+      await work();
+    } catch (e) {
+      setError(authErrorKey(e));
+    } finally {
+      setBusy(false);
     }
-    if (signup && outcome === "recovered") notify(t("auth.alreadyExists"));
-    await finishOnboarding();
-    router.replace("/report");
   }
 
-  const guest = () => (needsOnboarding() ? router.replace({ pathname: "/onboarding", params: { demo: "1" } }) : router.replace("/report"));
+  const submit = () => {
+    if (!valid || busy) return;
+    void run(async () => {
+      if (!signup) return signIn(email, password);
+      const outcome = await signUp(email, password);
+      if (outcome === "exists") setError("auth.error.exists");
+      if (outcome === "check_email") setNotice(t("auth.checkEmail", { email: email.trim() }));
+    });
+  };
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -56,39 +66,43 @@ export function AuthScreen({ mode }: { mode: "signin" | "signup" }) {
         <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
           <View style={styles.card}>
             <View style={styles.top}>
-              <Pressable onPress={() => router.replace("/")} accessibilityRole="link" accessibilityLabel={t("auth.home")} style={styles.linkBox}>
-                <Text style={styles.link}>‹ {t("auth.home")}</Text>
-              </Pressable>
+              {Platform.OS === "web" ? (
+                <Pressable onPress={() => router.replace("/")} accessibilityRole="link" accessibilityLabel={t("auth.home")} style={styles.linkBox}>
+                  <Text style={styles.link}>‹ {t("auth.home")}</Text>
+                </Pressable>
+              ) : <View />}
               <LanguagePicker compact />
             </View>
             <Text style={styles.title} accessibilityRole="header">{t(signup ? "auth.signUpTitle" : "auth.signInTitle")}</Text>
             <Text style={styles.lead}>{t(signup ? "auth.signUpLead" : "auth.signInLead")}</Text>
 
-            {unavailable ? (
-              <>
-                <Text style={styles.warning} accessibilityRole="alert">{t("auth.unavailable")}</Text>
-                <Pressable onPress={guest} style={styles.primary} accessibilityRole="button" accessibilityLabel={t("auth.guest")}>
-                  <Text style={styles.primaryText}>{t("auth.guest")}</Text>
-                </Pressable>
-              </>
-            ) : (
-              <>
-                {signup && (
-                  <>
-                    <Text style={styles.label}>{t("auth.name")}</Text>
-                    <TextInput style={styles.input} value={name} onChangeText={setName} autoCapitalize="words" autoComplete="name"
-                      accessibilityLabel={t("auth.name")} />
-                    <Pressable onPress={() => setAgreed((v) => !v)} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }}
-                      accessibilityLabel={t("auth.consent")} style={styles.checkRow}>
-                      <View style={[styles.box, agreed && styles.boxOn]}>{agreed && <Text style={styles.tick}>✓</Text>}</View>
-                      <Text style={styles.checkText}>{t("auth.consent")}</Text>
-                    </Pressable>
-                  </>
-                )}
-                {ready ? <PhoneSignIn onDone={(o) => { void onDone(o); }} /> : <Text style={styles.hint}>{t("auth.nameFirst")}</Text>}
-              </>
-            )}
-            {error && <Text style={styles.warning} accessibilityRole="alert">{error}</Text>}
+            <Pressable onPress={() => { void run(signInWithGoogle); }} disabled={busy || !google} accessibilityRole="button"
+              accessibilityLabel={t("auth.google")} accessibilityState={{ disabled: busy || !google }}
+              style={[styles.google, (busy || !google) && { opacity: 0.5 }]}>
+              <Text style={styles.googleMark}>G</Text>
+              <Text style={styles.googleText}>{t("auth.google")}</Text>
+            </Pressable>
+            {google === false && <Text style={styles.hint}>{t("auth.googleOff")}</Text>}
+
+            <View style={styles.orRow}><View style={styles.rule} /><Text style={styles.or}>{t("auth.or")}</Text><View style={styles.rule} /></View>
+
+            <Text style={styles.label}>{t("auth.email")}</Text>
+            <TextInput style={styles.input} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none"
+              autoCorrect={false} autoComplete="email" textContentType="emailAddress" accessibilityLabel={t("auth.email")} />
+            <Text style={styles.label}>{t("auth.password")}</Text>
+            <TextInput style={styles.input} value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none"
+              autoComplete={signup ? "new-password" : "current-password"} textContentType={signup ? "newPassword" : "password"}
+              onSubmitEditing={submit} accessibilityLabel={t("auth.password")} />
+            {signup && <Text style={styles.hint}>{t("auth.passwordHint", { n: MIN_PASSWORD })}</Text>}
+
+            <Pressable onPress={submit} disabled={!valid || busy} accessibilityRole="button" accessibilityState={{ disabled: !valid || busy, busy }}
+              accessibilityLabel={t(signup ? "auth.createAccount" : "auth.signIn")} style={[styles.primary, (!valid || busy) && { opacity: 0.4 }]}>
+              {busy ? <ActivityIndicator color={colors.onPrimary} />
+                : <Text style={styles.primaryText}>{t(signup ? "auth.createAccount" : "auth.signIn")}</Text>}
+            </Pressable>
+
+            {notice && <Text style={styles.notice} accessibilityLiveRegion="polite">{notice}</Text>}
+            {error && <Text style={styles.error} accessibilityRole="alert">{t(error)}</Text>}
 
             <Pressable onPress={() => router.replace(signup ? "/signin" : "/signup")} accessibilityRole="link"
               accessibilityLabel={t(signup ? "auth.haveAccount" : "auth.noAccount")} style={[styles.linkBox, { marginTop: space.lg, alignSelf: "center" }]}>
@@ -108,15 +122,17 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   title: { fontSize: type.hero, fontWeight: "700", color: colors.text, marginTop: space.md },
   lead: { fontSize: type.body, color: colors.muted, marginTop: space.sm, lineHeight: 22 },
-  label: { color: colors.muted, fontSize: type.small, marginTop: space.lg, marginBottom: space.xs },
+  google: { marginTop: space.lg, minHeight: 48, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, flexDirection: "row", gap: space.sm, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface },
+  googleMark: { fontSize: type.title, fontWeight: "800", color: colors.primary },
+  googleText: { fontSize: type.body, fontWeight: "700", color: colors.text },
+  orRow: { flexDirection: "row", alignItems: "center", gap: space.md, marginTop: space.lg },
+  rule: { flex: 1, height: 1, backgroundColor: colors.border },
+  or: { color: colors.muted, fontSize: type.small },
+  label: { color: colors.muted, fontSize: type.small, marginTop: space.md, marginBottom: space.xs },
   input: { minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: space.md, fontSize: type.body, color: colors.text, backgroundColor: colors.surface },
-  checkRow: { flexDirection: "row", alignItems: "center", gap: space.md, marginTop: space.lg, minHeight: 44 },
-  box: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
-  boxOn: { backgroundColor: colors.primary },
-  tick: { color: colors.onPrimary, fontWeight: "800" },
-  checkText: { flex: 1, color: colors.text, fontSize: type.body },
-  hint: { color: colors.muted, fontSize: type.small, marginTop: space.md },
-  warning: { color: colors.text, borderLeftWidth: 4, borderColor: colors.secondary, paddingLeft: space.sm, marginTop: space.lg },
+  hint: { color: colors.muted, fontSize: type.small, marginTop: space.xs },
+  notice: { color: colors.text, borderLeftWidth: 4, borderColor: colors.primary, paddingLeft: space.sm, marginTop: space.lg },
+  error: { color: colors.danger, marginTop: space.md },
   primary: { marginTop: space.lg, minHeight: 48, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.onPrimary, fontWeight: "700", fontSize: type.body },
   linkBox: { minHeight: 44, justifyContent: "center" },

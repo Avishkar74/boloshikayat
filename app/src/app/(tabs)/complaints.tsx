@@ -1,13 +1,10 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { localeTag } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { StateChip } from "../../components/StateChip";
+import { ComplaintCard } from "../../components/ComplaintCard";
 import { listComplaints, watchComplaints, type ComplaintRow } from "../../lib/complaints";
-import { portalName } from "../../lib/portalName";
-import { currentLanguage } from "../../i18n";
 import { colors, radius, space, type } from "../../theme";
 
 // My complaints (TRD 4.4): newest first, with portal, date, ticket and a live state chip.
@@ -45,21 +42,7 @@ export default function Complaints() {
         refreshControl={<RefreshControl refreshing={refreshing} colors={[colors.primary]}
           onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}
         ListEmptyComponent={<Text style={styles.empty}>{t("complaints.empty")}</Text>}
-        renderItem={({ item }) => (
-          <Pressable style={styles.row} onPress={() => router.push(`/complaint/${item.id}`)} accessibilityRole="button"
-            accessibilityLabel={`${t(`category.${item.category}`)}: ${item.summary}`}>
-            <View style={styles.rowTop}>
-              <Text style={styles.category}>{t(`category.${item.category}`)}</Text>
-              <StateChip state={item.state} dryRun={!item.ticket_number} />
-            </View>
-            <Text style={styles.summary} numberOfLines={2}>{item.summary}</Text>
-            <Text style={styles.meta}>
-              {item.portal_id ? portalName(t, item.portal_id) : t("complaints.noChannel")}
-              {" · "}{new Date(item.created_at).toLocaleString(localeTag(currentLanguage()), { dateStyle: "medium", timeStyle: "short" })}
-              {item.ticket_number ? ` · ${item.ticket_number}` : ""}
-            </Text>
-          </Pressable>
-        )}
+        renderItem={({ item }) => <ComplaintCard item={item} onPress={() => router.push(`/complaint/${item.id}`)} />}
       />
     </SafeAreaView>
   );
@@ -74,9 +57,4 @@ const styles = StyleSheet.create({
   retryText: { color: colors.primary, fontWeight: "700" },
   error: { color: colors.danger, paddingHorizontal: space.lg, marginTop: space.sm },
   empty: { color: colors.muted, textAlign: "center", marginTop: space.xxl * 2, fontSize: type.body },
-  row: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.lg },
-  rowTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  category: { color: colors.muted, fontSize: type.small, fontWeight: "600" },
-  summary: { color: colors.text, fontSize: type.body, fontWeight: "600", marginTop: space.xs },
-  meta: { color: colors.muted, fontSize: type.small, marginTop: space.xs },
 });

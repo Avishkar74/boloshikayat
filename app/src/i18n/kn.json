@@ -11,15 +11,15 @@
     "micDenied": "ಮೈಕ್ರೋಫೋನ್ ಆಫ್ ಆಗಿದೆ. ಬದಲಿಗೆ ನೀವು ಟೈಪ್ ಮಾಡಬಹುದು.",
     "error": "ಸಮಸ್ಯೆ ಎದುರಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "newComplaint": "ಹೊಸ ದೂರು",
-    "transcribing": "Transcribing…",
-    "cancelRecording": "Cancel",
-    "retryVoice": "Try sending again",
-    "openSettings": "Open settings",
-    "timeLeft": "{{left}} left",
-    "recordingTime": "Recording {{elapsed}}, {{left}} left"
+    "transcribing": "ಅಕ್ಷರರೂಪಕ್ಕೆ ತರಲಾಗುತ್ತಿದೆ…",
+    "cancelRecording": "ರದ್ದುಮಾಡಿ",
+    "retryVoice": "ಮತ್ತೆ ಕಳುಹಿಸಲು ಪ್ರಯತ್ನಿಸಿ",
+    "openSettings": "ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ",
+    "timeLeft": "{{left}} ಬಾಕಿ",
+    "recordingTime": "ರೆಕಾರ್ಡಿಂಗ್ {{elapsed}}, {{left}} ಬಾಕಿ"
   },
   "readback": {
-    "title": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ದೂranges ಪರಿಶೀಲಿಸಿ",
+    "title": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ದೂರು ಪರಿಶೀಲಿಸಿ",
     "category": "ಸಮಸ್ಯೆ",
     "location": "ಎಲ್ಲಿ",
     "severity": "ತುರ್ತು",
@@ -31,16 +31,16 @@
     "movePin": "ಸ್ಥಳವು ನಿಖರವಾಗಿಲ್ಲದಿದ್ದರೆ ಪಿನ್ ಅನ್ನು ಎಳೆಯಿರಿ ಅಥವಾ ನಕ್ಷೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
     "description": "ಏನನ್ನು ದಾಖಲಿಸಲಾಗುತ್ತದೆ",
     "anonymous": "ನೀವು ಅನಾಮಧೇಯರಾಗಿರಲು ಕೇಳಿದ್ದೀರಿ. ಈ ಪೋರ್ಟಲ್ ಇದನ್ನು ಅನುಮತಿಸುತ್ತದೆ.",
-    "save": "Save complaint",
-    "handoff": "You file this one yourself. We prepare the text.",
-    "noPortal": "We could not tell which area this is. Add the city."
+    "save": "ದೂರು ಉಳಿಸಿ",
+    "handoff": "ಇದನ್ನು ನೀವೇ ಸಲ್ಲಿಸಬೇಕು. ಪಠ್ಯವನ್ನು ನಾವು ಸಿದ್ಧಪಡಿಸುತ್ತೇವೆ.",
+    "noPortal": "ಇದು ಯಾವ ಪ್ರದೇಶ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ನಗರದ ಹೆಸರು ಸೇರಿಸಿ."
   },
   "done": {
-    "title": "ಆಯಿತು. ನೀವು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಮುಚ್ಚಬಹುದು.",
-    "body": "ನಾವು {{portal}} ನಲ್ಲಿ ನಿಮ್ಮ ದೂranges ಸಿದ್ಧಪಡಿಸುತ್ತಿದ್ದೇವೆ. ಇದು ಅಭ್ಯಾಸದ ನಡಿಗೆ: ನಾವು ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಸಲ್ಲಿಸುವ ಮೊದಲು ನಿಲ್ಲಿಸುತ್ತೇವೆ.",
+    "title": "ಉಳಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ದೂರನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತಿದ್ದೇವೆ.",
+    "body": "{{portal}} ನಲ್ಲಿ ನಿಮ್ಮ ದೂರನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತಿದ್ದೇವೆ. ಕೊನೆಯ ಹಂತ (OTP ಮತ್ತು ಸಲ್ಲಿಕೆ) ನಿಮ್ಮದು: ಸಿದ್ಧವಾದಾಗ ತಿಳಿಸುತ್ತೇವೆ.",
     "viewProgress": "ಪ್ರಗತಿಯನ್ನು ನೋಡಿ",
-    "noRouteTitle": "Saved as a draft",
-    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
+    "noRouteTitle": "ಕರಡಾಗಿ ಉಳಿಸಲಾಗಿದೆ",
+    "noRouteBody": "ಇದು ಯಾವ ಪ್ರದೇಶ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ಸ್ಥಳ ಸೇರಿಸಿ ಮತ್ತೆ ತಿಳಿಸಿ."
   },
   "language": {
     "label": "ಭಾಷೆ"
@@ -66,7 +66,7 @@
     "needs_you": "ನಿಮ್ಮ ಸಹಾಯ ಬೇಕು",
     "filed": "ದಾಖಲಿಸಲಾಗಿದೆ",
     "failed": "ವಿಫಲವಾಗಿದೆ",
-    "dryRunDone": "ಸಲ್ಲಿಸಲು ಸಿದ್ಧ (ಅಭ್ಯಾಸದ ನಡಿಗೆ)"
+    "dryRunDone": "ಸಲ್ಲಿಸಲು ಸಿದ್ಧ, ನಿಮ್ಮ OTP ಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
   },
   "steps": {
     "confirmed": "ದೃಢೀಕರಿಸಲಾಗಿದೆ",
@@ -77,7 +77,7 @@
     "uploading_photo": "ನಿಮ್ಮ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
     "needs_you": "ನಿಮ್ಮಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ",
     "resumed": "ಮುಂದುವರಿಯುತ್ತಿದೆ",
-    "dry_run_complete": "ಸಲ್ಲಿಸಲು ಸಿದ್ಧ (ಅಭ್ಯಾಸದ ನಡಿಗೆ)",
+    "dry_run_complete": "ಸಲ್ಲಿಸಲು ಸಿದ್ಧ, ನಿಮ್ಮ OTP ಗಾಗಿ ಕಾಯುತ್ತಿದೆ",
     "submitted": "ಸಲ್ಲಿಸಲಾಗಿದೆ",
     "filed": "ದಾಖಲಿಸಲಾಗಿದೆ",
     "failed": "ದಾಖಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
@@ -103,13 +103,13 @@
   "complaints": {
     "title": "ನನ್ನ ದೂರುಗಳು",
     "empty": "ಇನ್ನೂ ಯಾವುದೇ ದೂರುಗಳಿಲ್ಲ. ವರದಿ ಟ್ಯಾಬ್ ನಲ್ಲಿ ಸಮಸ್ಯೆಯ ಬಗ್ಗೆ ನಮಗೆ ತಿಳಿಸಿ.",
-    "noChannel": "No portal chosen"
+    "noChannel": "ಯಾವುದೇ ಪೋರ್ಟಲ್ ಆಯ್ಕೆಯಾಗಿಲ್ಲ"
   },
   "detail": {
     "back": "ಹಿಂದೆ",
     "activity": "ನಾವು ಏನು ಮಾಡಿದ್ದೇವೆ",
     "noActivity": "ಇನ್ನೂ ಏನು ಇಲ್ಲ.",
-    "screenshot": "ತುಂಬಿದ ನಮೂನೆ (ಅಭ್ಯಾಸ ರನ್)",
+    "screenshot": "ಸಿದ್ಧಪಡಿಸಿದ ಪೋರ್ಟಲ್ ಫಾರ್ಮ್",
     "screenshotNote": "ನಾವು ಪೋರ್ಟಲ್ ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡಿದ್ದೇವೆ ಮತ್ತು ಮೊಬೈಲ್ ಒಟಿಪಿ ಹಂತದ ಮೊದಲು ನಿಲ್ಲಿಸಿದ್ದೇವೆ. ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ.",
     "failed": "ನಾವು ಇದನ್ನು ದಾಖಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {{reason}}",
     "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
@@ -155,33 +155,22 @@
     "deleteBody": "ಇದು Bolo Shikayat ನಿಂದ ನಿಮ್ಮ ಎಲ್ಲಾ ದೂರುಗಳು, ಫೋಟೋಗಳು ಮತ್ತು ವಿವರಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ. ಪೋರ್ಟಲ್ ನಲ್ಲಿ ಈಗಾಗಲೇ ದಾಖಲಿಸಲಾದ ದೂರುಗಳು ಅಲ್ಲಿಯೇ ಇರುತ್ತವೆ.",
     "deleteConfirm": "ಅಳಿಸು",
     "deleted": "ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಅಳಿಸಲಾಗಿದೆ.",
-    "account": "Account",
-    "signedInAs": "Signed in with {{mobile}}",
-    "signOut": "Sign out",
-    "mobileLocked": "Your mobile number is your account and cannot be changed."
+    "account": "ಖಾತೆ",
+    "signOut": "ಸೈನ್ ಔಟ್",
+    "signedInEmail": "{{email}} ಮೂಲಕ ಸೈನ್ ಇನ್ ಆಗಿದೆ"
   },
   "errors": {
     "keyNotSet": "{{key}} ಅನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ವೈಶಿಷ್ಟ್ಯವು ಆಫ್ ಆಗಿದೆ. .env.example ನೋಡಿ.",
     "backendUnavailable": "ಬ್ಯಾಕೆಂಡ್ ಇಲ್ಲದೆ ಚಾಲನೆ ಮಾಡಲಾಗುತ್ತಿದೆ: {{reason}}",
-    "anonymousDisabled": "ಸುಪೇಸ್ ಪ್ರಾಜೆಕ್ಟ್ ನಲ್ಲಿ ಅನಾಮಧೇಯ ಸೈನ್-ಇನ್ ಆಫ್ ಆಗಿದೆ (ದೃಢೀಕರಣ ಸೆಟ್ಟಿಂಗ್ ಗಳು).",
     "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment."
+    "busy": "The service is busy right now. Please try again in a moment.",
+    "onboarding": "ಮೊದಲು ನಿಮ್ಮ ಖಾತೆಯ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ."
   },
   "onboarding": {
     "progress": "ಹಂತ {{step}}, ಒಟ್ಟು {{total}} ರಲ್ಲಿ",
-    "welcome": "ಸಮಸ್ಯೆಯನ್ನು ಮಾತನಾಡಿ. ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್ ನಲ್ಲಿ ನಾವು ನಿಮಗಾಗಿ ಅದನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತೇವೆ.",
-    "start": "ಪ್ರಾರಂಭಿಸಿ",
     "continue": "ಮುಂದುವರಿಸಿ",
-    "next": "ಮುಂದೆ",
-    "skip": "ಹೋಗಿಬಿಡು",
     "languageTitle": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
     "languageLead": "ಅಪ್ಲಿಕೇಶನ್ ಈ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡುತ್ತದೆ ಮತ್ತು ಕೇಳುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್ ಗಳಲ್ಲಿ ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಅದನ್ನು ಬದಲಾಯಿಸಬಹುದು.",
-    "demo1Title": "ಸಮಸ್ಯೆಯನ್ನು ನಮಗೆ ತಿಳಿಸಿ",
-    "demo1Body": "ಮೈಕ್ ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಮಾತನಾಡಿ, ಅಥವಾ ಟೈಪ್ ಮಾಡಿ. ಹಿಂದಿ, ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಎರಡರ ಮಿಶ್ರಣವೂ ನಡೆಯುತ್ತದೆ.",
-    "demo2Title": "ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಖಚಿತಪಡಿಸಿ",
-    "demo2Body": "ನಕ್ಷೆಯಲ್ಲಿ ಸ್ಥಳದೊಂದಿಗೆ ದಿಕ್ರೂಪದ ದಷ್ಟಾಂತವನ್ನು ನಾವು ಓದುತ್ತೇವೆ. ನೀವು 'ಖಚಿತಪಡಿಸಿ' ಎಂದು ಟ್ಯಾಪ್ ಮಾಡುವವರೆಗೆ ಯಾವುದೇ ದೂರು ದಾಖಲಾಗುವುದಿಲ್ಲ.",
-    "demo3Title": "ಪೋರ್ಟಲ್ ಅನ್ನು ನಾವು ನಿರ್ವಹಿಸುತ್ತೇವೆ",
-    "demo3Body": "ನಾವು ಸರಿಯಾದ ಇಲಾಖೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಅಧಿಕೃತ ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡುತ್ತೇವೆ, ನಂತರ ಪ್ರತಿಯೊಂದು ಹಂತವನ್ನು ನಿಮಗೆ ತೋರಿಸುತ್ತೇವೆ. ಇಂದು ಇದು ಅಭ್ಯಾಸದ ನಡಿಗೆ: ಸಲ್ಲಿಸುವ ಮುಂಚೆ ನಾವು ನಿಲ್ಲಿಸುತ್ತೇವೆ.",
     "profileTitle": "ನಿಮ್ಮ ವಿವರಗಳು",
     "profileLead": "ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ಗಳ ಅಗತ್ಯವಿರುವಂತೆ ದೂರುಗಳನ್ನು ನಿಮ್ಮ ನಿಜವಾದ ಹೆಸರಿನಲ್ಲಿ ದಾಖಲಿಸಲಾಗುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಇವುಗಳನ್ನು ಸಂಪಾದಿಸಬಹುದು.",
     "mobileNote": "ಮುಂದಿನ ಆವೃತ್ತಿಯಲ್ಲಿ ನಾವು ಒಟಿಪಿ (OTP) ಮೂಲಕ ಈ ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತೇವೆ.",
@@ -189,7 +178,9 @@
       "full_name": "ಪೂರ್ಣ ಹೆಸರು",
       "mobile": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
       "email": "ಇಮೇಲ್",
-      "city": "ನಗರ"
+      "city": "ನಗರ",
+      "father_name": "ತಂದೆ ಅಥವಾ ಸಂಗಾತಿಯ ಹೆಸರು",
+      "address": "ಮನೆಯ ವಿಳಾಸ"
     },
     "error": {
       "required": "{{field}} ಅಗತ್ಯವಿದೆ.",
@@ -202,7 +193,7 @@
     "consent4": "ನೀವು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಅಳಿಸಬಹುದು.",
     "readFull": "ಪೂರ್ಣ ಪಠ್ಯವನ್ನು ಓದಿ",
     "hideFull": "ಪೂರ್ಣ ಪಠ್ಯವನ್ನು ಮರೆಮಾಚಿ",
-    "consentFull": "Bolo Shikayat ಕರ್ಣಾಟಕ iPGRS ನಂತಹ ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳಲ್ಲಿ ನೀವು ಖಚಿತಪಡಿಸುವ ನಾಗರಿಕ ದೂರುಗಳನ್ನು ದಾಖಲಿಸಲು ನಿಮ್ಮ ಅಧಿಕೃತ ಪ್ರತಿನಿಧಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಆ ನಮೂನೆಗಳನ್ನು ಭರ್ತಿ ಮಾಡಲು ಮಾತ್ರ ನಾವು ನಿಮ್ಮ ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಇಮೇಲ್ ಅನ್ನು ಬಳಸುತ್ತೇವೆ, ಅವುಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸುತ್ತೇವೆ ಮತ್ತು ಬೇರೆ ಯಾವುದೇ ಉದ್ದೇಶಕ್ಕಾಗಿ ಎಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ. ಒಟಿಪಿ (OTP) ನಂತಹ ಪೋರ್ಟಲ್ ನಿಮಗೆ ಮೀಸಲಿಟ್ಟ ಹಂತಗಳನ್ನು ಯಾವಾಗಲೂ ನೀವೇ ಮಾಡುತ್ತೀರಿ. ಪ್ರಸ್ತುತ ಅಭ್ಯಾಸದ ಓಟದ ಸಮಯದಲ್ಲಿ ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡಲಾಗುತ್ತದೆ ಆದರೆ ಸಲ್ಲಿಸಲಾಗುವುದಿಲ್ಲ. ನೀವು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸಮ್ಮತಿಯನ್ನು ಹಿಂಪಡೆಯಬಹುದು ಮತ್ತು ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಅಳಿಸಬಹುದು.",
+    "consentFull": "ನೀವು ದೃಢೀಕರಿಸುವ ನಾಗರಿಕ ದೂರುಗಳನ್ನು Karnataka iPGRS ನಂತಹ ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳಲ್ಲಿ ಸಲ್ಲಿಸಲು ಬೋಲೋ ಶಿಕಾಯತ್ ನಿಮ್ಮ ಅಧಿಕೃತ ಪ್ರತಿನಿಧಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನಿಮ್ಮ ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಇಮೇಲ್ ಅನ್ನು ಆ ಫಾರ್ಮ್‌ಗಳನ್ನು ತುಂಬಲು ಮಾತ್ರ ಬಳಸುತ್ತೇವೆ, ಸುರಕ್ಷಿತವಾಗಿ ಇಡುತ್ತೇವೆ ಮತ್ತು ಬೇರೆ ಯಾವುದೇ ಉದ್ದೇಶಕ್ಕೆ ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ. OTP ಯಂತಹ ಹಂತಗಳನ್ನು ಯಾವಾಗಲೂ ನೀವೇ ಮಾಡುತ್ತೀರಿ. ನಾವು ಫಾರ್ಮ್ ಸಿದ್ಧಪಡಿಸುತ್ತೇವೆ; ಪೋರ್ಟಲ್‌ನ ಕೊನೆಯ ಹಂತ (OTP ಮತ್ತು ಸಲ್ಲಿಕೆ) ಯಾವಾಗಲೂ ನಿಮ್ಮದು. ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ನೀವು ಸಮ್ಮತಿ ಹಿಂಪಡೆದು ನಿಮ್ಮ ಡೇಟಾ ಅಳಿಸಬಹುದು.",
     "consentCheck": "ವಿವರಿಸಿದಂತೆ Bolo Shikayat ನನಗಾಗಿ ದೂರುಗಳನ್ನು ದಾಖಲಿಸಬಹುದು ಎಂದು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.",
     "agree": "ಒಪ್ಪಿ ಮುಂದುವರಿಯಿರಿ",
     "permissionCount": "ಅನುಮತಿ {{n}} ರಲ್ಲಿ {{total}}",
@@ -217,7 +208,9 @@
     "permissionNote": "ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಇವುಗಳಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ನಂತರ ಬದಲಾಯಿಸಬಹುದು.",
     "againTitle": "ಪರಿಚಯ",
     "again": "ಪರಿಚಯವನ್ನು ಮತ್ತೆ ತೋರಿಸಿ",
-    "tryDemo": "Skip, try the demo"
+    "optional": "ಐಚ್ಛಿಕ",
+    "emailNote": "ನಿಮ್ಮ ಸೈನ್ ಇನ್‌ನಿಂದ.",
+    "mobileTaken": "ಈ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತೊಂದು ಖಾತೆಯಲ್ಲಿದೆ."
   },
   "push": {
     "needsInfoTitle": "ನಿಮ್ಮಿಂದ ನಮಗೆ ಒಂದು ವಿವರ ಬೇಕಿದೆ",
@@ -227,7 +220,7 @@
     "otpPracticeTitle": "ಅಭ್ಯಾಸ ಒಟಿಪಿ (OTP)",
     "otpPracticeBody": "ಅಭ್ಯಾಸದ ಓಟ: ಒಟಿಪಿ (OTP) ಹಂತವನ್ನು ಪರೀಕ್ಷಿಸಲು ಯಾವುದೇ 5 ಅಂಕಲಿಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.",
     "doneTitle": "ನಿಮ್ಮ ದೂರು ಸಿದ್ಧವಾಗಿದೆ",
-    "doneBody": "ನಾವು ಪೋರ್ಟಲ್ ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡಿದ್ದೇವೆ ಮತ್ತು ಸಲ್ಲಿಸುವ ಮೊದಲು ನಿಲ್ಲಿಸಿದ್ದೇವೆ (ಅಭ್ಯಾಸದ ಓಟ). ಅದನ್ನು ನೋಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "doneBody": "ಪೋರ್ಟಲ್ ಫಾರ್ಮ್ ಸಿದ್ಧವಾಗಿದೆ. ನಿಮ್ಮ OTP ಗಾಗಿ ಕಾಯುತ್ತಿದೆ. ನೋಡಲು ಒತ್ತಿ.",
     "failedTitle": "ನಿಮ್ಮ ದೂರು ದಾಖಲಿಸಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
     "failedBody": "ಏಕೆ ಎಂದು ನೋಡಲು ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
     "noAnswerTitle": "We stopped waiting",
@@ -283,7 +276,7 @@
     "body": "ಗುಂಡಿ, ಕಸ ಅಥವಾ ಮುರಿದಿದ ರಸ್ತೆ ದೀಪದ ಬಗ್ಗೆ ನಿಮ್ಮ ಸ್ವಂತ ಭಾಷೆಯಲ್ಲಿ ನಮಗೆ ತಿಳಿಸಿ. ನಾವು ಅದನ್ನು ಸರಿಯಾದ ದೂಾರಾಗಿ ಪರಿವರ್ತಿಸಿ, ಸರಿಯಾದ ಇಲಾಖೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಸರ್ಕಾರಿ ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡುತ್ತೇವೆ.",
     "cta": "ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ",
     "ctaSecondary": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ನೋಡಿ",
-    "practice": "ಇವತ್ತಿನ ಅಭ್ಯಾಸಗಳು: ನಾವು ಅಧಿಕೃತ ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡುತ್ತೇವೆ ಮತ್ತು ಸಲ್ಲಿಸುವ ಮೊದಲು ನಿಲ್ಲಿಸುತ್ತೇವೆ.",
+    "practice": "ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನಿಮ್ಮ ದೂರನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತೇವೆ. ಕೊನೆಯ ಹಂತ (OTP ಮತ್ತು ಸಲ್ಲಿಕೆ) ನಿಮ್ಮದು.",
     "statLanguages": "ಭಾಷೆಗಳು",
     "statSteps": "ವರದಿ ಮಾಡಲು ನಿಮಿಷ",
     "statStored": "ಸಂಗ್ರಹಿಸಲಾದ ಒಟಿಪಿಗಳು (OTPs)",
@@ -317,12 +310,12 @@
     "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
   },
   "ticket": {
-    "reference": "Bolo reference",
-    "portalTicket": "Portal ticket",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
+    "reference": "ಬೋಲೋ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ",
+    "portalTicket": "ಪೋರ್ಟಲ್ ಟಿಕೆಟ್",
+    "copy": "ನಕಲಿಸಿ",
+    "copied": "ನಕಲಿಸಲಾಗಿದೆ",
+    "share": "ಹಂಚಿಕೊಳ್ಳಿ",
+    "shareText": "ಬೋಲೋ ಶಿಕಾಯತ್‌ನಲ್ಲಿ ನನ್ನ ದೂರು. ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ: {{ref}}"
   },
   "loc": {
     "locating": "Finding your location…",
@@ -339,13 +332,14 @@
     "searchRateLimited": "Too many searches. Please wait a little and try again.",
     "searchFailed": "Search did not work. Check your connection and try again.",
     "pickSuggestion": "Use this place: {{label}}",
-    "accuracy": "Accurate to about {{m}} m",
-    "ward": "Ward: {{ward}}",
-    "confirmBlocked": "Confirm is off because this area is not supported yet.",
+    "accuracy": "ಸುಮಾರು {{m}} ಮೀ. ನಿಖರತೆ",
+    "ward": "ವಾರ್ಡ್: {{ward}}",
+    "confirmBlocked": "ಈ ಪ್ರದೇಶಕ್ಕೆ ಇನ್ನೂ ಬೆಂಬಲವಿಲ್ಲದ ಕಾರಣ ದೃಢೀಕರಣ ಲಭ್ಯವಿಲ್ಲ.",
     "mapOffline": "The map could not load. Check your internet connection.",
     "mapLabel": "Map with the complaint location pin",
     "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there."
+    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "yourLocation": "ನಿಮ್ಮ ಸ್ಥಳ"
   },
   "phone": {
     "title": "Verify your phone",
@@ -401,24 +395,61 @@
     "copied": "Copied",
     "share": "Share complaint text",
     "open": "Open the portal",
-    "saved": "Saved. This one you file yourself.",
-    "view": "See complaint"
+    "saved": "ಉಳಿಸಲಾಗಿದೆ. ಇದನ್ನು ನೀವೇ ಸಲ್ಲಿಸಬೇಕು.",
+    "view": "ದೂರು ನೋಡಿ"
   },
   "auth": {
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signInTitle": "Welcome back",
-    "signInLead": "Sign in with your mobile number. We send a code to it.",
-    "signUpTitle": "Create your account",
-    "signUpLead": "One mobile number, one account. We send a code to your number to confirm it is yours.",
-    "name": "Full name",
-    "consent": "I agree that Bolo Shikayat may prepare complaints for me.",
-    "nameFirst": "Enter your name and tick the box to continue.",
-    "haveAccount": "Already have an account? Sign in",
-    "noAccount": "New here? Sign up",
-    "unavailable": "Sign-in is not switched on yet. You can still try the app without an account.",
-    "guest": "Continue without an account",
-    "alreadyExists": "This number already had an account, so we signed you into it.",
-    "home": "Home"
+    "signIn": "ಸೈನ್ ಇನ್",
+    "signUp": "ಸೈನ್ ಅಪ್",
+    "signInTitle": "ಮತ್ತೆ ಸ್ವಾಗತ",
+    "signInLead": "ಸಮಸ್ಯೆಯನ್ನು ತಿಳಿಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+    "signUpTitle": "ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಿ",
+    "signUpLead": "ಯಾರು ಬೇಕಾದರೂ ಸೈನ್ ಅಪ್ ಮಾಡಬಹುದು. ನಂತರ ನಾವು ಆ್ಯಪ್ ತೋರಿಸಿ ಕೆಲವು ವಿವರಗಳನ್ನು ಕೇಳುತ್ತೇವೆ.",
+    "haveAccount": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಸೈನ್ ಇನ್ ಮಾಡಿ",
+    "noAccount": "ಹೊಸಬರೇ? ಸೈನ್ ಅಪ್ ಮಾಡಿ",
+    "home": "ಮುಖಪುಟ",
+    "google": "Google ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ",
+    "googleOff": "Google ಸೈನ್ ಇನ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. ಸದ್ಯಕ್ಕೆ ಇಮೇಲ್ ಬಳಸಿ.",
+    "or": "ಅಥವಾ",
+    "email": "ಇಮೇಲ್",
+    "password": "ಪಾಸ್‌ವರ್ಡ್",
+    "passwordHint": "ಕನಿಷ್ಠ {{n}} ಅಕ್ಷರಗಳು.",
+    "createAccount": "ಖಾತೆ ರಚಿಸಿ",
+    "checkEmail": "{{email}} ಗೆ ಲಿಂಕ್ ಕಳುಹಿಸಿದ್ದೇವೆ. ಸೈನ್ ಅಪ್ ಪೂರ್ಣಗೊಳಿಸಲು ಅದನ್ನು ತೆರೆಯಿರಿ.",
+    "error": {
+      "credentials": "ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ.",
+      "unconfirmed": "ಮೊದಲು ನಾವು ಇಮೇಲ್ ಮಾಡಿದ ಲಿಂಕ್ ತೆರೆಯಿರಿ.",
+      "exists": "ಈ ಇಮೇಲ್‌ಗೆ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ. ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+      "weak": "ಉದ್ದವಾದ ಅಥವಾ ಕಠಿಣ ಪಾಸ್‌ವರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.",
+      "rate": "ತುಂಬಾ ಪ್ರಯತ್ನಗಳು. ಕೆಲವು ನಿಮಿಷ ಕಾಯಿರಿ.",
+      "email": "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ಪರಿಶೀಲಿಸಿ.",
+      "emailBlocked": "ಈ ವಿಳಾಸಕ್ಕೆ ಇನ್ನೂ ಇಮೇಲ್ ಕಳುಹಿಸಲಾಗದು. Google ಬಳಸಿ ಅಥವಾ ತಂಡವನ್ನು ಕೇಳಿ.",
+      "failed": "ಸೈನ್ ಇನ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    }
+  },
+  "tour": {
+    "badge": "ಡೆಮೊ",
+    "progress": "{{total}} ರಲ್ಲಿ {{step}}",
+    "skip": "ಡೆಮೊ ಬಿಟ್ಟುಬಿಡಿ",
+    "next": "ಮುಂದೆ",
+    "start": "ನನ್ನ ಖಾತೆ ಹೊಂದಿಸಿ",
+    "finish": "ಡೆಮೊ ಮುಗಿಸಿ",
+    "speakTitle": "ಸಮಸ್ಯೆ ತಿಳಿಸಿ",
+    "speakBody": "ಮೈಕ್ ಒತ್ತಿ ಮಾತನಾಡಿ, ಅಥವಾ ಟೈಪ್ ಮಾಡಿ. ಸಹಾಯಕ ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಉತ್ತರಿಸುತ್ತಾನೆ.",
+    "placeTitle": "ಸ್ಥಳ ಹಂಚಿಕೊಳ್ಳಿ",
+    "placeBody": "ನಿಮ್ಮ ಸ್ಥಳ ನಕ್ಷೆಯಲ್ಲಿ ಕಾಣುತ್ತದೆ. ಸರಿಯಿಲ್ಲದಿದ್ದರೆ ಪಿನ್ ಎಳೆಯಿರಿ.",
+    "checkTitle": "ಪರಿಶೀಲಿಸಿ ದೃಢೀಕರಿಸಿ",
+    "checkBody": "ನಿಮ್ಮ ದೂರು, ಸ್ಥಳ ಮತ್ತು ಪೋರ್ಟಲ್ ಓದಿ. ನೀವು ದೃಢೀಕರಿಸುವವರೆಗೆ ಏನೂ ಉಳಿಸುವುದಿಲ್ಲ.",
+    "savedTitle": "ನಿಮ್ಮ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ ಇಟ್ಟುಕೊಳ್ಳಿ",
+    "savedBody": "ಬೆಂಗಳೂರಿನ ರಸ್ತೆ ಗುಂಡಿಗೆ ನಾವು ಅಧಿಕೃತ ಫಾರ್ಮ್ ಸಿದ್ಧಪಡಿಸುತ್ತೇವೆ. ಇತರ ಸಮಸ್ಯೆಗಳಿಗೆ ಸರಿಯಾದ ಪೋರ್ಟಲ್ ಮತ್ತು ನಿಮ್ಮ ಪಠ್ಯ ತೋರಿಸುತ್ತೇವೆ.",
+    "trackTitle": "ಪ್ರಗತಿ ನೋಡಿ",
+    "trackBody": "‘ನನ್ನ ದೂರುಗಳು’ ವಿಭಾಗದಲ್ಲಿ ನೋಡಿ. ಯಾವುದಾದರೂ ವಿವರ ಬೇಕಾದರೆ ತಿಳಿಸುತ್ತೇವೆ.",
+    "userSays": "ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ 100 ಅಡಿ ರಸ್ತೆಯಲ್ಲಿ ದೊಡ್ಡ ಗುಂಡಿ ಇದೆ.",
+    "agentSays": "ಅರ್ಥವಾಯಿತು: ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ ಗುಂಡಿ. ದೂರು ಸಿದ್ಧಪಡಿಸಲೇ?",
+    "summary": "ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ ದೊಡ್ಡ ಗುಂಡಿ",
+    "description": "ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ 100 ಅಡಿ ರಸ್ತೆಯ ದೊಡ್ಡ ಗುಂಡಿ ದ್ವಿಚಕ್ರ ವಾಹನಗಳಿಗೆ ಅಪಾಯವಾಗಿದೆ.",
+    "address": "100 ಅಡಿ ರಸ್ತೆ, ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ, ಬೆಂಗಳೂರು",
+    "showLocation": "ನನ್ನ ಸ್ಥಳವನ್ನು ನಕ್ಷೆಯಲ್ಲಿ ತೋರಿಸಿ",
+    "locationFailed": "ನಿಮ್ಮ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಅನುಮತಿ ನೀಡಿ, ಅಥವಾ ಮಾದರಿಯೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ."
   }
 }

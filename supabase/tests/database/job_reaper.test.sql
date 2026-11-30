@@ -3,6 +3,7 @@ select plan(9);
 
 delete from public.filing_jobs; -- isolate from dev rows (rolled back)
 insert into auth.users (id, email) values ('44444444-4444-4444-4444-444444444444', 'r@test.local');
+update public.profiles set onboarded_at = now() where id in (select id from auth.users where email like '%@test.local'); -- only onboarded users file (decision 32)
 
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', true);

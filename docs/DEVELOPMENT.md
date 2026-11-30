@@ -309,39 +309,23 @@ host-microphone input the room audio was only noise (the transcriber returned "<
 now ignores). Note for anyone generating Hindi test clips on Windows: send the text from Node, not from
 Git Bash `curl -d`, which mangles Devanagari (an earlier "Hindi" clip was gibberish for that reason).
 
-## 7b. Phone sign-in
+## 7b. Sign-in and onboarding
 
-Users start as anonymous Supabase users, so clearing app data loses their complaints. Verifying a phone number
-(Firebase Phone Auth) makes the account permanent: the Edge Function `link-phone` checks the Firebase ID token
-and upgrades the anonymous user in place (alias e-mail `91<number>@phone.bolo.invalid`), so complaints stay. On a
-new device, the same number signs into that account (`verifyOtp` with a magic-link token); if the new device
-already has complaints the app asks first, because they are left behind.
-
-Only `link-phone` can give an account an alias e-mail: it sets `app_metadata.phone_alias` (admin API only), and a
-database trigger rejects any sign-up or e-mail change to a `@phone.bolo.invalid` address without that mark.
+Anyone can create an account with Google or with e-mail and password (TRD decision 32). A first sign-in goes to
+`/onboarding`: language, a demo on the app's own screens, the required details (name, mobile, e-mail from the
+sign-in; father's or spouse's name, address and city optional), consent and permissions. Only an onboarded account
+can talk to the agent or save a complaint (`profiles.onboarded_at`, set by `complete_onboarding`; enforced by a
+restrictive insert policy and by `converse`). One mobile number belongs to one account. The number is **not**
+verified by a code yet.
 
 | Where | Setting |
 |---|---|
-| Supabase function secret | `FIREBASE_PROJECT_ID=bolo-shikayat-2501d` (`supabase secrets set ...`); optional `PHONE_LINK_DAILY_LIMIT` (default 10) |
-| `app/.env` (web only) | `EXPO_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_APP_ID` from the Firebase web app |
-| Android | `app/google-services.json` (untracked) plus the debug and release SHA-1/SHA-256 added in Firebase |
-| Firebase console | Authentication > Phone enabled; web: your domain under Authorized domains |
+| Supabase, Authentication, Providers, Google | enable, with the Client ID and secret of a Google Cloud OAuth client (type Web) whose redirect URI is `https://<ref>.supabase.co/auth/v1/callback`. The button stays off until this is on |
+| Supabase, Authentication, URL Configuration | Site URL `https://bolo-shikayat.vercel.app`; redirect URLs `https://bolo-shikayat.vercel.app/**` and `boloshikayat://**` |
+| Supabase, Authentication, Providers, Email | "Confirm email" off for a demo. With it on, set up your own SMTP: the built-in sender only mails the project's team |
+| Supabase, Authentication, Sign In | anonymous sign-ins can be switched off; the app no longer uses them |
 
-Native phone auth needs a development build (`npx expo run:android` / EAS), not Expo Go; Expo Go and a web build
-without the env vars show a short "not available" message instead. Apply the migration (`supabase db reset`) and
-deploy with `supabase functions deploy link-phone`.
-
-**Web sign in and sign up** (`/signin`, `/signup`, TRD decision 31) use this same verification. Until the four
-`EXPO_PUBLIC_FIREBASE_*` values are in the web build, those pages say sign-in is not switched on and offer to
-continue as a guest; with them, the web app requires an account. To switch it on: put the values in `app/.env` or
-the build environment (they are public web config), enable Phone sign-in in the Firebase console, add the site's
-domain (`bolo-shikayat.vercel.app`) to Authorized domains, set the `FIREBASE_PROJECT_ID` function secret, and
-rebuild the web app.
-
-Demo number: `+91 8007006017`, code `123456` (a Firebase test number, no SMS is sent). To test: Settings > Verify
-your phone, enter `8007006017`, Send code, enter `123456`. The section then shows "Phone verified". To test
-recovery: Settings > Delete my data is not needed; clear app data (or use a second emulator), open the app,
-verify the same number again, and your complaints reappear. Run the logic tests with `npm run test:functions`.
+The earlier Firebase phone sign-in (`link-phone`, `app/src/lib/phone*.ts`) is kept in the code but no screen uses it.
 
 ## 8. Deployment
 

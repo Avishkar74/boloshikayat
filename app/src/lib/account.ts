@@ -1,24 +1,55 @@
-import { useEffect, useState } from "react";
-import { Platform } from "react-native";
-import { phoneUnavailable } from "./phone";
-import { supabase } from "./supabase";
+import { useEffect, useSyncExternalStore } from "react";
+import { missingBackendKey, supabase } from "./supabase";
 
-// A citizen account is a Supabase user made permanent by verifying a mobile number (TRD decision 31); until
-// then the visitor is a guest, anonymous or not signed in.
+// Who is using the app (TRD decision 32): a guest, a signed-in user who still has to finish onboarding ("new"),
+// or one who may report problems ("ready"). One shared copy, so every gate agrees.
 
-export type AccountStatus = "loading" | "guest" | "account";
+export type AccountStatus = "loading" | "guest" | "new" | "ready" | "offline";
+export type Account = { status: AccountStatus; email: string; name: string };
 
-/** The web app asks for an account whenever phone sign-in can work; without its settings guests are let in. */
-export const accountRequired = (): boolean => Platform.OS === "web" && phoneUnavailable() === null;
+const GUEST: Account = { status: "guest", email: "", name: "" };
+let account: Account = { ...GUEST, status: "loading" };
+const listeners = new Set<() => void>();
 
-/** Follows the session without creating one. */
-export function useAccount(): AccountStatus {
-  const [status, setStatus] = useState<AccountStatus>("loading");
-  useEffect(() => {
-    const of = (user?: { is_anonymous?: boolean } | null) => (user && !user.is_anonymous ? "account" : "guest");
-    supabase.auth.getSession().then(({ data }) => setStatus(of(data.session?.user))).catch(() => setStatus("guest"));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => setStatus(of(session?.user)));
-    return () => data.subscription.unsubscribe();
-  }, []);
-  return status;
+function set(next: Account) {
+  account = next;
+  listeners.forEach((f) => f());
+}
+
+/** Reads the session and the profile again, e.g. right after onboarding. */
+export async function refreshAccount(): Promise<void> {
+  if (missingBackendKey) return set(GUEST);
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+  if (!user || user.is_anonymous) return set(GUEST); // guest sessions from earlier versions do not count
+  const meta = user.user_metadata as { full_name?: string; name?: string };
+  const who = { email: user.email ?? "", name: meta.full_name ?? meta.name ?? "" };
+  const { data: row, error } = await supabase.from("profiles").select("onboarded_at").eq("id", user.id).single();
+  if (error) {
+    if (account.status !== "ready") set({ ...who, status: "offline" }); // a blip must not throw a working user out
+    return;
+  }
+  set({ ...who, status: row.onboarded_at ? "ready" : "new" });
+}
+
+let started = false;
+function start() {
+  if (started) return;
+  started = true;
+  const refresh = () => { refreshAccount().catch(() => set({ ...account, status: "offline" })); };
+  // Supabase calls must not run inside its own auth callback, hence the timeout.
+  supabase.auth.onAuthStateChange((event) => { if (event !== "TOKEN_REFRESHED") setTimeout(refresh, 0); });
+  refresh();
+}
+
+const subscribe = (f: () => void) => {
+  listeners.add(f);
+  return () => { listeners.delete(f); };
+};
+const read = () => account;
+
+/** Follows the account without creating a session. */
+export function useAccount(): Account {
+  useEffect(start, []);
+  return useSyncExternalStore(subscribe, read, read);
 }

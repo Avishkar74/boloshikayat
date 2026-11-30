@@ -1,27 +1,31 @@
 import type { Language } from "@bolo/shared";
-import { supabase } from "./supabase";
+import { supabase, userId as uid } from "./supabase";
+import type { normalizeProfile } from "./validation";
 
 // Profile and settings (TRD 4.5). The worker never reads these in a dry run: it stops before step 3.
 
 export type Profile = {
   full_name: string | null; mobile: string | null; email: string | null; city: string | null; language: Language;
-  consent_at?: string | null;
+  father_name: string | null; address: string | null; consent_at?: string | null;
 };
 
-async function uid(): Promise<string> {
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) throw new Error("not signed in");
-  return data.user.id;
-}
-
 export async function getProfile(): Promise<Profile> {
-  const { data, error } = await supabase.from("profiles").select("full_name,mobile,email,city,language").eq("id", await uid()).single();
+  const { data, error } = await supabase.from("profiles").select("full_name,mobile,email,city,language,father_name,address").eq("id", await uid()).single();
   if (error) throw error;
   return data as Profile;
 }
 
-export async function saveProfile(p: Partial<Profile>): Promise<void> {
+/** The e-mail is the one signed in with, so it is never written from here. */
+export async function saveProfile({ email: _email, ...p }: Partial<Profile>): Promise<void> {
   const { error } = await supabase.from("profiles").update(p).eq("id", await uid());
+  if (error) throw error;
+}
+
+/** Saves the required details and opens the app to this account. Fails with `mobile_taken` for a used number. */
+export async function completeOnboarding(p: ReturnType<typeof normalizeProfile>): Promise<void> {
+  const { error } = await supabase.rpc("complete_onboarding", {
+    p_full_name: p.full_name, p_mobile: p.mobile, p_father_name: p.father_name, p_address: p.address, p_city: p.city,
+  });
   if (error) throw error;
 }
 

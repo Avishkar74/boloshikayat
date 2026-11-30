@@ -1,5 +1,5 @@
 import type { Category, ComplaintState, NeedsYouReason, Severity, StepCode, StepParams } from "@bolo/shared";
-import { supabase } from "./supabase";
+import { supabase, userId } from "./supabase";
 
 // Read side of My complaints (TRD 4.4), plus the user's Retry and Cancel actions (state RPCs).
 
@@ -27,14 +27,15 @@ export type StepRow = { id: number; code: StepCode; params: StepParams; created_
 const COLUMNS = "id,state,needs_you_reason,category,summary,description,severity,location_text,address,lat,lng,portal_id,ticket_number,failure_reason,photo_paths,created_at";
 
 export async function listComplaints(): Promise<ComplaintRow[]> {
-  const { data, error } = await supabase.from("complaints").select(COLUMNS).order("created_at", { ascending: false });
+  const { data, error } = await supabase.from("complaints").select(COLUMNS).eq("user_id", await userId())
+    .order("created_at", { ascending: false });
   if (error) throw error;
   return data as ComplaintRow[];
 }
 
 export async function getComplaint(id: string): Promise<{ complaint: ComplaintRow; steps: StepRow[]; screenshotPath: string | null }> {
   const [c, s, j] = await Promise.all([
-    supabase.from("complaints").select(COLUMNS).eq("id", id).single(),
+    supabase.from("complaints").select(COLUMNS).eq("id", id).eq("user_id", await userId()).single(),
     supabase.from("complaint_steps").select("id,code,params,created_at").eq("complaint_id", id).order("id"),
     supabase.from("filing_jobs").select("screenshot_path").eq("complaint_id", id).not("screenshot_path", "is", null)
       .order("id", { ascending: false }).limit(1),

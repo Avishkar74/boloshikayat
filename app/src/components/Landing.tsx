@@ -1,7 +1,6 @@
 import { LANGUAGE_INFO, LANGUAGES } from "@bolo/shared";
 import { router } from "expo-router";
-import { accountRequired, useAccount } from "../lib/account";
-import { needsOnboarding } from "../lib/onboarding";
+import { useAccount } from "../lib/account";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, useWindowDimensions, View } from "react-native";
@@ -22,14 +21,10 @@ export function Landing() {
   const sections = useRef<Record<string, number>>({});
   const mark = (id: string) => ({ onLayout: (e: { nativeEvent: { layout: { y: number } } }) => { sections.current[id] = e.nativeEvent.layout.y; } });
   const go = (id: string) => scroll.current?.scrollTo({ y: (sections.current[id] ?? 0) - 16, animated: true });
-  const account = useAccount();
-  const signedIn = account === "account";
-  // With phone sign-in set up, a guest signs up first. Without it, first-time visitors take the demo fast path
-  // (demo profile, consent, straight to Report) and returning ones go to Report.
-  const start = () => {
-    if (accountRequired() && !signedIn) return router.push("/signup");
-    return needsOnboarding() && !signedIn ? router.push({ pathname: "/onboarding", params: { demo: "1" } }) : router.push("/report");
-  };
+  const { status } = useAccount();
+  const signedIn = status === "ready" || status === "new" || status === "offline";
+  // Guests sign up first; a new account finishes onboarding; everyone else goes straight to Report.
+  const start = () => router.push(status === "ready" ? "/report" : signedIn ? "/onboarding" : "/signup");
 
   return (
     <ScrollView ref={scroll} style={styles.page} contentContainerStyle={{ minHeight: "100%" }}>
