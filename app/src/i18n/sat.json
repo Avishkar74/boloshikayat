@@ -310,5 +310,28 @@
     "copied": "Copied",
     "share": "Share",
     "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
+  },
+  "loc": {
+    "locating": "Finding your location…",
+    "denied": "Location is off. Search for the address instead, or turn location on in settings.",
+    "unavailable": "We could not get your location. Try again, or search for the address.",
+    "retry": "Try again",
+    "openSettings": "Open settings",
+    "searchAddress": "Search address",
+    "searchLabel": "Search for an address",
+    "searchPlaceholder": "Type street, area or landmark",
+    "searchHint": "Type at least 3 letters",
+    "noResults": "No matching places found.",
+    "searchBusy": "Search is busy. Please try again in a moment.",
+    "searchRateLimited": "Too many searches. Please wait a little and try again.",
+    "searchFailed": "Search did not work. Check your connection and try again.",
+    "pickSuggestion": "Use this place: {{label}}",
+    "accuracy": "Accurate to about {{m}} m",
+    "ward": "Ward: {{ward}}",
+    "unsupportedTitle": "We don't support this area yet",
+    "unsupportedBody": "Right now we file complaints only in Bengaluru. Search for an address inside Bengaluru, or try again later.",
+    "confirmBlocked": "Confirm is off because this area is not supported yet.",
+    "mapOffline": "The map could not load. Check your internet connection.",
+    "mapLabel": "Map with the complaint location pin"
   }
 }

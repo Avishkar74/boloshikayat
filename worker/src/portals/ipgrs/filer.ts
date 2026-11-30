@@ -1,4 +1,4 @@
-import { formatIpgrsAddress, formatIpgrsDescription, type InfoRequestSpec, type StepCode } from "@bolo/shared";
+import { formatIpgrsAddress, formatIpgrsDescription, type InfoRequestSpec, type StepCode, wardAt } from "@bolo/shared";
 import type { Browser, BrowserContext, Page } from "playwright";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -87,7 +87,9 @@ export class IpgrsFiler implements PortalFiler {
       await page.waitForFunction((s) => [...(document.querySelector(s) as HTMLSelectElement | null)?.options ?? []].some((o) => o.value), S.officer, { timeout: 15_000 });
       const officers: Option[] = await page.$$eval(`${S.officer} option`, (os) =>
         os.map((o) => ({ value: (o as HTMLOptionElement).value, text: o.textContent!.trim() })));
-      const officer = pickOfficer(officers, path.officerRole, `${c.address ?? ""} ${c.location_text ?? ""}`);
+      const polygonWard = c.lat != null && c.lng != null ? wardAt(c.lat, c.lng) : null;
+      const officer = pickOfficer(officers, path.officerRole, `${c.address ?? ""} ${c.location_text ?? ""}`,
+        { no: polygonWard?.no, name: c.ward ?? polygonWard?.name });
       if (!officer) return { ok: false, reason: "ipgrs_ward_officer_not_found", screenshot: await page.screenshot({ fullPage: true }) };
       await page.selectOption(S.officer, officer.value);
       filled.officer = officer.text;

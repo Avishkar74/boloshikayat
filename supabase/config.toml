@@ -419,3 +419,7 @@ import_map = "./functions/deno.json"
 
 [functions.send-otp]
 verify_jwt = true
+
+[functions.geocode]
+verify_jwt = true
+import_map = "./functions/deno.json"

@@ -22,7 +22,8 @@ test("routing: falls back to GPS when the geocoder gives no city", () => {
   assert.equal(portalForLocation({ city: "", lat: 18.5074, lng: 73.8077 }), null); // Kothrud: PMC disabled
   assert.equal(portalForLocation({ city: "", lat: 12.9784, lng: 77.6408 }), "karnataka_ipgrs"); // Indiranagar
   assert.equal(portalForLocation({ city: "", lat: 19.076, lng: 72.8777 }), null); // Mumbai
-  assert.equal(portalForLocation({ city: "Bangalore", lat: 0, lng: 0 }), "karnataka_ipgrs"); // a city name wins
+  assert.equal(portalForLocation({ city: "Bangalore", lat: 0, lng: 0 }), null); // coordinates decide; a city name never overrides them
+  assert.equal(portalForLocation({ city: "Bangalore" }), "karnataka_ipgrs"); // text-only input uses the city
 });
 
 test("converse request: mode must match payload", () => {

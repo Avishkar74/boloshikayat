@@ -57,6 +57,9 @@ export async function saveAndConfirm(args: {
       lng: location?.lng ?? null,
       address: location?.address ?? null,
       city: location?.city ?? null,
+      pincode: location?.pincode ?? null,
+      ward: location?.ward ?? null,
+      accuracy_m: location?.accuracyM ?? null,
       portal_id: portal,
       photo_paths: photoPaths,
     })
@@ -85,4 +88,42 @@ async function uploadPhoto(uri: string): Promise<string> {
   const { error } = await supabase.storage.from("complaint-photos").upload(path, bytes, { contentType: "image/jpeg" });
   if (error) throw error;
   return path;
+}
+
+// ---- Geocoding proxy (supabase/functions/geocode): keeps provider keys off the device. ----
+
+export type ReverseGeocode = {
+  address: string;
+  city: string;
+  pincode: string | null;
+  ward: string | null;
+  sublocality: string | null;
+  portal: PortalId | null;
+};
+export type AddressSuggestion = { label: string; lat: number; lng: number };
+
+/** Thrown by the geocode wrappers; `status` is the HTTP status (429 rate_limited, 503 provider_busy, 401, 400) or 0 offline. */
+export class GeocodeError extends Error {
+  readonly status: number;
+  constructor(status: number) {
+    super(`geocode failed (${status})`);
+    this.name = "GeocodeError";
+    this.status = status;
+  }
+}
+
+async function geocode<T>(body: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase.functions.invoke<T>("geocode", { body });
+  if (error instanceof FunctionsHttpError) throw new GeocodeError(error.context.status);
+  if (error || !data) throw new GeocodeError(0);
+  return data;
+}
+
+export function reverseGeocode(lat: number, lng: number): Promise<ReverseGeocode> {
+  return geocode<ReverseGeocode>({ action: "reverse", lat, lng });
+}
+
+export async function searchAddress(q: string, near?: { lat: number; lng: number }): Promise<AddressSuggestion[]> {
+  const res = await geocode<{ results?: AddressSuggestion[] }>({ action: "search", q, ...(near ?? {}) });
+  return (res.results ?? []).slice(0, 5);
 }

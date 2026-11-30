@@ -1,4 +1,4 @@
-import { PORTALS, localeTag, portalForLocation, type GeoLocation, type InputMode, type Language, type StructuredComplaint } from "@bolo/shared";
+import { PORTALS, localeTag, portalForLocation, type GeoLocation, type InputMode, type Language, type PortalId, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import { router, useLocalSearchParams } from "expo-router";
@@ -11,15 +11,16 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { currentLanguage } from "../../i18n";
-import { converse, saveAndConfirm, type SaveResult, type Turn } from "../../lib/api";
+import { converse, saveAndConfirm, type AddressSuggestion, type SaveResult, type Turn } from "../../lib/api";
 import { readBase64 } from "../../lib/bytes";
 import { describeError } from "../../lib/errors";
+import { AddressSearch } from "../../components/AddressSearch";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { MapPicker } from "../../components/MapPicker";
 import { PhotoPicker } from "../../components/PhotoPicker";
 import { RecordingBar } from "../../components/RecordingBar";
 import { TicketBlock } from "../../components/TicketBlock";
-import { currentLocation, describeLocation } from "../../lib/location";
+import { currentLocation, describeLocation, type Place } from "../../lib/location";
 import { MAX_RECORDING_MS, meterLevel, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
 import { supabase } from "../../lib/supabase";
 import { colors, radius, space, type } from "../../theme";
@@ -44,14 +45,33 @@ export default function Home() {
   const [sendingVoice, setSendingVoice] = useState(false);
   const [failedAudio, setFailedAudio] = useState<string | null>(null); // kept until a voice send succeeds, so Retry never re-records
   const [pending, setPending] = useState<StructuredComplaint | null>(null);
-  const [location, setLocation] = useState<GeoLocation | null>(null);
+  const [place, setPlace] = useState<Place | null>(null);
+  const [locStatus, setLocStatus] = useState<LocStatus>("locating");
+  const [accuracyM, setAccuracyM] = useState<number | null>(null);
+  const location = place?.location ?? null;
+  // The proxy's portal answer wins once the point was geocoded; if the proxy failed we route from coordinates.
+  const portal = place ? (place.geocoded ? place.portal : portalForLocation(place.location)) : null;
+  const unsupported = !!place && portal === null && place.geocoded;
   const [result, setResult] = useState<SaveResult | null>(null);
   const [photos, setPhotos] = useState<string[]>([]);
   const recorder = useAudioRecorder(RECORDING_OPTIONS);
   const { isRecording, metering, durationMillis } = useAudioRecorderState(recorder);
   const scroll = useRef<ScrollViewInstance>(null);
 
-  useEffect(() => { currentLocation().then(setLocation).catch(() => setLocation(null)); }, []);
+  async function locate() {
+    setLocStatus("locating");
+    const r = await currentLocation().catch(() => ({ reason: "unavailable" as const }));
+    if (r.reason === "ok") { setPlace(r.place); setAccuracyM(r.accuracyM); setLocStatus("found"); }
+    else setLocStatus(r.reason === "denied" ? "denied" : "unavailable"); // a timeout reads as "unavailable"
+  }
+  useEffect(() => { void locate(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Pin moved or address picked: the accuracy hint no longer applies to the new point.
+  async function movePin(lat: number, lng: number, label?: string) {
+    const p = await describeLocation(lat, lng);
+    if (label && !p.location.address) p.location.address = label;
+    setPlace(p); setAccuracyM(null); setLocStatus("found");
+  }
 
   // Test hook, development builds only: feeds an audio file through exactly the same path as a recording
   // (read, POST as voice, STT, agent, spoken reply). Emulators whose microphone cannot hear real speech use
@@ -147,7 +167,7 @@ export default function Home() {
   }
 
   async function onConfirm() {
-    if (!pending) return;
+    if (!pending || unsupported) return;
     setBusy(true);
     setError(null);
     try {
@@ -173,6 +193,8 @@ export default function Home() {
       </View>
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+        <LocationBanner status={locStatus} unsupported={unsupported} near={location ?? undefined}
+          onRetry={() => { void locate(); }} onPick={(s) => { void movePin(s.lat, s.lng, s.label); }} />
         <ScrollView ref={scroll} contentContainerStyle={styles.chat}>
           {turns.length === 0 && <Text style={styles.prompt}>{t("home.prompt")}</Text>}
           {turns.map((m, i) => (
@@ -187,8 +209,9 @@ export default function Home() {
             </View>
           )}
           {pending && (
-            <ReadBack complaint={pending} location={location} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={setPhotos}
-              onMovePin={(lat, lng) => describeLocation(lat, lng).then(setLocation)} />
+            <ReadBack complaint={pending} location={location} ward={place?.ward ?? null} accuracyM={accuracyM} portal={portal}
+              unsupported={unsupported} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={setPhotos}
+              onMovePin={(lat, lng) => { void movePin(lat, lng); }} />
           )}
           {error && <Text style={styles.error} accessibilityRole="alert">{error}</Text>}
           {failedAudio && !busy && (
@@ -248,12 +271,66 @@ function MicButton({ recording, disabled, onPress, label }: { recording: boolean
   );
 }
 
-function ReadBack({ complaint: c, location, busy, onConfirm, photos, onPhotos, onMovePin }: {
-  complaint: StructuredComplaint; location: GeoLocation | null; busy: boolean; onConfirm: () => void;
+type LocStatus = "locating" | "denied" | "unavailable" | "found";
+
+// Location state above the chat, shown before the user records: locating, denied, unavailable, or an area
+// we do not serve. Denied/unavailable/unsupported offer address search; denied also offers settings.
+function LocationBanner({ status, unsupported, near, onRetry, onPick }: {
+  status: LocStatus; unsupported: boolean; near?: { lat: number; lng: number };
+  onRetry: () => void; onPick: (s: AddressSuggestion) => void;
+}) {
+  const { t } = useTranslation();
+  const [searching, setSearching] = useState(false);
+  if (status === "found" && !unsupported) return null;
+  if (status === "locating") {
+    return (
+      <View style={styles.deniedRow} accessibilityLiveRegion="polite">
+        <ActivityIndicator color={colors.primary} />
+        <Text style={styles.hint}>{t("loc.locating")}</Text>
+      </View>
+    );
+  }
+  const failed = status !== "found";
+  return (
+    <View style={{ marginHorizontal: space.lg }} accessibilityLiveRegion="polite">
+      {unsupported && (
+        <View style={[styles.warning, { marginHorizontal: 0 }]} accessibilityRole="alert">
+          <Text style={{ fontWeight: "700", color: colors.text }}>{t("loc.unsupportedTitle")}</Text>
+          <Text style={{ color: colors.text }}>{t("loc.unsupportedBody")}</Text>
+        </View>
+      )}
+      {failed && <Text style={[styles.warning, { marginHorizontal: 0 }]}>{status === "denied" ? t("loc.denied") : t("loc.unavailable")}</Text>}
+      <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap" }}>
+        {status === "denied" && Platform.OS !== "web" && (
+          <Pressable onPress={() => { Linking.openSettings().catch(() => {}); }} style={styles.retry}
+            accessibilityRole="button" accessibilityLabel={t("loc.openSettings")}>
+            <Text style={styles.retryText}>{t("loc.openSettings")}</Text>
+          </Pressable>
+        )}
+        {failed && (
+          <Pressable onPress={onRetry} style={styles.retry} accessibilityRole="button" accessibilityLabel={t("loc.retry")}>
+            <Text style={styles.retryText}>{t("loc.retry")}</Text>
+          </Pressable>
+        )}
+        {!unsupported && (
+          <Pressable onPress={() => setSearching((v) => !v)} style={styles.retry} accessibilityRole="button"
+            accessibilityLabel={t("loc.searchAddress")} accessibilityState={{ expanded: searching }}>
+            <Text style={styles.retryText}>{t("loc.searchAddress")}</Text>
+          </Pressable>
+        )}
+      </View>
+      {(searching || unsupported) && <AddressSearch near={near} onPick={onPick} />}
+    </View>
+  );
+}
+
+function ReadBack({ complaint: c, location, ward, accuracyM, portal, unsupported, busy, onConfirm, photos, onPhotos, onMovePin }: {
+  complaint: StructuredComplaint; location: GeoLocation | null; ward: string | null; accuracyM: number | null;
+  portal: PortalId | null; unsupported: boolean; busy: boolean; onConfirm: () => void;
   photos: string[]; onPhotos: (uris: string[]) => void; onMovePin: (lat: number, lng: number) => void;
 }) {
   const { t } = useTranslation();
-  const portal = location ? portalForLocation(location) : null;
+  const blocked = busy || unsupported;
   const anonymousBlocked = c.anonymousRequested && portal !== null && !PORTALS[portal].anonymousAllowed;
   const anonymousOk = c.anonymousRequested && portal !== null && PORTALS[portal].anonymousAllowed;
   return (
@@ -262,6 +339,8 @@ function ReadBack({ complaint: c, location, busy, onConfirm, photos, onPhotos, o
       <Row label={t("readback.category")} value={`${t(`category.${c.category}`)} · ${c.summary}`} />
       <Row label={t("readback.location")} value={location?.address || c.locationText || t("readback.noLocation")} />
       {location && <MapPicker lat={location.lat} lng={location.lng} onMove={onMovePin} />}
+      {location && ward && <Text style={styles.hint}>{t("loc.ward", { ward })}</Text>}
+      {location && accuracyM !== null && <Text style={styles.hint}>{t("loc.accuracy", { m: Math.max(1, Math.round(accuracyM)) })}</Text>}
       {location && <Text style={styles.hint}>{t("readback.movePin")}</Text>}
       <Row label={t("readback.severity")} value={t(`severity.${c.severity}`)} />
       <Row label={t("readback.portal")} value={portal ? t(`portal.${portal}`) : t("done.unsupportedTitle")} />
@@ -270,8 +349,9 @@ function ReadBack({ complaint: c, location, busy, onConfirm, photos, onPhotos, o
       <PhotoPicker uris={photos} onChange={onPhotos} />
       {anonymousBlocked && <Text style={styles.warning}>{t("readback.anonymousNotAllowed")}</Text>}
       {anonymousOk && <Text style={styles.hint}>{t("readback.anonymous")}</Text>}
-      <Pressable onPress={onConfirm} disabled={busy} style={[styles.confirm, busy && { opacity: 0.5 }]} accessibilityRole="button"
-        accessibilityLabel={busy ? t("readback.saving") : t("readback.confirm")} accessibilityState={{ disabled: busy, busy }}>
+      {unsupported && <Text style={styles.warning} accessibilityRole="alert">{t("loc.confirmBlocked")}</Text>}
+      <Pressable onPress={onConfirm} disabled={blocked} style={[styles.confirm, blocked && { opacity: 0.5 }]} accessibilityRole="button"
+        accessibilityLabel={busy ? t("readback.saving") : t("readback.confirm")} accessibilityState={{ disabled: blocked, busy }}>
         <Text style={styles.confirmText}>{busy ? t("readback.saving") : t("readback.confirm")}</Text>
       </Pressable>
     </View>

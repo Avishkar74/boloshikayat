@@ -42,3 +42,5 @@ yarn-error.*
 .vercel
 
 google-services.json
+fcm-key.json
+*-firebase-adminsdk-*.json

@@ -13,6 +13,9 @@ export type ClaimedComplaint = {
   address: string | null;
   lat: number | null;
   lng: number | null;
+  /** Ward name stored by the geocode function (BBMP ward or nearby locality text), if any. */
+  ward?: string | null;
+  pincode?: string | null;
   portal_id: string | null;
   photo_paths: string[];
   anonymous_requested?: boolean;

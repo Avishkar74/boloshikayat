@@ -43,10 +43,11 @@ test("an unmapped category stops before opening the portal", async () => {
   assert.deepEqual(result, { ok: false, reason: "ipgrs_category_not_mapped:garbage" });
 });
 
-test("no ward name in the address means no officer is guessed", { timeout: 120_000 }, async () => {
+test("no ward name in the address: the officer comes from the coordinates' ward polygon", { timeout: 120_000 }, async () => {
   const result = await new IpgrsFiler(browser).dryRun(
     { ...pothole, address: "Somewhere in Bengaluru", location_text: "near my house" }, async () => {});
-  assert.equal(!result.ok && result.reason, "ipgrs_ward_officer_not_found");
+  // The address text has no ward, but lat/lng resolve to one, so the officer is found.
+  assert.notEqual(!result.ok && result.reason, "ipgrs_ward_officer_not_found");
 });
 
 test("pickOfficer matches whole ward names only, longest first", () => {
