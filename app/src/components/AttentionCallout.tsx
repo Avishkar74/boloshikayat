@@ -18,9 +18,8 @@ export function useWaiting(): { ids: string[]; firstSummary: string | null } {
     const found = waitingComplaintIds(rs);
     setIds(found);
     if (!found.length) return setSummary(null);
-    const { data } = await supabase.from("complaints").select("id,summary").in("id", found);
-    const row = (data as { id: string; summary: string }[] | null)?.find((r) => r.id === found[0]);
-    setSummary(row?.summary ?? null);
+    const { data } = await supabase.from("complaints").select("summary").eq("id", found[0]!).maybeSingle();
+    setSummary((data as { summary: string } | null)?.summary ?? null);
   }).catch(() => {}), []);
   useEffect(() => { void load(); return watchRequests(() => { void load(); }); }, [load]);
   return { ids, firstSummary: summary };

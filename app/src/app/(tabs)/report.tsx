@@ -210,7 +210,7 @@ export default function Home() {
           <View style={styles.footer}>
             <Column style={styles.footerColumn}>
               {isRecording && <RecordingBar elapsedMs={durationMillis ?? 0} level={meterLevel(metering)} onCancel={() => { void stopRecording(true); }} />}
-              <Composer recording={isRecording} busy={busy} text={text} onText={setText} onMic={() => { void onMic(); }} onSend={onSendText} showMic={!empty || isRecording} />
+              <Composer recording={isRecording} busy={busy} text={text} onText={setText} onMic={() => { void onMic(); }} onSend={onSendText} showMic={!empty} />
             </Column>
           </View>
         )}>

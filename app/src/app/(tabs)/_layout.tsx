@@ -10,7 +10,8 @@ import { Icon, type IconName } from "../../ui";
 const icon = (name: IconName) => ({ color }: { color: unknown }) => <Icon name={name} size={24} color={String(color)} />;
 
 export default function TabsLayout() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const labelLine = i18n.language === "en" ? fonts.tab.lineHeight : fonts.tab.lineHeight + spacing[1]; // stacked marks in Indic and Arabic scripts need room
   const insets = useSafeAreaInsets();
   const waiting = useWaiting();
   const count = waiting.ids.length;
@@ -23,9 +24,9 @@ export default function TabsLayout() {
             headerShown: false,
             tabBarActiveTintColor: tokens.primary,
             tabBarInactiveTintColor: tokens.muted,
-            tabBarLabelStyle: { ...fonts.tab, marginTop: spacing[1] },
+            tabBarLabelStyle: { ...fonts.tab, lineHeight: labelLine, marginTop: spacing[1] },
             tabBarStyle: {
-              backgroundColor: tokens.surface, borderTopColor: tokens.rule, height: hit.large + spacing[2] + insets.bottom, paddingBottom: insets.bottom,
+              backgroundColor: tokens.surface, borderTopColor: tokens.rule, height: hit.large + spacing[2] + spacing[1] + insets.bottom, paddingBottom: insets.bottom,
               ...(Platform.OS === "web" ? { width: "100%", maxWidth: COLUMN_MAX_WIDTH, alignSelf: "center" } : {}),
             },
             tabBarItemStyle: { minHeight: hit.visual, paddingVertical: spacing[1] },
