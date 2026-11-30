@@ -1,21 +1,42 @@
-import { Alert, Platform } from "react-native";
+// Messages and confirmations without the browser's own dialogs (window.alert and window.confirm cannot be styled,
+// translated or announced reliably, and do not exist on Android). Call sites keep these two functions; the
+// <DialogHost /> in the root layout draws them with the UI kit. Screens that own their layout can use useConfirm()
+// from the kit directly.
+import type { ConfirmOptions } from "../ui/ConfirmDialog";
 
-// react-native-web's Alert.alert does nothing, so on the web these fall back to the browser's own dialogs.
-// Without this, validation messages, the "delete my data" confirmation and the phone-switch warning never appear.
+export type NoticeTone = "danger" | "info";
+export type Notice = { id: number; message: string; tone: NoticeTone };
+export type PendingConfirm = { id: number; options: ConfirmOptions; resolve: (yes: boolean) => void };
 
-/** Shows a short message. */
-export function notify(message: string): void {
-  if (Platform.OS === "web") globalThis.alert?.(message);
-  else Alert.alert(message);
+type Listener = () => void;
+let seq = 0;
+let notice: Notice | null = null;
+let pending: PendingConfirm | null = null;
+const listeners = new Set<Listener>();
+const emit = () => listeners.forEach((l) => l());
+
+export const subscribeDialogs = (l: Listener): (() => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+export const currentNotice = (): Notice | null => notice;
+export const currentConfirm = (): PendingConfirm | null => pending;
+
+/** Shows a short message at the top of the screen until it is dismissed (an error stays; a confirmation fades after a few seconds). */
+export function notify(message: string, tone: NoticeTone = "danger"): void {
+  notice = { id: ++seq, message, tone };
+  emit();
 }
+export function dismissNotice(): void { notice = null; emit(); }
 
-/** Asks the person to confirm. Resolves true on confirm, false on cancel. */
-export function confirmAction(opts: { title: string; body: string; confirm: string; cancel: string; destructive?: boolean }): Promise<boolean> {
-  if (Platform.OS === "web") return Promise.resolve(globalThis.confirm?.(`${opts.title}\n\n${opts.body}`) ?? false);
+/** Asks the person to confirm. Resolves true on confirm, false on cancel, Escape or Back. */
+export function confirmAction(options: ConfirmOptions): Promise<boolean> {
   return new Promise((resolve) => {
-    Alert.alert(opts.title, opts.body, [
-      { text: opts.cancel, style: "cancel", onPress: () => resolve(false) },
-      { text: opts.confirm, style: opts.destructive ? "destructive" : "default", onPress: () => resolve(true) },
-    ], { cancelable: true, onDismiss: () => resolve(false) });
+    pending?.resolve(false);
+    pending = { id: ++seq, options, resolve };
+    emit();
   });
+}
+export function settleConfirm(yes: boolean): void {
+  const p = pending;
+  pending = null;
+  p?.resolve(yes);
+  emit();
 }
