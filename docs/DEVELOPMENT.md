@@ -336,6 +336,15 @@ Pass the ids (as the workflow does) instead of `vercel link`: linking from `app/
 The `deploy-web` GitHub Actions workflow does the same on every push to `main` once the repository has the
 `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` secrets; without them it skips.
 
-Still to do on the hosted project: switch on anonymous sign-ins, set `GEMINI_API_KEY`, and add an admin (§6.1). The migrations
-there were applied through the Supabase MCP tool, so their version ids differ from the file names;
-reconcile them (`supabase migration repair`) before using `supabase db push`.
+There is one hosted project, `bolo-shikayat` (ref `liuidllpsqzjxfbmdapl`); do not create another. Its migrations
+and the functions `converse`, `send-otp`, `geocode` and `link-phone` are deployed from this repository, and its
+migration history matches the file names, so after `supabase login`:
+
+```
+supabase link --project-ref liuidllpsqzjxfbmdapl
+supabase db push
+supabase functions deploy converse send-otp geocode link-phone --project-ref liuidllpsqzjxfbmdapl
+```
+
+Still to do on it: switch on anonymous sign-ins, set the function secrets (`GEMINI_API_KEY`, `SARVAM_API_KEY`,
+`LLM_PROVIDER`, `STT_PROVIDER`, `FIREBASE_PROJECT_ID`), mint the worker token, and add an admin (§6.1).
