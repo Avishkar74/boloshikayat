@@ -2,12 +2,13 @@ import { channelById } from "@bolo/shared";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, Platform, Share, StyleSheet, Text, View } from "react-native";
+import { portalName } from "../lib/portalName";
 import { radii, spacing, tokens } from "../theme";
 import { Button } from "../ui";
 import { Heading, useTextStyle } from "./typo";
 
-// A portal the agent cannot fill yet: the way in first (open the portal), then the prepared text to copy and what the
-// portal will ask for (TRD decision 31). Nothing is sent anywhere by us.
+// A portal the agent cannot fill yet (TRD decision 31), in the order the user does it: the prepared text, Copy, then
+// Open the portal (opening it leaves the app). Nothing is sent anywhere by us.
 export function PortalHandoff({ channelId, description, place, headingLevel = 2 }: { channelId: string; description: string; place?: string | null; headingLevel?: 1 | 2 | 3 }) {
   const { t } = useTranslation();
   const text = useTextStyle();
@@ -29,18 +30,17 @@ export function PortalHandoff({ channelId, description, place, headingLevel = 2 
 
   return (
     <View style={{ gap: spacing[3] }}>
-      <Heading level={headingLevel}>{t("handoff.title", { portal: channel.name })}</Heading>
-      <Button label={t("handoff.open")} icon="globe" fullWidth onPress={() => { Linking.openURL(channel.url).catch(() => {}); }}
-        accessibilityHint={t("handoff.opensNew")} />
-      <Text style={text("body")}>{t("handoff.body")}</Text>
-      {channel.verdict !== "A" ? <Text style={text("caption", tokens.muted)}>{t("handoff.untested")}</Text> : null}
-      {channel.login === "yes" ? <Text style={text("caption", tokens.muted)}>{t("handoff.login")}</Text> : null}
-      {needs ? <Text style={text("caption", tokens.muted)}>{t("handoff.steps", { steps: needs })}</Text> : null}
+      <Heading level={headingLevel}>{t("handoff.title", { portal: portalName(t, channelId) })}</Heading>
       <View style={styles.text}>
         <Text style={text("body")} selectable>{prepared}</Text>
       </View>
       <Button label={copied ? t("handoff.copied") : t(canCopy ? "handoff.copy" : "handoff.share")} variant="secondary" icon="file" fullWidth onPress={copy} />
       {copied ? <Text role="status" accessibilityLiveRegion="polite" style={text("caption", tokens.muted)}>{t("handoff.copied")}</Text> : null}
+      {channel.verdict !== "A" ? <Text style={text("caption", tokens.muted)}>{t("handoff.untested")}</Text> : null}
+      {channel.login === "yes" ? <Text style={text("caption", tokens.muted)}>{t("handoff.login")}</Text> : null}
+      {needs ? <Text style={text("caption", tokens.muted)}>{t("handoff.steps", { steps: needs })}</Text> : null}
+      <Button label={t("handoff.open")} icon="globe" fullWidth onPress={() => { Linking.openURL(channel.url).catch(() => {}); }}
+        accessibilityHint={t("handoff.opensNew")} />
     </View>
   );
 }
