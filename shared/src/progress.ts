@@ -69,27 +69,29 @@ export type PhaseInfo = {
   actor: ProgressActor;
   step: ProgressStep | null;
   government: GovernmentReached;
-  /** Whether the phase has a time window to show (progress.phase.<phase>.eta). */
+  /** Whether the phase has a line on what happens next (progress.phase.<phase>.next): only while Bolo or the portal acts, and on filed / unknown. On the user's turn the action itself is the next step. */
+  next: boolean;
+  /** Whether the phase has a time estimate (progress.phase.<phase>.eta). Not on the user's turn: the request's own clock says it. */
   eta: boolean;
   /** The agent is working: the screen may show activity. */
   working: boolean;
 };
 
 export const PHASES: Record<FilingPhase, PhaseInfo> = {
-  handoff:      { actor: "you",    step: null,         government: "none",     eta: false, working: false },
-  ready:        { actor: "you",    step: null,         government: "pending",  eta: false, working: false },
-  queued:       { actor: "agent",  step: "queued",     government: "pending",  eta: true,  working: true },
-  offline:      { actor: "agent",  step: "queued",     government: "pending",  eta: false, working: false },
-  filling:      { actor: "agent",  step: "filling",    government: "pending",  eta: true,  working: true },
-  details:      { actor: "you",    step: "filling",    government: "pending",  eta: true,  working: false },
-  approval:     { actor: "you",    step: "approval",   government: "pending",  eta: true,  working: false },
-  code_wait:    { actor: "portal", step: "code",       government: "pending",  eta: true,  working: true },
-  code:         { actor: "you",    step: "code",       government: "pending",  eta: true,  working: false },
-  submitting:   { actor: "agent",  step: "submitting", government: "maybe",    eta: true,  working: true },
-  filed:        { actor: "portal", step: "done",       government: "yes",      eta: false, working: false },
-  practice_done:{ actor: "agent",  step: "done",       government: "practice", eta: false, working: false },
-  unknown:      { actor: "portal", step: "submitting", government: "maybe",    eta: false, working: false },
-  failed:       { actor: "agent",  step: null,         government: "none",     eta: false, working: false },
+  handoff:      { actor: "you",    step: null,         government: "none",     next: false, eta: false, working: false },
+  ready:        { actor: "you",    step: null,         government: "pending",  next: false, eta: false, working: false },
+  queued:       { actor: "agent",  step: "queued",     government: "pending",  next: true,  eta: true,  working: true },
+  offline:      { actor: "agent",  step: "queued",     government: "pending",  next: true,  eta: false, working: false },
+  filling:      { actor: "agent",  step: "filling",    government: "pending",  next: true,  eta: true,  working: true },
+  details:      { actor: "you",    step: "filling",    government: "pending",  next: false, eta: false, working: false },
+  approval:     { actor: "you",    step: "approval",   government: "pending",  next: false, eta: false, working: false },
+  code_wait:    { actor: "portal", step: "code",       government: "pending",  next: true,  eta: true,  working: true },
+  code:         { actor: "you",    step: "code",       government: "pending",  next: false, eta: false, working: false },
+  submitting:   { actor: "agent",  step: "submitting", government: "maybe",    next: true,  eta: true,  working: true },
+  filed:        { actor: "portal", step: "done",       government: "yes",      next: true,  eta: false, working: false },
+  practice_done:{ actor: "agent",  step: "done",       government: "practice", next: false, eta: false, working: false },
+  unknown:      { actor: "portal", step: "submitting", government: "maybe",    next: true,  eta: false, working: false },
+  failed:       { actor: "agent",  step: null,         government: "none",     next: false, eta: false, working: false },
 };
 
 export type ProgressInput = {

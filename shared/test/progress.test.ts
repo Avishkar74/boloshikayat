@@ -59,6 +59,14 @@ for (const [name, input, phase, step, actor, government] of TABLE) {
   });
 }
 
+test("progress: a next line only while Bolo or the portal acts (and on filed / unknown); no time estimate on the user's turn", () => {
+  for (const p of FILING_PHASES) {
+    if (PHASES[p].actor === "you") { assert.equal(PHASES[p].next, false, p); assert.equal(PHASES[p].eta, false, p); }
+  }
+  for (const p of ["queued", "offline", "filling", "code_wait", "submitting", "filed", "unknown"] as const) assert.equal(PHASES[p].next, true, p);
+  for (const p of ["practice_done", "failed"] as const) assert.equal(PHASES[p].next, false, p);
+});
+
 test("progress: details still being asked for after a code request ends is not mistaken for the code", () => {
   assert.equal(at({ state: "needs_you", needsYouReason: "missing_info", open: [{ field: "mobile", kind: "text" }] }), "details");
   // no open rows loaded yet: the reason decides

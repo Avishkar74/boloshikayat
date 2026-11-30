@@ -13,10 +13,11 @@ test("every dynamic key the filing screens build exists in English (and so, by t
   const keys: string[] = [];
   for (const p of FILING_PHASES) keys.push(`status.${p}`, `list.line.${p}`);
   // the hand-off phase has no progress block: the hand-off card says it
-  for (const p of FILING_PHASES.filter((x) => x !== "handoff")) keys.push(`progress.phase.${p}.title`, `progress.phase.${p}.next`);
+  for (const p of FILING_PHASES.filter((x) => x !== "handoff")) keys.push(`progress.phase.${p}.title`);
+  for (const p of FILING_PHASES.filter((x) => PHASES[x].next)) keys.push(`progress.phase.${p}.next`);
   for (const p of FILING_PHASES.filter((x) => PHASES[x].eta)) keys.push(`progress.phase.${p}.eta`);
   for (const s of RAIL_STEPS) keys.push(`progress.rail.${s}`);
-  for (const g of ["pending", "none", "practice", "maybe", "yes"]) keys.push(`progress.gov.${g}`, `progress.reached.${g}`);
+  for (const g of ["pending", "none", "practice", "maybe", "yes", "testMode"]) keys.push(`progress.gov.${g}`);
   for (const s of COMPLAINT_SECTIONS) keys.push(`list.section.${s}`);
   for (const s of STATES) keys.push(`state.${s}`);
   for (const g of ["you", "problem", "portal"]) keys.push(`approval.group.${g}`);
@@ -30,7 +31,7 @@ test("a test run is never called filed, and never says it was sent", () => {
   assert.match(String(at("status.practice_done")), /not sent/i);
   assert.doesNotMatch(String(at("status.practice_done")), /\bfiled\b/i);
   assert.doesNotMatch(String(at("list.line.practice_done")), /\bfiled\b/i);
-  assert.doesNotMatch(String(at("progress.rail.resultTest")), /\bfiled\b/i);
+  assert.doesNotMatch(String(at("progress.gov.practice")), /\bfiled\b/i);
 });
 
 test("filing mode: the approval says it, then the code request, then only the build setting before approval", () => {
