@@ -1,7 +1,7 @@
 import { GeminiChatModel, GeminiTranscriber } from "./gemini.ts";
 import { OpenAIChatModel, OpenAITranscriber } from "./openai.ts";
-import { SarvamTranscriber } from "./sarvam.ts";
-import { type JsonChatModel, MissingKeyError, type Transcriber } from "./ports.ts";
+import { SarvamSynthesizer, SarvamTranscriber } from "./sarvam.ts";
+import { type JsonChatModel, MissingKeyError, type Synthesizer, type Transcriber } from "./ports.ts";
 
 // Picks providers from configuration (TRD 6: "swap by configuration, not code changes").
 // Adding a provider means adding an adapter and one entry here; nothing else changes.
@@ -30,6 +30,19 @@ export function createChatModel(env: Env): JsonChatModel {
       return new OpenAIChatModel({ apiKey: required(env, "OPENAI_API_KEY"), model: env("OPENAI_MODEL") ?? "gpt-5-mini" });
     default:
       throw new Error(`unknown LLM_PROVIDER: ${provider}`);
+  }
+}
+
+/** Spoken replies (TRD decision 34). Null: the app speaks with the device's own voice. */
+export function createSynthesizer(env: Env): Synthesizer | null {
+  const provider = env("TTS_PROVIDER") || (env("STT_PROVIDER") === "sarvam" ? "sarvam" : "device");
+  switch (provider) {
+    case "device":
+      return null;
+    case "sarvam":
+      return new SarvamSynthesizer({ apiKey: required(env, "SARVAM_API_KEY"), model: env("SARVAM_TTS_MODEL") || "bulbul:v3" });
+    default:
+      throw new Error(`unknown TTS_PROVIDER: ${provider}`);
   }
 }
 

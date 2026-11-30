@@ -27,6 +27,11 @@ export interface Transcriber {
   transcribe(audio: Audio, language: Language): Promise<string>;
 }
 
+export interface Synthesizer {
+  /** The text spoken in that language, or null when the provider has no voice for it. */
+  synthesize(text: string, language: Language): Promise<Audio | null>;
+}
+
 export type Fetch = typeof fetch;
 
 /** A provider key or setting is not configured. Callers turn this into "key not set", never a crash. */

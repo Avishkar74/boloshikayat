@@ -37,4 +37,5 @@ export type LlmTurn = z.infer<typeof LlmTurn>;
 export const AgentTurn = LlmTurn.extend({ transcript: z.string() });
 export type AgentTurn = z.infer<typeof AgentTurn>;
 
-export type ConverseResponse = AgentTurn & { mode: InputMode };
+/** `replyAudio`: the reply spoken by the server, for a voice turn in a language it can speak. */
+export type ConverseResponse = AgentTurn & { mode: InputMode; replyAudio?: { base64: string; mimeType: string } };
