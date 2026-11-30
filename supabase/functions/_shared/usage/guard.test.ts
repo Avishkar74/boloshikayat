@@ -27,6 +27,8 @@ test("secondsUntilUtcMidnight", () => {
 test("isProviderBusy: quota and overload only", () => {
   assert.equal(isProviderBusy(new ProviderError("gemini", 429, "x")), true);
   assert.equal(isProviderBusy(new ProviderError("openai", 503, "x")), true);
+  assert.equal(isProviderBusy(new ProviderError("sarvam", 403, '{"error":{"code":"invalid_api_key_error"}}')), true);
+  assert.equal(isProviderBusy(new ProviderError("sarvam", 402, "No credits available.")), true);
   assert.equal(isProviderBusy(new ProviderError("openai", 400, "insufficient_quota")), true);
   assert.equal(isProviderBusy(new ProviderError("gemini", 400, "bad schema")), false);
   assert.equal(isProviderBusy(new Error("429")), false);

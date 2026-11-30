@@ -53,10 +53,11 @@ export async function consumeUsage(
   return { allowed: row.allowed, converseCalls: row.converse_calls, audioCalls: row.audio_calls };
 }
 
-/** A provider refusing because of quota, rate limit or overload (not a bad request). */
+/** A provider refusing to serve us: key, credits, quota, rate limit or overload (not a bad request). */
 export function isProviderBusy(e: unknown): boolean {
   if (!(e instanceof ProviderError)) return false;
-  return e.status === 429 || e.status === 503 || e.status === 529 || /quota|resource_exhausted|rate.?limit/i.test(e.message);
+  // 401/402/403: a wrong key or spent credits must not look to the user like speech we did not understand
+  return [401, 402, 403, 429, 503, 529].includes(e.status) || /quota|resource_exhausted|rate.?limit/i.test(e.message);
 }
 
 /**
