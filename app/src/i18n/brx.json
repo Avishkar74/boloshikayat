@@ -10,7 +10,13 @@
     "thinking": "चित्थागासिनो दं…",
     "micDenied": "माख्रिआ बन्द जाबाय। नों बेनि बदलायाव थाइप खालामनो हागोन।",
     "error": "माबादि गोरोन्थि जाबाय। नों गोथाव फिसा फरायफिन",
-    "newComplaint": "गोदान उकिल"
+    "newComplaint": "गोदान उकिल",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "नोंनि उकिलखौ नायफिन",
@@ -199,7 +205,8 @@
     "notNow": "दा नङा",
     "permissionNote": "नों बेफोरनि जेखোনো मोनसे खौ 'सेटिंस्' आव सुथारनो हागोन।",
     "againTitle": "गावखौनो मिथिहोनाय",
-    "again": "गावखौनो मिथिहोनाय खौ गोथारै दिन्थि"
+    "again": "गावखौनो मिथिहोनाय खौ गोथारै दिन्थि",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "नोंनिफ्राय जों मोनसे detail गोनांथि जायो",
@@ -291,5 +298,17 @@
     "finalBody": "बेयो मोनसे मिनेतम बाहायो। वेबआव एबा Android एपआव बेखौ बाहाय।",
     "footer": "Bolo Shikayat यो मोनसे थामथ्रि गुदि-फिदि प'जेकट, सरकारनि ਸੇवा नङा। दाबिथिफोरा थिरांथि खालामनि उनाव, नोंनि मुङाव ओफिसियेल पर्टेलफोराव दाफिल खालाम।",
     "source": "मुंख्लं कोड"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

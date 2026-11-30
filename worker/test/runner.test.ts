@@ -19,6 +19,7 @@ function fakeQueue() {
     addStep: async (_id, code) => { calls.push(`step:${code}`); },
     setState: async (_id, state, extra) => { calls.push(`state:${state}${extra?.error ? `:${extra.error}` : ""}${extra?.screenshotPath ? ":shot" : ""}`); },
     release: async (_id, e) => { calls.push(`release:${e}`); },
+    reapLost: async () => 0,
     uploadScreenshot: async (path) => { calls.push(`upload:${path}`); },
     requestInfo: async () => {}, pollInfo: async () => ({ state: "needs_you", requests: [] }),
     closeRequests: async () => {}, openOtpChannel: async () => { throw new Error("unused"); },
@@ -68,4 +69,27 @@ test("submit mode and unknown portals never reach a filer", async () => {
   const pmc = { ...claimed(), complaint: { ...complaint, portal_id: "pune_pmc" } };
   assert.equal(await processJob(pmc, { queue: c.queue, filers: new Map(), log: quiet }), "failed");
   assert.equal(c.calls.at(-1), "state:failed:portal_not_supported");
+});
+
+test("a job that outlives the working-time budget fails cleanly with job_timeout", async () => {
+  const { queue, calls } = fakeQueue();
+  const hang: PortalFiler = { portalId: "karnataka_ipgrs", dryRun: () => new Promise(() => {}) };
+  const out = await processJob(claimed(), { queue, filers: new Map([["karnataka_ipgrs", hang]]), log: quiet, timeoutMs: 50, heartbeatMs: 10_000 });
+  assert.equal(out, "failed");
+  assert.deepEqual(calls.slice(-2), ["step:failed", "state:failed:job_timeout"]);
+});
+
+test("time spent waiting for the user does not count towards the budget", async () => {
+  const { queue } = fakeQueue();
+  const slowAsk: PortalFiler = {
+    portalId: "karnataka_ipgrs",
+    async dryRun(_c, _p, citizen) {
+      await citizen!.ask([]); // waits 200 ms, over the 100 ms budget
+      return { ok: true, screenshot: shot, filled: {} };
+    },
+  };
+  const citizenFor = () => ({ profile: { full_name: null, mobile: null, language: "en" as const }, answers: {}, practiceOtp: false,
+    ask: async () => { await new Promise((r) => setTimeout(r, 200)); return {}; }, askOtp: async () => "" });
+  const out = await processJob(claimed(), { queue, filers: new Map([["karnataka_ipgrs", slowAsk]]), citizenFor, log: quiet, timeoutMs: 100, heartbeatMs: 10_000 });
+  assert.equal(out, "done");
 });

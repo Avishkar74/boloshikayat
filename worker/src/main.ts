@@ -35,6 +35,7 @@ const send = (c: ClaimedJob, kind: Parameters<typeof pushMessage>[1]) =>
   notifier.send(c.push_tokens ?? [], pushMessage(c.profile?.language ?? "en", kind, `/complaint/${c.complaint.id}`));
 const deps: RunnerDeps = {
   queue, filers, notify: send,
+  timeoutMs: Number(env("JOB_TIMEOUT_MS", String(5 * 60_000))), // working time; waiting for the user is excluded
   citizenFor: (c) => createCitizen(c, {
     queue, notify: (kind) => send(c, kind),
     waitMs: Number(env("ANSWER_WAIT_MS", String(15 * 60_000))), pollMs: 3000,
@@ -48,6 +49,8 @@ console.log(`filing worker started (dry run only), polling every ${pollMs} ms; w
 
 while (!stopping) {
   try {
+    const reaped = await queue.reapLost().catch((e) => { console.error("reaper error:", (e as Error).message); return 0; });
+    if (reaped) console.log(`reaper: failed ${reaped} lost job(s)`);
     const claimed = await queue.claim();
     if (claimed) {
       console.log(`job ${claimed.job.id}: complaint ${claimed.complaint.id} (${claimed.complaint.category})`);

@@ -10,7 +10,13 @@
     "thinking": "யோசிக்கிறது…",
     "micDenied": "மைக்ரோஃபோன் ஆஃப் செய்யப்பட்டுள்ளது. நீங்கள் அதற்கு பதிலாக தட்டச்சு செய்யலாம்.",
     "error": "ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயற்சிக்கவும்",
-    "newComplaint": "புதிய புகார்"
+    "newComplaint": "புதிய புகார்",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "உங்கள் புகாரைச் சரிபார்க்கவும்",
@@ -199,7 +205,8 @@
     "notNow": "இப்போது வேண்டாம்",
     "permissionNote": "இவற்றில் எதையும் அமைப்புகளில் (Settings) பின்னர் மாற்றலாம்.",
     "againTitle": "அறிமுகம்",
-    "again": "அறிமுகத்தை மீண்டும் காட்டு"
+    "again": "அறிமுகத்தை மீண்டும் காட்டு",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "உங்களிடமிருந்து ஒரு விவரம் தேவைப்படுகிறது",
@@ -291,5 +298,17 @@
     "finalBody": "சுமார் ஒரு நிமிடம் ஆகும். இதை வலைத்தளத்திலோ (Web) அல்லது ஆண்ட்ராய்டு செயலியிலோ பயன்படுத்தலாம்.",
     "footer": "Bolo Shikayat என்பது ஒரு சுயாதீனமான திறந்த மூலத் திட்டமாகும், இது அரசு சேவை அல்ல. நீங்கள் உறுதிப்படுத்திய பின்னர்தான், உங்கள் பெயரில் அதிகாரப்பூர்வ போர்டல்களில் புகார்கள் பதிவு செய்யப்படுகின்றன.",
     "source": "மூலக் குறியீடு"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

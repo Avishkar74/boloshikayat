@@ -10,7 +10,13 @@
     "thinking": "सोची रेदा ऐ…",
     "micDenied": "माइक्रोफ़ोन बंद ऐ। तुस इसदी थारै टाइप करी सकदे ओ।",
     "error": "कुझ गलत होई गेया। मेहरबानी करी कै दोबारा कोशिश करो।",
-    "newComplaint": "नवीं शिकायत"
+    "newComplaint": "नवीं शिकायत",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "मेहरबानी करी कै अपनी शिकायत चैक करो",
@@ -199,7 +205,8 @@
     "notNow": "हुण नई",
     "permissionNote": "तुस इन्हूचै सेटिंग्स च बाद च बदलि सकदे आं।",
     "againTitle": "परिचय",
-    "again": "परिचय दोबारा दस्सो"
+    "again": "परिचय दोबारा दस्सो",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "साकू तुंडी तरफै किसी विवरण दी लोड़ ऐ",
@@ -291,5 +298,17 @@
     "finalBody": "इस च इक मिनट लगदा ऐ। वेब पर जां एंड्राइड ऐप च इसा दा इस्तेमाल करो।",
     "footer": "बोलो शिकायत इक स्वतंत्र ओपन-सोर्स प्रोजेक्ट ऐ, सरकारी सेवा नेईं। शिकायतें तुंदे नां पर सरकारी पोर्टल पर सिरफ तुंदी पुष्टी करने दे बाद ई दर्ज हंदी न।",
     "source": "सोर्स कोड"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

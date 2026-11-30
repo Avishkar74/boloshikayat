@@ -10,7 +10,13 @@
     "thinking": "سوچ رہے ہیں…",
     "micDenied": "مائیکروفون بند ہے۔ آپ اس کے بجائے ٹائپ کر سکتے ہیں۔",
     "error": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں",
-    "newComplaint": "نی شکایت"
+    "newComplaint": "نی شکایت",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "براہ کرم اپنی شکایت چیک کریں",
@@ -199,7 +205,8 @@
     "notNow": "ابھی نہیں",
     "permissionNote": "آپ ان میں سے کسی کو بھی بعد میں سیٹنگز میں تبدیل کر سکتے ہیں۔",
     "againTitle": "تعارف",
-    "again": "تعارف دوبارہ دکھائیں"
+    "again": "تعارف دوبارہ دکھائیں",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "ہمیں آپ سے ایک تفصیل درکار ہے",
@@ -291,5 +298,17 @@
     "finalBody": "اس میں تقریباً ایک منٹ لگتا ہے۔ اسے یہاں ویب پر یا اینڈرائیڈ ایپ میں استعمال کریں۔",
     "footer": "Bolo Shikayat ایک آزاد اوپن سورس پروجیکٹ ہے، سرکاری سروس نہیں۔ شکایتیں آپ کے نام پر سرکاری پورٹلز پر صرف آپ کی تصدیق کے بعد درج کی جاتی ہیں۔",
     "source": "سورس کوڈ"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

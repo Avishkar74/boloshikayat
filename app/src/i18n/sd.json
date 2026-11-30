@@ -10,7 +10,13 @@
     "thinking": "سوچي رهيو آهيان…",
     "micDenied": "مائڪروفون بند آهي. توهان ان جي بدران لکي سگهو ٿا.",
     "error": "ڪجهه غلط ٿي ويو. مهرباني ڪري ٻيهਰ ڪوشش ڪريو.",
-    "newComplaint": "نئين شايڪات"
+    "newComplaint": "نئين شايڪات",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "مهرباني ڪري پنهنجي شايڪات چيڪ ڪريو",
@@ -199,7 +205,8 @@
     "notNow": "هاڻي نه",
     "permissionNote": "توهان انهن مان ڪنهن کي به بعد ۾ سيٽنگس ۾ تبديل ڪري سگهو ٿا.",
     "againTitle": "تعارف",
-    "again": "تعارف ٻيهر ڏيکاريو"
+    "again": "تعارف ٻيهر ڏيکاريو",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "اسان کي توهان کان هڪ تفصيل گهرجي",
@@ -291,5 +298,17 @@
     "finalBody": "ان کي اٽڪل هڪ منٽ لڳندو آهي. ان کي هتي ويب تي يا اينڊرائيڊ ايپ ۾ استعمال ڪريو.",
     "footer": "بولو شڪايت هڪ آزاد کليل ذريعو منصوبو آهي، ڪا سرڪاري خدمت نه آهي. شڪايتون سرڪاري پورٽلن تي توهان جي نالي تي داخل ڪيون وينديون آهن، صرف توهان جي تصديق کان پوءِ.",
     "source": "سورس ڪوڊ"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

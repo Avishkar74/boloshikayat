@@ -10,7 +10,13 @@
     "thinking": "ভাবছি...",
     "micDenied": "মাইক্রোফোন বন্ধ আছে। আপনি টাইপ করতে পারেন।",
     "error": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।",
-    "newComplaint": "নতুন অভিযোগ"
+    "newComplaint": "নতুন অভিযোগ",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "অনুগ্রহ করে আপনার অভিযোগটি দেখুন",
@@ -199,7 +205,8 @@
     "notNow": "এখন নয়",
     "permissionNote": "আপনি সেটিংস-এ গিয়ে পরে এগুলোর যেকোনোটি পরিবর্তন করতে পারেন।",
     "againTitle": "ভূমিকা",
-    "again": "ভূমিকাটি আবার দেখান"
+    "again": "ভূমিকাটি আবার দেখান",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "আমাদের আপনার কাছ থেকে একটি বিবরণ প্রয়োজন",
@@ -291,5 +298,17 @@
     "finalBody": "এতে প্রায় এক মিনিট সময় লাগে। ওয়েবে বা অ্যান্ড্রয়েড অ্যাপে এটি ব্যবহার করুন।",
     "footer": "বলো শিকায়াত একটি স্বাধীন ওপেন-সোর্স প্রকল্প, কোনো সরকারি পরিষেবা নয়। আপনার নামে অফিসিয়াল পোর্টালে অভিযোগ দাখিল করা হয়, শুধুমাত্র আপনার নিশ্চিতকরণের পরেই।",
     "source": "সোর্স কোড"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

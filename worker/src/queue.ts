@@ -43,6 +43,12 @@ export class SupabaseJobQueue implements JobQueue {
     if (res.error) throw new Error(`worker_release_job: ${res.error.message}`);
   }
 
+  async reapLost(): Promise<number> {
+    const { data, error } = await this.db.rpc("worker_reap_jobs");
+    if (error) throw new Error(`worker_reap_jobs: ${error.message}`);
+    return Number(data ?? 0);
+  }
+
   async uploadScreenshot(path: string, png: Uint8Array): Promise<void> {
     const { error } = await this.db.storage.from("dry-run-screenshots").upload(path, png, { contentType: "image/png", upsert: true });
     if (error) throw new Error(`screenshot upload: ${error.message}`);
@@ -70,8 +76,14 @@ export class SupabaseJobQueue implements JobQueue {
     const name = `otp-${randomUUID()}`;
     const waiting: ((otp: string) => void)[] = [];
     const received: string[] = [];
-    const channel = this.db.channel(name).on("broadcast", { event: "otp" }, ({ payload }) => {
-      const otp = String((payload as { otp?: unknown }).otp ?? "");
+    // The code is only handed on once the database confirms send-otp claimed that request for this channel
+    // (worker_ack_otp); that same call is the ack send-otp waits for. A late code for a request that was
+    // reopened or expired is dropped. Never log the code.
+    const channel = this.db.channel(name).on("broadcast", { event: "otp" }, async ({ payload }) => {
+      const p = payload as { otp?: unknown; requestId?: unknown };
+      const otp = String(p.otp ?? "");
+      const { data, error } = await this.db.rpc("worker_ack_otp", { p_request_id: Number(p.requestId), p_channel: name });
+      if (error || data !== true) return;
       const next = waiting.shift();
       if (next) next(otp); else received.push(otp);
     });

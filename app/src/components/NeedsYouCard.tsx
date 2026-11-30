@@ -7,6 +7,17 @@ import { colors, radius, space, type } from "../theme";
 // What the filing worker is waiting for on this complaint (TRD decision 24): each detail with the reason
 // the portal needs it, or the OTP. Answers go back while the worker keeps the portal form open.
 
+/** Maps a send-otp failure to a message key (the function answers {error} with 409/502). */
+async function errorKey(e: unknown): Promise<string> {
+  try {
+    const res = (e as { context?: Response }).context;
+    const code = res ? ((await res.clone().json()) as { error?: string }).error : undefined;
+    if (code === "request_closed") return "otp.requestClosed";
+    if (code === "worker_unreachable") return "otp.workerUnreachable";
+  } catch { /* fall through */ }
+  return "home.error";
+}
+
 export function NeedsYouCard({ complaintId }: { complaintId: string }) {
   const { t } = useTranslation();
   const [requests, setRequests] = useState<InfoRequest[]>([]);
@@ -14,7 +25,7 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
   const [invalid, setInvalid] = useState<Record<number, boolean>>({});
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(() => openRequests(complaintId).then(setRequests).catch(() => {}), [complaintId]);
   useEffect(() => { load(); return watchRequests(load); }, [load]);
@@ -31,7 +42,7 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
     const bad = Object.fromEntries(requests.map((r) => [r.id, !valid(r, (values[r.id] ?? "").trim())]));
     setInvalid(bad);
     if (Object.values(bad).some(Boolean)) return;
-    setBusy(true); setError(false);
+    setBusy(true); setError(null);
     try {
       for (const r of requests) {
         const v = values[r.id]!.trim();
@@ -39,8 +50,8 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
       }
       setSent(true); setValues({});
       await load();
-    } catch {
-      setError(true);
+    } catch (e) {
+      setError(await errorKey(e));
     } finally {
       setBusy(false);
     }
@@ -83,7 +94,7 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
           {invalid[r.id] && <Text accessibilityRole="alert" style={styles.bad}>{t("needsYou.invalid")}</Text>}
         </View>
       ))}
-      {error && <Text accessibilityRole="alert" style={styles.bad}>{t("home.error")}</Text>}
+      {error && <Text accessibilityRole="alert" style={styles.bad}>{t(error)}</Text>}
       <Pressable onPress={submit} disabled={busy} accessibilityRole="button" accessibilityLabel={t("needsYou.send")}
         style={[styles.button, busy && { opacity: 0.6 }]}>
         <Text style={styles.buttonText}>{busy ? t("needsYou.sending") : t("needsYou.send")}</Text>

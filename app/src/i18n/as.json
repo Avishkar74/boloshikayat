@@ -10,7 +10,13 @@
     "thinking": "ভৱা হৈছে…",
     "micDenied": "মাইক্ৰ’ফোন বন্ধ আছে। আপুনি ইয়াৰ সলনি টাইপ কৰিব পাৰে।",
     "error": "কিবা ভুল হ’ল। অনুগ্ৰহ কৰি আক The চেষ্টা কৰক",
-    "newComplaint": "নতুন অভিযোগ"
+    "newComplaint": "নতুন অভিযোগ",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "অনুগ্ৰহ কৰি আপোনাৰ অভিযোগ পৰীক্ষা কৰক",
@@ -199,7 +205,8 @@
     "notNow": "এতিয়া নহয়",
     "permissionNote": "আপুনি পিছত চেটিংছত ইয়াৰ যিকোনো এটা সলনি কৰিব পাৰিব।",
     "againTitle": "পৰিচয়",
-    "again": "পৰিচয়টো আকৌ দেখুৱাওক"
+    "again": "পৰিচয়টো আকৌ দেখুৱাওক",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "আমাক আপোনাৰ পৰা এটা বিৱৰণ প্ৰয়োজন",
@@ -291,5 +298,17 @@
     "finalBody": "প্ৰায় এক মিনিট সময় লাগে। ইয়াক ইয়াত ৱেবত বা এন্দ্ৰইড এপটোত ব্যৱহাৰ কৰক।",
     "footer": "Bolo Shikayat হৈছে এটা স্বতন্ত্ৰ মুক্ত-উৎস প্ৰকল্প, চৰকাৰী সেৱা নহয়। আপোনাৰ নামেৰে চৰকাৰী প’ৰ্টেলত কেৱল আপুনি নিশ্চিত কৰাৰ পিছতহে অভিযোগ দাখিল কৰা হয়।",
     "source": "উৎস ক’ড"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

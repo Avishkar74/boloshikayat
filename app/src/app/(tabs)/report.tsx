@@ -6,7 +6,7 @@ import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  ActivityIndicator, Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, Animated, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   type ScrollViewInstance,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -17,8 +17,10 @@ import { describeError } from "../../lib/errors";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { MapPicker } from "../../components/MapPicker";
 import { PhotoPicker } from "../../components/PhotoPicker";
+import { RecordingBar } from "../../components/RecordingBar";
+import { TicketBlock } from "../../components/TicketBlock";
 import { currentLocation, describeLocation } from "../../lib/location";
-import { MAX_RECORDING_MS, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
+import { MAX_RECORDING_MS, meterLevel, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
 import { supabase } from "../../lib/supabase";
 import { colors, radius, space, type } from "../../theme";
 
@@ -39,12 +41,14 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [micDenied, setMicDenied] = useState(false);
+  const [sendingVoice, setSendingVoice] = useState(false);
+  const [failedAudio, setFailedAudio] = useState<string | null>(null); // kept until a voice send succeeds, so Retry never re-records
   const [pending, setPending] = useState<StructuredComplaint | null>(null);
   const [location, setLocation] = useState<GeoLocation | null>(null);
   const [result, setResult] = useState<SaveResult | null>(null);
   const [photos, setPhotos] = useState<string[]>([]);
   const recorder = useAudioRecorder(RECORDING_OPTIONS);
-  const { isRecording } = useAudioRecorderState(recorder);
+  const { isRecording, metering, durationMillis } = useAudioRecorderState(recorder);
   const scroll = useRef<ScrollViewInstance>(null);
 
   useEffect(() => { currentLocation().then(setLocation).catch(() => setLocation(null)); }, []);
@@ -67,6 +71,7 @@ export default function Home() {
 
   async function send(mode: InputMode, payload: { text?: string; audioBase64?: string }) {
     setBusy(true);
+    setSendingVoice(mode === "voice");
     setError(null);
     const history = turns.map(({ role, text }) => ({ role, text }));
     // A typed message shows at once; a voice message shows when its transcript comes back.
@@ -85,28 +90,45 @@ export default function Home() {
         : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
       if (mode === "voice") void speak(res.reply, lang); // reply in the user's mode
       setPending(res.ready ? res.complaint : null);
+      setFailedAudio(null);
     } catch (e) {
+      if (mode === "voice" && payload.audioBase64) setFailedAudio(payload.audioBase64);
       setError(describeError(e, t));
     } finally {
       setBusy(false);
+      setSendingVoice(false);
       setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
     }
   }
 
-  async function onMic() {
-    if (isRecording) {
+  // Stops the recorder; with discard the audio is dropped (Cancel), otherwise it is sent.
+  async function stopRecording(discard: boolean) {
+    try {
       await recorder.stop();
-      if (!recorder.uri) return;
+      if (discard || !recorder.uri) return;
       const audioBase64 = await readBase64(recorder.uri);
       if (__DEV__) console.log(`[voice] recorded ${recorder.uri} (${Math.round(audioBase64.length * 0.75)} bytes, ${RECORDING_MIME}, lang=${lang})`);
-      return send("voice", { audioBase64 });
+      return await send("voice", { audioBase64 });
+    } catch (e) {
+      setError(describeError(e, t));
     }
-    const { granted } = await requestRecordingPermissionsAsync();
-    if (!granted) return setMicDenied(true);
-    Speech.stop();
-    await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
-    await recorder.prepareToRecordAsync();
-    recorder.record();
+  }
+
+  async function onMic() {
+    if (isRecording) return stopRecording(false);
+    try {
+      const { granted } = await requestRecordingPermissionsAsync();
+      if (!granted) return setMicDenied(true);
+      setMicDenied(false);
+      setFailedAudio(null);
+      setError(null);
+      Speech.stop();
+      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+      await recorder.prepareToRecordAsync();
+      recorder.record();
+    } catch (e) {
+      setError(describeError(e, t));
+    }
   }
 
   // Stop and send automatically at the speech-to-text limit, so a long message is never rejected.
@@ -158,17 +180,39 @@ export default function Home() {
               <Text style={m.role === "user" ? styles.userText : styles.agentText}>{m.text}</Text>
             </View>
           ))}
-          {busy && <ActivityIndicator style={{ marginTop: space.md }} color={colors.primary} />}
+          {busy && (
+            <View style={styles.busyRow} accessibilityLiveRegion="polite">
+              <ActivityIndicator color={colors.primary} />
+              {sendingVoice && <Text style={styles.hint}>{t("home.transcribing")}</Text>}
+            </View>
+          )}
           {pending && (
             <ReadBack complaint={pending} location={location} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={setPhotos}
               onMovePin={(lat, lng) => describeLocation(lat, lng).then(setLocation)} />
           )}
-          {error && <Text style={styles.error}>{error}</Text>}
+          {error && <Text style={styles.error} accessibilityRole="alert">{error}</Text>}
+          {failedAudio && !busy && (
+            <Pressable onPress={() => send("voice", { audioBase64: failedAudio })} style={styles.retry}
+              accessibilityRole="button" accessibilityLabel={t("home.retryVoice")}>
+              <Text style={styles.retryText}>{t("home.retryVoice")}</Text>
+            </Pressable>
+          )}
         </ScrollView>
 
-        {micDenied && <Text style={styles.warning}>{t("home.micDenied")}</Text>}
+        {micDenied && (
+          <View style={styles.deniedRow}>
+            <Text style={[styles.warning, { flex: 1, marginHorizontal: 0 }]}>{t("home.micDenied")}</Text>
+            {Platform.OS !== "web" && (
+              <Pressable onPress={() => { Linking.openSettings().catch(() => {}); }} style={styles.retry}
+                accessibilityRole="button" accessibilityLabel={t("home.openSettings")}>
+                <Text style={styles.retryText}>{t("home.openSettings")}</Text>
+              </Pressable>
+            )}
+          </View>
+        )}
+        {isRecording && <RecordingBar elapsedMs={durationMillis ?? 0} level={meterLevel(metering)} onCancel={() => { void stopRecording(true); }} />}
         <View style={styles.inputBar}>
-          {!micDenied && <MicButton recording={isRecording} disabled={busy} onPress={onMic} label={isRecording ? t("home.listening") : t("home.prompt")} />}
+          <MicButton recording={isRecording} disabled={busy} onPress={onMic} label={isRecording ? t("home.listening") : t("home.prompt")} />
           <TextInput
             style={styles.input} value={text} onChangeText={setText} placeholder={t("home.placeholder")}
             placeholderTextColor={colors.muted} onSubmitEditing={onSendText} returnKeyType="send" editable={!isRecording}
@@ -226,7 +270,8 @@ function ReadBack({ complaint: c, location, busy, onConfirm, photos, onPhotos, o
       <PhotoPicker uris={photos} onChange={onPhotos} />
       {anonymousBlocked && <Text style={styles.warning}>{t("readback.anonymousNotAllowed")}</Text>}
       {anonymousOk && <Text style={styles.hint}>{t("readback.anonymous")}</Text>}
-      <Pressable onPress={onConfirm} disabled={busy} style={[styles.confirm, busy && { opacity: 0.5 }]} accessibilityRole="button">
+      <Pressable onPress={onConfirm} disabled={busy} style={[styles.confirm, busy && { opacity: 0.5 }]} accessibilityRole="button"
+        accessibilityLabel={busy ? t("readback.saving") : t("readback.confirm")} accessibilityState={{ disabled: busy, busy }}>
         <Text style={styles.confirmText}>{busy ? t("readback.saving") : t("readback.confirm")}</Text>
       </Pressable>
     </View>
@@ -254,9 +299,10 @@ function Done({ result, onNew }: { result: SaveResult; onNew: () => void }) {
       <Text style={styles.doneBody}>
         {ok ? t("done.body", { portal: t(`portal.${result.portal}`) }) : t("done.unsupportedBody")}
       </Text>
+      {ok && <TicketBlock complaintId={result.complaintId} />}
       {ok && (
         <Pressable onPress={() => router.push(`/complaint/${result.complaintId}`)} style={[styles.confirm, { marginTop: space.xxl }]}
-          accessibilityRole="button">
+          accessibilityRole="button" accessibilityLabel={t("done.viewProgress")}>
           <Text style={styles.confirmText}>{t("done.viewProgress")}</Text>
         </Pressable>
       )}
@@ -282,6 +328,10 @@ const styles = StyleSheet.create({
   userText: { color: colors.onPrimary, fontSize: type.body },
   agentText: { color: colors.text, fontSize: type.body },
   error: { color: colors.danger, marginTop: space.md, textAlign: "center" },
+  busyRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, marginTop: space.md },
+  retry: { alignSelf: "center", minHeight: 44, minWidth: 44, paddingHorizontal: space.lg, marginTop: space.sm, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
+  retryText: { color: colors.primary, fontWeight: "700", fontSize: type.body },
+  deniedRow: { flexDirection: "row", alignItems: "center", gap: space.sm, marginHorizontal: space.lg },
   // saffron text on ivory is too low-contrast, so warnings are charcoal on white with a saffron edge
   warning: { color: colors.text, backgroundColor: colors.surface, borderLeftWidth: 4, borderColor: colors.secondary, marginTop: space.sm, marginHorizontal: space.lg, padding: space.sm, fontWeight: "600" },
   inputBar: { flexDirection: "row", alignItems: "center", gap: space.sm, padding: space.md, borderTopWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },

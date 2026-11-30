@@ -46,6 +46,8 @@ export interface JobQueue {
     reason?: NeedsYouReason; error?: string; screenshotPath?: string;
   }): Promise<void>;
   release(jobId: number, error: string): Promise<void>;
+  /** Fails jobs whose worker died on the last attempt (complaint -> failed, worker_lost); returns how many. */
+  reapLost(): Promise<number>;
   uploadScreenshot(path: string, png: Uint8Array): Promise<void>;
   requestInfo(jobId: number, specs: InfoRequestSpec[], otpChannel?: string): Promise<void>;
   pollInfo(jobId: number): Promise<{ state: ComplaintState; requests: PolledRequest[] }>;

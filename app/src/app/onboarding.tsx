@@ -1,7 +1,7 @@
 import { requestRecordingPermissionsAsync } from "expo-audio";
 import { requestCameraPermissionsAsync } from "expo-image-picker";
 import * as Location from "expo-location";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -23,6 +23,8 @@ const STEPS = ["welcome", "language", "demo", "profile", "consent", "permissions
 type Step = (typeof STEPS)[number];
 const PERMISSIONS = ["microphone", "location", "camera", "notifications"] as const;
 type Permission = (typeof PERMISSIONS)[number];
+
+const DEMO_PROFILE = { full_name: "Demo Citizen", mobile: "9876543210", email: "", city: "Bengaluru" };
 
 const best = (p: Promise<unknown>) => p.catch((e) => console.log("[onboarding] save skipped:", String(e)));
 
@@ -69,6 +71,19 @@ export default function Onboarding() {
     router.replace("/report");
   }
 
+  // Fast path: a demo profile and recorded consent, permissions asked later when a feature needs them.
+  // All saves are best effort, like the normal flow.
+  async function demo() {
+    await Promise.all([
+      best(saveProfile({ ...normalizeProfile(DEMO_PROFILE), consent_at: new Date().toISOString() })),
+      finishOnboarding(),
+    ]);
+    router.replace("/report");
+  }
+  // Landing's "Report a problem" opens /onboarding?demo=1 for web visitors.
+  const { demo: demoParam } = useLocalSearchParams<{ demo?: string }>();
+  useEffect(() => { if (demoParam === "1") void demo(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.top}>
@@ -83,7 +98,7 @@ export default function Onboarding() {
       </View>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }}>
-          {step === "welcome" && <Welcome onNext={next} />}
+          {step === "welcome" && <Welcome onNext={next} onDemo={demo} />}
           {step === "language" && <LanguageStep onNext={next} />}
           {step === "demo" && <Demo onNext={next} />}
           {step === "profile" && <ProfileStep onNext={next} />}
@@ -104,7 +119,7 @@ function Primary({ label, onPress, disabled }: { label: string; onPress: () => v
   );
 }
 
-function Welcome({ onNext }: { onNext: () => void }) {
+function Welcome({ onNext, onDemo }: { onNext: () => void; onDemo: () => void }) {
   const { t } = useTranslation();
   return (
     <View style={styles.center}>
@@ -114,6 +129,9 @@ function Welcome({ onNext }: { onNext: () => void }) {
       <Text style={styles.lead}>{t("onboarding.welcome")}</Text>
       <View style={{ height: space.xxl }} />
       <Primary label={t("onboarding.start")} onPress={onNext} />
+      <Pressable onPress={onDemo} style={styles.demoLink} accessibilityRole="button" accessibilityLabel={t("onboarding.tryDemo")}>
+        <Text style={styles.link}>{t("onboarding.tryDemo")}</Text>
+      </Pressable>
     </View>
   );
 }
@@ -300,6 +318,7 @@ const styles = StyleSheet.create({
   checkText: { flex: 1, color: colors.text, fontSize: type.body, fontWeight: "600" },
   primary: { minHeight: 52, borderRadius: radius.md, backgroundColor: colors.primary, alignItems: "center", justifyContent: "center" },
   primaryText: { color: colors.onPrimary, fontSize: type.body, fontWeight: "700" },
+  demoLink: { minHeight: 44, minWidth: 44, marginTop: space.md, alignItems: "center", justifyContent: "center" },
   link: { color: colors.primary, fontSize: type.body, fontWeight: "600", textAlign: "center" },
   small: { color: colors.muted, fontSize: type.small, textAlign: "center", marginBottom: space.md },
 });

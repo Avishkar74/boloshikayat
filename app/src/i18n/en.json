@@ -10,7 +10,13 @@
     "thinking": "Thinking…",
     "micDenied": "Microphone is off. You can type instead.",
     "error": "Something went wrong. Please try again.",
-    "newComplaint": "New complaint"
+    "newComplaint": "New complaint",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "Please check your complaint",
@@ -28,8 +34,8 @@
     "anonymous": "You asked to stay anonymous. This portal allows it."
   },
   "done": {
-    "title": "Done. You can close the app.",
-    "body": "We are preparing your complaint on {{portal}}. This is a practice run: we fill the form and stop before submitting.",
+    "title": "Saved. We are preparing your complaint.",
+    "body": "We are preparing your complaint on {{portal}}. The final step (OTP and submit) is yours: we will tell you when it is ready.",
     "unsupportedTitle": "Not supported here yet",
     "unsupportedBody": "We only file in Bengaluru for now. Your complaint is saved as a draft.",
     "viewProgress": "See progress"
@@ -58,7 +64,7 @@
     "needs_you": "Needs you",
     "filed": "Filed",
     "failed": "Failed",
-    "dryRunDone": "Ready to submit (practice run)"
+    "dryRunDone": "Ready to file, waiting for your OTP"
   },
   "steps": {
     "confirmed": "Confirmed",
@@ -69,7 +75,7 @@
     "uploading_photo": "Uploading your photo",
     "needs_you": "Waiting for you",
     "resumed": "Continuing",
-    "dry_run_complete": "Ready to submit (practice run)",
+    "dry_run_complete": "Ready to file, waiting for your OTP",
     "submitted": "Submitted",
     "filed": "Filed",
     "failed": "Could not file",
@@ -101,7 +107,7 @@
     "back": "Back",
     "activity": "What we did",
     "noActivity": "Nothing yet.",
-    "screenshot": "Filled form (practice run)",
+    "screenshot": "Prepared portal form",
     "screenshotNote": "We filled the portal form and stopped before the mobile OTP step. Nothing was submitted.",
     "failed": "We could not file this: {{reason}}",
     "retry": "Try again",
@@ -164,7 +170,7 @@
     "demo2Title": "Check and confirm",
     "demo2Body": "We read the complaint back with the place on a map. Nothing is filed until you tap Confirm.",
     "demo3Title": "We handle the portal",
-    "demo3Body": "We pick the right department and fill the official form, then show you every step. Today this is a practice run: we stop before submitting.",
+    "demo3Body": "We pick the right department and prepare the official form, then show you every step. The final step (OTP and submit) is yours.",
     "profileTitle": "Your details",
     "profileLead": "Complaints are filed in your real name, as government portals require. You can edit these in Settings.",
     "mobileNote": "We will verify this number with an OTP in a later version.",
@@ -185,7 +191,7 @@
     "consent4": "You can delete all your data at any time in Settings.",
     "readFull": "Read the full text",
     "hideFull": "Hide the full text",
-    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. Steps that a portal reserves for you, such as an OTP, are always done by you. During the current practice runs the form is filled but not submitted. You can withdraw consent and delete your data in Settings.",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. Steps that a portal reserves for you, such as an OTP, are always done by you. We prepare the form; the final step on the portal (OTP and submit) is always yours. You can withdraw consent and delete your data in Settings.",
     "consentCheck": "I agree that Bolo Shikayat may file complaints for me as described.",
     "agree": "Agree and continue",
     "permissionCount": "Permission {{n}} of {{total}}",
@@ -199,7 +205,8 @@
     "notNow": "Not now",
     "permissionNote": "You can change any of these later in Settings.",
     "againTitle": "Introduction",
-    "again": "Show the introduction again"
+    "again": "Show the introduction again",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "We need a detail from you",
@@ -209,7 +216,7 @@
     "otpPracticeTitle": "Practice OTP",
     "otpPracticeBody": "Practice run: type any 5 digits to test the OTP step.",
     "doneTitle": "Your complaint is ready",
-    "doneBody": "We filled the portal form and stopped before submitting (practice run). Tap to see it.",
+    "doneBody": "We prepared the portal form. It is ready to file, waiting for your OTP. Tap to see it.",
     "failedTitle": "We could not file your complaint",
     "failedBody": "Tap to see why and try again."
   },
@@ -263,7 +270,7 @@
     "body": "Tell us about a pothole, garbage or a broken streetlight in your own language. We turn it into a proper complaint, choose the right department and fill the government form for you.",
     "cta": "Report a problem",
     "ctaSecondary": "See how it works",
-    "practice": "Practice runs today: we fill the official form and stop before submitting.",
+    "practice": "We prepare your complaint on the official portal. The final step (OTP and submit) is yours.",
     "statLanguages": "languages",
     "statSteps": "minute to report",
     "statStored": "OTPs stored",
@@ -291,5 +298,17 @@
     "finalBody": "It takes about a minute. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are filed on official portals in your name, only after you confirm.",
     "source": "Source code"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

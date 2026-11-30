@@ -10,7 +10,13 @@
     "thinking": "ᱪᱤᱱᱛᱟᱹᱭ ᱠᱟᱱᱟ…",
     "micDenied": "ᱢﺎᱭᱠᱨᱳᱯᱷᱚᱱ ᱫᱚ ᱵᱚᱸᱫᱽ ᱜᱮᱭᱟ᱾ ᱚᱱᱟ ᱵᱚᱫᱚᱞ ᱛᱮ ᱟᱢ ᱚᱞ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ᱾",
     "error": "ᱡᱟᱦᱟᱸ ᱱᱟᱜ ᱵᱟᱹᱲᱤᱡ ᱮᱱᱟ᱾ ᱫᱚᱦᱲᱟ ᱨᱤᱢᱠᱟᱭ ᱢᱮ᱾",
-    "newComplaint": "ᱱᱟᱣᱟ ᱥᱤᱠᱟᱭᱚᱛ"
+    "newComplaint": "ᱱᱟᱣᱟ ᱥᱤᱠᱟᱭᱚᱛ",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "ᱫᱚᱭᱟ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱥᱤᱠᱟᱭᱚᱛ ᱧᱮᱞ ᱢᱮ",
@@ -199,7 +205,8 @@
     "notNow": "ᱟᱞᱚ ᱱᱤᱛᱚᱜ",
     "permissionNote": "ᱱᱚᱣᱟ ᱠᱚᱫᱚ ᱛᱟᱭᱚᱢ ᱛᱮ ᱥᱮᱴᱤᱝᱥ ᱨᱮ ᱟᱢ ᱵᱚᱫᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾",
     "againTitle": "ᱩᱯᱩᱨᱩᱢ",
-    "again": "ᱩᱯᱩᱨᱩᱢ ᱫᱚᱲᱦᱟ ᱩᱫᱩᱜ ᱢᱮ"
+    "again": "ᱩᱯᱩᱨᱩᱢ ᱫᱚᱲᱦᱟ ᱩᱫᱩᱜ ᱢᱮ",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "ᱟᱞᱮ ᱟᱢᱴᱷֵᱱ ᱠᱷᱚᱱ ᱢᱤᱫᱴᱟᱹᱝ ᱠᱟᱛᱷᱟ ᱞᱟᱹᱠᱛᱤᱜ ᱠᱟᱱᱟ",
@@ -291,5 +298,17 @@
     "finalBody": "ᱱᱚᱣᱟ ᱫᱚ ᱢᱤᱫ ᱴᱤᱯᱤᱡ ᱜᱟᱱ ᱚᱠᱛᱚ ᱦᱟᱛᱟᱣᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱣᱮᱵᱽ ᱨᱮ ᱵᱟᱝᱠᱷᱟᱱ ᱮᱱᱰᱨᱚᱭᱤᱰ ᱮᱯ ᱨᱮ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾",
     "footer": "ᱵᱚᱞᱚ ᱥᱤᱠᱟᱭᱚᱛ ᱫᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱯᱷᱩᱨᱜᱟᱹᱞ ᱚᱯᱮᱱ-ᱥᱚᱨᱥ ᱯᱨᱚᱡᱮᱠᱴ ᱠᱟᱱᱟ, ᱥᱚᱨᱠᱟᱨᱤ ᱥᱮᱵᱟ ᱫᱚ ᱵᱟᱝ ᱠᱟᱱᱟ᱾ ᱥᱟᱨᱫᱷᱟ ᱠᱚ ᱫᱚ ᱟᱢ ᱴᱷᱤᱠ ᱠᱮᱫ ᱛᱟᱭᱚᱢ ᱜᱮ ᱥᱚᱨᱠᱟᱨᱤ ᱯᱳᱨᱴᱟᱞ ᱨᱮ ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ ᱛᱮ ᱚᱞᱚᱜᱼᱟ᱾",
     "source": "ᱥᱚᱨᱥ ᱠᱳᱰ"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

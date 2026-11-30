@@ -10,7 +10,13 @@
     "thinking": "विचार करता…",
     "micDenied": "मायक्रोफोन बंद आदार. तुमी ताच्या बदला बरयोवंक शकतात",
     "error": "खंयचोय तरी गडबड जाला. उपकार करून परत प्रयत्न करा",
-    "newComplaint": "नवी तक्रार"
+    "newComplaint": "नवी तक्रार",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "उपकार करून तुमची तक्रार तपासात",
@@ -199,7 +205,8 @@
     "notNow": "आत्तां ना",
     "permissionNote": "तुमी हे कशेतूय फुडे सेटिंग्ज्मधे बदलूंक शकतात.",
     "againTitle": "वळख",
-    "again": "वळख परत दाखयात"
+    "again": "वळख परत दाखयात",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "आमांक तुमची म्हायती जाय",
@@ -291,5 +298,17 @@
     "finalBody": "ह्याक जवळजवळ एक मिनीट लागता. हें हांगा वेबार वा अँड्रॉइड अॅपांत वापरात.",
     "footer": "बोलो शिकायत हा एक स्वतंत्र मुक्त-स्त्रोत प्रकल्प आसा, सरकारची सेवा ना. तक्रारी तुमच्या नांवन अधीकारी पोर्टलार नोंद करतात, फकत तुम्ही खात्री केल्या उपरांत.",
     "source": "स्त्रोत कोड"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

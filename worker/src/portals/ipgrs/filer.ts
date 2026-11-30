@@ -83,7 +83,8 @@ export class IpgrsFiler implements PortalFiler {
       await selectWhenLoaded(page, S.service, path.service);
       await selectWhenLoaded(page, S.grievance, path.grievance);
       await selectWhenLoaded(page, S.grievanceCategory, path.grievanceCategory);
-      await page.waitForTimeout(1500); // the officer list reloads after the level-3 change
+      // The officer list reloads after the level-3 change: wait until it has real options.
+      await page.waitForFunction((s) => [...(document.querySelector(s) as HTMLSelectElement | null)?.options ?? []].some((o) => o.value), S.officer, { timeout: 15_000 });
       const officers: Option[] = await page.$$eval(`${S.officer} option`, (os) =>
         os.map((o) => ({ value: (o as HTMLOptionElement).value, text: o.textContent!.trim() })));
       const officer = pickOfficer(officers, path.officerRole, `${c.address ?? ""} ${c.location_text ?? ""}`);
@@ -94,7 +95,11 @@ export class IpgrsFiler implements PortalFiler {
 
       await page.click(S.next);
       await page.waitForLoadState("networkidle").catch(() => {});
-      await page.waitForTimeout(1000);
+      await page.waitForFunction(([cur, mob]) => {
+        const step = document.querySelector(cur!)?.textContent?.replace(/\D/g, "").charAt(0);
+        const m = document.querySelector(mob!) as HTMLElement | null;
+        return step !== "2" && (step !== "3" || !!m?.offsetParent); // moved on, and step 3 shows the mobile field
+      }, [S.currentStep, S.mobile] as const, { timeout: 5_000 }).catch(() => {});
       if ((await currentStep(page)) !== "3" || !(await page.isVisible(S.mobile))) {
         return { ok: false, reason: "ipgrs_step2_rejected", screenshot: await page.screenshot({ fullPage: true }) };
       }

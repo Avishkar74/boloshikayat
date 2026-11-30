@@ -13,7 +13,8 @@ const claimed: ClaimedJob = {
 };
 
 /** A queue whose poll answers come from a script, one per poll. */
-function scriptedQueue(polls: { state: string; requests: PolledRequest[] }[], otp?: string) {
+function scriptedQueue(polls: { state: string; requests: PolledRequest[] }[], otp?: string | string[]) {
+  const otps = Array.isArray(otp) ? [...otp] : otp ? [otp] : [];
   const calls: string[] = [];
   const queue = {
     requestInfo: async (_j: number, specs: { field: string }[], channel?: string) => { calls.push(`ask:${specs.map((s) => s.field)}${channel ? ":channel" : ""}`); },
@@ -21,7 +22,7 @@ function scriptedQueue(polls: { state: string; requests: PolledRequest[] }[], ot
     closeRequests: async () => { calls.push("close"); },
     setState: async (_j: number, s: string) => { calls.push(`state:${s}`); },
     addStep: async (_j: number, code: string) => { calls.push(`step:${code}`); },
-    openOtpChannel: async () => ({ name: "otp-x", next: () => (otp ? Promise.resolve(otp) : new Promise<string>(() => {})), close: async () => { calls.push("channel-closed"); } }),
+    openOtpChannel: async () => ({ name: "otp-x", next: () => (otps.length ? Promise.resolve(otps.length > 1 ? otps.shift()! : otps[0]!) : new Promise<string>(() => {})), close: async () => { calls.push("channel-closed"); } }),
   } as unknown as JobQueue;
   return { queue, calls };
 }
@@ -57,7 +58,21 @@ test("the OTP arrives over the job's channel, not the database", async () => {
   const otp = await createCitizen(claimed, deps(queue, notified)).askOtp({ field: "otp", kind: "otp", label: "OTP", reason: "r" });
   assert.equal(otp, "12345");
   assert.deepEqual(notified, ["otpPractice"]);
-  assert.deepEqual(calls, ["ask:otp:channel", "state:filing", "step:resumed", "channel-closed"]);
+  assert.deepEqual(calls, ["ask:otp:channel", "state:filing", "step:resumed", "channel-closed", "close"]);
+});
+
+test("a rejected practice OTP is re-requested (up to 2 times), then accepted", async () => {
+  const { queue, calls } = scriptedQueue([{ state: "needs_you", requests: [] }], ["000000", "000000", "54321"]);
+  const otp = await createCitizen(claimed, deps(queue)).askOtp({ field: "otp", kind: "otp", label: "OTP", reason: "r" });
+  assert.equal(otp, "54321");
+  assert.equal(calls.filter((c) => c === "ask:otp:channel").length, 3);
+});
+
+test("a third rejected OTP gives up and still cleans up the channel", async () => {
+  const { queue, calls } = scriptedQueue([{ state: "needs_you", requests: [] }], "000000");
+  await assert.rejects(createCitizen(claimed, deps(queue)).askOtp({ field: "otp", kind: "otp", label: "OTP", reason: "r" }), NoAnswerError);
+  assert.equal(calls.filter((c) => c === "ask:otp:channel").length, 3);
+  assert.deepEqual(calls.slice(-2), ["channel-closed", "close"]);
 });
 
 test("runner: a user who does not answer fails the complaint; a cancel changes nothing", async () => {

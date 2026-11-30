@@ -1,5 +1,6 @@
 import { LANGUAGE_INFO, LANGUAGES } from "@bolo/shared";
 import { router } from "expo-router";
+import { needsOnboarding } from "../lib/onboarding";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, useWindowDimensions, View } from "react-native";
@@ -20,7 +21,8 @@ export function Landing() {
   const sections = useRef<Record<string, number>>({});
   const mark = (id: string) => ({ onLayout: (e: { nativeEvent: { layout: { y: number } } }) => { sections.current[id] = e.nativeEvent.layout.y; } });
   const go = (id: string) => scroll.current?.scrollTo({ y: (sections.current[id] ?? 0) - 16, animated: true });
-  const start = () => router.push("/report");
+  // First-time visitors take the demo fast path (demo profile, consent, straight to Report); returning users go to Report.
+  const start = () => (needsOnboarding() ? router.push({ pathname: "/onboarding", params: { demo: "1" } }) : router.push("/report"));
 
   return (
     <ScrollView ref={scroll} style={styles.page} contentContainerStyle={{ minHeight: "100%" }}>

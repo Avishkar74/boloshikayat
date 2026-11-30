@@ -14,6 +14,10 @@ export type CitizenDeps = {
   practiceOtp: boolean;
 };
 
+export const PRACTICE_REJECTED_OTP = "000000";
+const MAX_OTP_RETRIES = 2;
+const OTP_RETRY_REASON = "That code was not accepted. Enter the newest code.";
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export function createCitizen({ job, profile, answers }: ClaimedJob, deps: CitizenDeps): Citizen {
@@ -60,15 +64,21 @@ export function createCitizen({ job, profile, answers }: ClaimedJob, deps: Citiz
     async askOtp(spec: InfoRequestSpec) {
       const channel = await queue.openOtpChannel();
       try {
-        let otp: string | undefined;
-        void channel.next().then((v) => { otp = v; });
-        await queue.requestInfo(job.id, [spec], channel.name);
-        await deps.notify(deps.practiceOtp ? "otpPractice" : "otp");
-        const value = await waitFor(() => otp);
-        await resume([spec.field]);
-        return value;
+        for (let attempt = 0; ; attempt++) {
+          let otp: string | undefined;
+          void channel.next().then((v) => { otp = v; });
+          await queue.requestInfo(job.id, [attempt ? { ...spec, reason: OTP_RETRY_REASON } : spec], channel.name);
+          await deps.notify(deps.practiceOtp ? "otpPractice" : "otp");
+          const value = await waitFor(() => otp);
+          // Practice mode simulates the portal rejecting a code so the retry path can be demoed.
+          if (deps.practiceOtp && value === PRACTICE_REJECTED_OTP && attempt < MAX_OTP_RETRIES) continue;
+          if (deps.practiceOtp && value === PRACTICE_REJECTED_OTP) throw new NoAnswerError("cancelled");
+          await resume([spec.field]);
+          return value;
+        }
       } finally {
         await channel.close();
+        await queue.closeRequests(job.id).catch(() => {}); // expires leftovers and the stale otp_channel
       }
     },
   };

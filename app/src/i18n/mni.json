@@ -10,7 +10,13 @@
     "thinking": "ৱাখল থাজিনবা…",
     "micDenied": "মাইক্রোফোন অদু থিংদ্রে। মখোয়গী মহুৎ নখোয়না ইবা য়াগনি।",
     "error": "করিগুম্বা অমত্তা হেক থোক্লে। অমুক হন্না হোৎনবীয়ু।",
-    "newComplaint": "অনৌবা সিকায়ৎ"
+    "newComplaint": "অনৌবা সিকায়ৎ",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "নহাক্কী সিকায়ৎ অদু য়েংবিবীয়ু",
@@ -199,7 +205,8 @@
     "notNow": "হৌজিক নত্তে",
     "permissionNote": "নহাক্না অসিগী খর অমা 'সেতিংস'তা অহোংবা পীনবা য়াগনি।",
     "againTitle": "মহৈ-মশিং তংবা",
-    "again": "মহৈ-মশিং তংবা অদু অমুক হন্না উৎবিয়ু"
+    "again": "মহৈ-মশিং তংবা অদু অমুক হন্না উৎবিয়ু",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "ঐখোয়না নহাক্কী মফমদগী অকুপ্পা মরোল অমা মথৌ তাই",
@@ -291,5 +298,17 @@
     "finalBody": "মিনিট অমনি। ৱেবতা বা এন্দ্রোইদ এপতা শিংথোকই।",
     "footer": "বোলো শিকায়ত অসিনা ওপন-সোর্স প্রজেক্ট অমনি, লৈঙাক সর্ভিস নত্তে। কমপ্লেন ওফিসিয়েল পোর্তালদা থম্লি, নখোই কুনফার্ম তৌরকপগী মতুংদা।",
     "source": "সোর্স কোদ"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

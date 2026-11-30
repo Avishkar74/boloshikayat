@@ -10,7 +10,13 @@
     "thinking": "سوٗچَن چُھ…",
     "micDenied": "مایکرٛوفون چُھ بَند۔ توہیہِ ہؠکتِو بَدلَس مَنٛز لِکھتھ۔",
     "error": "کُنہِ گٔیہِ خَلَل۔ مَہربٲنی کٔرِو کۆرِو کوشِش۔",
-    "newComplaint": "نۆو شِکایَت"
+    "newComplaint": "نۆو شِکایَت",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "مَہربٲنی کٔرِو کَرِو پانٛنؠ شِکایَت چَیک",
@@ -199,7 +205,8 @@
     "notNow": "Yelli na",
     "permissionNote": "Twi chhi change karin yih sabh badis Settings manz.",
     "againTitle": "Introduction",
-    "again": "Wathov introduction dobara"
+    "again": "Wathov introduction dobara",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "Ass chhu zaroorat detail tuhnzye pyour",
@@ -291,5 +298,17 @@
     "finalBody": "یہِ لَگان چُھ تقریبَن اَکھ مِنیٚٹ۔ ویٖبَس پؠٹھ یا اِنٛڈرایِڈ ایپَس مَنٛز اِستِمال کَرِو۔",
     "footer": "Bolo Shikayat چُھ اَکھ آزٲد اوپَن سۆرس پرٛوجیکٹ، حکوٗمتی سرٛوِز نءِ۔ شِکایتہِ چھِ اِتِفاک کَرنہٕ پَتہٕ پَنٛنِس ناوَس پؠٹھ اَسرَفی پؠٹھ دَرٕج گژھان۔",
     "source": "سۆرس کۆڈ"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
   }
 }

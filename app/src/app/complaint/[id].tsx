@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { MapPicker } from "../../components/MapPicker";
 import { NeedsYouCard } from "../../components/NeedsYouCard";
 import { StateChip } from "../../components/StateChip";
+import { TicketBlock } from "../../components/TicketBlock";
 import {
   cancelComplaint, getComplaint, retryComplaint, signedUrl, watchComplaints, type ComplaintRow, type StepRow,
 } from "../../lib/complaints";
@@ -22,8 +23,9 @@ export default function ComplaintDetail() {
   const [data, setData] = useState<{ complaint: ComplaintRow; steps: StepRow[]; screenshotPath: string | null } | null>(null);
   const [images, setImages] = useState<{ photos: string[]; screenshot: string | null }>({ photos: [], screenshot: null });
   const [busy, setBusy] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
-  const load = useCallback(() => getComplaint(id).then(setData).catch(() => {}), [id]);
+  const load = useCallback(() => getComplaint(id).then((d) => { setData(d); setLoadError(false); }).catch(() => setLoadError(true)), [id]);
   useEffect(() => { load(); return watchComplaints(load, id); }, [id, load]);
 
   useEffect(() => {
@@ -34,6 +36,21 @@ export default function ComplaintDetail() {
     ]).then(([photos, screenshot]) => setImages({ photos: photos.filter(Boolean) as string[], screenshot }));
   }, [data?.complaint.photo_paths.join(","), data?.screenshotPath]);
 
+  if (!data && loadError) {
+    return (
+      <SafeAreaView style={[styles.screen, styles.center, { padding: space.xl }]}>
+        <Text style={styles.text} accessibilityRole="alert">{t("home.error")}</Text>
+        <Pressable style={[styles.primary, { flex: 0, alignSelf: "stretch", marginTop: space.lg }]} onPress={() => { setLoadError(false); void load(); }}
+          accessibilityRole="button" accessibilityLabel={t("detail.retry")}>
+          <Text style={styles.primaryText}>{t("detail.retry")}</Text>
+        </Pressable>
+        <Pressable style={[styles.secondary, { flex: 0, alignSelf: "stretch", marginTop: space.sm }]} onPress={() => router.back()}
+          accessibilityRole="button" accessibilityLabel={t("detail.back")}>
+          <Text style={styles.secondaryText}>{t("detail.back")}</Text>
+        </Pressable>
+      </SafeAreaView>
+    );
+  }
   if (!data) return <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>;
   const c = data.complaint;
   const time = (iso: string) => new Date(iso).toLocaleTimeString(localeTag(currentLanguage()), { timeStyle: "short" });
@@ -56,6 +73,8 @@ export default function ComplaintDetail() {
         <Text style={styles.meta}>
           {t(`category.${c.category}`)} · {t(`severity.${c.severity}`)} · {c.portal_id ? t(`portal.${c.portal_id}`) : t("complaints.noPortal")}
         </Text>
+
+        <TicketBlock complaintId={c.id} portalTicket={c.ticket_number} />
 
         {c.state === "needs_you" && <NeedsYouCard complaintId={c.id} />}
 
