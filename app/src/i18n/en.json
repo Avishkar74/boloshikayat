@@ -110,7 +110,7 @@
   },
   "complaints": {
     "title": "My complaints",
-    "empty": "No complaints yet. Tell us about a problem on the Report tab.",
+    "empty": "Tell us about a problem on the Report tab and it will show up here.",
     "noChannel": "No portal chosen"
   },
   "detail": {
@@ -135,7 +135,7 @@
     "showMore": "Show all",
     "showLess": "Show less",
     "close": "Close",
-    "failedTitle": "Not filed",
+    "failedTitle": "What went wrong",
     "unknownTitle": "Check the portal before anything else",
     "fixAddress": "Fix the address",
     "addressNow": "Address now: {{address}}",
@@ -525,7 +525,7 @@
     "rehearsal": "This runs on a saved copy of the portal. Nothing you approve here reaches the government.",
     "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
     "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
-    "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
+    "otpNextRehearsal": "If you approve, we ask for a demo OTP and finish the test.",
     "submit": "Approve and submit",
     "picture": "See the filled form",
     "yes": "Yes",

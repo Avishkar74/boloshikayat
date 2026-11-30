@@ -135,7 +135,7 @@
     "showMore": "Show all",
     "showLess": "Show less",
     "close": "Close",
-    "failedTitle": "Not filed",
+    "failedTitle": "What went wrong",
     "unknownTitle": "Check the portal before anything else",
     "fixAddress": "Fix the address",
     "addressNow": "Address now: {{address}}",
