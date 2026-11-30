@@ -10,7 +10,13 @@
     "thinking": "ৱাখল থাজিনবা…",
     "micDenied": "মাইক্রোফোন অদু থিংদ্রে। মখোয়গী মহুৎ নখোয়না ইবা য়াগনি।",
     "error": "করিগুম্বা অমত্তা হেক থোক্লে। অমুক হন্না হোৎনবীয়ু।",
-    "newComplaint": "অনৌবা সিকায়ৎ"
+    "newComplaint": "অনৌবা সিকায়ৎ",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "নহাক্কী সিকায়ৎ অদু য়েংবিবীয়ু",
@@ -116,7 +122,10 @@
     "ipgrs_step1_rejected": "পোর্‍টলনা মফমগী মরোলশিং মশক খঙদ্রে",
     "ipgrs_step2_rejected": "পোর্‍টলনা কাংলুপ মশক খঙদ্রে",
     "unexpected_error": "ঐখোয়গী থৌওংদা খুদ্থোকখি",
-    "user_did_not_answer": "পোর্‍টলনা পনবা মরোলশিং মতম চানা ফংদ্রে। থাজিনফম থিদুনা অমুক হোৎনবীয়ু"
+    "user_did_not_answer": "পোর্‍টলনা পনবা মরোলশিং মতম চানা ফংদ্রে। থাজিনফম থিদুনা অমুক হোৎনবীয়ু",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "নগী মরোলশিং",
@@ -148,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} শেমদ্রি, মরম অদুনা থবক অসি থিংল্লে। .env.example য়েংবীয়ু।",
     "backendUnavailable": "বেকএন্দ লৈতনা চৎলি: {{reason}}",
-    "anonymousDisabled": "সুদাবিজ প্রজেক্ত (ওথেনটিকেসন সেটিংস) তা মমিং লৈতনা চঙবা থিংল্লে।"
+    "anonymousDisabled": "সুদাবিজ প্রজেক্ত (ওথেনটিকেসন সেটিংস) তা মমিং লৈতনা চঙবা থিংল্লে।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{total}} গী মতাংদা {{step}}",
@@ -199,7 +210,8 @@
     "notNow": "হৌজিক নত্তে",
     "permissionNote": "নহাক্না অসিগী খর অমা 'সেতিংস'তা অহোংবা পীনবা য়াগনি।",
     "againTitle": "মহৈ-মশিং তংবা",
-    "again": "মহৈ-মশিং তংবা অদু অমুক হন্না উৎবিয়ু"
+    "again": "মহৈ-মশিং তংবা অদু অমুক হন্না উৎবিয়ু",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "ঐখোয়না নহাক্কী মফমদগী অকুপ্পা মরোল অমা মথৌ তাই",
@@ -211,7 +223,9 @@
     "doneTitle": "নহাক্কী সিকাইত থারকপা লোইরে",
     "doneBody": "ঐখোয়না পোরতেল ফরম থাপ্পি অমদি থাবগী মমাংদা থিংখি (চহি কুহ্থনি)। উনবা তপ তৌবিয়ু।",
     "failedTitle": "ঐখোয়না নহাক্কী সিকাইত থাবফম থোকদে",
-    "failedBody": "মরম অদু উনবা অমদি অমুক হন্না হোৎনবা তপ তৌবিয়ু।"
+    "failedBody": "মরম অদু উনবা অমদি অমুক হন্না হোৎনবা তপ তৌবিয়ু।",
+    "noAnswerTitle": "We stopped waiting",
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
   },
   "needsYou": {
     "banner": "নহাক্কী সিকাইত মখা চত্থনবা নহাক্কী মফমদগী মথৌ তাই।",
@@ -291,5 +305,83 @@
     "finalBody": "মিনিট অমনি। ৱেবতা বা এন্দ্রোইদ এপতা শিংথোকই।",
     "footer": "বোলো শিকায়ত অসিনা ওপন-সোর্স প্রজেক্ট অমনি, লৈঙাক সর্ভিস নত্তে। কমপ্লেন ওফিসিয়েল পোর্তালদা থম্লি, নখোই কুনফার্ম তৌরকপগী মতুংদা।",
     "source": "সোর্স কোদ"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
+  },
+  "loc": {
+    "locating": "Finding your location…",
+    "denied": "Location is off. Search for the address instead, or turn location on in settings.",
+    "unavailable": "We could not get your location. Try again, or search for the address.",
+    "retry": "Try again",
+    "openSettings": "Open settings",
+    "searchAddress": "Search address",
+    "searchLabel": "Search for an address",
+    "searchPlaceholder": "Type street, area or landmark",
+    "searchHint": "Type at least 3 letters",
+    "noResults": "No matching places found.",
+    "searchBusy": "Search is busy. Please try again in a moment.",
+    "searchRateLimited": "Too many searches. Please wait a little and try again.",
+    "searchFailed": "Search did not work. Check your connection and try again.",
+    "pickSuggestion": "Use this place: {{label}}",
+    "accuracy": "Accurate to about {{m}} m",
+    "ward": "Ward: {{ward}}",
+    "unsupportedTitle": "We don't support this area yet",
+    "unsupportedBody": "Right now we file complaints only in Bengaluru. Search for an address inside Bengaluru, or try again later.",
+    "confirmBlocked": "Confirm is off because this area is not supported yet.",
+    "mapOffline": "The map could not load. Check your internet connection.",
+    "mapLabel": "Map with the complaint location pin"
+  },
+  "phone": {
+    "title": "Verify your phone",
+    "lead": "Verify your number to keep your complaints safe. If you lose this phone or clear the app, sign in with the same number to get them back.",
+    "verifiedTitle": "Phone verified",
+    "verifiedBody": "Your complaints are saved to {{mobile}}. Sign in with this number on a new phone to get them back.",
+    "numberLabel": "Mobile number",
+    "countryCode": "Country code plus 91",
+    "sendCode": "Send code",
+    "sending": "Sending...",
+    "codeSent": "We sent a 6-digit code to {{mobile}}.",
+    "codeLabel": "6-digit code",
+    "verify": "Verify",
+    "verifying": "Verifying...",
+    "resend": "Resend code",
+    "resendIn": "Resend in {{s}} s",
+    "changeNumber": "Change number",
+    "cooldownNote": "You can ask for a new code every {{s}} seconds.",
+    "needsBuild": "Phone verification needs the Android app build. It is not available in Expo Go or this preview.",
+    "notConfigured": "Phone verification is not set up in this build.",
+    "switchTitle": "Use your saved account?",
+    "switchBody": "This number already has an account. If you continue, complaints on this phone that are not saved to a number will be left behind.",
+    "switchCancel": "Cancel",
+    "switchConfirm": "Continue",
+    "linked": "Phone verified. Your complaints are now saved to this number.",
+    "recovered": "Welcome back. Your complaints are restored.",
+    "verifyNow": "Verify now",
+    "hide": "Hide",
+    "error": {
+      "invalid_number": "Enter a valid 10-digit Indian mobile number.",
+      "invalid_code": "That code is not right. Check it and try again.",
+      "code_expired": "The code expired. Send a new one.",
+      "too_many_requests": "Too many tries. Please wait a while and try again.",
+      "network": "No connection. Check your internet and try again.",
+      "needs_native_build": "Phone verification needs the Android app build.",
+      "not_configured": "Phone verification is not set up in this build.",
+      "no_pending_code": "Send a code first.",
+      "rate_limited": "Too many attempts today. Try again tomorrow.",
+      "invalid_token": "We could not confirm this number. Send a new code.",
+      "already_permanent": "This account is already tied to another number.",
+      "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
+      "failed": "Something went wrong. Please try again."
+    }
   }
 }

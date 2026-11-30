@@ -280,6 +280,30 @@ host-microphone input the room audio was only noise (the transcriber returned "<
 now ignores). Note for anyone generating Hindi test clips on Windows: send the text from Node, not from
 Git Bash `curl -d`, which mangles Devanagari (an earlier "Hindi" clip was gibberish for that reason).
 
+## 7b. Phone sign-in
+
+Users start as anonymous Supabase users, so clearing app data loses their complaints. Verifying a phone number
+(Firebase Phone Auth) makes the account permanent: the Edge Function `link-phone` checks the Firebase ID token
+and upgrades the anonymous user in place (alias e-mail `91<number>@phone.bolo.invalid`), so complaints stay. On a
+new device, the same number signs into that account (`verifyOtp` with a magic-link token); if the new device
+already has complaints the app asks first, because they are left behind.
+
+| Where | Setting |
+|---|---|
+| Supabase function secret | `FIREBASE_PROJECT_ID=bolo-shikayat-2501d` (`supabase secrets set ...`); optional `PHONE_LINK_DAILY_LIMIT` (default 10) |
+| `app/.env` (web only) | `EXPO_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_APP_ID` from the Firebase web app |
+| Android | `app/google-services.json` (untracked) plus the debug and release SHA-1/SHA-256 added in Firebase |
+| Firebase console | Authentication > Phone enabled; web: your domain under Authorized domains |
+
+Native phone auth needs a development build (`npx expo run:android` / EAS), not Expo Go; Expo Go and a web build
+without the env vars show a short "not available" message instead. Apply the migration (`supabase db reset`) and
+deploy with `supabase functions deploy link-phone`.
+
+Demo number: `+91 8007006017`, code `123456` (a Firebase test number, no SMS is sent). To test: Settings > Verify
+your phone, enter `8007006017`, Send code, enter `123456`. The section then shows "Phone verified". To test
+recovery: Settings > Delete my data is not needed; clear app data (or use a second emulator), open the app,
+verify the same number again, and your complaints reappear. Run the logic tests with `npm run test:functions`.
+
 ## 8. Deployment
 
 | Piece | Where | How |

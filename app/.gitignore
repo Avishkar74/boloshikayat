@@ -40,3 +40,7 @@ yarn-error.*
 /ios
 /android
 .vercel
+
+google-services.json
+fcm-key.json
+*-firebase-adminsdk-*.json

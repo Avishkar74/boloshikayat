@@ -10,7 +10,13 @@
     "thinking": "सोचि रहल छी…",
     "micDenied": "माइक्रोफोन बन्द अछि। अहाँ एकर बदला लिख सकै छी।",
     "error": "किछ गड़बड़ भेल। कृपया फेर सँ कोशिश करू।",
-    "newComplaint": "नया शिकायत"
+    "newComplaint": "नया शिकायत",
+    "transcribing": "Transcribing…",
+    "cancelRecording": "Cancel",
+    "retryVoice": "Try sending again",
+    "openSettings": "Open settings",
+    "timeLeft": "{{left}} left",
+    "recordingTime": "Recording {{elapsed}}, {{left}} left"
   },
   "readback": {
     "title": "कृपया अपने शिकायत केँ जाँच करू",
@@ -116,7 +122,10 @@
     "ipgrs_step1_rejected": "पोर्टल स्थानक विवरण स्वीकार नै केलक",
     "ipgrs_step2_rejected": "पोर्टल वर्गीकरण स्वीकार नै केलक",
     "unexpected_error": "हमर कात किछु गड़बड़ भेल",
-    "user_did_not_answer": "हमरा समय पर पोर्टलक आवश्यक विवरण नै भेटल। जखन अहाँ तैयार छी तँ 'फेरि प्रयास करू' पर टैप करू"
+    "user_did_not_answer": "हमरा समय पर पोर्टलक आवश्यक विवरण नै भेटल। जखन अहाँ तैयार छी तँ 'फेरि प्रयास करू' पर टैप करू",
+    "job_timeout": "the portal took too long to respond",
+    "worker_lost": "the filing service was interrupted",
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
   },
   "settings": {
     "profile": "अहाँक विवरण",
@@ -148,7 +157,9 @@
   "errors": {
     "keyNotSet": "{{key}} सेट नै अछि, तें ई सुविधवा बन्द अछि। .env.example देखू।",
     "backendUnavailable": "बेकएन्ड बिना चलि रहल अछि: {{reason}}",
-    "anonymousDisabled": "सुपाबेस प्रोजेक्ट (प्रमाणीकरण सिटिङ्ग्स) पर बेनामी साईन-इन बन्द अछि।"
+    "anonymousDisabled": "सुपाबेस प्रोजेक्ट (प्रमाणीकरण सिटिङ्ग्स) पर बेनामी साईन-इन बन्द अछि।",
+    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
+    "busy": "The service is busy right now. Please try again in a moment."
   },
   "onboarding": {
     "progress": "{{step}}, {{total}} मेसँ",
@@ -199,7 +210,8 @@
     "notNow": "एखन नै",
     "permissionNote": "अहाँ एकरा सब बाद में सेटिंग्स में बदलि सकै छी।",
     "againTitle": "परिचय",
-    "again": "परिचय फेर सँ देखاؤ"
+    "again": "परिचय फेर सँ देखاؤ",
+    "tryDemo": "Skip, try the demo"
   },
   "push": {
     "needsInfoTitle": "हमरा अहाँ सँ एकटा विवरण चाही",
@@ -211,7 +223,9 @@
     "doneTitle": "अहाँक शिकायत तैयार अछि",
     "doneBody": "हम पोर्टल फॉर्म भरलिहुँ आ सबमिट करै सँ पहिने रोकि देलिहुँ (अभ्यास रन)। ओकरा देखय लेल टैप करू।",
     "failedTitle": "हम अहाँक शिकायत दर्ज नै करि सकलिहुँ",
-    "failedBody": "कियाक भेल आ फेर सँ प्रयास करू, ओकरा देखय लेल टैप करू।"
+    "failedBody": "कियाक भेल आ फेर सँ प्रयास करू, ओकरा देखय लेल टैप करू।",
+    "noAnswerTitle": "We stopped waiting",
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
   },
   "needsYou": {
     "banner": "अहाँक शिकायत आगू बढ़ावय लेल हमरा अहाँ सँ किछु चाही।",
@@ -291,5 +305,83 @@
     "finalBody": "एहि मे लगभग एक मिनट लगै छै। वेब पर वा एंड्रॉइड ऐप मे एतय इस्तेमाल करू।",
     "footer": "Bolo Shikayat एकटा स्वतंत्र ओपन-सोर्स प्रोजेक्ट छै, कोनो सरकारी सेवा नै। अहाँ के पुष्टि करलाक बाद ही, आधिकारिक पोर्टल पर अहाँ के नाम पर शिकायत दर्ज कएल जाइत छै।",
     "source": "सोर्स कोड"
+  },
+  "otp": {
+    "requestClosed": "This code request has closed. Go back and start again.",
+    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+  },
+  "ticket": {
+    "reference": "Bolo reference",
+    "portalTicket": "Portal ticket",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
+  },
+  "loc": {
+    "locating": "Finding your location…",
+    "denied": "Location is off. Search for the address instead, or turn location on in settings.",
+    "unavailable": "We could not get your location. Try again, or search for the address.",
+    "retry": "Try again",
+    "openSettings": "Open settings",
+    "searchAddress": "Search address",
+    "searchLabel": "Search for an address",
+    "searchPlaceholder": "Type street, area or landmark",
+    "searchHint": "Type at least 3 letters",
+    "noResults": "No matching places found.",
+    "searchBusy": "Search is busy. Please try again in a moment.",
+    "searchRateLimited": "Too many searches. Please wait a little and try again.",
+    "searchFailed": "Search did not work. Check your connection and try again.",
+    "pickSuggestion": "Use this place: {{label}}",
+    "accuracy": "Accurate to about {{m}} m",
+    "ward": "Ward: {{ward}}",
+    "unsupportedTitle": "We don't support this area yet",
+    "unsupportedBody": "Right now we file complaints only in Bengaluru. Search for an address inside Bengaluru, or try again later.",
+    "confirmBlocked": "Confirm is off because this area is not supported yet.",
+    "mapOffline": "The map could not load. Check your internet connection.",
+    "mapLabel": "Map with the complaint location pin"
+  },
+  "phone": {
+    "title": "Verify your phone",
+    "lead": "Verify your number to keep your complaints safe. If you lose this phone or clear the app, sign in with the same number to get them back.",
+    "verifiedTitle": "Phone verified",
+    "verifiedBody": "Your complaints are saved to {{mobile}}. Sign in with this number on a new phone to get them back.",
+    "numberLabel": "Mobile number",
+    "countryCode": "Country code plus 91",
+    "sendCode": "Send code",
+    "sending": "Sending...",
+    "codeSent": "We sent a 6-digit code to {{mobile}}.",
+    "codeLabel": "6-digit code",
+    "verify": "Verify",
+    "verifying": "Verifying...",
+    "resend": "Resend code",
+    "resendIn": "Resend in {{s}} s",
+    "changeNumber": "Change number",
+    "cooldownNote": "You can ask for a new code every {{s}} seconds.",
+    "needsBuild": "Phone verification needs the Android app build. It is not available in Expo Go or this preview.",
+    "notConfigured": "Phone verification is not set up in this build.",
+    "switchTitle": "Use your saved account?",
+    "switchBody": "This number already has an account. If you continue, complaints on this phone that are not saved to a number will be left behind.",
+    "switchCancel": "Cancel",
+    "switchConfirm": "Continue",
+    "linked": "Phone verified. Your complaints are now saved to this number.",
+    "recovered": "Welcome back. Your complaints are restored.",
+    "verifyNow": "Verify now",
+    "hide": "Hide",
+    "error": {
+      "invalid_number": "Enter a valid 10-digit Indian mobile number.",
+      "invalid_code": "That code is not right. Check it and try again.",
+      "code_expired": "The code expired. Send a new one.",
+      "too_many_requests": "Too many tries. Please wait a while and try again.",
+      "network": "No connection. Check your internet and try again.",
+      "needs_native_build": "Phone verification needs the Android app build.",
+      "not_configured": "Phone verification is not set up in this build.",
+      "no_pending_code": "Send a code first.",
+      "rate_limited": "Too many attempts today. Try again tomorrow.",
+      "invalid_token": "We could not confirm this number. Send a new code.",
+      "already_permanent": "This account is already tied to another number.",
+      "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
+      "failed": "Something went wrong. Please try again."
+    }
   }
 }

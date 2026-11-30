@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, Text } from "react-native";
 import { colors, radius, space, type } from "../theme";
 
-// A dry run ends in Filed with no ticket; it reads "Ready to submit (practice run)" (TRD 7.2).
+// A prepared complaint ends in Filed with no portal ticket; it reads "Ready to file, waiting for your OTP" (TRD 7.2).
 const LOOK: Record<ComplaintState, { bg: string; fg: string; border: string }> = {
   drafted: { bg: colors.surface, fg: colors.muted, border: colors.border },
   filing: { bg: colors.surface, fg: colors.primary, border: colors.primary },
@@ -16,7 +16,7 @@ export function StateChip({ state, dryRun }: { state: ComplaintState; dryRun?: b
   const { t } = useTranslation();
   const look = LOOK[state];
   const label = state === "filed" && dryRun ? t("state.dryRunDone") : t(`state.${state}`);
-  return <Text style={[styles.chip, { backgroundColor: look.bg, color: look.fg, borderColor: look.border }]}>{label}</Text>;
+  return <Text accessibilityLabel={label} style={[styles.chip, { backgroundColor: look.bg, color: look.fg, borderColor: look.border }]}>{label}</Text>;
 }
 
 const styles = StyleSheet.create({

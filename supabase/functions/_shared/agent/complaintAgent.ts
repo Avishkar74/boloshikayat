@@ -45,6 +45,9 @@ export const isNoiseTranscript = (text: string): boolean => NOISE_ONLY.test(text
 /** Portal-specific clean-up applied to every finished complaint, e.g. the iPGRS description rules. */
 export type ComplaintFinalizer = (complaint: StructuredComplaint) => StructuredComplaint;
 
+// Error text can carry model output or the user's own words (a JSON.parse error quotes the input), so log the kind only.
+const errorSummary = (e: unknown): string => (e instanceof Error ? `${e.name}${"status" in e ? ` ${String((e as { status?: unknown }).status)}` : ""}` : typeof e);
+
 export class ComplaintAgent {
   private readonly chat: JsonChatModel;
   private readonly transcriber: Transcriber;
@@ -77,7 +80,7 @@ export class ComplaintAgent {
         }
         this.log(`llm attempt ${attempt}: invalid turn`);
       } catch (e) {
-        this.log(`llm attempt ${attempt}: ${String(e)}`);
+        this.log(`llm attempt ${attempt}: ${errorSummary(e)}`);
       }
     }
     return this.notUnderstood(req.language, transcript);
@@ -89,7 +92,7 @@ export class ComplaintAgent {
       const text = await this.transcriber.transcribe({ base64: req.audioBase64!, mimeType: req.audioMimeType! }, req.language);
       return isNoiseTranscript(text) ? "" : text;
     } catch (e) {
-      this.log(`stt failed: ${String(e)}`);
+      this.log(`stt failed: ${errorSummary(e)}`);
       return "";
     }
   }

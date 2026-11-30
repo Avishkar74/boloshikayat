@@ -77,14 +77,39 @@ export type Option = { value: string; text: string };
 const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
   .split(" ").map((w) => (w.length > 4 ? w.replace(/u$/, "") : w)).join(" ");
 
-export function pickOfficer(options: Option[], role: string, placeText: string): Option | null {
-  const place = ` ${normalize(placeText)} `;
+export type WardHint = { no?: number | null; name?: string | null };
+
+// The portal's ward number ("...BBMP -112-Domluru-..."); the numbers are the 198 BBMP ward numbers of the 2012 map.
+const optionWardNo = (o: Option): number | null => {
+  const m = /BBMP\s*-\s*(\d+)\s*-/.exec(o.text);
+  return m ? Number(m[1]) : null;
+};
+
+/**
+ * Picks the ward officer. Order: the ward number from the complaint's coordinates (exact), then the stored ward
+ * name (whole-name match), then a ward name found in the address/location text. No match means no officer is
+ * guessed. Kept as one function so the worker has a single place that decides which officer gets a complaint.
+ */
+export function pickOfficer(options: Option[], role: string, placeText: string, ward?: WardHint): Option | null {
   const candidates = options.filter((o) => o.value && o.text.toLowerCase().startsWith(role.toLowerCase()));
-  const ward = (o: Option) => normalize(o.text.split("-").slice(-2, -1)[0] ?? "");
+  // "<Role>-BBMP -<no>-<ward name>-Bengaluru Urban": the name may itself contain hyphens ("Kempe-Gowda").
+  const wardName = (o: Option) => normalize(/BBMP\s*-\s*\d+\s*-\s*(.+?)\s*-\s*[^-]*$/.exec(o.text)?.[1] ?? o.text.split("-").slice(-2, -1)[0] ?? "");
+
+  if (ward?.no != null) {
+    const byNo = candidates.find((o) => optionWardNo(o) === ward.no);
+    if (byNo) return byNo;
+  }
+  const stored = normalize(ward?.name ?? "");
+  if (stored.length > 2) {
+    const byName = candidates.find((o) => wardName(o) === stored);
+    if (byName) return byName;
+  }
+
+  const place = ` ${normalize(placeText)} `;
   // Longest ward name first, so "HAL Airport" wins over a shorter name inside it.
   return candidates
-    .filter((o) => ward(o).length > 2 && place.includes(` ${ward(o)} `))
-    .sort((a, b) => ward(b).length - ward(a).length)[0] ?? null;
+    .filter((o) => wardName(o).length > 2 && place.includes(` ${wardName(o)} `))
+    .sort((a, b) => wardName(b).length - wardName(a).length)[0] ?? null;
 }
 
 // Our category -> iPGRS classification. null means no verified mapping on the portal yet (TODO in Appendix A):

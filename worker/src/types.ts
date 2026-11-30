@@ -13,6 +13,9 @@ export type ClaimedComplaint = {
   address: string | null;
   lat: number | null;
   lng: number | null;
+  /** Ward name stored by the geocode function (BBMP ward or nearby locality text), if any. */
+  ward?: string | null;
+  pincode?: string | null;
   portal_id: string | null;
   photo_paths: string[];
   anonymous_requested?: boolean;
@@ -46,6 +49,8 @@ export interface JobQueue {
     reason?: NeedsYouReason; error?: string; screenshotPath?: string;
   }): Promise<void>;
   release(jobId: number, error: string): Promise<void>;
+  /** Fails jobs whose worker died on the last attempt (complaint -> failed, worker_lost); returns how many. */
+  reapLost(): Promise<number>;
   uploadScreenshot(path: string, png: Uint8Array): Promise<void>;
   requestInfo(jobId: number, specs: InfoRequestSpec[], otpChannel?: string): Promise<void>;
   pollInfo(jobId: number): Promise<{ state: ComplaintState; requests: PolledRequest[] }>;
@@ -53,17 +58,36 @@ export interface JobQueue {
   openOtpChannel(): Promise<OtpChannel>;
 }
 
-export type PushMessage = { title: string; body: string; url: string };
+export type PushMessage = {
+  title: string; body: string; url: string;
+  /** Event type; with the complaint id it makes the web tag (`<complaintId>:<event>`) and the Android collapse tag. */
+  event?: string;
+  tag?: string;
+  /** Android channel: "otp" (max importance) or "status". */
+  channel?: "otp" | "status";
+  /** Seconds the push service may hold the message; an OTP is useless after two minutes. */
+  ttl?: number;
+  urgent?: boolean;
+};
 export interface Notifier {
   send(tokens: PushToken[], message: PushMessage): Promise<void>;
 }
 
 /** The user stopped the wait (cancelled) or did not answer in time. */
 export class NoAnswerError extends Error {
-  readonly why: "timeout" | "cancelled";
-  constructor(why: "timeout" | "cancelled") {
+  /** "rejected": the (practice) OTP was refused more often than the retry limit allows. */
+  readonly why: "timeout" | "cancelled" | "rejected";
+  constructor(why: "timeout" | "cancelled" | "rejected") {
     super(`no answer: ${why}`);
     this.why = why;
+  }
+}
+
+/** A failure that retrying cannot fix (bad input, portal changed shape): the job fails at once. */
+export class PermanentError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PermanentError";
   }
 }
 
@@ -87,6 +111,7 @@ export type DryRunResult =
 export interface PortalFiler {
   readonly portalId: string;
   /** Fills the form, asking the citizen for what is missing, and stops before submitting. Never submits.
-   *  Without a citizen it stops at the first page that needs one. */
-  dryRun(complaint: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen): Promise<DryRunResult>;
+   *  Without a citizen it stops at the first page that needs one. When `signal` aborts (job timeout or worker
+   *  shutdown) the filer must close its browser context and stop. */
+  dryRun(complaint: ClaimedComplaint, progress: (code: StepCode) => Promise<void>, citizen?: Citizen, signal?: AbortSignal): Promise<DryRunResult>;
 }

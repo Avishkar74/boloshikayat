@@ -1,7 +1,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium, type Browser } from "playwright";
-import { IpgrsFiler } from "../src/portals/ipgrs/filer.ts";
+import { DryRunBoundaryError, guardDryRun, IpgrsFiler, normalizeMobile } from "../src/portals/ipgrs/filer.ts";
 import { pickOfficer } from "../src/portals/ipgrs/form.ts";
 import type { Citizen, ClaimedComplaint } from "../src/types.ts";
 
@@ -43,10 +43,11 @@ test("an unmapped category stops before opening the portal", async () => {
   assert.deepEqual(result, { ok: false, reason: "ipgrs_category_not_mapped:garbage" });
 });
 
-test("no ward name in the address means no officer is guessed", { timeout: 120_000 }, async () => {
+test("no ward name in the address: the officer comes from the coordinates' ward polygon", { timeout: 120_000 }, async () => {
   const result = await new IpgrsFiler(browser).dryRun(
     { ...pothole, address: "Somewhere in Bengaluru", location_text: "near my house" }, async () => {});
-  assert.equal(!result.ok && result.reason, "ipgrs_ward_officer_not_found");
+  // The address text has no ward, but lat/lng resolve to one, so the officer is found.
+  assert.notEqual(!result.ok && result.reason, "ipgrs_ward_officer_not_found");
 });
 
 test("pickOfficer matches whole ward names only, longest first", () => {
@@ -96,4 +97,134 @@ test("step 3: earlier answers are reused, so nothing is asked", { timeout: 120_0
   const result = await new IpgrsFiler(browser).dryRun(pothole, async () => {}, citizen);
   assert.ok(result.ok);
   assert.equal(result.filled.fatherSpouse, "Ravi Sharma");
+});
+
+// Wraps the real browser so a test can see every click (by selector and as a DOM event), every context opened and
+// closed, and every request that left the page.
+function spyBrowser() {
+  const log = { selectorClicks: [] as string[], domClicks: [] as string[], opened: 0, closed: 0, requests: [] as string[] };
+  const spy = new Proxy(browser, {
+    get(target, prop) {
+      if (prop !== "newContext") { const v = Reflect.get(target, prop, target); return typeof v === "function" ? v.bind(target) : v; }
+      return async (...a: Parameters<Browser["newContext"]>) => {
+        const ctx = await target.newContext(...a);
+        log.opened++;
+        await ctx.exposeFunction("__spyClick", (id: string) => { log.domClicks.push(id); });
+        await ctx.addInitScript(() => {
+          document.addEventListener("click", (e) => {
+            const t = e.target as Element;
+            const hit = t.closest?.("#btnOtpGenerate, #subgrie");
+            if (hit) (window as unknown as { __spyClick(id: string): void }).__spyClick(hit.id);
+          }, true); // capture phase, before the page's own listeners
+        });
+        const close = ctx.close.bind(ctx);
+        ctx.close = async (...x) => { log.closed++; return close(...x); };
+        ctx.on("request", (r) => log.requests.push(`${r.method()} ${r.url()}`));
+        const newPage = ctx.newPage.bind(ctx);
+        ctx.newPage = async () => {
+          const page = await newPage();
+          const click = page.click.bind(page);
+          page.click = ((sel: string, ...r: never[]) => { log.selectorClicks.push(sel); return click(sel, ...r); }) as typeof page.click;
+          return page;
+        };
+        return ctx;
+      };
+    },
+  }) as Browser;
+  return { spy, log };
+}
+
+const fullCitizen = (): Citizen => ({
+  profile: { full_name: "Priya Sharma", mobile: "+91 98765-43210", language: "en" },
+  answers: { gender: "2", father_spouse_name: "Ravi Sharma" },
+  practiceOtp: true, ask: async () => assert.fail("nothing to ask"), askOtp: async () => "12345",
+});
+
+test("dry-run boundary: Send OTP and Submit are never clicked, by selector, in the DOM, or as a POST", { timeout: 120_000 }, async () => {
+  const { spy, log } = spyBrowser();
+  const result = await new IpgrsFiler(spy).dryRun(pothole, async () => {}, fullCitizen());
+  assert.ok(result.ok, `stopped: ${!result.ok && result.reason}`);
+  assert.ok(log.selectorClicks.length > 3, "the spy saw the form being filled");
+  for (const forbidden of ["#btnOtpGenerate", "#subgrie"]) assert.ok(!log.selectorClicks.some((c) => c.includes(forbidden.slice(1))), `clicked ${forbidden}`);
+  assert.deepEqual(log.domClicks, [], "no click event reached Send OTP or Submit");
+  assert.deepEqual(log.requests.filter((r) => /otp|submit|save|register/i.test(r)), [], "no request to an OTP or submit endpoint");
+  assert.equal(log.opened, log.closed, "context closed");
+});
+
+test("dry-run boundary: the guarded page refuses a click on Send OTP or Submit", { timeout: 60_000 }, async () => {
+  const ctx = await browser.newContext();
+  try {
+    const page = await ctx.newPage();
+    guardDryRun(page);
+    for (const sel of ["#btnOtpGenerate", "#subgrie", "button#subgrie"]) {
+      await assert.rejects(page.click(sel), (e) => e instanceof DryRunBoundaryError && /refused to click/.test((e as Error).message), sel);
+      await assert.rejects(page.dispatchEvent(sel, "click"), DryRunBoundaryError, sel);
+    }
+  } finally { await ctx.close(); }
+});
+
+test("a point outside the Bengaluru wards (Hosur, swapped lat/lng, NaN) is not filed; no browser is opened", async () => {
+  const { spy, log } = spyBrowser();
+  for (const [lat, lng, reason] of [
+    [12.7409, 77.8253, "location_outside_bengaluru"], // Hosur
+    [12.7209, 77.2816, "location_outside_bengaluru"], // Ramanagara
+    [12.7107, 77.6963, "location_outside_bengaluru"], // Anekal
+    [77.6387, 12.9609, "location_outside_bengaluru"], // lat/lng swapped
+    [NaN, 77.6, "location_missing"], [12.9, Infinity, "location_missing"], [null, 77.6, "location_missing"],
+  ] as [number, number, string][]) {
+    const r = await new IpgrsFiler(spy).dryRun({ ...pothole, lat, lng }, async () => {});
+    assert.deepEqual(r, { ok: false, reason }, `${lat},${lng}`);
+  }
+  assert.equal(log.opened, 0);
+});
+
+test("Bengaluru centre routes: MG Road gets a ward officer", { timeout: 120_000 }, async () => {
+  const r = await new IpgrsFiler(browser).dryRun({ ...pothole, address: "MG Road, Bengaluru", location_text: "MG Road", lat: 12.9756, lng: 77.6068 }, async () => {});
+  assert.ok(r.ok, `stopped: ${!r.ok && r.reason}`);
+});
+
+test("an abort closes the browser context and rejects, so nothing keeps running", { timeout: 60_000 }, async () => {
+  const { spy, log } = spyBrowser();
+  const stop = new AbortController();
+  const run = new IpgrsFiler(spy).dryRun(pothole, async (code) => { if (code === "filling_details") stop.abort(new Error("stop")); }, undefined, stop.signal);
+  await assert.rejects(run);
+  assert.equal(log.opened, 1);
+  assert.equal(log.closed >= 1, true);
+  // an already-aborted signal opens nothing
+  const before = log.opened;
+  await assert.rejects(new IpgrsFiler(spy).dryRun(pothole, async () => {}, undefined, AbortSignal.abort(new Error("late"))));
+  assert.equal(log.opened, before);
+});
+
+test("the context is closed when the dry run throws, and when setup fails", { timeout: 60_000 }, async () => {
+  const { spy, log } = spyBrowser();
+  await assert.rejects(new IpgrsFiler(spy).dryRun(pothole, async () => { throw new Error("progress failed"); }), /progress failed/);
+  assert.equal(log.opened, log.closed);
+  // setup failure: a browser whose context cannot be configured must not leak it
+  let closed = 0;
+  const broken = { newContext: async () => ({ addInitScript: async () => { throw new Error("setup"); }, close: async () => { closed++; } }) } as unknown as Browser;
+  await assert.rejects(new IpgrsFiler(broken).dryRun(pothole, async () => {}), /setup/);
+  assert.equal(closed, 1);
+});
+
+test("a browser factory is used, so a crashed Chromium can be replaced", { timeout: 120_000 }, async () => {
+  let asked = 0;
+  const r = await new IpgrsFiler(async () => { asked++; return browser; }).dryRun(pothole, async () => {});
+  assert.ok(r.ok);
+  assert.equal(asked, 1);
+});
+
+test("mobile numbers are normalised; the profile's +91 form is accepted without asking", async () => {
+  assert.equal(normalizeMobile("+91 98765-43210"), "9876543210");
+  assert.equal(normalizeMobile("09876543210"), "9876543210");
+  assert.equal(normalizeMobile("919876543210"), "9876543210");
+  assert.equal(normalizeMobile("12345"), "12345");
+  assert.equal(normalizeMobile(null), "");
+});
+
+test("pickOfficer reads ward names that contain hyphens", () => {
+  const opts = [{ value: "9", text: "Assistant Executive Engineer-BBMP -45-Kempe-Gowda-Bengaluru Urban" }];
+  assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "near Kempe Gowda circle")?.value, "9");
+  assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "elsewhere", { no: 45 })?.value, "9");
+  assert.equal(pickOfficer(opts, "Assistant Executive Engineer", "elsewhere", { no: 46 }), null);
 });

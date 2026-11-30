@@ -7,3 +7,4 @@ node_modules/
 # worker artifacts
 worker/screenshots/
 worker/test-results/
+supabase/functions/deno.lock

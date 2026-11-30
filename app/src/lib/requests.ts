@@ -36,8 +36,15 @@ export function watchRequests(onChange: () => void): () => void {
   return () => { supabase.removeChannel(channel); };
 }
 
-/** Saves this device's push address for the signed-in user (TRD 8.1). */
+/** Saves this device's push address for the signed-in user (TRD 8.1). Refreshes last_seen, and moves a token
+ * that another user registered earlier on this device to the current user. */
 export async function savePushToken(token: string, platform: string): Promise<void> {
-  const { error } = await supabase.from("push_tokens").upsert({ token, platform }, { onConflict: "user_id,token", ignoreDuplicates: true });
+  const { error } = await supabase.rpc("register_push_token", { p_token: token, p_platform: platform });
+  if (error) throw error;
+}
+
+/** Forgets this device's push address (sign-out). */
+export async function forgetPushToken(token: string): Promise<void> {
+  const { error } = await supabase.rpc("unregister_push_token", { p_token: token });
   if (error) throw error;
 }

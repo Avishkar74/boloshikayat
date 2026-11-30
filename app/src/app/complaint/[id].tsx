@@ -2,15 +2,17 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { localeTag } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MapPicker } from "../../components/MapPicker";
 import { NeedsYouCard } from "../../components/NeedsYouCard";
 import { StateChip } from "../../components/StateChip";
+import { TicketBlock } from "../../components/TicketBlock";
 import {
   cancelComplaint, getComplaint, retryComplaint, signedUrl, watchComplaints, type ComplaintRow, type StepRow,
 } from "../../lib/complaints";
 import { currentLanguage } from "../../i18n";
+import { notify } from "../../lib/dialog";
 import { colors, radius, space, type } from "../../theme";
 
 // Complaint detail (PRD story 5): full text, photo, map, activity log streamed live, the dry-run screenshot,
@@ -22,25 +24,44 @@ export default function ComplaintDetail() {
   const [data, setData] = useState<{ complaint: ComplaintRow; steps: StepRow[]; screenshotPath: string | null } | null>(null);
   const [images, setImages] = useState<{ photos: string[]; screenshot: string | null }>({ photos: [], screenshot: null });
   const [busy, setBusy] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
-  const load = useCallback(() => getComplaint(id).then(setData).catch(() => {}), [id]);
+  const load = useCallback(() => getComplaint(id).then((d) => { setData(d); setLoadError(false); }).catch(() => setLoadError(true)), [id]);
   useEffect(() => { load(); return watchComplaints(load, id); }, [id, load]);
 
   useEffect(() => {
     if (!data) return;
+    let stale = false;
     Promise.all([
       Promise.all(data.complaint.photo_paths.map((p) => signedUrl("complaint-photos", p))),
       data.screenshotPath ? signedUrl("dry-run-screenshots", data.screenshotPath) : Promise.resolve(null),
-    ]).then(([photos, screenshot]) => setImages({ photos: photos.filter(Boolean) as string[], screenshot }));
+    ]).then(([photos, screenshot]) => { if (!stale) setImages({ photos: photos.filter(Boolean) as string[], screenshot }); })
+      .catch(() => {}); // a missing image only hides it
+    return () => { stale = true; };
   }, [data?.complaint.photo_paths.join(","), data?.screenshotPath]);
 
+  if (!data && loadError) {
+    return (
+      <SafeAreaView style={[styles.screen, styles.center, { padding: space.xl }]}>
+        <Text style={styles.text} accessibilityRole="alert">{t("home.error")}</Text>
+        <Pressable style={[styles.primary, { flex: 0, alignSelf: "stretch", marginTop: space.lg }]} onPress={() => { setLoadError(false); void load(); }}
+          accessibilityRole="button" accessibilityLabel={t("detail.retry")}>
+          <Text style={styles.primaryText}>{t("detail.retry")}</Text>
+        </Pressable>
+        <Pressable style={[styles.secondary, { flex: 0, alignSelf: "stretch", marginTop: space.sm }]} onPress={() => router.back()}
+          accessibilityRole="button" accessibilityLabel={t("detail.back")}>
+          <Text style={styles.secondaryText}>{t("detail.back")}</Text>
+        </Pressable>
+      </SafeAreaView>
+    );
+  }
   if (!data) return <View style={styles.center}><ActivityIndicator color={colors.primary} /></View>;
   const c = data.complaint;
   const time = (iso: string) => new Date(iso).toLocaleTimeString(localeTag(currentLanguage()), { timeStyle: "short" });
 
   async function act(fn: (id: string) => Promise<void>) {
     setBusy(true);
-    try { await fn(c.id); await load(); } catch { Alert.alert(t("home.error")); } finally { setBusy(false); }
+    try { await fn(c.id); await load(); } catch { notify(t("home.error")); } finally { setBusy(false); }
   }
 
   return (
@@ -57,16 +78,18 @@ export default function ComplaintDetail() {
           {t(`category.${c.category}`)} · {t(`severity.${c.severity}`)} · {c.portal_id ? t(`portal.${c.portal_id}`) : t("complaints.noPortal")}
         </Text>
 
+        <TicketBlock complaintId={c.id} portalTicket={c.ticket_number} />
+
         {c.state === "needs_you" && <NeedsYouCard complaintId={c.id} />}
 
         {c.state === "failed" && (
           <View style={styles.failBox}>
             <Text style={styles.failText}>{t("detail.failed", { reason: t(`reasons.${(c.failure_reason ?? "").split(":")[0]}`, { defaultValue: c.failure_reason ?? "" }) })}</Text>
             <View style={styles.actions}>
-              <Pressable style={styles.primary} disabled={busy} onPress={() => act(retryComplaint)} accessibilityRole="button">
+              <Pressable style={styles.primary} disabled={busy} onPress={() => act(retryComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.retry")} accessibilityState={{ disabled: busy }}>
                 <Text style={styles.primaryText}>{t("detail.retry")}</Text>
               </Pressable>
-              <Pressable style={styles.secondary} disabled={busy} onPress={() => act(cancelComplaint)} accessibilityRole="button">
+              <Pressable style={styles.secondary} disabled={busy} onPress={() => act(cancelComplaint)} accessibilityRole="button" accessibilityLabel={t("detail.cancel")} accessibilityState={{ disabled: busy }}>
                 <Text style={styles.secondaryText}>{t("detail.cancel")}</Text>
               </Pressable>
             </View>
@@ -104,7 +127,7 @@ export default function ComplaintDetail() {
         {images.photos.length > 0 && (
           <Section title={t("photo.title")}>
             <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap" }}>
-              {images.photos.map((u) => <Image key={u} source={{ uri: u }} style={styles.photo} />)}
+              {images.photos.map((u) => <Image key={u} source={{ uri: u }} style={styles.photo} accessibilityLabel={t("photo.thumbnail")} />)}
             </View>
           </Section>
         )}

@@ -89,7 +89,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
   const practice = data.complaints.filter((c) => c.state === "filed" && !c.ticket_number).length;
   const stats: [string, number][] = [
     ["Users", data.profiles.length], ["Complaints", data.complaints.length], ["Filing now", count("filing")],
-    ["Needs user", count("needs_you")], ["Practice runs done", practice], ["Failed", count("failed")],
+    ["Needs user", count("needs_you")], ["Ready to file", practice], ["Failed", count("failed")],
   ];
 
   return (

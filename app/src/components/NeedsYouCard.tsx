@@ -1,11 +1,30 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { otpErrorKey } from "../lib/errors";
 import { answerRequest, openRequests, sendOtp, watchRequests, type InfoRequest } from "../lib/requests";
 import { colors, radius, space, type } from "../theme";
 
 // What the filing worker is waiting for on this complaint (TRD decision 24): each detail with the reason
 // the portal needs it, or the OTP. Answers go back while the worker keeps the portal form open.
+
+/** Maps a send-otp failure to a message key (the function answers {error} with 409/502). */
+async function errorKey(e: unknown): Promise<string> {
+  // answer_info_request (a Postgres function) fails with the code as the message: request_closed or invalid_answer.
+  const message = (e as { message?: string } | null)?.message;
+  if (message === "request_closed" || message === "invalid_answer") return otpErrorKey(undefined, message);
+  try {
+    const res = (e as { context?: Response }).context;
+    const code = res ? ((await res.clone().json().catch(() => null)) as { error?: string } | null)?.error : undefined;
+    return otpErrorKey(res?.status, code);
+  } catch { /* fall through */ }
+  return "home.error";
+}
+
+/** A server-supplied pattern that is not a valid regex must not crash the form: the server still validates. */
+function matches(pattern: string, v: string): boolean {
+  try { return new RegExp(pattern).test(v); } catch { return true; }
+}
 
 export function NeedsYouCard({ complaintId }: { complaintId: string }) {
   const { t } = useTranslation();
@@ -14,7 +33,7 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
   const [invalid, setInvalid] = useState<Record<number, boolean>>({});
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(() => openRequests(complaintId).then(setRequests).catch(() => {}), [complaintId]);
   useEffect(() => { load(); return watchRequests(load); }, [load]);
@@ -25,13 +44,13 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
   const reason = (r: InfoRequest) => t(`needsYou.reason.${r.field}`, { defaultValue: r.reason });
   const otpOnly = requests.every((r) => r.kind === "otp");
   const valid = (r: InfoRequest, v: string) =>
-    r.kind === "otp" ? /^\d{4,8}$/.test(v) : !!v && (!r.pattern || new RegExp(r.pattern).test(v));
+    r.kind === "otp" ? /^\d{4,8}$/.test(v) : !!v && (!r.pattern || matches(r.pattern, v));
 
   async function submit() {
     const bad = Object.fromEntries(requests.map((r) => [r.id, !valid(r, (values[r.id] ?? "").trim())]));
     setInvalid(bad);
     if (Object.values(bad).some(Boolean)) return;
-    setBusy(true); setError(false);
+    setBusy(true); setError(null);
     try {
       for (const r of requests) {
         const v = values[r.id]!.trim();
@@ -39,8 +58,8 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
       }
       setSent(true); setValues({});
       await load();
-    } catch {
-      setError(true);
+    } catch (e) {
+      setError(await errorKey(e));
     } finally {
       setBusy(false);
     }
@@ -60,7 +79,7 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
                 const on = values[r.id] === o.value;
                 const name = t(`needsYou.option.${o.label.toLowerCase()}`, { defaultValue: o.label });
                 return (
-                  <Pressable key={o.value} onPress={() => setValues({ ...values, [r.id]: o.value })} accessibilityRole="radio"
+                  <Pressable key={o.value} onPress={() => setValues((x) => ({ ...x, [r.id]: o.value }))} accessibilityRole="radio"
                     accessibilityState={{ checked: on }} accessibilityLabel={name} style={[styles.option, on && styles.optionOn]}>
                     <Text style={[styles.optionText, on && styles.optionTextOn]}>{name}</Text>
                   </Pressable>
@@ -71,7 +90,7 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
             <TextInput
               style={[styles.input, invalid[r.id] && styles.inputBad, r.kind === "otp" && styles.otp]}
               value={values[r.id] ?? ""}
-              onChangeText={(v) => { setValues({ ...values, [r.id]: v }); setInvalid({ ...invalid, [r.id]: false }); }}
+              onChangeText={(v) => { setValues((x) => ({ ...x, [r.id]: v })); setInvalid((x) => ({ ...x, [r.id]: false })); }}
               accessibilityLabel={label(r)}
               placeholder={r.kind === "otp" ? t("needsYou.otpPlaceholder") : undefined}
               keyboardType={r.kind === "otp" || r.field === "mobile" ? "number-pad" : "default"}
@@ -83,7 +102,7 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
           {invalid[r.id] && <Text accessibilityRole="alert" style={styles.bad}>{t("needsYou.invalid")}</Text>}
         </View>
       ))}
-      {error && <Text accessibilityRole="alert" style={styles.bad}>{t("home.error")}</Text>}
+      {error && <Text accessibilityRole="alert" style={styles.bad}>{t(error)}</Text>}
       <Pressable onPress={submit} disabled={busy} accessibilityRole="button" accessibilityLabel={t("needsYou.send")}
         style={[styles.button, busy && { opacity: 0.6 }]}>
         <Text style={styles.buttonText}>{busy ? t("needsYou.sending") : t("needsYou.send")}</Text>

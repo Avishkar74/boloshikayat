@@ -1,6 +1,6 @@
 import { Stack, router, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Platform, Text, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -16,6 +16,8 @@ export default function RootLayout() {
   const [onboardingLoaded, setOnboardingLoaded] = useState(false);
   const [session, setSession] = useState<"none" | "starting" | "done">("none");
   const [problem, setProblem] = useState<string | null>(null);
+  const pendingUrl = useRef<string | null>(null);
+  const flush = useRef<() => void>(() => {});
 
   // Sign in the anonymous user (the MVP identity, TRD 13.1) and read whether onboarding was completed.
   // If the backend is not configured or reachable, the app still opens and says why (graceful degradation).
@@ -25,7 +27,8 @@ export default function RootLayout() {
   const citizen = !path.startsWith("/admin") && !(Platform.OS === "web" && path === "/");
   useEffect(() => {
     loadOnboarding().finally(() => setOnboardingLoaded(true));
-    return onNotificationOpen((url) => router.push(url as never));
+    // A tap (or a cold start from a tap) can arrive before the screens exist; it waits in pendingUrl until ready.
+    return onNotificationOpen((url) => { pendingUrl.current = url; flush.current(); });
   }, []);
   useEffect(() => {
     if (!citizen || session !== "none") return;
@@ -38,6 +41,13 @@ export default function RootLayout() {
   }, [citizen]);
 
   const ready = onboardingLoaded && (!citizen || session === "done");
+  flush.current = () => {
+    if (!ready || !pendingUrl.current) return;
+    const url = pendingUrl.current;
+    pendingUrl.current = null;
+    router.push(url as never);
+  };
+  useEffect(() => { flush.current(); }, [ready]);
   if (!ready) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.bg, padding: 24 }}>

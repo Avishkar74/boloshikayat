@@ -1,30 +1,35 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { WebView } from "react-native-webview";
 import { colors, radius } from "../theme";
-import { mapHtml, type Props } from "./mapHtml";
+import { mapHtml, parseMove, type Props } from "./mapHtml";
 
-// Map with a draggable pin (TRD 4.4). Leaflet + OpenStreetMap tiles in a WebView, so no Maps API key ships
-// in the app. shortcut: OSM's public tile server allows light use with attribution only; move to a tile
-// provider or Google Maps (with the restricted key) before public launch.
+// Map with a draggable pin (TRD 4.4). Leaflet (bundled) + CARTO Voyager tiles (OpenStreetMap data) in a
+// WebView, so no Maps API key ships in the app.
 
 export function MapPicker({ lat, lng, onMove, height = 180 }: Props) {
-  // The page is built once from the starting point; later pin moves stay inside the WebView, so the
-  // parent can store the moved position without reloading the map.
+  const { t } = useTranslation();
+  const ref = useRef<InstanceType<typeof WebView>>(null);
+  // The page is built once from the starting point; later coordinates (a slow GPS fix, a searched address)
+  // are pushed into the live page with __move, and pin drags stay inside it.
   const [start] = useState({ lat, lng });
   const draggable = !!onMove;
-  const source = useMemo(() => ({ html: mapHtml(start.lat, start.lng, draggable, colors.primary) }), [start, draggable]);
+  const offline = t("loc.mapOffline");
+  const source = useMemo(() => ({ html: mapHtml(start.lat, start.lng, draggable, colors.primary, offline) }), [start, draggable, offline]);
+  const push = () => ref.current?.injectJavaScript(`window.__move&&window.__move(${Number(lat)},${Number(lng)});true;`);
+  useEffect(push, [lat, lng]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <View style={[styles.wrap, { height }]}>
+    <View style={[styles.wrap, { height }]} accessible accessibilityLabel={t("loc.mapLabel")}>
       <WebView
+        ref={ref}
         source={source}
         originWhitelist={["*"]}
         scrollEnabled={false}
+        onLoadEnd={push}
         onMessage={(e) => {
-          try {
-            const p = JSON.parse(e.nativeEvent.data) as { lat: number; lng: number };
-            onMove?.(p.lat, p.lng);
-          } catch { /* ignore malformed messages */ }
+          const p = parseMove(e.nativeEvent.data);
+          if (p) onMove?.(p.lat, p.lng);
         }}
       />
     </View>
