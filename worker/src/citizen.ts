@@ -83,6 +83,10 @@ export function createCitizen({ job, complaint, profile, answers }: ClaimedJob, 
 
     ask,
 
+    async showLive(png) {
+      await queue.uploadScreenshot(`${complaint.user_id}/${complaint.id}/${job.id}-live.png`, png);
+    },
+
     async approve({ mode, fields, screenshot }) {
       const screenshotPath = `${complaint.user_id}/${complaint.id}/${job.id}-review.png`;
       await queue.uploadScreenshot(screenshotPath, screenshot);

@@ -151,7 +151,9 @@
     "fileYourself": "Or file it yourself on {{portal}}",
     "deleteDraft": "Delete this draft",
     "deleteDraftTitle": "Delete this draft?",
-    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government."
+    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government.",
+    "live": "What the agent is doing now",
+    "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
   "reasons": {
     "ipgrs_category_not_mapped": "ഈ തരത്തിലുള്ള പ്രശ്നത്തിന് പോർട്ടലിൽ ഇതുവരെ അനുയോജ്യമായ വിഭാഗമില്ല",

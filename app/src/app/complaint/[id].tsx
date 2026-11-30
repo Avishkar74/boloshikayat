@@ -16,6 +16,7 @@ import { Heading, useTextStyle } from "../../components/typo";
 import { currentLanguage } from "../../i18n";
 import { confirmComplaint, discardComplaint, fixAddressAndRetry, retryComplaint, signedUrl, type ComplaintRow } from "../../lib/complaints";
 import { portalName } from "../../lib/portalName";
+import { userId } from "../../lib/supabase";
 import { useComplaintLive } from "../../lib/useComplaintLive";
 import { radii, spacing, tokens } from "../../theme";
 import { Button, Callout, Card, LinkButton, pillForPhase, Screen, Sheet, StatusPill, useConfirm } from "../../ui";
@@ -29,6 +30,32 @@ export default function ComplaintScreen() {
 }
 
 const goBack = () => { if (router.canGoBack()) router.back(); else router.replace("/complaints"); };
+
+/** What the agent's browser shows right now: the worker uploads a picture every 2 s while it works. */
+function LiveView({ complaintId, jobId }: { complaintId: string; jobId: number }) {
+  const { t } = useTranslation();
+  const text = useTextStyle();
+  const [uri, setUri] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const tick = async () => {
+      const url = await signedUrl("dry-run-screenshots", `${await userId()}/${complaintId}/${jobId}-live.png`).catch(() => null);
+      if (alive && url) setUri(`${url}&t=${Date.now()}`);
+    };
+    void tick();
+    const timer = setInterval(() => { void tick(); }, 3000);
+    return () => { alive = false; clearInterval(timer); };
+  }, [complaintId, jobId]);
+  if (!uri) return null;
+  return (
+    <Card>
+      <Heading level={2}>{t("detail.live")}</Heading>
+      <Text style={text("caption", tokens.muted)}>{t("detail.liveNote")}</Text>
+      <Image source={{ uri }} style={styles.screenshot} resizeMode="contain" accessibilityLabel={t("detail.live")}
+        onError={() => setUri(null)} />
+    </Card>
+  );
+}
 
 function ComplaintDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -83,6 +110,8 @@ function ComplaintDetail() {
           {action}
         </>
       )}
+
+      {data.job && (c.state === "filing" || c.state === "needs_you") ? <LiveView complaintId={c.id} jobId={data.job.id} /> : null}
 
       <Card>
         <Heading level={2}>{t("detail.whatFiled")}</Heading>

@@ -167,6 +167,7 @@ export class IpgrsFiler implements PortalFiler {
 
     const browser = typeof this.browser === "function" ? await this.browser() : this.browser;
     let context: BrowserContext | undefined;
+    let onAbortStop = () => {};
     // On abort (job timeout, shutdown) close the browser context at once, which also unblocks every pending
     // Playwright call, so nothing keeps running in Chromium after the runner gave up on this job.
     const onAbort = () => { void context?.close().catch(() => {}); };
@@ -176,6 +177,16 @@ export class IpgrsFiler implements PortalFiler {
       await swallowUntilApproved(context);
       if (signal?.aborted) throw signal.reason;
       const page = await context.newPage();
+      // A picture every 2 s for the app, the OTP box masked; it never fails the filing.
+      let watching = !!citizen?.showLive;
+      void (async () => {
+        while (watching && !page.isClosed()) {
+          const png = await page.screenshot({ mask: [page.locator(S.otp)] }).catch(() => null);
+          if (png && watching) await citizen!.showLive!(png).catch(() => {});
+          await new Promise((r) => setTimeout(r, 2000));
+        }
+      })();
+      onAbortStop = () => { watching = false; };
       let approved = false;
       guardUntilApproved(page, () => approved);
       await progress("opening_portal");
@@ -235,6 +246,7 @@ export class IpgrsFiler implements PortalFiler {
       await page.evaluate(() => { (window as { boloApproved?: boolean }).boloApproved = true; });
       return await this.submit(page, citizen, progress, filled);
     } finally {
+      onAbortStop();
       signal?.removeEventListener("abort", onAbort);
       await context?.close().catch(() => {}); // a failing close must not hide the real error
     }
