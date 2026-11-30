@@ -28,7 +28,7 @@ async function fix(): Promise<Fix | "timeout" | null> {
   if (known && fresh) return { lat: known.coords.latitude, lng: known.coords.longitude, accuracyM: known.coords.accuracy };
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<"timeout">((resolve) => { timer = setTimeout(() => resolve("timeout"), FIX_TIMEOUT_MS); });
-  const pos = Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced, mayShowUserSettingsDialog: false }).catch(() => null);
+  const pos = Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High, mayShowUserSettingsDialog: false }).catch(() => null);
   const got = await Promise.race([pos, timeout]);
   clearTimeout(timer);
   if (got === "timeout" || got === null) return got;

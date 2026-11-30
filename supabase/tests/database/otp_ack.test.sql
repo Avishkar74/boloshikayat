@@ -3,6 +3,7 @@ select plan(8);
 delete from public.filing_jobs;
 
 insert into auth.users (id, email) values ('11111111-1111-1111-1111-111111111111', 'a@test.local');
+update public.profiles set onboarded_at = now() where id in (select id from auth.users where email like '%@test.local'); -- only onboarded users file (decision 32)
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
 insert into public.complaints (id, category, summary, description, severity, city, portal_id)

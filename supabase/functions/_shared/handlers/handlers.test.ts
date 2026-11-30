@@ -106,9 +106,10 @@ test("a missing service key is 503 key_not_set, never a crash", async () => {
 
 const turnOk = { reply: "Ok", ready: false, complaint: null, transcript: "hello" };
 const textBody = { language: "en", mode: "text", history: [], text: "hello" };
-function converse(over: { agent?: (t: import("../usage/guard.ts").BusyTracker) => TurnAgent; usage?: Response; auth?: Response } = {}) {
+function converse(over: { agent?: (t: import("../usage/guard.ts").BusyTracker) => TurnAgent; usage?: Response; auth?: Response; profile?: Response } = {}) {
   const usageCalls: unknown[] = [];
   const { f } = fakeFetch((url, init) => {
+    if (url.includes("/rest/v1/profiles?")) return over.profile ?? reply([{ onboarded_at: "2026-11-30T00:00:00Z" }]);
     if (url.endsWith("/rpc/consume_usage")) {
       usageCalls.push(JSON.parse(String(init.body)));
       return over.usage ?? reply([{ allowed: true, converse_calls: 1, audio_calls: 0 }]);
@@ -120,6 +121,19 @@ function converse(over: { agent?: (t: import("../usage/guard.ts").BusyTracker) =
   });
   return { handler, usageCalls };
 }
+
+test("converse: a user who has not finished onboarding is refused before any quota or model call", async () => {
+  for (const [profile, status, error] of [
+    [reply([{ onboarded_at: null }]), 403, "onboarding_required"],
+    [reply([]), 403, "onboarding_required"],
+    [reply({ message: "down" }, 500), 503, "usage_check_failed"],
+  ] as const) {
+    const { handler, usageCalls } = converse({ profile, agent: () => ({ turn: async () => { throw new Error("model called"); } }) });
+    const r = await handler(post(textBody));
+    assert.deepEqual([r.status, (await r.json()).error], [status, error]);
+    assert.deepEqual(usageCalls, []);
+  }
+});
 
 test("converse: 200 with the turn and the mode; history is capped", async () => {
   let seen = 0;

@@ -7,12 +7,9 @@ import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LanguagePicker } from "../../components/LanguagePicker";
-import { PhoneSignIn } from "../../components/PhoneSignIn";
-import { useAccount } from "../../lib/account";
+import { refreshAccount, useAccount } from "../../lib/account";
 import { confirmAction, notify } from "../../lib/dialog";
 import { enablePush, forgetPush, pushPermission } from "../../lib/push";
-import { onboardingEnabled, resetOnboarding } from "../../lib/onboarding";
-import { getPhoneStatus, type PhoneStatus } from "../../lib/phoneLink";
 import { deleteMyData, getProfile, saveProfile, type Profile } from "../../lib/profile";
 import { normalizeProfile, validateProfile } from "../../lib/validation";
 import { supabase } from "../../lib/supabase";
@@ -20,38 +17,40 @@ import { colors, radius, space, type } from "../../theme";
 
 // Profile and settings (TRD 4.5): language, details, permission status, delete my data.
 
-type Field = "full_name" | "mobile" | "email" | "city";
+type Field = "full_name" | "mobile" | "email" | "city" | "father_name" | "address";
 
 export default function Settings() {
   const { t } = useTranslation();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [saved, setSaved] = useState(false);
   const [perms, setPerms] = useState<Record<string, boolean>>({});
-  const [phone, setPhone] = useState<PhoneStatus>({ verified: false, mobile: null });
+  const account = useAccount();
   const savedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(savedTimer.current), []);
-  const refreshPhone = useCallback(() => { getPhoneStatus().then(setPhone).catch(() => {}); }, []);
-  const signedIn = useAccount() === "account";
 
   useFocusEffect(useCallback(() => {
     getProfile().then(setProfile).catch(() => {});
-    refreshPhone();
     Promise.all([getRecordingPermissionsAsync(), Location.getForegroundPermissionsAsync(), getCameraPermissionsAsync(), pushPermission()])
       .then(([mic, loc, cam, push]) => setPerms({ microphone: mic.granted, location: loc.granted, camera: cam.granted, notifications: push }))
       .catch(() => {});
-  }, [refreshPhone]));
+  }, []));
 
   async function onSave() {
     if (!profile) return;
-    const input = { full_name: profile.full_name ?? "", mobile: profile.mobile ?? "", email: profile.email ?? "", city: profile.city ?? "" };
+    const input = {
+      full_name: profile.full_name ?? "", mobile: profile.mobile ?? "", email: profile.email ?? "", city: profile.city ?? "",
+      father_name: profile.father_name ?? "", address: profile.address ?? "",
+    };
     const errors = validateProfile(input);
     if (errors.full_name) return notify(t(`onboarding.error.${errors.full_name}`, { field: t("settings.name") }));
     if (errors.mobile) return notify(t("settings.invalidMobile"));
-    if (errors.email) return notify(t("settings.invalidEmail"));
+    if (errors.father_name) return notify(t(`onboarding.error.${errors.father_name}`, { field: t("onboarding.field.father_name") }));
+    if (errors.address) return notify(t(`onboarding.error.${errors.address}`, { field: t("onboarding.field.address") }));
     try {
       await saveProfile(normalizeProfile(input));
-    } catch {
-      return notify(t("home.error"));
+    } catch (e) {
+      // 23505: the number belongs to another account
+      return notify(t((e as { code?: string }).code === "23505" ? "onboarding.mobileTaken" : "home.error"));
     }
     setSaved(true);
     clearTimeout(savedTimer.current);
@@ -66,28 +65,20 @@ export default function Settings() {
     try {
       await forgetPush(); // stop push to this device before the account goes
       await deleteMyData();
-      await supabase.auth.signOut();
-      const { error } = await supabase.auth.signInAnonymously(); // MVP: a fresh development user
-      if (error) throw error;
-      setProfile(await getProfile());
-      refreshPhone();
       notify(t("settings.deleted"));
+      await refreshAccount(); // the account has no details now, so the app asks for them again
     } catch {
       notify(t("home.error"));
     }
   }
 
-  // Only this device is signed out. The web goes to the landing page; the app carries on as a fresh guest.
+  // Only this device is signed out.
   async function onSignOut() {
     try {
       await forgetPush();
-      if (Platform.OS === "web") router.replace("/");
-      await supabase.auth.signOut({ scope: "local" });
-      if (Platform.OS === "web") return;
-      const { error } = await supabase.auth.signInAnonymously();
+      router.replace(Platform.OS === "web" ? "/" : "/signin");
+      const { error } = await supabase.auth.signOut({ scope: "local" });
       if (error) throw error;
-      setProfile(await getProfile());
-      refreshPhone();
     } catch {
       notify(t("home.error"));
     }
@@ -97,7 +88,7 @@ export default function Settings() {
     <View style={{ marginTop: space.md }}>
       <Text style={styles.label}>{label}</Text>
       <TextInput style={styles.input} value={profile?.[key] ?? ""} keyboardType={keyboard} autoCapitalize={key === "email" ? "none" : "words"}
-        editable={!(key === "mobile" && phone.verified)}
+        editable={key !== "email"}
         onChangeText={(v) => setProfile((p) => (p ? { ...p, [key]: v } : p))} accessibilityLabel={label} />
     </View>
   );
@@ -116,36 +107,21 @@ export default function Settings() {
             <Text style={styles.hint}>{t("settings.profileNote")}</Text>
             {field("full_name", t("settings.name"))}
             {field("mobile", t("settings.mobile"), "phone-pad")}
-            {phone.verified && <Text style={styles.hint}>{t("settings.mobileLocked")}</Text>}
             {field("email", t("settings.email"), "email-address")}
+            {field("father_name", t("onboarding.field.father_name"))}
+            {field("address", t("onboarding.field.address"))}
             {field("city", t("settings.city"))}
             <Pressable style={styles.primary} onPress={onSave} accessibilityRole="button" accessibilityLabel={t("settings.save")}>
               <Text style={styles.primaryText}>{saved ? t("settings.saved") : t("settings.save")}</Text>
             </Pressable>
           </Section>
 
-          <Section title={t("phone.title")}>
-            {phone.verified ? (
-              <>
-                <Text style={styles.verified} accessibilityRole="text">{t("phone.verifiedTitle")}</Text>
-                <Text style={styles.hint}>{t("phone.verifiedBody", { mobile: `+91 ${phone.mobile ?? ""}` })}</Text>
-              </>
-            ) : (
-              <>
-                <Text style={styles.hint}>{t("phone.lead")}</Text>
-                <PhoneSignIn initialNumber={profile?.mobile ?? ""} onDone={() => { refreshPhone(); getProfile().then(setProfile).catch(() => {}); }} />
-              </>
-            )}
+          <Section title={t("settings.account")}>
+            <Text style={styles.hint}>{t("settings.signedInEmail", { email: account.email })}</Text>
+            <Pressable style={[styles.danger, { marginTop: space.sm }]} onPress={onSignOut} accessibilityRole="button" accessibilityLabel={t("settings.signOut")}>
+              <Text style={styles.dangerText}>{t("settings.signOut")}</Text>
+            </Pressable>
           </Section>
-
-          {signedIn && (
-            <Section title={t("settings.account")}>
-              {phone.mobile && <Text style={styles.hint}>{t("settings.signedInAs", { mobile: `+91 ${phone.mobile}` })}</Text>}
-              <Pressable style={styles.danger} onPress={onSignOut} accessibilityRole="button" accessibilityLabel={t("settings.signOut")}>
-                <Text style={styles.dangerText}>{t("settings.signOut")}</Text>
-              </Pressable>
-            </Section>
-          )}
 
           <Section title={t("settings.permissions")}>
             {(["microphone", "location", "camera", "notifications"] as const).map((p) => (
@@ -168,13 +144,11 @@ export default function Settings() {
             </Pressable>
           </Section>
 
-          {onboardingEnabled && (
-            <Section title={t("onboarding.againTitle")}>
-              <Pressable onPress={async () => { await resetOnboarding(); router.replace("/onboarding"); }} accessibilityRole="button" accessibilityLabel={t("onboarding.again")}>
-                <Text style={styles.link}>{t("onboarding.again")}</Text>
-              </Pressable>
-            </Section>
-          )}
+          <Section title={t("onboarding.againTitle")}>
+            <Pressable onPress={() => router.push("/onboarding?replay=1")} accessibilityRole="button" accessibilityLabel={t("onboarding.again")}>
+              <Text style={styles.link}>{t("onboarding.again")}</Text>
+            </Pressable>
+          </Section>
 
           <Section title={t("settings.privacy")}>
             <Pressable style={styles.danger} onPress={onDelete} accessibilityRole="button" accessibilityLabel={t("settings.deleteTitle")}>
@@ -202,7 +176,6 @@ const styles = StyleSheet.create({
   title: { fontSize: type.title, fontWeight: "700", color: colors.primary },
   section: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.lg, marginTop: space.lg },
   sectionTitle: { fontSize: type.small, color: colors.muted, fontWeight: "700", textTransform: "uppercase", marginBottom: space.sm },
-  verified: { color: colors.primary, fontSize: type.body, fontWeight: "700" },
   hint: { color: colors.muted, fontSize: type.small, marginTop: space.sm },
   label: { color: colors.muted, fontSize: type.small, marginBottom: space.xs },
   input: { minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: space.md, fontSize: type.body, color: colors.text, backgroundColor: colors.surface },

@@ -11,12 +11,12 @@
     "micDenied": "মাইক্রোফোন বন্ধ আছে। আপনি টাইপ করতে পারেন।",
     "error": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।",
     "newComplaint": "নতুন অভিযোগ",
-    "transcribing": "Transcribing…",
-    "cancelRecording": "Cancel",
-    "retryVoice": "Try sending again",
-    "openSettings": "Open settings",
-    "timeLeft": "{{left}} left",
-    "recordingTime": "Recording {{elapsed}}, {{left}} left"
+    "transcribing": "লেখায় রূপান্তর হচ্ছে…",
+    "cancelRecording": "বাতিল",
+    "retryVoice": "আবার পাঠানোর চেষ্টা করুন",
+    "openSettings": "সেটিংস খুলুন",
+    "timeLeft": "{{left}} বাকি",
+    "recordingTime": "রেকর্ডিং {{elapsed}}, {{left}} বাকি"
   },
   "readback": {
     "title": "অনুগ্রহ করে আপনার অভিযোগটি দেখুন",
@@ -31,16 +31,16 @@
     "movePin": "পিনটি টেনে আনুন অথবা যদি স্থানটি সঠিক না হয়, তাহলে মানচিত্রে ট্যাপ করুন।",
     "description": "কী দাখিল করা হবে",
     "anonymous": "আপনি বেনামী থাকতে চেয়েছিলেন। এই পোর্টালে এটির অনুমতি আছে।",
-    "save": "Save complaint",
-    "handoff": "You file this one yourself. We prepare the text.",
-    "noPortal": "We could not tell which area this is. Add the city."
+    "save": "অভিযোগ সেভ করুন",
+    "handoff": "এটি আপনাকেই জমা দিতে হবে। লেখা আমরা তৈরি করে দিই।",
+    "noPortal": "এটি কোন এলাকা বোঝা যায়নি। শহরের নাম দিন।"
   },
   "done": {
-    "title": "হয়ে গেছে। আপনি অ্যাপটি বন্ধ করতে পারেন।",
-    "body": "আমরা {{portal}}-এ আপনার অভিযোগটি প্রস্তুত করছি। এটি একটি অনুশীলন: আমরা ফর্মটি পূরণ করি এবং জমা দেওয়ার আগে থামি।",
+    "title": "সেভ হয়েছে। আমরা আপনার অভিযোগ তৈরি করছি।",
+    "body": "আমরা {{portal}}-এ আপনার অভিযোগ তৈরি করছি। শেষ ধাপ (OTP ও জমা) আপনার: তৈরি হলে জানাব।",
     "viewProgress": "অগ্রগতি দেখুন",
-    "noRouteTitle": "Saved as a draft",
-    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
+    "noRouteTitle": "খসড়া হিসেবে সেভ হয়েছে",
+    "noRouteBody": "এটি কোন এলাকা বোঝা যায়নি। অবস্থান যোগ করে আবার জানান।"
   },
   "language": {
     "label": "ভাষা"
@@ -66,7 +66,7 @@
     "needs_you": "আপনার প্রয়োজন",
     "filed": "দাখিল করা হয়েছে",
     "failed": "ব্যর্থ",
-    "dryRunDone": "জমা দেওয়ার জন্য প্রস্তুত (অনুশীলন)"
+    "dryRunDone": "জমার জন্য তৈরি, আপনার OTP-র অপেক্ষা"
   },
   "steps": {
     "confirmed": "নিশ্চিত করা হয়েছে",
@@ -77,7 +77,7 @@
     "uploading_photo": "আপনার ছবি আপলোড করছি",
     "needs_you": "আপনার জন্য অপেক্ষা করছি",
     "resumed": "চালু রাখা হচ্ছে",
-    "dry_run_complete": "জমা দেওয়ার জন্য প্রস্তুত (অনুশীলন)",
+    "dry_run_complete": "জমার জন্য তৈরি, আপনার OTP-র অপেক্ষা",
     "submitted": "জমা দেওয়া হয়েছে",
     "filed": "দাখিল করা হয়েছে",
     "failed": "দাখিল করতে পারিনি",
@@ -103,13 +103,13 @@
   "complaints": {
     "title": "আমার অভিযোগ",
     "empty": "এখনো কোনো অভিযোগ নেই। রিপোর্ট ট্যাবে একটি সমস্যা সম্পর্কে আমাদের বলুন।",
-    "noChannel": "No portal chosen"
+    "noChannel": "কোনো পোর্টাল বাছা হয়নি"
   },
   "detail": {
     "back": "পেছনে",
     "activity": "আমরা যা করেছি",
     "noActivity": "এখনো কিছু না।",
-    "screenshot": "ফর্ম পূরণ করা হয়েছে (অনুশীলন)",
+    "screenshot": "তৈরি করা পোর্টাল ফর্ম",
     "screenshotNote": "আমরা পোর্টালে ফর্মটি পূরণ করেছি এবং মোবাইল ওটিপি ধাপের আগে থেমেছি। কিছুই জমা দেওয়া হয়নি।",
     "failed": "We could not file this: {{reason}}",
     "retry": "আবার চেষ্টা করুন",
@@ -155,33 +155,22 @@
     "deleteBody": "এটি Bolo Shikayat থেকে আপনার সমস্ত অভিযোগ, ছবি এবং বিবরণ মুছে দেয়। এটি পূর্বাবস্থায় ফেরানো যাবে না। পোর্টালে ইতিমধ্যে দাখিল করা অভিযোগ সেখানেই থেকে যায়।",
     "deleteConfirm": "মুছে ফেলুন",
     "deleted": "আপনার ডেটা মুছে ফেলা হয়েছে।",
-    "account": "Account",
-    "signedInAs": "Signed in with {{mobile}}",
-    "signOut": "Sign out",
-    "mobileLocked": "Your mobile number is your account and cannot be changed."
+    "account": "অ্যাকাউন্ট",
+    "signOut": "সাইন আউট",
+    "signedInEmail": "{{email}} দিয়ে সাইন ইন করা আছে"
   },
   "errors": {
     "keyNotSet": "{{key}} সেট করা নেই, তাই এই বৈশিষ্ট্যটি বন্ধ আছে। .env.example দেখুন।",
     "backendUnavailable": "Running without the backend: {{reason}}",
-    "anonymousDisabled": "Supabase প্রকল্পে (Authentication settings) বেনামী সাইন-ইন বন্ধ করা হয়েছে।",
     "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment."
+    "busy": "The service is busy right now. Please try again in a moment.",
+    "onboarding": "আগে আপনার অ্যাকাউন্ট সেটআপ শেষ করুন।"
   },
   "onboarding": {
-    "progress": "Step {{step}} of {{total}}",
-    "welcome": "সমস্যাটি বলুন। আমরা এটি আপনার জন্য সরকারি পোর্টালে প্রস্তুত করি।",
-    "start": "শুরু করুন",
+    "progress": "{{total}} ধাপের মধ্যে {{step}}",
     "continue": "চালু রাখুন",
-    "next": "পরবর্তী",
-    "skip": "বাদ দিন",
     "languageTitle": "আপনার ভাষা নির্বাচন করুন",
     "languageLead": "অ্যাপটি এই ভাষায় কথা বলে এবং শোনে। আপনি সেটিংস-এ গিয়ে যেকোনো সময় এটি পরিবর্তন করতে পারেন।",
-    "demo1Title": "আমাদের সমস্যাটি বলুন",
-    "demo1Body": "মাইকে ট্যাপ করুন এবং বলুন, অথবা টাইপ করুন। হিন্দি, ইংরেজি বা উভয়ের মিশ্রণ ঠিক আছে।",
-    "demo2Title": "চেক করুন এবং নিশ্চিত করুন",
-    "demo2Body": "আমরা মানচিত্রে স্থান সহ অভিযোগটি আবার পড়ি। আপনি নিশ্চিত না করা পর্যন্ত কিছুই দাখিল করা হয় না।",
-    "demo3Title": "আমরা পোর্টালটি পরিচালনা করি",
-    "demo3Body": "আমরা সঠিক বিভাগটি নির্বাচন করি এবং অফিসিয়াল ফর্মটি পূরণ করি, তারপর আপনাকে প্রতিটি ধাপ দেখাই। আজ এটি একটি অনুশীলন: আমরা জমা দেওয়ার আগে থামি।",
     "profileTitle": "আপনার বিবরণ",
     "profileLead": "অভিযোগগুলি আপনার আসল নামে দায়ের করা হয়, কারণ সরকারি পোর্টালগুলির প্রয়োজন। আপনি সেটিংস-এ গিয়ে এগুলি সম্পাদনা করতে পারেন।",
     "mobileNote": "আমরা পরবর্তী সংস্করণে একটি OTP দিয়ে এই নম্বরটি যাচাই করব।",
@@ -189,7 +178,9 @@
       "full_name": "পুরো নাম",
       "mobile": "মোবাইল নম্বর",
       "email": "ইমেল",
-      "city": "শহর"
+      "city": "শহর",
+      "father_name": "বাবা বা স্বামী/স্ত্রীর নাম",
+      "address": "বাড়ির ঠিকানা"
     },
     "error": {
       "required": "{{field}} প্রয়োজন।",
@@ -202,7 +193,7 @@
     "consent4": "আপনি সেটিংস-এ গিয়ে যেকোনো সময় আপনার সমস্ত ডেটা মুছে ফেলতে পারেন।",
     "readFull": "পুরো লেখাটি পড়ুন",
     "hideFull": "পুরো লেখাটি লুকান",
-    "consentFull": "বলো শিকায়াত আপনার অনুমোদিত প্রতিনিধি হিসেবে কাজ করে নাগরিক অভিযোগ দাখিল করতে, যা আপনি নিশ্চিত করেন, যেমন কর্ণাটক আইপিজিআরএস-এর মতো সরকারি পোর্টালে। আমরা আপনার নাম, মোবাইল নম্বর এবং ইমেল শুধুমাত্র সেই ফর্মগুলি পূরণ করতে, নিরাপদে সংরক্ষণ করতে এবং অন্য কোনো উদ্দেশ্যে শেয়ার না করতে ব্যবহার করি। পোর্টালে আপনার জন্য সংরক্ষিত পদক্ষেপ, যেমন একটি ওটিপি, সর্বদা আপনার দ্বারা সম্পন্ন হয়। বর্তমান অনুশীলনের সময় ফর্মটি পূরণ করা হয় কিন্তু জমা দেওয়া হয় না। আপনি সেটিংস-এ গিয়ে সম্মতি প্রত্যাহার করতে এবং আপনার ডেটা মুছে ফেলতে পারেন।",
+    "consentFull": "আপনি যে নাগরিক অভিযোগ নিশ্চিত করেন, তা Karnataka iPGRS-এর মতো সরকারি পোর্টালে জমা দিতে বোলো শিকায়ত আপনার অনুমোদিত প্রতিনিধি হিসেবে কাজ করে। আপনার নাম, মোবাইল নম্বর ও ইমেল শুধু সেই ফর্ম পূরণে ব্যবহার করি, নিরাপদে রাখি এবং অন্য কোনো কাজে শেয়ার করি না। OTP-র মতো ধাপ সবসময় আপনিই করেন। ফর্ম আমরা তৈরি করি; পোর্টালের শেষ ধাপ (OTP ও জমা) সবসময় আপনার। সেটিংসে আপনি সম্মতি প্রত্যাহার করে আপনার তথ্য মুছতে পারেন।",
     "consentCheck": "আমি সম্মত যে बोलो শিকায়াত আমার জন্য বর্ণিত অভিযোগ দাখিল করতে পারে।",
     "agree": "সম্মত এবং চালিয়ে যান",
     "permissionCount": "অনুমতি {{n}} এর {{total}}",
@@ -217,7 +208,9 @@
     "permissionNote": "আপনি সেটিংস-এ গিয়ে পরে এগুলোর যেকোনোটি পরিবর্তন করতে পারেন।",
     "againTitle": "ভূমিকা",
     "again": "ভূমিকাটি আবার দেখান",
-    "tryDemo": "Skip, try the demo"
+    "optional": "ঐচ্ছিক",
+    "emailNote": "আপনার সাইন ইন থেকে।",
+    "mobileTaken": "এই মোবাইল নম্বরটি অন্য অ্যাকাউন্টে আছে।"
   },
   "push": {
     "needsInfoTitle": "আমাদের আপনার কাছ থেকে একটি বিবরণ প্রয়োজন",
@@ -227,7 +220,7 @@
     "otpPracticeTitle": "ওটিপি অনুশীলন করুন",
     "otpPracticeBody": "অনুশীলন: ওটিপি ধাপ পরীক্ষা করার জন্য যেকোনো 5টি সংখ্যা টাইপ করুন।",
     "doneTitle": "আপনার অভিযোগ প্রস্তুত",
-    "doneBody": "আমরা পোর্টালে ফর্মটি পূরণ করেছি এবং জমা দেওয়ার আগে থেমেছি (অনুশীলন)। এটি দেখতে ট্যাপ করুন।",
+    "doneBody": "পোর্টাল ফর্ম তৈরি। আপনার OTP-র অপেক্ষা। দেখতে ট্যাপ করুন।",
     "failedTitle": "আমরা আপনার অভিযোগ দাখিল করতে পারিনি",
     "failedBody": "কেন তা দেখতে ট্যাপ করুন এবং আবার চেষ্টা করুন।",
     "noAnswerTitle": "We stopped waiting",
@@ -283,7 +276,7 @@
     "body": "আপনার নিজের ভাষায় একটি গর্ত, আবর্জনা বা ভাঙা রাস্তার আলো সম্পর্কে বলুন। আমরা এটিকে একটি যথাযথ অভিযোগে পরিণত করি, সঠিক বিভাগ নির্বাচন করি এবং আপনার জন্য সরকারি ফর্মটি পূরণ করি।",
     "cta": "একটি সমস্যা জানান",
     "ctaSecondary": "দেখুন এটি কিভাবে কাজ করে",
-    "practice": "আজ অনুশীলন: আমরা অফিসিয়াল ফর্মটি পূরণ করি এবং জমা দেওয়ার আগে থামি।",
+    "practice": "সরকারি পোর্টালে আমরা আপনার অভিযোগ তৈরি করি। শেষ ধাপ (OTP ও জমা) আপনার।",
     "statLanguages": "ভাষা",
     "statSteps": "রিপোর্ট করতে মিনিট",
     "statStored": "সংরক্ষিত ওটিপি",
@@ -317,12 +310,12 @@
     "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
   },
   "ticket": {
-    "reference": "Bolo reference",
-    "portalTicket": "Portal ticket",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
+    "reference": "বোলো রেফারেন্স",
+    "portalTicket": "পোর্টাল টিকিট",
+    "copy": "কপি",
+    "copied": "কপি হয়েছে",
+    "share": "শেয়ার",
+    "shareText": "বোলো শিকায়তে আমার অভিযোগ। রেফারেন্স: {{ref}}"
   },
   "loc": {
     "locating": "Finding your location…",
@@ -339,13 +332,14 @@
     "searchRateLimited": "Too many searches. Please wait a little and try again.",
     "searchFailed": "Search did not work. Check your connection and try again.",
     "pickSuggestion": "Use this place: {{label}}",
-    "accuracy": "Accurate to about {{m}} m",
-    "ward": "Ward: {{ward}}",
-    "confirmBlocked": "Confirm is off because this area is not supported yet.",
+    "accuracy": "প্রায় {{m}} মিটার পর্যন্ত নির্ভুল",
+    "ward": "ওয়ার্ড: {{ward}}",
+    "confirmBlocked": "এই এলাকা এখনও সমর্থিত নয়, তাই নিশ্চিত করা যাচ্ছে না।",
     "mapOffline": "The map could not load. Check your internet connection.",
     "mapLabel": "Map with the complaint location pin",
     "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there."
+    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "yourLocation": "আপনার অবস্থান"
   },
   "phone": {
     "title": "Verify your phone",
@@ -401,24 +395,61 @@
     "copied": "Copied",
     "share": "Share complaint text",
     "open": "Open the portal",
-    "saved": "Saved. This one you file yourself.",
-    "view": "See complaint"
+    "saved": "সেভ হয়েছে। এটি আপনাকেই জমা দিতে হবে।",
+    "view": "অভিযোগ দেখুন"
   },
   "auth": {
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signInTitle": "Welcome back",
-    "signInLead": "Sign in with your mobile number. We send a code to it.",
-    "signUpTitle": "Create your account",
-    "signUpLead": "One mobile number, one account. We send a code to your number to confirm it is yours.",
-    "name": "Full name",
-    "consent": "I agree that Bolo Shikayat may prepare complaints for me.",
-    "nameFirst": "Enter your name and tick the box to continue.",
-    "haveAccount": "Already have an account? Sign in",
-    "noAccount": "New here? Sign up",
-    "unavailable": "Sign-in is not switched on yet. You can still try the app without an account.",
-    "guest": "Continue without an account",
-    "alreadyExists": "This number already had an account, so we signed you into it.",
-    "home": "Home"
+    "signIn": "সাইন ইন",
+    "signUp": "সাইন আপ",
+    "signInTitle": "আবার স্বাগতম",
+    "signInLead": "সমস্যা জানাতে সাইন ইন করুন।",
+    "signUpTitle": "আপনার অ্যাকাউন্ট তৈরি করুন",
+    "signUpLead": "যে কেউ সাইন আপ করতে পারেন। এরপর আমরা অ্যাপটি দেখাব এবং কিছু তথ্য চাইব।",
+    "haveAccount": "অ্যাকাউন্ট আছে? সাইন ইন করুন",
+    "noAccount": "নতুন? সাইন আপ করুন",
+    "home": "হোম",
+    "google": "Google দিয়ে চালিয়ে যান",
+    "googleOff": "Google সাইন ইন চালু করা হচ্ছে। আপাতত ইমেল ব্যবহার করুন।",
+    "or": "অথবা",
+    "email": "ইমেল",
+    "password": "পাসওয়ার্ড",
+    "passwordHint": "কমপক্ষে {{n}}টি অক্ষর।",
+    "createAccount": "অ্যাকাউন্ট তৈরি করুন",
+    "checkEmail": "{{email}}-এ একটি লিঙ্ক পাঠানো হয়েছে। সাইন আপ শেষ করতে সেটি খুলুন।",
+    "error": {
+      "credentials": "ইমেল বা পাসওয়ার্ড ভুল।",
+      "unconfirmed": "প্রথমে ইমেলে পাঠানো লিঙ্কটি খুলুন।",
+      "exists": "এই ইমেলে আগে থেকেই অ্যাকাউন্ট আছে। সাইন ইন করুন।",
+      "weak": "দীর্ঘ বা কঠিন পাসওয়ার্ড বেছে নিন।",
+      "rate": "অনেকবার চেষ্টা হয়েছে। কয়েক মিনিট অপেক্ষা করুন।",
+      "email": "আপনার ইমেল ঠিকানা যাচাই করুন।",
+      "emailBlocked": "এই ঠিকানায় এখনও ইমেল পাঠানো যাচ্ছে না। Google ব্যবহার করুন বা দলকে জানান।",
+      "failed": "সাইন ইন হয়নি। আবার চেষ্টা করুন।"
+    }
+  },
+  "tour": {
+    "badge": "ডেমো",
+    "progress": "{{total}}-এর মধ্যে {{step}}",
+    "skip": "ডেমো এড়িয়ে যান",
+    "next": "পরবর্তী",
+    "start": "আমার অ্যাকাউন্ট সেট করুন",
+    "finish": "ডেমো শেষ করুন",
+    "speakTitle": "সমস্যাটি বলুন",
+    "speakBody": "মাইক টিপে বলুন বা টাইপ করুন। সহায়ক আপনার ভাষায় উত্তর দেবে।",
+    "placeTitle": "জায়গাটি শেয়ার করুন",
+    "placeBody": "আপনার অবস্থান মানচিত্রে দেখা যাবে। ঠিক না হলে পিনটি সরান।",
+    "checkTitle": "দেখে নিশ্চিত করুন",
+    "checkBody": "আপনার অভিযোগ, জায়গা ও পোর্টাল পড়ুন। নিশ্চিত না করা পর্যন্ত কিছুই সেভ হয় না।",
+    "savedTitle": "আপনার রেফারেন্স নম্বর রাখুন",
+    "savedBody": "বেঙ্গালুরুর রাস্তার গর্তের জন্য আমরা সরকারি ফর্ম তৈরি করি। অন্য সমস্যার জন্য সঠিক পোর্টাল ও আপনার লেখা দেখাই।",
+    "trackTitle": "অগ্রগতি দেখুন",
+    "trackBody": "‘আমার অভিযোগ’-এ দেখুন। কোনো তথ্য লাগলে আমরা জানাব।",
+    "userSays": "ডোমলুর ফ্লাইওভারের কাছে 100 ফুট রোডে একটি বড় গর্ত আছে।",
+    "agentSays": "বুঝেছি: ডোমলুর ফ্লাইওভারের কাছে গর্ত। অভিযোগটি তৈরি করব?",
+    "summary": "ডোমলুর ফ্লাইওভারের কাছে বড় গর্ত",
+    "description": "ডোমলুর ফ্লাইওভারের কাছে 100 ফুট রোডের বড় গর্তটি দুই চাকার যানের জন্য বিপজ্জনক।",
+    "address": "100 ফুট রোড, ডোমলুর ফ্লাইওভারের কাছে, বেঙ্গালুরু",
+    "showLocation": "মানচিত্রে আমার অবস্থান দেখান",
+    "locationFailed": "অবস্থান পাওয়া যায়নি। অনুমতি দিন, বা নমুনা দিয়ে চালিয়ে যান।"
   }
 }

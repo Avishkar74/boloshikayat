@@ -156,32 +156,21 @@
     "deleteConfirm": "કાઢી નાખો",
     "deleted": "તમારો ડેટા કાઢી નાખવામાં આવ્યો છે.",
     "account": "Account",
-    "signedInAs": "Signed in with {{mobile}}",
     "signOut": "Sign out",
-    "mobileLocked": "Your mobile number is your account and cannot be changed."
+    "signedInEmail": "Signed in with {{email}}"
   },
   "errors": {
     "keyNotSet": "{{key}} સેટ નથી, તેથી આ સુવિધા બંધ છે. .env.example જુઓ.",
     "backendUnavailable": "બેકએન્ડ વગર ચાલી રહ્યું છે: {{reason}}",
-    "anonymousDisabled": "સુપાબેસ પ્રોજેક્ટ પર અનામી સાઇન-ઇન બંધ છે (ઓથેન્ટિકેશન સેટિંગ્સ).",
     "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment."
+    "busy": "The service is busy right now. Please try again in a moment.",
+    "onboarding": "Finish setting up your account first."
   },
   "onboarding": {
     "progress": "{{total}} માંથી સ્ટેપ {{step}}",
-    "welcome": "સમસ્યા બોલો. અમે તમારા માટે સત્તાવાર સરકારી પોર્ટલ પર તેને તૈયાર કરીએ છીએ.",
-    "start": "શરૂ કરો",
     "continue": "ચાલુ રાખો",
-    "next": "આગળ",
-    "skip": "છોડો",
     "languageTitle": "તમારી ભાષા પસંદ કરો",
     "languageLead": "એપ આ ભાષામાં બોલે છે અને સાંભળે છે. તમે સેટિંગ્સમાં ગમે ત્યારે તેને બદલી શકો છો.",
-    "demo1Title": "સમસ્યા જણાવੋ",
-    "demo1Body": "માઇક ટેપ કરો અને બોલો, અથવા ટાઇપ કરો. હિન્દી, અંગ્રેજી અથવા બંનેનું મિશ્રણ ચાલે છે.",
-    "demo2Title": "તપાસો અને ખાતરી કરો",
-    "demo2Body": "અમે નકશા પરના સ્થળ સાથે ફરિયાદ પાછી વાંચીએ છીએ. જ્યાં સુધી તમે કન્ફર્મ ટેપ ન કરો ત્યાં સુધી ક્યારેય સબમિટ થતી નથી.",
-    "demo3Title": "અમે પોર્ટલ સંભાળીએ છીએ",
-    "demo3Body": "અમે યોગ્ય વિભાગ પસંદ કરીએ છીએ અને સરકારી ફોર્મ ભરીએ છીએ, પછી તમને દરેક પગલું બતાવીએ છીએ. આજે આ એક પ્રેક્ટિસ રન છે: સબમિટ કરતા પહેલા અમે રોકાઈ જઈએ છીએ.",
     "profileTitle": "તમારી વિગતો",
     "profileLead": "સરકારી પોર્ટલની જરૂરિયાત મુજબ ફરિયાદો તમારા સાચા નામથી દાખલ થાય છે. તમે આને સેટિંગ્સમાં એડિટ કરી શકો છો.",
     "mobileNote": "અમે પછીના વર્ઝનમાં OTP વડે આ નંબરની ચકાસણી કરીશું.",
@@ -189,7 +178,9 @@
       "full_name": "પૂરું નામ",
       "mobile": "મોબાઇલ નંબર",
       "email": "ઇમેઇલ",
-      "city": "શહેર"
+      "city": "શહેર",
+      "father_name": "Father's or spouse's name",
+      "address": "Home address"
     },
     "error": {
       "required": "{{field}} જરૂરી છે.",
@@ -217,7 +208,9 @@
     "permissionNote": "તમે આમાંથી કોઈપણ પછીથી સેટિંગ્સમાં બદલી શકો છો.",
     "againTitle": "પરિચય",
     "again": "પરિચય ફરીથી બતાવો",
-    "tryDemo": "Skip, try the demo"
+    "optional": "optional",
+    "emailNote": "From your sign-in.",
+    "mobileTaken": "This mobile number already belongs to another account."
   },
   "push": {
     "needsInfoTitle": "અમને તમારી પાસેથી એક વિગત જોઈએ છે",
@@ -345,7 +338,8 @@
     "mapOffline": "The map could not load. Check your internet connection.",
     "mapLabel": "Map with the complaint location pin",
     "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there."
+    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "yourLocation": "Your location"
   },
   "phone": {
     "title": "Verify your phone",
@@ -408,17 +402,54 @@
     "signIn": "Sign in",
     "signUp": "Sign up",
     "signInTitle": "Welcome back",
-    "signInLead": "Sign in with your mobile number. We send a code to it.",
+    "signInLead": "Sign in to report a problem.",
     "signUpTitle": "Create your account",
-    "signUpLead": "One mobile number, one account. We send a code to your number to confirm it is yours.",
-    "name": "Full name",
-    "consent": "I agree that Bolo Shikayat may prepare complaints for me.",
-    "nameFirst": "Enter your name and tick the box to continue.",
+    "signUpLead": "Anyone can sign up. Next we show you around and ask for a few details.",
     "haveAccount": "Already have an account? Sign in",
     "noAccount": "New here? Sign up",
-    "unavailable": "Sign-in is not switched on yet. You can still try the app without an account.",
-    "guest": "Continue without an account",
-    "alreadyExists": "This number already had an account, so we signed you into it.",
-    "home": "Home"
+    "home": "Home",
+    "google": "Continue with Google",
+    "googleOff": "Google sign-in is being set up. Please use your e-mail for now.",
+    "or": "or",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least {{n}} characters.",
+    "createAccount": "Create account",
+    "checkEmail": "We sent a link to {{email}}. Open it to finish signing up.",
+    "error": {
+      "credentials": "Wrong email or password.",
+      "unconfirmed": "Please open the link we e-mailed you first.",
+      "exists": "This email already has an account. Sign in instead.",
+      "weak": "Choose a longer or harder password.",
+      "rate": "Too many tries. Please wait a few minutes.",
+      "email": "Please check your email address.",
+      "emailBlocked": "We cannot send email to this address yet. Use Google or ask the team.",
+      "failed": "Sign-in did not work. Please try again."
+    }
+  },
+  "tour": {
+    "badge": "Demo",
+    "progress": "{{step}} of {{total}}",
+    "skip": "Skip demo",
+    "next": "Next",
+    "start": "Set up my account",
+    "finish": "Finish demo",
+    "speakTitle": "Tell us the problem",
+    "speakBody": "Tap the mic and speak, or type. The assistant replies in your language.",
+    "placeTitle": "Share the place",
+    "placeBody": "Your location appears on the map. Drag the pin if the spot is not exact.",
+    "checkTitle": "Check and confirm",
+    "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
+    "savedTitle": "Keep your reference",
+    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "trackTitle": "Follow it",
+    "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
+    "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
+    "agentSays": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
+    "summary": "Large pothole near Domlur flyover",
+    "description": "A large pothole on 100 Feet Road near Domlur flyover is a risk to two-wheelers.",
+    "address": "100 Feet Road, near Domlur flyover, Bengaluru",
+    "showLocation": "Show my location on the map",
+    "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
   }
 }

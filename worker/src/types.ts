@@ -21,7 +21,7 @@ export type ClaimedComplaint = {
   anonymous_requested?: boolean;
 };
 
-export type ClaimedProfile = { full_name: string | null; mobile: string | null; language: Language };
+export type ClaimedProfile = { full_name: string | null; mobile: string | null; language: Language; father_name?: string | null };
 export type PushToken = { token: string; platform: string };
 
 export type ClaimedJob = {

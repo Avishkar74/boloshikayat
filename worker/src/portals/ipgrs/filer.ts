@@ -187,7 +187,8 @@ async function fillCitizen(page: Page, c: ClaimedComplaint, citizen: Citizen, fi
   const genders = await page.$$eval(`${S.gender} option`, (os) =>
     os.map((o) => ({ value: (o as HTMLOptionElement).value, label: o.textContent!.split("/").pop()!.trim() })).filter((o) => o.value));
   const gender = genders.find((g) => g.value === known.gender)?.value;
-  const fatherSpouse = matches(P.fatherSpouse, known.father_spouse_name) ? known.father_spouse_name : undefined;
+  // A later answer wins over the optional detail from onboarding.
+  const fatherSpouse = [known.father_spouse_name, citizen.profile.father_name?.trim()].find((v) => matches(P.fatherSpouse, v));
 
   const ask: InfoRequestSpec[] = [];
   if (!name) ask.push(profileName

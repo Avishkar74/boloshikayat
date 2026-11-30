@@ -4,6 +4,7 @@ import { localeTag } from "@bolo/shared";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AccountGate } from "../../components/AccountGate";
 import { MapPicker } from "../../components/MapPicker";
 import { NeedsYouCard } from "../../components/NeedsYouCard";
 import { PortalHandoff } from "../../components/PortalHandoff";
@@ -20,7 +21,11 @@ import { colors, radius, space, type } from "../../theme";
 // Complaint detail (PRD story 5): full text, photo, map, activity log streamed live, the dry-run screenshot,
 // and Retry / Cancel when filing failed.
 
-export default function ComplaintDetail() {
+export default function ComplaintScreen() {
+  return <AccountGate><ComplaintDetail /></AccountGate>;
+}
+
+function ComplaintDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTranslation(); // re-renders on a language change
   const [data, setData] = useState<{ complaint: ComplaintRow; steps: StepRow[]; screenshotPath: string | null } | null>(null);

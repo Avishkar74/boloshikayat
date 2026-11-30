@@ -156,32 +156,21 @@
     "deleteConfirm": "মাংহনবা",
     "deleted": "নগী মরোলশিং মাংখ্রে।",
     "account": "Account",
-    "signedInAs": "Signed in with {{mobile}}",
     "signOut": "Sign out",
-    "mobileLocked": "Your mobile number is your account and cannot be changed."
+    "signedInEmail": "Signed in with {{email}}"
   },
   "errors": {
     "keyNotSet": "{{key}} শেমদ্রি, মরম অদুনা থবক অসি থিংল্লে। .env.example য়েংবীয়ু।",
     "backendUnavailable": "বেকএন্দ লৈতনা চৎলি: {{reason}}",
-    "anonymousDisabled": "সুদাবিজ প্রজেক্ত (ওথেনটিকেসন সেটিংস) তা মমিং লৈতনা চঙবা থিংল্লে।",
     "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment."
+    "busy": "The service is busy right now. Please try again in a moment.",
+    "onboarding": "Finish setting up your account first."
   },
   "onboarding": {
     "progress": "{{total}} গী মতাংদা {{step}}",
-    "welcome": "অৱাবা অদুগী মতাংদা হায়বীয়ু। ঐখোয়না লায়রিকথোকফমদগী শেমদুনা পীরগনি।",
-    "start": "হৌদোকপা",
     "continue": "মখা চৎথবা",
-    "next": "মথং",
-    "skip": "পাংথোকপা",
     "languageTitle": "লোন খনবা",
     "languageLead": "অসিম্না লোন অসিদা ৱা ঙাংই অমসুং তাবিরি। সেটিংসতা চঙদুনা মতম অমতা ওইরবসু হোংদোকপা য়াই।",
-    "demo1Title": "সমস্যা অদুগী মতাংদা ঐখোয়দা হায়বিয়ু",
-    "demo1Body": "মাইক তপ তৌদুনা হায়বিয়ু, নত্রগা টাইপ তৌবিয়ু। হিন্দি, ইংলিশ নত্রগা অনিমক পুনশিনবা য়ানবা ওইগনি।",
-    "demo2Title": "নেনবা অমদি চেক তৌবিয়ু",
-    "demo2Body": "ঐখোয়না মফমগী মতিক মতাংগা লোয়ননা সিকাইত অমুক হন্না পনগনি। 'নেনবা' তপ তৌদিবা ফাওবা সিকাইত থারকপতাং লোইদ্রি।",
-    "demo3Title": "ঐখোয়না পোরতেল অস মখা তৌগনি",
-    "demo3Body": "ঐখোয়না চাগৎনবা বিভাগ খনদুনা ওফিসিয়েল ফরম থাপ্পি, অমদি খোঙথাং খুদিংমক উৎখি। মসি চহি কুহ্থনি: থারকপতাং থিংবা হৌরকই।",
     "profileTitle": "নহাক্কী অকুপ্পা মরোল",
     "profileLead": "সরকারগী পোরতেলগী মতুংইন্না সিকাইত অসি নহাক্কী মনিংমতাংগী মমিংদা থারগনি। নহাক্না 'সেতিংস'তা অহোংবা পীনবা য়াগনি।",
     "mobileNote": "ঐখোয়না মখা তৌরকপদা ও.টি.পি অমগা লোয়ননা নম্বার অসি চেন্থোক্কনি।",
@@ -189,7 +178,9 @@
       "full_name": "মমিং",
       "mobile": "মবাইল নম্বার",
       "email": "ইমেল",
-      "city": "নগর"
+      "city": "নগর",
+      "father_name": "Father's or spouse's name",
+      "address": "Home address"
     },
     "error": {
       "required": "{{field}} মথৌ তাই।",
@@ -217,7 +208,9 @@
     "permissionNote": "নহাক্না অসিগী খর অমা 'সেতিংস'তা অহোংবা পীনবা য়াগনি।",
     "againTitle": "মহৈ-মশিং তংবা",
     "again": "মহৈ-মশিং তংবা অদু অমুক হন্না উৎবিয়ু",
-    "tryDemo": "Skip, try the demo"
+    "optional": "optional",
+    "emailNote": "From your sign-in.",
+    "mobileTaken": "This mobile number already belongs to another account."
   },
   "push": {
     "needsInfoTitle": "ঐখোয়না নহাক্কী মফমদগী অকুপ্পা মরোল অমা মথৌ তাই",
@@ -345,7 +338,8 @@
     "mapOffline": "The map could not load. Check your internet connection.",
     "mapLabel": "Map with the complaint location pin",
     "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there."
+    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "yourLocation": "Your location"
   },
   "phone": {
     "title": "Verify your phone",
@@ -408,17 +402,54 @@
     "signIn": "Sign in",
     "signUp": "Sign up",
     "signInTitle": "Welcome back",
-    "signInLead": "Sign in with your mobile number. We send a code to it.",
+    "signInLead": "Sign in to report a problem.",
     "signUpTitle": "Create your account",
-    "signUpLead": "One mobile number, one account. We send a code to your number to confirm it is yours.",
-    "name": "Full name",
-    "consent": "I agree that Bolo Shikayat may prepare complaints for me.",
-    "nameFirst": "Enter your name and tick the box to continue.",
+    "signUpLead": "Anyone can sign up. Next we show you around and ask for a few details.",
     "haveAccount": "Already have an account? Sign in",
     "noAccount": "New here? Sign up",
-    "unavailable": "Sign-in is not switched on yet. You can still try the app without an account.",
-    "guest": "Continue without an account",
-    "alreadyExists": "This number already had an account, so we signed you into it.",
-    "home": "Home"
+    "home": "Home",
+    "google": "Continue with Google",
+    "googleOff": "Google sign-in is being set up. Please use your e-mail for now.",
+    "or": "or",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least {{n}} characters.",
+    "createAccount": "Create account",
+    "checkEmail": "We sent a link to {{email}}. Open it to finish signing up.",
+    "error": {
+      "credentials": "Wrong email or password.",
+      "unconfirmed": "Please open the link we e-mailed you first.",
+      "exists": "This email already has an account. Sign in instead.",
+      "weak": "Choose a longer or harder password.",
+      "rate": "Too many tries. Please wait a few minutes.",
+      "email": "Please check your email address.",
+      "emailBlocked": "We cannot send email to this address yet. Use Google or ask the team.",
+      "failed": "Sign-in did not work. Please try again."
+    }
+  },
+  "tour": {
+    "badge": "Demo",
+    "progress": "{{step}} of {{total}}",
+    "skip": "Skip demo",
+    "next": "Next",
+    "start": "Set up my account",
+    "finish": "Finish demo",
+    "speakTitle": "Tell us the problem",
+    "speakBody": "Tap the mic and speak, or type. The assistant replies in your language.",
+    "placeTitle": "Share the place",
+    "placeBody": "Your location appears on the map. Drag the pin if the spot is not exact.",
+    "checkTitle": "Check and confirm",
+    "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
+    "savedTitle": "Keep your reference",
+    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "trackTitle": "Follow it",
+    "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
+    "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
+    "agentSays": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
+    "summary": "Large pothole near Domlur flyover",
+    "description": "A large pothole on 100 Feet Road near Domlur flyover is a risk to two-wheelers.",
+    "address": "100 Feet Road, near Domlur flyover, Bengaluru",
+    "showLocation": "Show my location on the map",
+    "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
   }
 }

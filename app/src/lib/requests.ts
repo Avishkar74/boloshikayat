@@ -1,5 +1,5 @@
 import type { InfoRequestKind } from "@bolo/shared";
-import { supabase } from "./supabase";
+import { supabase, userId } from "./supabase";
 
 // "Needs you" requests (TRD decision 24): what the filing worker asked this user for, and the answers.
 
@@ -11,7 +11,7 @@ export type InfoRequest = {
 const COLUMNS = "id,complaint_id,field,kind,label,reason,pattern,options,created_at";
 
 export async function openRequests(complaintId?: string): Promise<InfoRequest[]> {
-  let q = supabase.from("info_requests").select(COLUMNS).eq("status", "open").order("id");
+  let q = supabase.from("info_requests").select(COLUMNS).eq("user_id", await userId()).eq("status", "open").order("id");
   if (complaintId) q = q.eq("complaint_id", complaintId);
   const { data, error } = await q;
   if (error) throw error;

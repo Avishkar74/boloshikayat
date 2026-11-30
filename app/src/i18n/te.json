@@ -11,12 +11,12 @@
     "micDenied": "మైక్రోఫోన్ ఆఫ్ చేయబడింది. మీరు బదులుగా టైప్ చేయవచ్చు.",
     "error": "ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
     "newComplaint": "క్రొత్త ఫిర్యాదు",
-    "transcribing": "Transcribing…",
-    "cancelRecording": "Cancel",
-    "retryVoice": "Try sending again",
-    "openSettings": "Open settings",
-    "timeLeft": "{{left}} left",
-    "recordingTime": "Recording {{elapsed}}, {{left}} left"
+    "transcribing": "అక్షరాలుగా మారుస్తోంది…",
+    "cancelRecording": "రద్దు చేయి",
+    "retryVoice": "మళ్ళీ పంపడానికి ప్రయత్నించండి",
+    "openSettings": "సెట్టింగ్స్ తెరవండి",
+    "timeLeft": "{{left}} మిగిలింది",
+    "recordingTime": "రికార్డింగ్ {{elapsed}}, {{left}} మిగిలింది"
   },
   "readback": {
     "title": "దయచేసి మీ ఫిర్యాదును తనిఖీ చేయండి",
@@ -31,16 +31,16 @@
     "movePin": "స్థానం ఖచ్చితంగా లేకపోతే పిన్‌ను లాగండి లేదా మ్యాప్‌ను నొక్కండి.",
     "description": "ఏమి దాఖలు చేయబడుతుంది",
     "anonymous": "మీరు అనామకంగా ఉండాలని కోరారు. ఈ పోర్టల్ దీనిని అనుమతిస్తుంది.",
-    "save": "Save complaint",
-    "handoff": "You file this one yourself. We prepare the text.",
-    "noPortal": "We could not tell which area this is. Add the city."
+    "save": "ఫిర్యాదు సేవ్ చేయి",
+    "handoff": "దీన్ని మీరే దాఖలు చేయాలి. పాఠ్యం మేము సిద్ధం చేస్తాము.",
+    "noPortal": "ఇది ఏ ప్రాంతమో తెలియలేదు. నగరం పేరు చేర్చండి."
   },
   "done": {
-    "title": "పూర్తయింది. మీరు యాప్‌ను మూసివేయవచ్చు.",
-    "body": "మేము {{portal}}లో మీ ఫిర్యాదును సిద్ధం చేస్తున్నాము. ఇది అభ్యాస రన్: మేము ఫారమ్‌ను పూరించి సమర్పించడానికి ముందే ఆపుతాము.",
+    "title": "సేవ్ అయింది. మీ ఫిర్యాదును సిద్ధం చేస్తున్నాము.",
+    "body": "{{portal}}లో మీ ఫిర్యాదును సిద్ధం చేస్తున్నాము. చివరి దశ (OTP, సమర్పణ) మీదే: సిద్ధమైనప్పుడు తెలియజేస్తాము.",
     "viewProgress": "పురోగతిని చూడండి",
-    "noRouteTitle": "Saved as a draft",
-    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
+    "noRouteTitle": "డ్రాఫ్ట్‌గా సేవ్ అయింది",
+    "noRouteBody": "ఇది ఏ ప్రాంతమో తెలియలేదు. స్థానం చేర్చి మళ్ళీ తెలియజేయండి."
   },
   "language": {
     "label": "భాష"
@@ -66,7 +66,7 @@
     "needs_you": "మీరు కావాలి",
     "filed": "దాఖలు చేయబడింది",
     "failed": "విఫలమైంది",
-    "dryRunDone": "సమర్పించడానికి సిద్ధంగా ఉంది (అభ్యాస రన్)"
+    "dryRunDone": "దాఖలుకు సిద్ధం, మీ OTP కోసం వేచి ఉంది"
   },
   "steps": {
     "confirmed": "ధృవీకరించబడింది",
@@ -77,7 +77,7 @@
     "uploading_photo": "మీ ఫోటోను అప్‌లోడ్ చేస్తోంది",
     "needs_you": "మీ కోసం వేచి ఉంది",
     "resumed": "కొనసాగుతోంది",
-    "dry_run_complete": "సమర్పించడానికి సిద్ధంగా ఉంది (అభ్యాస రన్)",
+    "dry_run_complete": "దాఖలుకు సిద్ధం, మీ OTP కోసం వేచి ఉంది",
     "submitted": "సమర్పించబడింది",
     "filed": "దాఖలు చేయబడింది",
     "failed": "దాఖలు చేయలేకపోయింది",
@@ -103,13 +103,13 @@
   "complaints": {
     "title": "నా ఫిర్యాదులు",
     "empty": "ఇంకా ఫిర్యాదులు లేవు. రిపోర్ట్ ట్యాబ్‌లో సమస్య గురించి మాకు చెప్పండి.",
-    "noChannel": "No portal chosen"
+    "noChannel": "పోర్టల్ ఎంచుకోలేదు"
   },
   "detail": {
     "back": "వెనక్కి",
     "activity": "మేము ఏమి చేసాము",
     "noActivity": "ఇంకా ఏమీ లేదు.",
-    "screenshot": "ఫారమ్ నింపబడింది (ప్రాక్టీస్ రన్)",
+    "screenshot": "సిద్ధం చేసిన పోర్టల్ ఫారం",
     "screenshotNote": "మేము పోర్టల్ ఫారమ్ నింపి మొబైల్ OTP దశకు ముందు ఆపేశాము. ఏదీ సమర్పించబడలేదు.",
     "failed": "మేము దీన్ని ఫైల్ చేయలేకపోయాము: {{reason}}",
     "retry": "మళ్లీ ప్రయత్నించండి",
@@ -155,33 +155,22 @@
     "deleteBody": "ఇది మీ ఫిర్యాదులు, ఫోటోలు మరియు వివరాలన్నింటినీ Bolo Shikayat నుండి తొలగిస్తుంది. దీన్ని వెనక్కి తీసుకోలేము. పోర్టల్‌లో ఇప్పటికే ఫైల్ చేసిన ఫిర్యాదులు అక్కడే ఉంటాయి.",
     "deleteConfirm": "తొలగించు",
     "deleted": "మీ డేటా తొలగించబడింది.",
-    "account": "Account",
-    "signedInAs": "Signed in with {{mobile}}",
-    "signOut": "Sign out",
-    "mobileLocked": "Your mobile number is your account and cannot be changed."
+    "account": "ఖాతా",
+    "signOut": "సైన్ అవుట్",
+    "signedInEmail": "{{email}}తో సైన్ ఇన్ అయ్యారు"
   },
   "errors": {
     "keyNotSet": "{{key}} సెట్ చేయబడలేదు, కాబట్టి ఈ ఫీచర్ ఆఫ్‌లో ఉంది. .env.exampleని చూడండి.",
     "backendUnavailable": "బ్యాకెండ్ లేకుండా నడుస్తోంది: {{reason}}",
-    "anonymousDisabled": "Supabase ప్రాజెక్ట్‌లో అనామక సైన్-ఇన్ ఆఫ్‌ చేయబడింది (ధృవీకరణ సెట్టింగ్‌లు).",
     "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment."
+    "busy": "The service is busy right now. Please try again in a moment.",
+    "onboarding": "ముందుగా మీ ఖాతా సెటప్ పూర్తి చేయండి."
   },
   "onboarding": {
     "progress": "{{total}}లో {{step}} వ అడుగు",
-    "welcome": "సమస్యను మాట్లాడండి. మేము మీ కోసం అధికారిక ప్రభుత్వ పోర్టల్‌లో దీన్ని సిద్ధం చేస్తాము.",
-    "start": "ప్రారంభించండి",
     "continue": "కొనసాగించండి",
-    "next": "తదుపరి",
-    "skip": "దాటవేయి",
     "languageTitle": "మీ భాషను ఎంచుకోండి",
     "languageLead": "యాప్ ఈ భాషలో మాట్లాడగలదు మరియు వినగలదు. మీరు దీన్ని సెట్టింగ్‌లలో ఎప్పుడైనా మార్చుకోవచ్చు.",
-    "demo1Title": "సమస్య ఏమిటో మాకు చెప్పండి",
-    "demo1Body": "మైక్‌ను నొక్కి మాట్లాడండి లేదా టైప్ చేయండి. హిందీ, ఇంగ్లీష్ లేదా రెండింటి మిశ్రమం అయినా పర్వాలేదు.",
-    "demo2Title": "సరిచూసుకోండి మరియు నిర్ధారించండి",
-    "demo2Body": "మేము మ్యాప్‌లోని స్థానంతో పాటు ఫిర్యాదును తిరిగి చదివి వినిపిస్తాము. మీరు నిర్ధారించు (কনఫర్మ్) నొక్కే వరకు ఏదీ ఫైల్ చేయబడదు.",
-    "demo3Title": "మేము పోర్టల్‌ను నిర్వహిస్తాము",
-    "demo3Body": "మేము సరైన శాఖను ఎంచుకుని అధికారిక ఫారమ్‌ను పూరిస్తాము, ఆపై ప్రతి దశను మీకు చూపుతాము. ఈరోజు ఇదొక అభ్యాస రన్: సబ్మిట్ చేయడానికి ముందే మేము ఆగిపోతాము.",
     "profileTitle": "మీ వివరాలు",
     "profileLead": "ప్రభుత్వ పోర్టల్‌లు కోరినట్లుగా, ఫిర్యాదులు మీ అసలు పేరుతోనే ఫైల్ చేయబడతాయి. మీరు వీటిని సెట్టింగ్‌లలో మార్చుకోవచ్చు.",
     "mobileNote": "తరువాతి వెర్షన్‌లో మేము ఈ నంబర్‌ను OTPతో ధృవీకరిస్తాము.",
@@ -189,7 +178,9 @@
       "full_name": "పూర్తి పేరు",
       "mobile": "మొబైల్ నంబర్",
       "email": "ఇమెయిల్",
-      "city": "నగరం"
+      "city": "నగరం",
+      "father_name": "తండ్రి లేదా జీవిత భాగస్వామి పేరు",
+      "address": "ఇంటి చిరునామా"
     },
     "error": {
       "required": "{{field}} అవసరం.",
@@ -202,7 +193,7 @@
     "consent4": "మీరు సెట్టింగ్‌లలో ఎప్పుడైనా మీ డేటాను తొలగించవచ్చు.",
     "readFull": "పూర్తి టెక్స్ట్‌ను చదవండి",
     "hideFull": "పూర్తి టెక్స్ట్‌ను దాచండి",
-    "consentFull": "కర్ణాటక iPGRS వంటి అధికారిక పోర్టల్‌లలో మీరు నిర్ధారించే పౌర ఫిర్యాదులను ఫైల్ చేయడానికి బోలో షికాయత్ మీ అధికారిక ప్రతినిధిగా వ్యవహరిస్తుంది. ఆ ఫారమ్‌లను పూరించడానికి మాత్రమే మేము మీ పేరు, మొబైల్ నంబర్ మరియు ఇమెయిల్‌ను ఉపయోగిస్తాము, వాటిని సురక్షితంగా నిల్వ చేస్తాము మరియు ఏ ఇతర ప్రయోజనం కోసం వాటిని ఎప్పటికీ భాగస్వామ్యం చేయము. OTP వంటి పోర్టల్ మీ కోసం ప్రత్యేకంగా ఉంచే పనులను ఎల్లప్పుడూ మీరే చేస్తారు. ప్రస్తుత అభ్యాస రన్‌ల సమయంలో ఫారమ్ పూరించబడుతుంది కానీ సబ్మిట్ చేయబడదు. మీరు సెట్టింగ్‌లలో మీ సమ్మతిని ఉపసంహరించుకోవచ్చు మరియు మీ డేటాను తొలగించవచ్చు.",
+    "consentFull": "మీరు నిర్ధారించే పౌర ఫిర్యాదులను Karnataka iPGRS వంటి అధికారిక పోర్టల్‌లలో దాఖలు చేయడానికి బోలో షికాయత్ మీ అధీకృత ప్రతినిధిగా పనిచేస్తుంది. మీ పేరు, మొబైల్ నంబర్, ఇమెయిల్‌ను ఆ ఫారాలు నింపడానికే వాడతాము, భద్రంగా ఉంచుతాము, మరే ఇతర ప్రయోజనానికీ పంచుకోము. OTP వంటి దశలు ఎల్లప్పుడూ మీరే చేస్తారు. ఫారం మేము సిద్ధం చేస్తాము; పోర్టల్‌లో చివరి దశ (OTP, సమర్పణ) ఎల్లప్పుడూ మీదే. సెట్టింగ్స్‌లో మీరు సమ్మతిని ఉపసంహరించుకుని మీ డేటాను తొలగించవచ్చు.",
     "consentCheck": "వివరించిన విధంగా బోలో షికాయత్ నా తరపున ఫిర్యాదులను ఫైల్ చేయవచ్చని నేను అంగీకరిస్తున్నాను.",
     "agree": "అంగీకరించి కొనసాగించండి",
     "permissionCount": "అనుమతి {{n}}, మొత్తం {{total}} లో",
@@ -217,7 +208,9 @@
     "permissionNote": "మీరు వీటిలో దేడినైనా తర్వాత సెట్టింగ్‌లలో మార్చుకోవచ్చు.",
     "againTitle": "పరిచయం",
     "again": "పరిచయాన్ని మళ్లీ చూపించు",
-    "tryDemo": "Skip, try the demo"
+    "optional": "ఐచ్ఛికం",
+    "emailNote": "మీ సైన్ ఇన్ నుండి.",
+    "mobileTaken": "ఈ మొబైల్ నంబర్ మరో ఖాతాలో ఉంది."
   },
   "push": {
     "needsInfoTitle": "మాకు మీ నుండి ఒక వివరాలు కావాలి",
@@ -227,7 +220,7 @@
     "otpPracticeTitle": "ప్రాక్టీస్ OTP",
     "otpPracticeBody": "ప్రాక్టీస్ రన్: OTP దశను పరీక్షించడానికి ఏదైనా 5 అంకెలను టైప్ చేయండి.",
     "doneTitle": "మీ ఫిర్యాదు సిద్ధంగా ఉంది",
-    "doneBody": "మేము పోర్టల్ ఫారమ్‌ను పూరించాము మరియు సబ్మిట్ చేయడానికి ముందే ఆపేశాము (ప్రాక్టీస్ రన్). దాన్ని చూడటానికి నొక్కండి.",
+    "doneBody": "పోర్టల్ ఫారం సిద్ధంగా ఉంది. మీ OTP కోసం వేచి ఉంది. చూడటానికి నొక్కండి.",
     "failedTitle": "మేము మీ ఫిర్యాదును ఫైల్ చేయలేకపోయాము",
     "failedBody": "ఎందుకు అని చూడటానికి మరియు మళ్లీ ప్రయత్నించడానికి నొక్కండి.",
     "noAnswerTitle": "We stopped waiting",
@@ -283,7 +276,7 @@
     "body": "మీ స్వంత భాషలో గుంతలు, చెత్త లేదా పాడైన వీధిలైటు గురించి మాకు చెప్పండి. మేము దానిని సరైన ఫిర్యాదుగా మారుస్తాము, సరైన శాఖను ఎంచుకుంటాము మరియు మీ కోసం ప్రభుత్వ ఫారమ్‌ను నింపుతాము.",
     "cta": "సమస్యను నివేదించండి",
     "ctaSecondary": "ఇది ఎలా పనిచేస్తుందో చూడండి",
-    "practice": "ఈరోజు ప్రాక్టీస్ రన్‌లు: మేము అధికారిక ఫారమ్‌ను నింపుతాము మరియు సమర్పించే ముందే ఆపుతాము.",
+    "practice": "అధికారిక పోర్టల్‌లో మీ ఫిర్యాదును సిద్ధం చేస్తాము. చివరి దశ (OTP, సమర్పణ) మీదే.",
     "statLanguages": "భాషలు",
     "statSteps": "నివేదించడానికి నిమిషం",
     "statStored": "నిల్వ చేసిన OTPలు",
@@ -317,12 +310,12 @@
     "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
   },
   "ticket": {
-    "reference": "Bolo reference",
-    "portalTicket": "Portal ticket",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
+    "reference": "బోలో రిఫరెన్స్",
+    "portalTicket": "పోర్టల్ టికెట్",
+    "copy": "కాపీ",
+    "copied": "కాపీ అయింది",
+    "share": "షేర్ చేయి",
+    "shareText": "బోలో షికాయత్‌లో నా ఫిర్యాదు. రిఫరెన్స్: {{ref}}"
   },
   "loc": {
     "locating": "Finding your location…",
@@ -339,13 +332,14 @@
     "searchRateLimited": "Too many searches. Please wait a little and try again.",
     "searchFailed": "Search did not work. Check your connection and try again.",
     "pickSuggestion": "Use this place: {{label}}",
-    "accuracy": "Accurate to about {{m}} m",
-    "ward": "Ward: {{ward}}",
-    "confirmBlocked": "Confirm is off because this area is not supported yet.",
+    "accuracy": "సుమారు {{m}} మీ. ఖచ్చితత్వం",
+    "ward": "వార్డు: {{ward}}",
+    "confirmBlocked": "ఈ ప్రాంతానికి ఇంకా మద్దతు లేనందున నిర్ధారణ అందుబాటులో లేదు.",
     "mapOffline": "The map could not load. Check your internet connection.",
     "mapLabel": "Map with the complaint location pin",
     "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there."
+    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "yourLocation": "మీ స్థానం"
   },
   "phone": {
     "title": "Verify your phone",
@@ -401,24 +395,61 @@
     "copied": "Copied",
     "share": "Share complaint text",
     "open": "Open the portal",
-    "saved": "Saved. This one you file yourself.",
-    "view": "See complaint"
+    "saved": "సేవ్ అయింది. దీన్ని మీరే దాఖలు చేయాలి.",
+    "view": "ఫిర్యాదు చూడండి"
   },
   "auth": {
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signInTitle": "Welcome back",
-    "signInLead": "Sign in with your mobile number. We send a code to it.",
-    "signUpTitle": "Create your account",
-    "signUpLead": "One mobile number, one account. We send a code to your number to confirm it is yours.",
-    "name": "Full name",
-    "consent": "I agree that Bolo Shikayat may prepare complaints for me.",
-    "nameFirst": "Enter your name and tick the box to continue.",
-    "haveAccount": "Already have an account? Sign in",
-    "noAccount": "New here? Sign up",
-    "unavailable": "Sign-in is not switched on yet. You can still try the app without an account.",
-    "guest": "Continue without an account",
-    "alreadyExists": "This number already had an account, so we signed you into it.",
-    "home": "Home"
+    "signIn": "సైన్ ఇన్",
+    "signUp": "సైన్ అప్",
+    "signInTitle": "మళ్ళీ స్వాగతం",
+    "signInLead": "సమస్యను తెలియజేయడానికి సైన్ ఇన్ చేయండి.",
+    "signUpTitle": "మీ ఖాతా సృష్టించండి",
+    "signUpLead": "ఎవరైనా సైన్ అప్ చేయవచ్చు. తర్వాత యాప్‌ను చూపించి కొన్ని వివరాలు అడుగుతాము.",
+    "haveAccount": "ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్ చేయండి",
+    "noAccount": "కొత్తవారా? సైన్ అప్ చేయండి",
+    "home": "హోమ్",
+    "google": "Googleతో కొనసాగించండి",
+    "googleOff": "Google సైన్ ఇన్ సిద్ధమవుతోంది. ప్రస్తుతానికి ఇమెయిల్ ఉపయోగించండి.",
+    "or": "లేదా",
+    "email": "ఇమెయిల్",
+    "password": "పాస్‌వర్డ్",
+    "passwordHint": "కనీసం {{n}} అక్షరాలు.",
+    "createAccount": "ఖాతా సృష్టించండి",
+    "checkEmail": "{{email}}కు లింక్ పంపాము. సైన్ అప్ పూర్తి చేయడానికి దాన్ని తెరవండి.",
+    "error": {
+      "credentials": "ఇమెయిల్ లేదా పాస్‌వర్డ్ తప్పు.",
+      "unconfirmed": "ముందుగా మేము ఇమెయిల్ చేసిన లింక్‌ను తెరవండి.",
+      "exists": "ఈ ఇమెయిల్‌కు ఇప్పటికే ఖాతా ఉంది. సైన్ ఇన్ చేయండి.",
+      "weak": "పొడవైన లేదా బలమైన పాస్‌వర్డ్ ఎంచుకోండి.",
+      "rate": "చాలా ప్రయత్నాలు. కొన్ని నిమిషాలు వేచి ఉండండి.",
+      "email": "మీ ఇమెయిల్ చిరునామాను సరిచూడండి.",
+      "emailBlocked": "ఈ చిరునామాకు ఇంకా ఇమెయిల్ పంపలేము. Google వాడండి లేదా బృందాన్ని అడగండి.",
+      "failed": "సైన్ ఇన్ కాలేదు. మళ్ళీ ప్రయత్నించండి."
+    }
+  },
+  "tour": {
+    "badge": "డెమో",
+    "progress": "{{total}}లో {{step}}",
+    "skip": "డెమో దాటవేయి",
+    "next": "తర్వాత",
+    "start": "నా ఖాతా సెటప్ చేయి",
+    "finish": "డెమో ముగించు",
+    "speakTitle": "సమస్యను చెప్పండి",
+    "speakBody": "మైక్ నొక్కి మాట్లాడండి లేదా టైప్ చేయండి. సహాయకుడు మీ భాషలో జవాబిస్తాడు.",
+    "placeTitle": "ప్రదేశాన్ని పంచుకోండి",
+    "placeBody": "మీ స్థానం మ్యాప్‌లో కనిపిస్తుంది. సరిగా లేకపోతే పిన్‌ను జరపండి.",
+    "checkTitle": "సరిచూసి నిర్ధారించండి",
+    "checkBody": "మీ ఫిర్యాదు, ప్రదేశం, పోర్టల్ చదవండి. మీరు నిర్ధారించే వరకు ఏదీ సేవ్ కాదు.",
+    "savedTitle": "మీ రిఫరెన్స్ నంబర్ ఉంచుకోండి",
+    "savedBody": "బెంగళూరు రోడ్డు గుంతకు అధికారిక ఫారం సిద్ధం చేస్తాము. ఇతర సమస్యలకు సరైన పోర్టల్, మీ పాఠ్యం చూపిస్తాము.",
+    "trackTitle": "పురోగతి చూడండి",
+    "trackBody": "‘నా ఫిర్యాదులు’లో చూడండి. ఏదైనా వివరం కావాలంటే తెలియజేస్తాము.",
+    "userSays": "డొమ్లూరు ఫ్లైఓవర్ దగ్గర 100 అడుగుల రోడ్డుపై పెద్ద గుంత ఉంది.",
+    "agentSays": "అర్థమైంది: డొమ్లూరు ఫ్లైఓవర్ దగ్గర గుంత. ఫిర్యాదు సిద్ధం చేయనా?",
+    "summary": "డొమ్లూరు ఫ్లైఓవర్ దగ్గర పెద్ద గుంత",
+    "description": "డొమ్లూరు ఫ్లైఓవర్ దగ్గర 100 అడుగుల రోడ్డుపై పెద్ద గుంత ద్విచక్ర వాహనాలకు ప్రమాదం.",
+    "address": "100 అడుగుల రోడ్డు, డొమ్లూరు ఫ్లైఓవర్ దగ్గర, బెంగళూరు",
+    "showLocation": "నా స్థానాన్ని మ్యాప్‌లో చూపించు",
+    "locationFailed": "మీ స్థానం దొరకలేదు. అనుమతి ఇవ్వండి, లేదా నమూనాతో కొనసాగండి."
   }
 }

@@ -7,6 +7,7 @@ delete from public.filing_jobs;
 insert into auth.users (id, email) values
   ('11111111-1111-1111-1111-111111111111', 'a@test.local'),
   ('22222222-2222-2222-2222-222222222222', 'b@test.local');
+update public.profiles set onboarded_at = now() where id in (select id from auth.users where email like '%@test.local'); -- only onboarded users file (decision 32)
 
 select is((select count(*)::int from public.profiles where id in
   ('11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222')), 2,
