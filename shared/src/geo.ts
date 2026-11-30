@@ -55,7 +55,15 @@ const valid = (lat: unknown, lng: unknown): lat is number =>
   typeof lat === "number" && typeof lng === "number" && Number.isFinite(lat) && Number.isFinite(lng)
   && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 
-/** The BBMP ward containing the point, or null when it is outside every ward (and so outside the city). */
+// Places just outside the ward map (Electronics City, the city's edge) belong to the nearest ward, whose
+// officer the user sees before approving. 3 km reaches Electronics City but not Anekal or Hosur.
+export const EDGE_KM = 3;
+const km = (lat1: number, lng1: number, lat2: number, lng2: number) => {
+  const r = Math.PI / 180;
+  return 6371 * Math.hypot((lng2 - lng1) * r * Math.cos(((lat1 + lat2) / 2) * r), (lat2 - lat1) * r);
+};
+
+/** The BBMP ward containing the point, else the nearest ward within EDGE_KM, else null (outside the city). */
 export function wardAt(lat: number, lng: number): Ward | null {
   if (!valid(lat, lng)) return null;
   for (const w of wards()) {
@@ -64,7 +72,17 @@ export function wardAt(lat: number, lng: number): Ward | null {
       if (pointInRing(lng, lat, r.pts)) return { no: w.no, name: w.name };
     }
   }
-  return null;
+  // shortcut: distance to the nearest ward corner, not edge; fine at this scale, use edges if wards get sparse
+  let best: Ward | null = null, bestKm = EDGE_KM;
+  for (const w of wards()) {
+    for (const r of w.rings) {
+      for (let i = 0; i < r.pts.length; i += 2) {
+        const d = km(lat, lng, r.pts[i + 1]!, r.pts[i]!);
+        if (d < bestKm) { bestKm = d; best = { no: w.no, name: w.name }; }
+      }
+    }
+  }
+  return best;
 }
 
 /** True inside the BBMP municipal limits (the union of the ward polygons). */

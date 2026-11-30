@@ -100,10 +100,10 @@ test("agent presence: unknown without a reading, offline after a minute, online 
 // ---------------------------------------------------------------- design batch B additions
 import { COMPLAINT_SECTIONS, failureRecovery, inWardGap, listPhase, railIndex, railStep, RAIL_STEPS, sectionOf, sectionRows } from "../src/index.ts";
 
-test("who files: a pothole in a gap between ward polygons says the area could not be matched, not 'outside the area'", () => {
+test("who files: a pothole in a gap between ward polygons goes to the nearest ward, so the agent files it", () => {
   const gap = { lat: 12.9719, lng: 77.6412 }; // inside Indiranagar's neighbourhood, between two ward polygons
-  assert.equal(inWardGap(gap.lat, gap.lng), true);
-  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...gap, category: "pothole" }), { who: "you", reason: "gap" });
+  assert.equal(inWardGap(gap.lat, gap.lng), false); // the nearest ward within EDGE_KM claims it
+  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...gap, category: "pothole" }), { who: "agent", reason: "supported" });
   // a wrong kind of complaint is still about the category, and a far-away point is still about the area
   assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...gap, category: "garbage" }), { who: "you", reason: "category" });
   assert.equal(inWardGap(PUNE.lat, PUNE.lng), false);
