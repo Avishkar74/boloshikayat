@@ -1,4 +1,5 @@
 import type { Category } from "./complaint.ts";
+import { BENGALURU_WARDS } from "./data/bengaluruWards.ts";
 import { inBengaluru } from "./geo.ts";
 import { ASSISTED_CATEGORIES } from "./routing.ts";
 import type { ComplaintState, NeedsYouReason } from "./stateMachine.ts";
@@ -11,16 +12,39 @@ import type { StepCode } from "./steps.ts";
 // ---------------------------------------------------------------- who files, before confirming
 
 export type FilingWho = "agent" | "you" | "nobody";
-/** Why the user files it themselves: nothing is guessed, the reason is always one of these. */
-export type FilingReason = "supported" | "category" | "area" | "no_portal";
+/**
+ * Why the user files it themselves: nothing is guessed, the reason is always one of these.
+ * gap: the point sits beside a Bengaluru ward but inside none of the ward polygons, so the area could not be matched (the user can move the pin).
+ */
+export type FilingReason = "supported" | "category" | "area" | "gap" | "no_portal";
 export type FilingPlan = { who: FilingWho; reason: FilingReason };
+
+/** True when the point is inside the bounding box of some ward but inside no ward polygon: a gap between polygons, not another city. */
+export function inWardGap(lat: number, lng: number): boolean {
+  if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng) || inBengaluru(lat, lng)) return false;
+  for (const ward of BENGALURU_WARDS) {
+    for (const pts of ward[2]) {
+      let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
+      for (let i = 0; i < pts.length; i += 2) {
+        minLng = Math.min(minLng, pts[i]!); maxLng = Math.max(maxLng, pts[i]!);
+        minLat = Math.min(minLat, pts[i + 1]!); maxLat = Math.max(maxLat, pts[i + 1]!);
+      }
+      if (lng >= minLng && lng <= maxLng && lat >= minLat && lat <= maxLat) return true;
+    }
+  }
+  return false;
+}
 
 /** The agent files only the categories in ASSISTED_CATEGORIES, only in Bengaluru, only on Karnataka iPGRS. */
 export function filingPlan(about: { channelId: string | null; lat?: number | null; lng?: number | null; category: Category }): FilingPlan {
   if (!about.channelId) return { who: "nobody", reason: "no_portal" };
   const inCity = typeof about.lat === "number" && typeof about.lng === "number" && inBengaluru(about.lat, about.lng);
   if (about.channelId === "karnataka_ipgrs" && inCity && ASSISTED_CATEGORIES.includes(about.category)) return { who: "agent", reason: "supported" };
-  return { who: "you", reason: inCity ? "category" : "area" };
+  const supportedKind = ASSISTED_CATEGORIES.includes(about.category);
+  // a point between ward polygons beside Bengaluru is probably in the city: say the area could not be matched, so the user can nudge the pin
+  const gap = about.channelId === "karnataka_ipgrs" && typeof about.lat === "number" && typeof about.lng === "number" && inWardGap(about.lat, about.lng);
+  if (inCity || (gap && !supportedKind)) return { who: "you", reason: "category" };
+  return { who: "you", reason: gap ? "gap" : "area" };
 }
 
 // ---------------------------------------------------------------- where it stands, after confirming
@@ -124,3 +148,60 @@ export const phaseActor = (phase: FilingPhase): ProgressActor => PHASES[phase].a
 
 /** Index of a step in PROGRESS_STEPS, or -1. */
 export const stepIndex = (step: ProgressStep | null): number => (step ? PROGRESS_STEPS.indexOf(step) : -1);
+
+// ---------------------------------------------------------------- the five-step rail (detail screen only)
+
+/** The labelled rail on the complaint screen: five steps, merged from the finer phases above. */
+export const RAIL_STEPS = ["fill", "approval", "code", "submit", "result"] as const;
+export type RailStep = (typeof RAIL_STEPS)[number];
+
+const RAIL_OF: Partial<Record<FilingPhase, RailStep>> = {
+  queued: "fill", offline: "fill", filling: "fill", details: "fill", approval: "approval", code_wait: "code", code: "code",
+  submitting: "submit", unknown: "submit", filed: "result", practice_done: "result",
+};
+/** The rail step a phase is on; null when the phase is outside the rail (draft, hand-off, failed). */
+export const railStep = (phase: FilingPhase): RailStep | null => RAIL_OF[phase] ?? null;
+/** Index of the rail step, or -1. */
+export const railIndex = (phase: FilingPhase): number => { const s = railStep(phase); return s ? RAIL_STEPS.indexOf(s) : -1; };
+
+// ---------------------------------------------------------------- My complaints: one sentence and one section per row
+
+export type ComplaintSection = "needsYou" | "inProgress" | "done";
+export const COMPLAINT_SECTIONS: readonly ComplaintSection[] = ["needsYou", "inProgress", "done"];
+
+/** Needs you: the user's turn, or a failure to deal with. Done: finished (a test run is finished too). Everything else is in progress. */
+export function sectionOf(phase: FilingPhase): ComplaintSection {
+  if (phase === "filed" || phase === "practice_done") return "done";
+  if (PHASES[phase].actor === "you" || phase === "failed" || phase === "unknown") return "needsYou";
+  return "inProgress";
+}
+
+/**
+ * The phase a row of the list stands in, from the complaint row alone (the list does not load jobs). A filing complaint reads
+ * as the agent working; the finer queued / offline / code-wait phases are only known on the detail screen.
+ */
+export function listPhase(c: {
+  state: ComplaintState; needsYouReason?: NeedsYouReason | null; assisted: boolean; ticket?: string | null;
+  failureReason?: string | null; open?: { field: string; kind: string }[];
+}): FilingPhase {
+  if (c.state === "filing") return "filling";
+  return filingPhase({ state: c.state, needsYouReason: c.needsYouReason, assisted: c.assisted, ticket: c.ticket, failureReason: c.failureReason, open: c.open });
+}
+
+/** Rows grouped into the three sections (empty ones are kept, in order), each keeping the order it was given. */
+export function sectionRows<T>(rows: readonly T[], phaseOf: (row: T) => FilingPhase): Record<ComplaintSection, T[]> {
+  const out: Record<ComplaintSection, T[]> = { needsYou: [], inProgress: [], done: [] };
+  for (const r of rows) out[sectionOf(phaseOf(r))].push(r);
+  return out;
+}
+
+// ---------------------------------------------------------------- failed: what the user can do about it
+
+export type RecoveryAction = "edit_address" | "retry" | "file_yourself";
+/** The first thing to offer after a failure, by failure code; the other actions are still offered. */
+export function failureRecovery(failureReason: string | null | undefined): RecoveryAction {
+  const code = (failureReason ?? "").split(":")[0];
+  if (code === "ipgrs_ward_officer_not_found" || code === "location_missing" || code === "ipgrs_step1_rejected") return "edit_address";
+  if (code === "ipgrs_category_not_mapped" || code === "portal_not_supported") return "file_yourself";
+  return "retry";
+}
