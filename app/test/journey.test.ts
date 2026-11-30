@@ -11,7 +11,7 @@ const at = (path: string): unknown => path.split(".").reduce<unknown>((o, k) => 
 
 test("every dynamic key the filing screens build exists in English (and so, by the parity test, in every language)", () => {
   const keys: string[] = [];
-  for (const p of FILING_PHASES) keys.push(`status.${p}`, `list.line.${p}`);
+  for (const p of FILING_PHASES) keys.push(`status.${p}`);
   // the hand-off phase has no progress block: the hand-off card says it
   for (const p of FILING_PHASES.filter((x) => x !== "handoff")) keys.push(`progress.phase.${p}.title`);
   for (const p of FILING_PHASES.filter((x) => PHASES[x].next)) keys.push(`progress.phase.${p}.next`);
@@ -30,7 +30,6 @@ test("a test run is never called filed, and never says it was sent", () => {
   assert.match(String(at("state.dryRunDone")), /not sent/i);
   assert.match(String(at("status.practice_done")), /not sent/i);
   assert.doesNotMatch(String(at("status.practice_done")), /\bfiled\b/i);
-  assert.doesNotMatch(String(at("list.line.practice_done")), /\bfiled\b/i);
   assert.doesNotMatch(String(at("progress.gov.practice")), /\bfiled\b/i);
 });
 
