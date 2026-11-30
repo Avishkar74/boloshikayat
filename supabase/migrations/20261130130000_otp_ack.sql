@@ -51,7 +51,10 @@ end $$;
 -- The worker stopped waiting: open requests can no longer be answered and the channel is stale.
 create or replace function public.worker_close_requests(p_job_id bigint)
 returns void language sql security definer set search_path = '' as $$
-  update public.info_requests set status = 'expired' where job_id = p_job_id and status in ('open', 'answered');
+  -- Open requests can no longer be answered; an OTP answer nobody consumed is void. Answered text/choice
+  -- answers are kept: claim_filing_job reuses them for the citizen's next complaint.
+  update public.info_requests set status = 'expired'
+    where job_id = p_job_id and (status = 'open' or (status = 'answered' and kind = 'otp'));
   update public.filing_jobs set otp_channel = null where id = p_job_id;
 $$;
 
@@ -60,7 +63,8 @@ create or replace function public.expire_stale_otp_on_claim() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   if new.status = 'running' and new.attempts is distinct from old.attempts then
-    update public.info_requests set status = 'expired' where job_id = new.id and status in ('open', 'answered');
+    update public.info_requests set status = 'expired'
+      where job_id = new.id and (status = 'open' or (status = 'answered' and kind = 'otp'));
     new.otp_channel := null;
   end if;
   return new;

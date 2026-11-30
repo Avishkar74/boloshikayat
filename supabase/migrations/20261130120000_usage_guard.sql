@@ -20,6 +20,13 @@ declare
   today date := (now() at time zone 'utc')::date;
   row_ public.usage_daily;
 begin
+  -- A zero (or negative) limit blocks outright; the insert below would otherwise let a user's first call through.
+  if p_limit <= 0 or (p_audio and p_audio_limit <= 0) then
+    return query select false, coalesce(max(u.converse_calls), 0), coalesce(max(u.audio_calls), 0)
+      from public.usage_daily u where u.user_id = p_user and u.day = today;
+    return;
+  end if;
+
   insert into public.usage_daily as u (user_id, day, converse_calls, audio_calls)
     values (p_user, today, 1, case when p_audio then 1 else 0 end)
   on conflict (user_id, day) do update

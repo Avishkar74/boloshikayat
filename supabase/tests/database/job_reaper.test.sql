@@ -1,5 +1,5 @@
 begin;
-select plan(12);
+select plan(11);
 
 delete from public.filing_jobs; -- isolate from dev rows (rolled back)
 insert into auth.users (id, email) values ('44444444-4444-4444-4444-444444444444', 'r@test.local');
