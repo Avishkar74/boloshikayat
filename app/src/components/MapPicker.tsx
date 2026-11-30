@@ -5,8 +5,8 @@ import { WebView } from "react-native-webview";
 import { colors, radius } from "../theme";
 import { mapHtml, parseMove, type Props } from "./mapHtml";
 
-// Map with a draggable pin (TRD 4.4). Leaflet (bundled) + CARTO Voyager tiles (OpenStreetMap data) in a
-// WebView, so no Maps API key ships in the app.
+// Map with a draggable pin (TRD 4.4). Leaflet (bundled) + OpenStreetMap tiles in a WebView, so no Maps API key
+// ships in the app.
 
 export function MapPicker({ lat, lng, onMove, height = 180 }: Props) {
   const { t } = useTranslation();
@@ -16,7 +16,10 @@ export function MapPicker({ lat, lng, onMove, height = 180 }: Props) {
   const [start] = useState({ lat, lng });
   const draggable = !!onMove;
   const offline = t("loc.mapOffline");
-  const source = useMemo(() => ({ html: mapHtml(start.lat, start.lng, draggable, colors.primary, offline) }), [start, draggable, offline]);
+  // baseUrl gives tile requests a Referer; OpenStreetMap refuses requests from an inline page without one.
+  const source = useMemo(() => ({
+    html: mapHtml(start.lat, start.lng, draggable, colors.primary, offline), baseUrl: "https://bolo-shikayat.vercel.app/",
+  }), [start, draggable, offline]);
   const push = () => ref.current?.injectJavaScript(`window.__move&&window.__move(${Number(lat)},${Number(lng)});true;`);
   useEffect(push, [lat, lng]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
