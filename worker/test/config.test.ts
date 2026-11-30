@@ -41,3 +41,9 @@ test("explicit values are used", () => {
   assert.equal(r.status, "ok");
   if (r.status === "ok") assert.deepEqual([r.config.pollMs, r.config.headless, r.config.practiceOtp, r.config.workerId], [500, false, false, "w9"]);
 });
+
+test("submitting to the real portal is opt-in: rehearsal unless SUBMIT_MODE says live, and nothing else passes", () => {
+  const mode = (v?: string) => { const r = loadConfig({ ...good, ...(v === undefined ? {} : { SUBMIT_MODE: v }) }); return r.status === "ok" ? r.config.submitMode : r.status; };
+  assert.deepEqual([mode(), mode(""), mode("rehearsal"), mode("live"), mode("yes"), mode("on"), mode("true")],
+    ["rehearsal", "rehearsal", "rehearsal", "live", "invalid", "invalid", "invalid"]);
+});

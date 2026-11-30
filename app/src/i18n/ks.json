@@ -37,7 +37,7 @@
   },
   "done": {
     "title": "وَتھ! توہیہِ ہؠکتِو ایپ بَند کٔرِتھ۔",
-    "body": "أسؠ چِھ تۄہُنٛد شِکایَت تَيٕار کَران {{portal}} پؠٹھ۔ یِم چھُ اَکھ مَشق: أسؠ فارم پُر کَران تہِ صَبمِٹ کَرنہٕ برٛونٛہہ روٗزَران۔",
+    "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "تَرقی وُچھِو",
     "noRouteTitle": "Saved as a draft",
     "noRouteBody": "We could not tell which area this is. Add your location and report it again."
@@ -66,7 +66,7 @@
     "needs_you": "تۄہُنٛد ضۆروٗر",
     "filed": "دَرٕج گٔیہِ",
     "failed": "ناکام",
-    "dryRunDone": "صَبمِٹ کَرنہٕ خَاطِرٕ تَيٕار (مَشق)"
+    "dryRunDone": "Test run: not sent to the government"
   },
   "steps": {
     "confirmed": "تَصدیٖق شُدٕ",
@@ -77,12 +77,15 @@
     "uploading_photo": "تۄہُنٛد فوٹو آپلوڈ کَرَن",
     "needs_you": "تۄہُنٛد اِنتِظار کَرَن",
     "resumed": "جاری",
-    "dry_run_complete": "صَبمِٹ کَرنہٕ خَاطِرٕ تَيٕار (مَشق)",
+    "dry_run_complete": "Form filled, not submitted",
     "submitted": "صَبمِٹ گٔیہِ",
     "filed": "دَرٕج گٔیہِ",
     "failed": "دَرٕج گٔیہِ نٔہ",
     "cancelled": "مَنٛسوٗخ",
-    "retry_requested": "دوبارٕ کۆشِش کَرَن"
+    "retry_requested": "دوبارٕ کۆشِش کَرَن",
+    "approved": "You allowed the submit",
+    "submitting": "Submitting on the portal",
+    "submit_simulated": "Test submit finished. Nothing was sent"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -110,11 +113,16 @@
     "activity": "یُس اسہِ کوٚر",
     "noActivity": "کٲنٛہہ تہِ نٛہِ.",
     "screenshot": "فارم بھرنہٕ آو (تَمَرین)",
-    "screenshotNote": "اسہِ کوٚر پورٹل فارم بھرنہٕ تہٕ رۄکُוו موبائل او ٹی پی برٛونٛہہ. کٲنٛہہ تہِ جمع نٛہِ آو کرنہٕ.",
+    "screenshotNote": "The portal form as we filled it. Nothing was sent to the government.",
     "failed": "اسہِ ہٮ۪کو نہٕ یہِ جمع کٔرِتھ: {{reason}}",
     "retry": "دوبارہ کوٚشش کٔرِھو",
     "cancel": "رَد",
-    "screenshotStopped": "یِہِ چھُ جایہِ یَتھ جایہِ پورٹل فارمس اسہِ روٗکُוו. کٲنٛہہ تہِ جمع نٛہِ آو کرنہٕ."
+    "screenshotStopped": "یِہِ چھُ جایہِ یَتھ جایہِ پورٹل فارمس اسہِ روٗکُוו. کٲنٛہہ تہِ جمع نٛہِ آو کرنہٕ.",
+    "screenshotSubmitted": "The portal after submitting your complaint.",
+    "screenshotUnknown": "The last thing we saw on the portal.",
+    "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
+    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "prepare": "Prepare the form"
   },
   "reasons": {
     "ipgrs_category_not_mapped": "اِمہِ قسٕمٕکِس مسلَس چھُ نہٕ پورٹلس پؠٹھ کٲنٛہہ موافق حصٕہ",
@@ -127,7 +135,10 @@
     "user_did_not_answer": "اسہِ نٛہِ میٚولِو وہِ تفصیل یوٚس پورٹلس چھُ ضروٗری. دوبارہ کوٚشش کٔرِھو ٹَیپ کٔرِھو ییلہِ توہِ تیار چھِوی",
     "job_timeout": "the portal took too long to respond",
     "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "portal_refused": "the portal did not accept the submission, so nothing was filed",
+    "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
+    "otp_rejected": "the portal did not accept the code"
   },
   "settings": {
     "profile": "توهِ مُتلِق تفصیل",
@@ -189,11 +200,11 @@
     "consentTitle": "Bani as karin tuhnz taraf syeth",
     "consent1": "As chhi file karan complaints official government portals pyour, tuhnz ditsyaut naav tai mobile number waray.",
     "consent2": "Agar portalis zaroorat aschi accountuch, as chhu banaen tuhnz naamas pyour tai wathany login.",
-    "consent3": "Twi chhi wachhan har step yih as chhi karan, tai kanh chhui na file gaimzan waray tuhyun Confirm.",
+    "consent3": "You see every step we take, and nothing is submitted without your permission.",
     "consent4": "Twi chhi delete karin sabh data kensh time Settings manz.",
     "readFull": "Pad puran text",
     "hideFull": "Lukhav puran text",
-    "consentFull": "Bolo Shikayat chhu act karan tuhnz authorized representative manz zarnakh complaint file karin, official portals wari pyour yath Karnataka iPGRS. As chhu woparan tuhnz naav, mobile number tai email sirf form bharanis manz, secure store karan, tai kabhi shair na karan. Steps yih portal rakhan tuhnz zarye, yath OTP, chhi sabh time tuihy karan. Current practice runs manz form chhu bharan magar submit na karan. Twi chhi withdraw consent tai delete karin data Settings manz.",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. We fill the form and show it to you, and submit it only if you allow it. An OTP is always typed by you. You can withdraw consent and delete your data in Settings.",
     "consentCheck": "Me chhi manzoor kyiki Bolo Shikayat file karin complaints mein wari yath describe chhu.",
     "agree": "Manzoor kar tai chalu rakiv",
     "permissionCount": "Permission {{n}} of {{total}}",
@@ -218,13 +229,18 @@
     "otpTitle": "Enter kar OTP",
     "otpBody": "Portal dithi OTP tuhnz mobile. Tap karith enter kar.",
     "otpPracticeTitle": "Practice OTP",
-    "otpPracticeBody": "Practice run: type karin kany zih 5 digits test karin OTP step.",
-    "doneTitle": "Tuhunzu complaint chhi ready",
-    "doneBody": "As bhari portal form tai roki advance submit (practice run). Tap karith wachav.",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
+    "doneTitle": "Test run finished",
+    "doneBody": "Nothing was sent to the government. Tap to see it.",
     "failedTitle": "As chhu na saknith file karin tuhunzu complaint",
     "failedBody": "Tap karith wachav kai tai koshish kar dobara.",
     "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "approvalTitle": "Check before we submit",
+    "approvalBody": "We filled the portal form. Open it, check it and allow the submit.",
+    "submittedTitle": "Your complaint is submitted",
+    "submittedBody": "Tap to see your grievance number.",
+    "unknownTitle": "Check your SMS"
   },
   "needsYou": {
     "banner": "Ass chhu zaroorat kesh chis tuhnzye pyour continue karin complaint.",
@@ -259,7 +275,7 @@
       "father_spouse_name": "اَمہِ پورٹلَس چھُ توٚہنٛدِس مولِس یا خانٛدارَس سٕنٛدِس ناوُک ضۆروٗرتھ۔ بقیہ شِکایتہِ خٲطرٕ چھُ یہٕ یاد تھاونہٕ یِوان، باقین جایَن نہٕ۔",
       "mother_name": "اَمہِ پورٹلَس چھُ توٚہنٛدِس مٲلِس سنٛد ناو ضۆروٗری۔ بقیہ شِکایتہِ خٲطرٕ چھُ یہٕ یاد تھاونہٕ یِوان، باقین جایَن نہٕ۔",
       "otp": "یہِ چھُ توٚہنٛدِس موبایِلَس پؠٹھ یِمنٛہ پ্তِہ یِنہٕ خٲطرٕ کوڑ سۆزومُت زِ توٚہِ چھِو یِوان۔",
-      "otp_practice": "یہِ چھُ اَکھ پرٛاکٹِس، اَمہِ خٲطرٕ چھُنہٕ پورٹلس ایس ایم ایس سۆزومُت۔ اَمہِ قدمَس جانچنہٕ خٲطرٕ کُنہِ تہٕ 5 ہندسَن ہِنٛدِس نمبرَس پؠٹھ کِلک کَرِو۔ کُنہِ شیٖزَس پؠٹھ چھُنہٕ آسنہٕ یِوان۔"
+      "otp_practice": "Test run: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government."
     },
     "option": {
       "male": "مَرٕد",
@@ -276,7 +292,7 @@
     "body": "پنٛنِس زَبانہِ مَنٛز کُنہِ تہٕ گڑٛگھٕٹ، رُڑ، یا ٹِھک تِھک روشنی مُتلِق ووٗنٛہ۔ اسہِ بَناوان چھِ أکِس مِثالی شِکایت، सही دِپارٹمنٹ چُھ چُھنہٕ یِوان تہٕ توٚہِنٛدِس خٲطرٕ حکوٗمتی فارم چُھ پُر کَرٛنہٕ یِوان۔",
     "cta": "مُشکِل شِکایت کَرِو",
     "ctaSecondary": "وُچِھو کִتھ کٔنؠ کَرٛیٚ چُھ",
-    "practice": "مۆروٗضہِ پرٛاکٹِس: اسہِ چھِ حکوٗمتی فارم پُر کَران تہٕ ترٛاونہٕ برٛونٛہہ روکان۔",
+    "practice": "We fill the official portal form, show it to you, and submit it only when you allow it.",
     "statLanguages": "زَبان",
     "statSteps": "رپوٗرٕٹ خٲطرٕ مِنیٚٹ",
     "statStored": "OTPs محفوظ",
@@ -293,7 +309,7 @@
     "f1Title": "توٚہنٛدؠ زَبان، توٚہنٛدؠ اَلواظ",
     "f1Body": "سَروَم AI ذٔریعہٕ انگریزی تہٕ ہِنٛدوستان کین 22 اہم زَبانہٕ خٲطرٕ ووٗنٛہِ تَحریٖر۔",
     "f2Title": "توٚہِ چھِو نہٕ بَغیر کُنہِ جایہِ ترٛاومت",
-    "f2Body": "توٚہِ چھِو ہرٛ شِکایت اِتِفاک کَران۔ OTPs چھِ سِیدٕ فارَمَس مَنٛز گژھان تہٕ چھِنہٕ کُنہِ گژھان۔",
+    "f2Body": "You confirm every complaint and allow every submit. OTPs go straight to the form and are never stored.",
     "f3Title": "ہرٛ اَکھ قدم وُچِھو",
     "f3Body": "رۆوَنَتھ پیش رَفَتھر، فۆٹو پٲٹھؠ پُر فارم، تہٕ واضح وُجوہات اَگَر کُنہِ جایہِ ناکام گژھ.",
     "f4Title": "پَرایِویِسی مِلاوَن",
@@ -302,7 +318,7 @@
     "languagesBody": "ایپ، ایجنٛٹ تہٕ ووٗنٛہِ سٕنٛدؠ رَوشَن تَمام چھِ یِمَن زَبانہٕ مَنٛز کٲم کَران۔",
     "finalTitle": "پنٛنِس سَرکہِ پؠٹھ مُشکِل وُچِھمٕو؟",
     "finalBody": "یہِ لَگان چُھ تقریبَن اَکھ مِنیٚٹ۔ ویٖبَس پؠٹھ یا اِنٛڈرایِڈ ایپَس مَنٛز اِستِمال کَرِو۔",
-    "footer": "Bolo Shikayat چُھ اَکھ آزٲد اوپَن سۆرس پرٛوجیکٹ، حکوٗمتی سرٛوِز نءِ۔ شِکایتہِ چھِ اِتِفاک کَرنہٕ پَتہٕ پَنٛنِس ناوَس پؠٹھ اَسرَفی پؠٹھ دَرٕج گژھان۔",
+    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "سۆرس کۆڈ"
   },
   "otp": {
@@ -441,7 +457,7 @@
     "checkTitle": "Check and confirm",
     "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
     "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
     "trackTitle": "Follow it",
     "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
     "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
@@ -451,5 +467,31 @@
     "address": "100 Feet Road, near Domlur flyover, Bengaluru",
     "showLocation": "Show my location on the map",
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
+  },
+  "approval": {
+    "title": "Check before we submit",
+    "rehearsal": "Test run: this is a saved copy of the portal. Nothing will be sent to the government.",
+    "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
+    "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
+    "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
+    "submit": "Submit complaint",
+    "decline": "Do not submit",
+    "picture": "See the filled form",
+    "yes": "Yes",
+    "field": {
+      "name": "Name",
+      "mobile": "Mobile number",
+      "gender": "Gender",
+      "fatherSpouse": "Father's or spouse's name",
+      "anonymous": "Anonymous",
+      "description": "Complaint",
+      "address": "Address of the problem",
+      "pincode": "PIN code",
+      "district": "District",
+      "taluk": "Taluk",
+      "department": "Department",
+      "category": "Category",
+      "officer": "Officer"
+    }
   }
 }

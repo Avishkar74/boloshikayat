@@ -189,7 +189,12 @@ npm run start:hosted --workspace worker
 The first command asks for the project's legacy JWT secret (dashboard, Project Settings, JWT Keys) with typing
 hidden, mints a 30-day `filing_worker` token, checks the project accepts it and writes `worker/.env.hosted`
 (untracked; VAPID keys are copied from `worker/.env`). The secret is not stored. The worker runs only while that
-terminal is open; a dry run never touches the live portal.
+terminal is open. It rehearses against the recorded portal unless `SUBMIT_MODE=live` is added to
+`worker/.env.hosted`.
+
+**Live mode files real complaints** with the user's name and mobile number, after they approve each one in the
+app. It has not been run against the real portal yet: switch it on only to file a genuine problem, from India,
+watch the first one (`HEADLESS=false`), and check the portal's terms allow assisted filing.
 
 ## 5b. Portal channels
 

@@ -1,14 +1,14 @@
-import type { InfoRequestKind } from "@bolo/shared";
+import type { InfoRequestKind, SubmitPreview } from "@bolo/shared";
 import { supabase, userId } from "./supabase";
 
 // "Needs you" requests (TRD decision 24): what the filing worker asked this user for, and the answers.
 
 export type InfoRequest = {
   id: number; complaint_id: string; field: string; kind: InfoRequestKind; label: string; reason: string;
-  pattern: string | null; options: { value: string; label: string }[] | null; created_at: string;
+  pattern: string | null; options: { value: string; label: string }[] | null; preview: SubmitPreview | null; created_at: string;
 };
 
-const COLUMNS = "id,complaint_id,field,kind,label,reason,pattern,options,created_at";
+const COLUMNS = "id,complaint_id,field,kind,label,reason,pattern,options,preview,created_at";
 
 export async function openRequests(complaintId?: string): Promise<InfoRequest[]> {
   let q = supabase.from("info_requests").select(COLUMNS).eq("user_id", await userId()).eq("status", "open").order("id");

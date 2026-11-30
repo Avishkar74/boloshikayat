@@ -61,6 +61,12 @@ export async function signedUrl(bucket: "complaint-photos" | "dry-run-screenshot
   return data?.signedUrl ?? null;
 }
 
+/** Starts the agent on a drafted complaint: it fills the form and asks before submitting. */
+export async function confirmComplaint(id: string) {
+  const { error } = await supabase.rpc("confirm_complaint", { p_complaint_id: id });
+  if (error) throw error;
+}
+
 export async function retryComplaint(id: string) {
   const { error } = await supabase.rpc("retry_complaint", { p_complaint_id: id });
   if (error) throw error;

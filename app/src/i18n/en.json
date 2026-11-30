@@ -37,7 +37,7 @@
   },
   "done": {
     "title": "Saved. We are preparing your complaint.",
-    "body": "We are preparing your complaint on {{portal}}. The final step (OTP and submit) is yours: we will tell you when it is ready.",
+    "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "See progress",
     "noRouteTitle": "Saved as a draft",
     "noRouteBody": "We could not tell which area this is. Add your location and report it again."
@@ -66,7 +66,7 @@
     "needs_you": "Needs you",
     "filed": "Filed",
     "failed": "Failed",
-    "dryRunDone": "Ready to file, waiting for your OTP"
+    "dryRunDone": "Test run: not sent to the government"
   },
   "steps": {
     "confirmed": "Confirmed",
@@ -77,12 +77,15 @@
     "uploading_photo": "Uploading your photo",
     "needs_you": "Waiting for you",
     "resumed": "Continuing",
-    "dry_run_complete": "Ready to file, waiting for your OTP",
+    "dry_run_complete": "Form filled, not submitted",
     "submitted": "Submitted",
     "filed": "Filed",
     "failed": "Could not file",
     "cancelled": "Cancelled",
-    "retry_requested": "Trying again"
+    "retry_requested": "Trying again",
+    "approved": "You allowed the submit",
+    "submitting": "Submitting on the portal",
+    "submit_simulated": "Test submit finished. Nothing was sent"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -110,11 +113,16 @@
     "activity": "What we did",
     "noActivity": "Nothing yet.",
     "screenshot": "Prepared portal form",
-    "screenshotNote": "We filled the portal form and stopped before the mobile OTP step. Nothing was submitted.",
+    "screenshotNote": "The portal form as we filled it. Nothing was sent to the government.",
     "failed": "We could not file this: {{reason}}",
     "retry": "Try again",
     "cancel": "Cancel",
-    "screenshotStopped": "This is where the portal form stopped us. Nothing was submitted."
+    "screenshotStopped": "This is where the portal form stopped us. Nothing was submitted.",
+    "screenshotSubmitted": "The portal after submitting your complaint.",
+    "screenshotUnknown": "The last thing we saw on the portal.",
+    "unknown": "We do not know whether this was filed. Check your SMS for a grievance number from the portal before filing it again yourself.",
+    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "prepare": "Prepare the form"
   },
   "reasons": {
     "ipgrs_category_not_mapped": "this kind of problem has no matching section on the portal yet",
@@ -127,7 +135,10 @@
     "user_did_not_answer": "we did not get the details the portal needs in time. Tap Try again when you are ready",
     "job_timeout": "the portal took too long to respond",
     "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file"
+    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "portal_refused": "the portal did not accept the submission, so nothing was filed",
+    "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
+    "otp_rejected": "the portal did not accept the code"
   },
   "settings": {
     "profile": "Your details",
@@ -189,11 +200,11 @@
     "consentTitle": "Before we act for you",
     "consent1": "We file complaints on official government portals for you, using the name and mobile number you gave.",
     "consent2": "If a portal needs an account, we may create one in your name and show you the login.",
-    "consent3": "You see every step we take, and nothing is filed without your Confirm.",
+    "consent3": "You see every step we take, and nothing is submitted without your permission.",
     "consent4": "You can delete all your data at any time in Settings.",
     "readFull": "Read the full text",
     "hideFull": "Hide the full text",
-    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. Steps that a portal reserves for you, such as an OTP, are always done by you. We prepare the form; the final step on the portal (OTP and submit) is always yours. You can withdraw consent and delete your data in Settings.",
+    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. We fill the form and show it to you, and submit it only if you allow it. An OTP is always typed by you. You can withdraw consent and delete your data in Settings.",
     "consentCheck": "I agree that Bolo Shikayat may file complaints for me as described.",
     "agree": "Agree and continue",
     "permissionCount": "Permission {{n}} of {{total}}",
@@ -218,13 +229,18 @@
     "otpTitle": "Enter your OTP",
     "otpBody": "The portal sent an OTP to your mobile. Tap to enter it.",
     "otpPracticeTitle": "Demo OTP",
-    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Your complaint stays ready to file.",
-    "doneTitle": "Your complaint is ready",
-    "doneBody": "We prepared the portal form. It is ready to file, waiting for your OTP. Tap to see it.",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
+    "doneTitle": "Test run finished",
+    "doneBody": "Nothing was sent to the government. Tap to see it.",
     "failedTitle": "We could not file your complaint",
     "failedBody": "Tap to see why and try again.",
     "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready."
+    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "approvalTitle": "Check before we submit",
+    "approvalBody": "We filled the portal form. Open it, check it and allow the submit.",
+    "submittedTitle": "Your complaint is submitted",
+    "submittedBody": "Tap to see your grievance number.",
+    "unknownTitle": "Check your SMS"
   },
   "needsYou": {
     "banner": "We need something from you to continue your complaint.",
@@ -259,7 +275,7 @@
       "father_spouse_name": "The portal requires the name of your father or spouse. We remember it for your next complaint and nowhere else.",
       "mother_name": "The portal requires your mother's name. We remember it for your next complaint and nowhere else.",
       "otp": "The portal sent this code to your mobile to confirm it is you.",
-      "otp_practice": "The portal sent no SMS here, so type any 5 digits to continue. Your complaint stays ready to file; the final submit is yours."
+      "otp_practice": "Test run: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government."
     },
     "option": {
       "male": "Male",
@@ -276,7 +292,7 @@
     "body": "Tell us about a pothole, garbage or a broken streetlight in your own language. We turn it into a proper complaint, choose the right department and fill the government form for you.",
     "cta": "Report a problem",
     "ctaSecondary": "See how it works",
-    "practice": "We prepare your complaint on the official portal. The final step (OTP and submit) is yours.",
+    "practice": "We fill the official portal form, show it to you, and submit it only when you allow it.",
     "statLanguages": "languages",
     "statSteps": "minute to report",
     "statStored": "OTPs stored",
@@ -293,7 +309,7 @@
     "f1Title": "Your words, your language",
     "f1Body": "Speech recognition by Sarvam AI for English and the 22 scheduled languages of India.",
     "f2Title": "Nothing filed without you",
-    "f2Body": "You confirm every complaint. OTPs go straight to the form and are never stored.",
+    "f2Body": "You confirm every complaint and allow every submit. OTPs go straight to the form and are never stored.",
     "f3Title": "See every step",
     "f3Body": "Live progress, the filled form as a screenshot, and plain reasons if something fails.",
     "f4Title": "Private by design",
@@ -302,7 +318,7 @@
     "languagesBody": "The app, the agent and speech recognition all work in these languages.",
     "finalTitle": "Seen a problem on your street?",
     "finalBody": "It takes about a minute. Use it here on the web or in the Android app.",
-    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are filed on official portals in your name, only after you confirm.",
+    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "Source code"
   },
   "otp": {
@@ -441,7 +457,7 @@
     "checkTitle": "Check and confirm",
     "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
     "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we prepare the official form. For other problems we show the right portal and your text to file there.",
+    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
     "trackTitle": "Follow it",
     "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
     "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
@@ -451,5 +467,31 @@
     "address": "100 Feet Road, near Domlur flyover, Bengaluru",
     "showLocation": "Show my location on the map",
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
+  },
+  "approval": {
+    "title": "Check before we submit",
+    "rehearsal": "Test run: this is a saved copy of the portal. Nothing will be sent to the government.",
+    "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
+    "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
+    "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
+    "submit": "Submit complaint",
+    "decline": "Do not submit",
+    "picture": "See the filled form",
+    "yes": "Yes",
+    "field": {
+      "name": "Name",
+      "mobile": "Mobile number",
+      "gender": "Gender",
+      "fatherSpouse": "Father's or spouse's name",
+      "anonymous": "Anonymous",
+      "description": "Complaint",
+      "address": "Address of the problem",
+      "pincode": "PIN code",
+      "district": "District",
+      "taluk": "Taluk",
+      "department": "Department",
+      "category": "Category",
+      "officer": "Officer"
+    }
   }
 }

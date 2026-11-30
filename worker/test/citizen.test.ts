@@ -61,26 +61,40 @@ test("the OTP arrives over the job's channel, not the database", async () => {
   assert.deepEqual(calls, ["ask:otp:channel", "state:filing", "step:resumed", "channel-closed", "close"]);
 });
 
-test("a rejected practice OTP is re-requested (up to 2 times), then accepted", async () => {
-  const { queue, calls } = scriptedQueue([{ state: "needs_you", requests: [] }], ["000000", "000000", "54321"]);
-  const otp = await createCitizen(claimed, deps(queue)).askOtp({ field: "otp", kind: "otp", label: "OTP", reason: "r" });
-  assert.equal(otp, "54321");
-  assert.equal(calls.filter((c) => c === "ask:otp:channel").length, 3);
+test("permission to submit: the picture is uploaded, the user is told, and only 'submit' passes", async () => {
+  const asked: { field: string; preview?: unknown; options?: { value: string }[] }[] = [];
+  const { queue, calls } = scriptedQueue([{ state: "needs_you", requests: [req("submit_approval", "answered", "submit")] }]);
+  Object.assign(queue, {
+    uploadScreenshot: async (path: string) => { calls.push(`upload:${path}`); },
+    requestInfo: async (_j: number, specs: typeof asked) => { asked.push(...specs); },
+  });
+  const notified: string[] = [];
+  await createCitizen(claimed, deps(queue, notified)).approve({ mode: "live", fields: { name: "Priya" }, screenshot: new Uint8Array([1]) });
+  assert.deepEqual(asked[0]!.preview, { mode: "live", screenshotPath: "u1/c1/9-review.png", fields: { name: "Priya" } });
+  assert.deepEqual(asked[0]!.options!.map((o) => o.value), ["submit"]);
+  assert.deepEqual(notified, ["approval"]);
+  assert.deepEqual(calls, ["upload:u1/c1/9-review.png", "state:filing", "step:resumed", "step:approved"]);
 });
 
-test("a third rejected OTP gives up and still cleans up the channel", async () => {
-  const { queue, calls } = scriptedQueue([{ state: "needs_you", requests: [] }], "000000");
-  await assert.rejects(createCitizen(claimed, deps(queue)).askOtp({ field: "otp", kind: "otp", label: "OTP", reason: "r" }),
-    (e) => e instanceof NoAnswerError && e.why === "rejected"); // not "cancelled": the complaint is still waiting
-  assert.equal(calls.filter((c) => c === "ask:otp:channel").length, 3);
-  assert.deepEqual(calls.slice(-2), ["channel-closed", "close"]);
+test("permission to submit: declined or unanswered never passes", async () => {
+  for (const [polls, why] of [
+    [[{ state: "drafted", requests: [] }], "cancelled"],
+    [[{ state: "needs_you", requests: [req("submit_approval", "open")] }], "timeout"],
+    [[{ state: "needs_you", requests: [req("submit_approval", "answered", "no")] }], "cancelled"],
+  ] as const) {
+    const { queue, calls } = scriptedQueue([...polls] as never);
+    Object.assign(queue, { uploadScreenshot: async () => {} });
+    await assert.rejects(createCitizen(claimed, deps(queue)).approve({ mode: "rehearsal", fields: {}, screenshot: new Uint8Array([1]) }),
+      (e) => e instanceof NoAnswerError && e.why === why);
+    assert.ok(!calls.includes("step:approved"));
+  }
 });
 
 test("runner: a user who does not answer fails the complaint; a cancel changes nothing", async () => {
   const run = async (why: "timeout" | "cancelled") => {
     const calls: string[] = [];
     const queue = { addStep: async (_j: number, c: string) => { calls.push(`step:${c}`); }, setState: async (_j: number, s: string, x?: { error?: string }) => { calls.push(`state:${s}:${x?.error}`); } } as unknown as JobQueue;
-    const filer = { portalId: "karnataka_ipgrs", dryRun: async () => { throw new NoAnswerError(why); } };
+    const filer = { portalId: "karnataka_ipgrs", file: async () => { throw new NoAnswerError(why); } };
     const notified: string[] = [];
     await processJob(claimed, { queue, filers: new Map([["karnataka_ipgrs", filer]]), notify: async (_c, k) => { notified.push(k); }, log: () => {} });
     return { calls, notified };
@@ -96,19 +110,6 @@ test("push text is in the user's language, falling back to English", () => {
 });
 
 const specOtp = { field: "otp", kind: "otp" as const, label: "OTP", reason: "r" };
-
-test("practice OTP: 000000 is refused for the first two tries only; the retry reason is shown", async () => {
-  const reasons: (string | undefined)[] = [];
-  const { queue } = scriptedQueue([{ state: "needs_you", requests: [] }], ["000000", "000000", "000000"]);
-  (queue as unknown as { requestInfo: unknown }).requestInfo = async (_j: number, specs: { reason: string }[]) => { reasons.push(specs[0]!.reason); };
-  await assert.rejects(createCitizen(claimed, deps(queue)).askOtp(specOtp), NoAnswerError);
-  assert.equal(reasons.length, 3);
-  assert.equal(reasons[0], "r");
-  assert.match(reasons[1]!, /not accepted/);
-  // outside practice mode 000000 is just a code
-  const real = scriptedQueue([{ state: "needs_you", requests: [] }], "000000");
-  assert.equal(await createCitizen(claimed, { ...deps(real.queue), practiceOtp: false }).askOtp(specOtp), "000000");
-});
 
 test("a non-numeric or empty code is ignored and the next real one is used", async () => {
   const { queue } = scriptedQueue([{ state: "needs_you", requests: [] }], ["", "abc", "  ", "246810"]);

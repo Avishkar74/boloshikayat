@@ -22,7 +22,7 @@ Out of scope for the initial build: iOS, the user-handover CAPTCHA flow (deferre
 
 Decided in the planning review on 29 November 2026 (these supersede anything else in this document or the PRD; full log in section 14):
 
-* MVP filing is a **dry run** on both portals: the worker fills the full form, takes a screenshot and stops before submit. Real submit comes in Phase 2 or later, only for a genuine complaint under the real user's identity and only after an explicit in-app confirmation.  
+* MVP filing is a **dry run** on both portals: the worker fills the full form, takes a screenshot and stops before submit. Real submit comes in Phase 2 or later, only for a genuine complaint under the real user's identity and only after an explicit in-app confirmation. (Changed on 30 November 2026, decision 33: the worker now submits, but only after the user approves the filled form.)  
 * Pune PMC account creation moves into Phase 1, because the dry run needs a logged-in session.  
 * The worker is built and tested against saved HTML copies of both portal forms, never the live sites. Dry run is the default mode; real filings are capped at genuine problems.  
 * The shared contract (complaint schema, state machine, step codes, tables and RLS) is written before any feature code, in `shared/` and `supabase/migrations/`.  
@@ -276,7 +276,7 @@ Every function authenticates the caller with the Supabase JWT. All provider keys
 * Node.js with Playwright. One isolated browser context per complaint, destroyed after filing. Hosted in India because some portals block cloud or offshore traffic. Decision: for the hackathon the worker runs in Docker on a developer laptop in India; Browserbase or an India-region server is revisited before production.  
 * Per-portal scripts with a regular automated check, because a changed portal form breaks a script.  
 * Transport: the worker polls `filing_jobs`, claims one job at a time with a lease, and writes complaint state and `complaint_steps` rows as it goes. It authenticates with a scoped key held in its environment, never in the app.  
-* Dry run is the default mode: the worker fills the full form, saves a screenshot to Storage, writes a `dry_run_complete` step and stops before submit. Submit mode is Phase 2 or later and needs an explicit in-app confirmation of a genuine complaint under the real user's identity.  
+* The worker fills the form, shows the user what it filled and submits only with their approval (decision 33). `SUBMIT_MODE=rehearsal` (the default) does this against the recorded portal and sends nothing; `SUBMIT_MODE=live` files on the real portal.  
 * Development and CI run the scripts against saved HTML copies of both portal forms in `worker/fixtures/`, never against the live sites.  
 * Portal field details come from Appendix A (portal walkthrough, maintained by the team). Anything not verified there is marked TODO in the script, never guessed.
 
@@ -285,12 +285,12 @@ Every function authenticates the caller with the Supabase JWT. All provider keys
 * States: Drafted, Filing, Needs you, Filed, Failed. Every transition writes a complaint\_steps row, streams to the app over Realtime while it is open, and fires push and email where the PRD requires it.  
 * Who sets what: the app (through Edge Functions) moves Drafted to Filing on confirm, Failed to Filing on Retry, and Failed or Needs you back to Drafted on Cancel. The worker moves Filing to Needs you, Needs you back to Filing, Filing to Filed, and Filing or Needs you to Failed. Cancel always returns to Drafted and sends nothing to the portal. Retry creates a new `filing_jobs` row.  
 * Needs you reasons: `otp`, `captcha`, `email_verification`, `anonymity_decision`, `other`.  
-* A dry run ends in Filed with the `dry_run_complete` step and no ticket number, so the app shows it as "Ready to submit (dry run)".  
+* A rehearsal ends in Filed with the `submit_simulated` step and no ticket number, shown as "Test run: not sent to the government". A live submit ends in Filed with the portal's grievance number.  
 * The transition table in `shared/src/stateMachine.ts` is the contract; the database enforces the same table with a trigger.
 
 ## 7.3 Portal OTP during filing
 
-* Built (decision 24): the request, notification, OTP screen and broadcast channel work end to end. Dry runs never press Send OTP, so they ask for a practice OTP instead and drop it unused.  
+* Built (decisions 24, 33): the request, notification, OTP screen and broadcast channel work end to end. The OTP is asked for only after the user approved the submit; a rehearsal asks for a practice OTP.  
 * The portal sends its OTP to the user's mobile number. The worker pauses, writes a Needs you step, and the backend sends a push notification. The user replies inline in the notification, uses the dedicated OTP screen, or Android SMS autofill with consent. The OTP is held in memory, used once and deleted; one re-request on expiry, then Needs you.  
 * Channel: the app sends the OTP to an Edge Function, which forwards it to the waiting worker over a direct channel (a Supabase Realtime broadcast on a per-job channel, or a short-lived token the worker accepts). It is never written to the database or logs. The worker keeps the job's browser open while it waits.
 
@@ -437,6 +437,7 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 | 30 | Portal routing from the coverage sheet | The 66 channels of the sheet "India Civic Complaint Channels" (checked 28 Nov 2026) are data in `shared/src/data/channels.ts`, rebuilt by `shared/scripts/build-channels.mjs` from a CSV export, and registered in `portals`. `routeComplaint` picks the city's channel, else the state's, else a national one (Swachhata for sanitation, CPGRAMS otherwise), skipping unreachable and information-only rows; the category and words can change the choice (Pune hoardings, Patna solid waste, central-government grievances). City limits other than Bengaluru are a circle or the geocoder's name. Only a Bengaluru pothole on Karnataka iPGRS is filled by the worker (`ASSISTED_CATEGORIES`) and confirmed; every other complaint stays Drafted with the portal chosen, and the app shows the prepared text and the portal link for the user to file it. This replaces the Bengaluru-only rule of decision 6. |
 | 31 | Accounts: one per mobile number (sign-in replaced by 32) | The web app has Sign in and Sign up pages (`/signin`, `/signup`), linked from the landing page. Both prove an Indian mobile number with a Firebase code; `link-phone` creates the account for a new number or signs into the number's one account (sign up also saves the name and consent). A verified number belongs to one account (unique index) and its owner cannot edit it. When the web build has the Firebase web settings, the app's tabs require an account; without them guests are let in as anonymous users, and the sign-in pages say so. The Android app still starts as a guest. Real SMS needs the Firebase Blaze plan (decision 16); test numbers are free. |
 | 32 | Google or e-mail accounts with required onboarding | Replaces the phone sign-in of decision 31 and anonymous use. Sign up and sign in are Google or e-mail and password; anyone may sign up. A first sign-in runs onboarding: preferred language, a demo built from the app's own screens (nothing sent or saved), then required full name, mobile and the signed-in e-mail, optional father's or spouse's name, address and city, consent and permissions. `complete_onboarding` sets `onboarded_at`; without it the database refuses new complaints and `converse` answers 403. A mobile number belongs to one account; verifying it by OTP is on hold for the demo, so ownership is not proven. The optional father's or spouse's name is offered to the portal form. The shared location is shown on a map on the Report screen as soon as it is known. Citizen reads filter on the signed-in user, so an admin can use the citizen app with the same account. |
+| 33 | Submit after the user's approval | Supersedes the "stop before submit" part of decisions 1, 2 and 13. The worker fills the form, then asks `submit_approval` (a Needs you request whose `preview` holds every filled value and a picture) and sends the OTP, verifies it and presses Submit only after the user allows it; declining cancels. Before the click it calls `worker_mark_submitting`: from then on the job is never claimed, released or retried again, and if no clear answer comes back the complaint fails with `submit_outcome_unknown`, which cannot be retried or cancelled (the user checks their SMS), so a grievance is never filed twice. A refusal by the portal is `portal_refused` and can be retried. `SUBMIT_MODE` on the worker is `rehearsal` by default: the recorded portal with local stand-ins for the OTP and save calls, all other traffic blocked, no ticket. `live` submits to the real portal and stores its grievance number. The live path has been run only against stand-ins, never against the real portal. Photos are not attached to the portal form yet. |
 | 16 | Phone OTP billing | Keep Firebase Phone Auth; Firebase test phone numbers in development; Blaze with a budget alert only from Phase 3 (also 8i). |
 
 # 15\. Repository and delivery (DevOps)
@@ -480,16 +481,16 @@ Each select loads the next over AJAX: Department `#dept_id` → Line Department 
 
 **Portal suggestion.** The portal suggested BDA › Development of Layouts - Roads › Engineering Section - Problems faced for Road Infrastructure › East Division for a city pothole. That is the misrouting the PRD describes, so the worker removes the suggestion and chooses the path above.
 
-## A.3 Step 3: Complainant details (the worker fills these, never Send OTP or Submit)
+## A.3 Step 3: Complainant details (Send OTP and Submit only after the user approves, decision 33)
 
 | Field | Selector | Required | Notes |
 | :---- | :---- | :---- | :---- |
 | Register anonymously? | `is_grievance_anonymous` radios | Yes | Yes / No. iPGRS allows anonymous grievances, so it is `anonymousAllowed` in the registry. |
-| Mobile Number | `#UserMobileNumber` | Yes | 10 digits; read-only until focused (anti-autofill), so the worker clicks first. "Send OTP" (`#btnOtpGenerate`) sends an SMS OTP; a dry run never presses it. Confirm Mobile Number and OTP (5 digits) follow. |
+| Mobile Number | `#UserMobileNumber` | Yes | 10 digits; read-only until focused (anti-autofill), so the worker clicks first. "Send OTP" (`#btnOtpGenerate`) sends an SMS OTP; the worker presses it only after the user approves. Confirm Mobile Number and OTP (5 digits) follow. |
 | Name | `#Name` | Yes | At most 50 characters, `^([A-Za-z\.\-\s]+)$`: English letters only, so a name in another script is asked for again in English letters (decision 24). |
 | Gender | `#GenderType` | Yes | 1 Male, 2 Female, 3 Other (labels in Kannada/English). A select2 widget over a hidden select. Asked for once, then reused. |
 | Father/Spouse Name | `#Father_Spouse_name` | Yes | At most 400 characters. Not in the profile: asked for once through Needs you, then reused. |
-| Submit | `#subgrie` | | Never clicked (dry run). The grievance ID arrives by SMS on the verified number. |
+| Submit | `#subgrie` | | After approval and OTP verification: a feedback prompt (`.pfg-skip`) may appear, then a confirmation (`.pgrs-gconfirm-modal`), then `SaveRegistration` and `SaveGrevience`, whose reply carries `GrievanceId`. The ID also arrives by SMS. |
 
 ## A.4 Differences from the brief
 

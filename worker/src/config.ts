@@ -1,6 +1,8 @@
 // Reads and validates the worker's settings from the environment. Pure (takes the env as a map) so it is testable;
 // main.ts is the only caller. Messages name the variable and what is wrong, and never include a secret's value.
 
+import type { SubmitMode } from "@bolo/shared";
+
 export type WorkerConfig = {
   supabaseUrl: string;
   publishableKey: string;
@@ -11,6 +13,8 @@ export type WorkerConfig = {
   answerWaitMs: number;
   headless: boolean;
   practiceOtp: boolean;
+  /** "live" submits approved complaints to the real government portal; the default only rehearses. */
+  submitMode: SubmitMode;
 };
 
 export type ConfigResult =
@@ -71,6 +75,7 @@ export function loadConfig(env: Record<string, string | undefined>, hostname = "
     answerWaitMs: int("ANSWER_WAIT_MS", 15 * 60_000, 1000, 24 * 60 * 60_000),
     headless: flag("HEADLESS", true, "false", "true"),
     practiceOtp: flag("PRACTICE_OTP", true, "off", "on"),
+    submitMode: flag("SUBMIT_MODE", false, "rehearsal", "live") ? "live" : "rehearsal",
   };
   return errors.length ? { status: "invalid", errors } : { status: "ok", config };
 }

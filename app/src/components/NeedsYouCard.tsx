@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import type { SubmitPreview } from "@bolo/shared";
+import { Image, Linking, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { cancelComplaint, signedUrl } from "../lib/complaints";
 import { otpErrorKey } from "../lib/errors";
 import { answerRequest, openRequests, sendOtp, watchRequests, type InfoRequest } from "../lib/requests";
 import { colors, radius, space, type } from "../theme";
 
 // What the filing worker is waiting for on this complaint (TRD decision 24): each detail with the reason
-// the portal needs it, or the OTP. Answers go back while the worker keeps the portal form open.
+// the portal needs it, the OTP, or permission to submit the filled form (decision 33). Answers go back while
+// the worker keeps the portal form open.
 
 /** Maps a send-otp failure to a message key (the function answers {error} with 409/502). */
 async function errorKey(e: unknown): Promise<string> {
@@ -39,6 +42,21 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
   useEffect(() => { load(); return watchRequests(load); }, [load]);
 
   if (!requests.length) return sent ? <Text style={[styles.card, styles.sent]}>{t("needsYou.sent")}</Text> : null;
+
+  async function decide(action: () => Promise<void>) {
+    setBusy(true); setError(null);
+    try { await action(); await load(); }
+    catch (e) { setError(await errorKey(e)); }
+    finally { setBusy(false); }
+  }
+
+  // Permission to submit is only offered next to what would be submitted.
+  const approval = requests.find((r) => r.field === "submit_approval" && r.preview);
+  if (approval) {
+    return <Approval preview={approval.preview!} busy={busy} error={error}
+      onSubmit={() => decide(async () => { await answerRequest(approval.id, "submit"); setSent(true); })}
+      onDecline={() => decide(() => cancelComplaint(complaintId))} />;
+  }
 
   const label = (r: InfoRequest) => t(`needsYou.field.${r.field}`, { defaultValue: r.label });
   const reason = (r: InfoRequest) => t(`needsYou.reason.${r.field}`, { defaultValue: r.reason });
@@ -111,7 +129,58 @@ export function NeedsYouCard({ complaintId }: { complaintId: string }) {
   );
 }
 
+// The order the portal's form asks in (the database does not keep the order of the preview's keys).
+const FIELD_ORDER = ["description", "address", "pincode", "district", "taluk", "department", "category", "officer",
+  "anonymous", "name", "mobile", "gender", "fatherSpouse"];
+
+/** The filled form, shown before anything is submitted: the values, a picture, and the user's decision. */
+function Approval({ preview, busy, error, onSubmit, onDecline }: {
+  preview: SubmitPreview; busy: boolean; error: string | null; onSubmit: () => void; onDecline: () => void;
+}) {
+  const { t } = useTranslation();
+  const [picture, setPicture] = useState<string | null>(null);
+  useEffect(() => { signedUrl("dry-run-screenshots", preview.screenshotPath).then(setPicture).catch(() => {}); }, [preview.screenshotPath]);
+  const live = preview.mode === "live";
+
+  return (
+    <View style={styles.card} accessibilityLiveRegion="polite">
+      <Text style={styles.title} accessibilityRole="header">{t("approval.title")}</Text>
+      <Text style={[styles.mode, live && styles.modeLive]}>{t(live ? "approval.live" : "approval.rehearsal")}</Text>
+      {Object.entries(preview.fields).sort(([a], [b]) => FIELD_ORDER.indexOf(a) - FIELD_ORDER.indexOf(b)).map(([key, value]) => (
+        <View key={key} style={styles.row}>
+          <Text style={styles.reason}>{t(`approval.field.${key}`, { defaultValue: key })}</Text>
+          <Text style={styles.value} selectable>{key === "anonymous" ? t("approval.yes") : value}</Text>
+        </View>
+      ))}
+      {picture && (
+        <Pressable onPress={() => { Linking.openURL(picture).catch(() => {}); }} accessibilityRole="link" accessibilityLabel={t("approval.picture")}>
+          <Image source={{ uri: picture }} style={styles.picture} resizeMode="contain" />
+          <Text style={styles.link}>{t("approval.picture")} ↗</Text>
+        </Pressable>
+      )}
+      <Text style={styles.lead}>{t(live ? "approval.otpNext" : "approval.otpNextRehearsal")}</Text>
+      {error && <Text accessibilityRole="alert" style={styles.bad}>{t(error)}</Text>}
+      <Pressable onPress={onSubmit} disabled={busy} accessibilityRole="button" accessibilityLabel={t("approval.submit")}
+        accessibilityState={{ disabled: busy }} style={[styles.button, busy && { opacity: 0.6 }]}>
+        <Text style={styles.buttonText}>{busy ? t("needsYou.sending") : t("approval.submit")}</Text>
+      </Pressable>
+      <Pressable onPress={onDecline} disabled={busy} accessibilityRole="button" accessibilityLabel={t("approval.decline")}
+        accessibilityState={{ disabled: busy }} style={styles.decline}>
+        <Text style={styles.declineText}>{t("approval.decline")}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  mode: { marginTop: space.md, padding: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg, color: colors.text, fontSize: type.body, lineHeight: 22 },
+  modeLive: { borderColor: colors.danger, borderWidth: 2, fontWeight: "700" },
+  row: { marginTop: space.md },
+  value: { color: colors.text, fontSize: type.body, lineHeight: 22 },
+  picture: { width: "100%", height: 360, marginTop: space.md, borderRadius: radius.sm, backgroundColor: colors.bg },
+  link: { color: colors.primary, fontWeight: "600", textAlign: "center", marginVertical: space.sm },
+  decline: { marginTop: space.sm, minHeight: 48, borderRadius: radius.md, borderWidth: 1, borderColor: colors.primary, alignItems: "center", justifyContent: "center" },
+  declineText: { color: colors.primary, fontWeight: "700", fontSize: type.body },
   card: { marginTop: space.lg, padding: space.lg, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.secondary, backgroundColor: colors.surface },
   sent: { color: colors.onSuccess, backgroundColor: colors.successBg, borderColor: colors.successBg, fontWeight: "600" },
   title: { color: colors.text, fontSize: type.title, fontWeight: "700" },

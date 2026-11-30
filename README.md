@@ -24,9 +24,9 @@ read-back, and closes the app. An LLM turns their words into a structured compla
 then fills the official **Karnataka iPGRS** grievance form, choosing the department and ward officer
 itself, and shows every step it took.
 
-> **Demo safety:** filing is a **dry run**. The worker fills the form against a recorded copy of the
-> portal with all network blocked, and stops before the mobile OTP step. Nothing is ever submitted to a
-> government portal.
+> **Demo safety:** the worker shows the user the filled form and submits only after they allow it. By default
+> it runs in **rehearsal** mode against a recorded copy of the portal with all network blocked, so nothing
+> reaches the government. Filing for real needs `SUBMIT_MODE=live` on the worker (TRD decision 33).
 
 ## Screenshots
 
@@ -84,7 +84,7 @@ the security model and deployment.
 - Voice **or** text on every turn in **23 languages** (English and the 22 scheduled languages of India, as Sarvam AI supports them); voice replies spoken on-device
 - Structured complaint with category, urgency, summary and a portal-ready description
 - GPS location with a draggable map pin (OpenStreetMap, no API key), photos from the gallery (several at once) or the camera
-- Dry-run filing on Karnataka iPGRS: classification, district, taluk, ward officer and the complainant's details, never submitted
+- Filing on Karnataka iPGRS: classification, district, taluk, ward officer and the complainant's details; the user sees what was filled and allows the submit (rehearsal by default)
 - **Needs you**: when the portal asks for something the agent does not know (a parent's name, gender, an OTP) the user gets a notification, sees what is needed and why, and answers; OTPs are never stored
 - Push notifications: Expo push on Android, Web Push in the browser, and an in-app banner
 - A web app from the same codebase with a landing page, live at https://bolo-shikayat.vercel.app

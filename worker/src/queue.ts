@@ -31,12 +31,17 @@ export class SupabaseJobQueue implements JobQueue {
     if (error) throw new Error(`worker_add_step: ${error.message}`);
   }
 
-  async setState(jobId: number, state: string, extra: { reason?: string; error?: string; screenshotPath?: string } = {}) {
+  async setState(jobId: number, state: string, extra: { reason?: string; error?: string; screenshotPath?: string; ticket?: string } = {}) {
     const { error } = await this.db.rpc("worker_set_state", {
       p_job_id: jobId, p_state: state, p_reason: extra.reason ?? null, p_error: extra.error ?? null,
-      p_screenshot_path: extra.screenshotPath ?? null,
+      p_screenshot_path: extra.screenshotPath ?? null, p_ticket: extra.ticket ?? null,
     });
     if (error) throw new Error(`worker_set_state: ${error.message}`);
+  }
+
+  async markSubmitting(jobId: number): Promise<void> {
+    const { error } = await this.db.rpc("worker_mark_submitting", { p_job_id: jobId });
+    if (error) throw new Error(`worker_mark_submitting: ${error.message}`);
   }
 
   async release(jobId: number, error: string): Promise<void> {
