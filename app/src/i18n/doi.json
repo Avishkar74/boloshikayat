@@ -154,7 +154,11 @@
     "deleteTitle": "मेरा डाटा डिलीट करो",
     "deleteBody": "एह् बोलो शिकायत थक्कै तुहाडी सारी शिकायतें, फोटा ते जानकारी डिलीट करदी ऐ। इसा की वापस नी लाया जाई सकदा। पोर्टल पर पैह्‌लेई दर्ज शिकायतें उथ्थैई रहनगियै।",
     "deleteConfirm": "डिलीट करो",
-    "deleted": "तुहाडा डाटा डिलीट करी दिता गेया हा।"
+    "deleted": "तुहाडा डाटा डिलीट करी दिता गेया हा।",
+    "account": "Account",
+    "signedInAs": "Signed in with {{mobile}}",
+    "signOut": "Sign out",
+    "mobileLocked": "Your mobile number is your account and cannot be changed."
   },
   "errors": {
     "keyNotSet": "{{key}} सेट नी ऐ, एस् आस्तै एह् फीचर बंद ऐ। .env.example वेक्खो।",
@@ -399,5 +403,22 @@
     "open": "Open the portal",
     "saved": "Saved. This one you file yourself.",
     "view": "See complaint"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signInTitle": "Welcome back",
+    "signInLead": "Sign in with your mobile number. We send a code to it.",
+    "signUpTitle": "Create your account",
+    "signUpLead": "One mobile number, one account. We send a code to your number to confirm it is yours.",
+    "name": "Full name",
+    "consent": "I agree that Bolo Shikayat may prepare complaints for me.",
+    "nameFirst": "Enter your name and tick the box to continue.",
+    "haveAccount": "Already have an account? Sign in",
+    "noAccount": "New here? Sign up",
+    "unavailable": "Sign-in is not switched on yet. You can still try the app without an account.",
+    "guest": "Continue without an account",
+    "alreadyExists": "This number already had an account, so we signed you into it.",
+    "home": "Home"
   }
 }

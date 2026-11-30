@@ -423,7 +423,7 @@ test("link-phone: a retry after a half-finished upgrade completes it", async () 
   assert.deepEqual(half.calls, ["upgrade anon1"]);
   const done = await linker({ owner: "anon1", anonymous: false });
   await done.handler(post({ idToken: done.token }));
-  assert.deepEqual(done.calls, []);
+  assert.deepEqual(done.calls, ["upgrade anon1"]); // restores the number if the profile lost it
 });
 
 test("firebase keys: an unknown key id refreshes the cached key set once before the token is refused", async () => {
