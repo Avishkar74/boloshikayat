@@ -247,7 +247,7 @@ export default function Home() {
             </View>
           )}
           {pending && (
-            <ReadBack complaint={pending} location={location} ward={place?.ward ?? null} accuracyM={accuracyM} route={route}
+            <ReadBack complaint={pending} location={location} route={route}
               unsupported={unsupported} busy={busy} onConfirm={onConfirm} photos={photos} onPhotos={(u) => { attempt.current = {}; setPhotos(u); }}
               onMovePin={(lat, lng) => { void movePin(lat, lng); }} onFooter={Platform.OS === "web" ? undefined : setBar} />
           )}
