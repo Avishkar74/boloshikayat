@@ -8,8 +8,8 @@ export { parseMove } from "./mapMessage";
 
 export type Props = { lat: number; lng: number; onMove?: (lat: number, lng: number) => void; height?: number };
 
-// Tiles: CARTO Voyager raster (OpenStreetMap data), attribution required by both.
-// shortcut: CARTO's free basemaps are for light, non-commercial use; move to a paid tile plan at scale.
+// Tiles: OpenStreetMap's own raster tiles, no key; attribution and a Referer are required.
+// shortcut: OSM's tile servers are for light use only; move to a keyed tile provider at real traffic.
 // Leaflet itself is bundled (leafletAsset.ts). `window.__move(lat, lng)` recentres the page when the parent
 // gets coordinates later; the page posts {lat, lng} to the parent on drag or tap.
 export function mapHtml(lat: number, lng: number, draggable: boolean, pin: string, offlineMessage: string) {
@@ -18,7 +18,7 @@ export function mapHtml(lat: number, lng: number, draggable: boolean, pin: strin
 <style>${LEAFLET_CSS}</style>
 <style>html,body,#m{margin:0;height:100%}#off{display:none;position:absolute;left:8px;right:8px;top:8px;z-index:1000;background:#fff;color:#222;font:14px sans-serif;padding:8px;border-left:4px solid #E8890C;border-radius:4px}</style></head><body><div id="m"></div><div id="off" role="alert"></div><script>${safeJs}</script><script>
 var map=L.map('m',{zoomControl:false,attributionControl:true}).setView([${lat},${lng}],17);
-var tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 var off=document.getElementById('off');off.textContent=${safeJson(offlineMessage)};
 var bad=0;tiles.on('tileerror',function(){bad++;if(bad>=2)off.style.display='block';});tiles.on('tileload',function(){bad=0;off.style.display='none';});
 var icon=L.divIcon({className:'',html:'<div style="width:22px;height:22px;border-radius:11px;background:${pin};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>',iconSize:[22,22],iconAnchor:[11,11]});
