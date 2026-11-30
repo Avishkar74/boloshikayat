@@ -2,6 +2,7 @@ import { chromium, type Browser } from "playwright";
 import { hostname } from "node:os";
 import { createCitizen } from "./citizen.ts";
 import { loadConfig } from "./config.ts";
+import { startHeartbeat } from "./heartbeat.ts";
 import { createNotifier, pushMessage } from "./notify.ts";
 import { IpgrsFiler } from "./portals/ipgrs/filer.ts";
 import { SupabaseJobQueue } from "./queue.ts";
@@ -65,6 +66,7 @@ const modeNote = cfg.submitMode === "live"
   : "rehearsal: recorded portal, nothing is submitted";
 console.log(`filing worker started (${modeNote}), polling every ${cfg.pollMs} ms, up to ${cfg.concurrency} at once; web push ${env("VAPID_PRIVATE_KEY") ? "on" : "off"}`);
 
+startHeartbeat({ beat: () => queue.beat(), intervalMs: 15_000, signal: shutdown.signal });
 await pollJobs({
   concurrency: cfg.concurrency, pollMs: cfg.pollMs, shutdown: shutdown.signal,
   before: async () => {
