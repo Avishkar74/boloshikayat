@@ -187,7 +187,7 @@ npm run start:hosted --workspace worker
 ```
 
 The first command asks for the project's legacy JWT secret (dashboard, Project Settings, JWT Keys) with typing
-hidden, mints a 30-day `filing_worker` token, checks the project accepts it and writes `worker/.env.hosted`
+hidden, also takes it from the clipboard if you just press Enter, mints a 30-day `filing_worker` token, checks the project accepts it and writes `worker/.env.hosted`
 (untracked; VAPID keys are copied from `worker/.env`). The secret is not stored. The worker runs only while that
 terminal is open. It rehearses against the recorded portal unless `SUBMIT_MODE=live` is added to
 `worker/.env.hosted`.
