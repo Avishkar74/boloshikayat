@@ -162,7 +162,7 @@ export function NeedsYouCard({ complaintId, onFooter, onChanged, onDiscarded }: 
         <Button label={busy ? t("needsYou.sending") : t(failedSend ? "needsYou.sendAgain" : otpOnly ? "needsYou.sendCode" : "needsYou.send")} fullWidth loading={busy} onPress={() => { void submit(); }} />
         {otp ? <CodeHelp request={otp} now={now} lang={i18n.language} onRestart={restart} /> : <Window request={watched!} now={now} lang={i18n.language} />}
       </Card>
-      <Button label={t("approval.cancel")} variant="danger" fullWidth onPress={() => { void cancelAll(); }} accessibilityHint={t("approval.cancelHint")} />
+      <LinkButton label={t("approval.cancel")} tone="danger" onPress={() => { void cancelAll(); }} accessibilityHint={t("approval.cancelHint")} />
       {dialog}
     </View>
   );
@@ -278,7 +278,7 @@ function Approval({ preview, error, busy, onCancel, until }: { preview: SubmitPr
       {until}
       {error ? <SendError code={error} /> : null}
       <View style={{ gap: spacing[1] }}>
-        <Button label={t("approval.cancel")} variant="danger" fullWidth onPress={onCancel} accessibilityHint={t("approval.cancelHint")} />
+        <LinkButton label={t("approval.cancel")} tone="danger" onPress={onCancel} accessibilityHint={t("approval.cancelHint")} />
         {busy ? <Text role="status" style={text("caption", tokens.muted)}>{t("needsYou.sending")}</Text> : null}
       </View>
     </View>

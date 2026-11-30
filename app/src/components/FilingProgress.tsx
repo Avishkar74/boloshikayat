@@ -71,6 +71,7 @@ export function FilingProgress({ detail, open, assisted, compact, onOpen, headin
           {info.working && !reduced ? <ActivityIndicator size="small" color={tokens.progress} accessibilityLabel={t("progress.updating")} /> : null}
         </View>
         <Heading level={headingLevel}>{t(`progress.phase.${phase}.title`)}</Heading>
+        {compact ? null : <Text style={text("label", tokens.primary)}>{t(`category.${detail.complaint.category}`)} · {detail.complaint.summary}</Text>}
         {info.next ? <Text style={text("body")}>{t(`progress.phase.${phase}.next`)}</Text> : null}
         {info.eta ? <Text style={text("caption", tokens.muted)}>{t(`progress.phase.${phase}.eta`)}</Text> : null}
       </View>
