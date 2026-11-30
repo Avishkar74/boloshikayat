@@ -338,7 +338,7 @@ The earlier Firebase phone sign-in (`link-phone`, `app/src/lib/phone*.ts`) is ke
 | --- | --- | --- |
 | Database | Supabase project `bolo-shikayat`, ap-south-1 (Mumbai) | Migrations from `supabase/migrations/`, applied in order |
 | `converse` | Same project, Edge Functions | `supabase functions deploy converse --project-ref <ref> --use-api` (config.toml points it at the import map) |
-| Secrets | Edge Function secrets | `GEMINI_API_KEY` required; optional `LLM_PROVIDER`, `STT_PROVIDER`, `GEMINI_MODEL`, `GEMINI_THINKING_LEVEL`, `OPENAI_*` |
+| Secrets | Edge Function secrets | `GEMINI_API_KEY` required; optional `LLM_PROVIDER`, `STT_PROVIDER`, `TTS_PROVIDER`, `SARVAM_API_KEY`, `GEMINI_MODEL`, `GEMINI_THINKING_LEVEL`, `OPENAI_*` |
 | Worker | Laptop in India | `docker compose up worker` with `worker/.env` |
 | `send-otp` | Same project, Edge Functions | `supabase functions deploy send-otp --project-ref <ref> --use-api` (uses the built-in service role key) |
 | App | Android, the web build on Vercel and in Docker | Development build today; EAS `preview` profile for a shareable APK; web: see 8.1 |

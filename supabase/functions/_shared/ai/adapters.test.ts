@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createChatModel, createTranscriber } from "./factory.ts";
+import { createChatModel, createSynthesizer, createTranscriber } from "./factory.ts";
 import { GeminiChatModel, GeminiTranscriber } from "./gemini.ts";
 import { OpenAIChatModel, OpenAITranscriber } from "./openai.ts";
 import { MissingKeyError, ProviderError } from "./ports.ts";
-import { SarvamTranscriber } from "./sarvam.ts";
+import { SarvamSynthesizer, SarvamTranscriber } from "./sarvam.ts";
 
 type Captured = { url: string; init: RequestInit };
 
@@ -104,6 +104,35 @@ test("sarvam transcriber: saaras model, transcribe mode, language code, m4a uplo
   await stt.transcribe({ base64: "QUFB", mimeType: "audio/webm" }, "en");
   assert.equal((calls[1]!.init.body as FormData).get("language_code"), "en-IN");
   assert.equal(((calls[1]!.init.body as FormData).get("file") as File).name, "audio.webm");
+});
+
+test("sarvam speech: bulbul request and mp3 reply; no call for a language it cannot speak", async () => {
+  const calls: Captured[] = [];
+  const tts = new SarvamSynthesizer({ apiKey: "sk-s", model: "bulbul:v3", fetch: fakeFetch(200, { audios: ["SUQz"] }, calls) });
+  assert.deepEqual(await tts.synthesize("गड्ढा दर्ज करूँ?", "hi"), { base64: "SUQz", mimeType: "audio/mpeg" });
+  assert.equal(calls[0]!.url, "https://api.sarvam.ai/text-to-speech");
+  assert.equal((calls[0]!.init.headers as Record<string, string>)["api-subscription-key"], "sk-s");
+  assert.deepEqual(JSON.parse(String(calls[0]!.init.body)),
+    { text: "गड्ढा दर्ज करूँ?", language_code: "hi-IN", model: "bulbul:v3", output_audio_codec: "mp3" });
+  await tts.synthesize("x".repeat(3000), "od");
+  assert.deepEqual([JSON.parse(String(calls[1]!.init.body)).language_code, JSON.parse(String(calls[1]!.init.body)).text.length], ["od-IN", 2500]);
+  for (const language of ["ur", "as", "sat"] as const) assert.equal(await tts.synthesize("hello", language), null);
+  assert.equal(await tts.synthesize("  ", "en"), null);
+  assert.equal(calls.length, 2);
+  const refused = new SarvamSynthesizer({ apiKey: "k", model: "m", fetch: fakeFetch(402, "No credits available.", []) });
+  await assert.rejects(refused.synthesize("hello", "en"), (e: unknown) => e instanceof ProviderError && e.status === 402);
+});
+
+test("factory: speech follows Sarvam speech-to-text unless TTS_PROVIDER says otherwise", () => {
+  const env = (vars: Record<string, string>) => (name: string) => vars[name];
+  assert.ok(createSynthesizer(env({ STT_PROVIDER: "sarvam", SARVAM_API_KEY: "k" })) instanceof SarvamSynthesizer);
+  assert.ok(createSynthesizer(env({ TTS_PROVIDER: "sarvam", SARVAM_API_KEY: "k" })) instanceof SarvamSynthesizer);
+  // the example settings file leaves it empty
+  assert.ok(createSynthesizer(env({ STT_PROVIDER: "sarvam", TTS_PROVIDER: "", SARVAM_API_KEY: "k" })) instanceof SarvamSynthesizer);
+  assert.equal(createSynthesizer(env({ STT_PROVIDER: "gemini" })), null);
+  assert.equal(createSynthesizer(env({ STT_PROVIDER: "sarvam", TTS_PROVIDER: "device", SARVAM_API_KEY: "k" })), null);
+  assert.throws(() => createSynthesizer(env({ TTS_PROVIDER: "sarvam" })), (e: unknown) => e instanceof MissingKeyError);
+  assert.throws(() => createSynthesizer(env({ TTS_PROVIDER: "x" })), /unknown TTS_PROVIDER/);
 });
 
 test("sarvam: http errors become ProviderError; factory needs SARVAM_API_KEY", async () => {

@@ -106,7 +106,8 @@ test("a missing service key is 503 key_not_set, never a crash", async () => {
 
 const turnOk = { reply: "Ok", ready: false, complaint: null, transcript: "hello" };
 const textBody = { language: "en", mode: "text", history: [], text: "hello" };
-function converse(over: { agent?: (t: import("../usage/guard.ts").BusyTracker) => TurnAgent; usage?: Response; auth?: Response; profile?: Response } = {}) {
+type Speak = Parameters<typeof createConverseHandler>[0]["speak"];
+function converse(over: { agent?: (t: import("../usage/guard.ts").BusyTracker) => TurnAgent; usage?: Response; auth?: Response; profile?: Response; speak?: Speak } = {}) {
   const usageCalls: unknown[] = [];
   const { f } = fakeFetch((url, init) => {
     if (url.includes("/rest/v1/profiles?")) return over.profile ?? reply([{ onboarded_at: "2026-11-30T00:00:00Z" }]);
@@ -118,9 +119,27 @@ function converse(over: { agent?: (t: import("../usage/guard.ts").BusyTracker) =
   const handler = createConverseHandler({
     url: URL_BASE, serviceKey: KEY, limits: { daily: 5, audio: 2 }, fetch: f, log: quiet,
     buildAgent: over.agent ? (t) => over.agent!(t) : () => ({ turn: async () => turnOk }),
+    speak: over.speak,
   });
   return { handler, usageCalls };
 }
+
+test("converse: a voice turn carries the spoken reply; a typed one does not; a failed voice still answers", async () => {
+  const voice = { language: "hi", mode: "voice", history: [], audioBase64: "QUFB", audioMimeType: "audio/mp4" };
+  const said: unknown[] = [];
+  const speaking = converse({ speak: async (...a) => { said.push(a); return { base64: "SUQz", mimeType: "audio/mpeg" }; } });
+  const spoken = await (await speaking.handler(post(voice))).json() as { replyAudio?: unknown };
+  assert.deepEqual(spoken.replyAudio, { base64: "SUQz", mimeType: "audio/mpeg" });
+  assert.deepEqual(said, [["Ok", "hi"]]);
+  const typed = await (await speaking.handler(post(textBody))).json() as { replyAudio?: unknown };
+  assert.equal(typed.replyAudio, undefined);
+  assert.equal(said.length, 1, "no speech is paid for on a typed turn");
+  for (const speak of [async () => null, async () => { throw new ProviderError("sarvam", 402, "No credits available."); }]) {
+    const r = await converse({ speak }).handler(post(voice));
+    assert.equal(r.status, 200);
+    assert.equal("replyAudio" in (await r.json() as object), false);
+  }
+});
 
 test("converse: a user who has not finished onboarding is refused before any quota or model call", async () => {
   for (const [profile, status, error] of [

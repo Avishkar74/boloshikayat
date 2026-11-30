@@ -1,6 +1,6 @@
-import { ConverseRequest, type AgentTurn, type ConverseResponse } from "../../../../shared/src/index.ts";
-import type { Fetch } from "../ai/ports.ts";
-import { MissingKeyError } from "../ai/ports.ts";
+import { ConverseRequest, type AgentTurn, type ConverseResponse, type Language } from "../../../../shared/src/index.ts";
+import type { Audio, Fetch } from "../ai/ports.ts";
+import { MissingKeyError, ProviderError } from "../ai/ports.ts";
 import { authenticate, errorTag, INTERNAL_TIMEOUT_MS, json, postOnly, readJson } from "../http/common.ts";
 import { BusyTracker, capHistory, consumeUsage, type Limits, secondsUntilUtcMidnight } from "../usage/guard.ts";
 
@@ -15,6 +15,8 @@ export type ConverseDeps = {
   limits: Limits;
   /** Builds the agent around the tracker; throws MissingKeyError when a provider key is not configured. */
   buildAgent: (tracker: BusyTracker) => TurnAgent;
+  /** Speaks a voice turn's reply; null when there is no server voice. */
+  speak?: (text: string, language: Language) => Promise<Audio | null>;
   fetch?: Fetch;
   log?: (message: string) => void;
 };
@@ -76,7 +78,14 @@ export function createConverseHandler(deps: ConverseDeps) {
 
     const turn = await agent.turn({ ...parsed.data, history: capHistory(parsed.data.history) });
     if (tracker.busy) return json({ error: "provider_busy", retry_after_seconds: 30 }, 503, { "retry-after": "30" });
-    const response: ConverseResponse = { ...turn, mode: parsed.data.mode };
+    // A voice turn is answered aloud, never at the cost of the turn: without audio the app uses the device voice.
+    const replyAudio = parsed.data.mode === "voice" && deps.speak
+      ? await deps.speak(turn.reply, parsed.data.language).catch((e) => {
+        log(`converse: speech failed (${errorTag(e)}${e instanceof ProviderError ? ` ${e.status}` : ""})`);
+        return null;
+      })
+      : null;
+    const response: ConverseResponse = { ...turn, mode: parsed.data.mode, ...(replyAudio ? { replyAudio } : {}) };
     return json(response, 200);
   }, "converse", log);
 }

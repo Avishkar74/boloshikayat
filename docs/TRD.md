@@ -30,7 +30,7 @@ Decided in the planning review on 29 November 2026 (these supersede anything els
 * For the hackathon the worker runs on a developer laptop in India.  
 * Routing: Bengaluru goes to Karnataka iPGRS; anywhere else, Pune included, shows "not supported here yet" and keeps the complaint as Drafted. Amended later on 29 November 2026: PMC CARE is unreachable from everywhere, so the demo portal is iPGRS only. Pune PMC stays in the portal registry, disabled, so it can be re-enabled without a refactor (decision 11).  
 * MVP languages are English and Hindi. "Other" shows "coming soon" and falls back to English.  
-* TTS is on-device only in the MVP; `converse` returns text. Server TTS with Sarvam is Phase 2.  
+* Spoken replies come from Sarvam on the server, with the device voice as fallback (decision 34).  
 * Progress steps, notifications and emails are stored as step codes with parameters and rendered in the user's language.  
 * No ward lookup: a complaint stores latitude, longitude and the reverse-geocoded address.  
 * SMS autofill needs a native module, so the app uses a custom EAS development build from day one, not Expo Go.  
@@ -247,7 +247,7 @@ Onboarding verifies the user's mobile number with the app's own OTP before any c
 
 ## 5.3 Edge Functions
 
-* converse: accepts audio or text plus conversation state; returns the agent's next message as text in the user's preferred language. In the MVP the app speaks voice replies with on-device TTS; server-side audio with Sarvam Bulbul is Phase 2.  
+* converse: accepts audio or text plus conversation state; returns the agent's next message as text in the user's preferred language, and for a voice turn its spoken form when the server can speak that language (decision 34).  
 * structureComplaint: turns the confirmed conversation into the fixed-schema structured complaint.  
 * enqueueFiling / workerCallback: hands confirmed complaints to the filing worker and receives its state updates.  
 * notify: sends push notifications through Expo/FCM.  
@@ -266,7 +266,7 @@ Every function authenticates the caller with the Supabase JWT. All provider keys
 * Provider adapter: one TypeScript interface behind the Edge Functions for STT, LLM and TTS. Development and production providers swap by configuration, not code changes.  
 * STT: Gemini (free tier, audio input) in development; Sarvam Saaras v4 in production; Deepgram as fallback.  
 * LLM: Gemini free tier in development; OpenAI API in production. Output validated against a fixed JSON schema on every call; a failed validation retries once and then asks the user a clarifying question. Measured on 29 November 2026: gemini-3.5-flash-lite with thinking level "low" returns a valid complaint in about 1 second, while gemini-3.5-flash timed out on the free tier and the 2.5 models are retired for new keys, so flash-lite is the development default (GEMINI_MODEL and GEMINI_THINKING_LEVEL override it).  
-* TTS: on-device Android TTS only in the MVP (expo-speech), so `converse` returns text; Sarvam Bulbul on the server in Phase 2.  
+* TTS: Sarvam Bulbul on the server for voice turns; on-device speech (expo-speech) as the fallback (decision 34).  
 * Vision (last development phase): the filing worker sends CAPTCHA screenshots to the LLM provider's vision model; see section 7.4.
 
 # 7\. Filing worker
@@ -406,7 +406,7 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 | 6 | Portal routing | Bengaluru to Karnataka iPGRS, Pune to Pune PMC. Anywhere else shows "not supported here yet" and saves the complaint as Drafted. |
 | 7 | Portal walkthrough | Appendix A, maintained by the team from the live sites: fields, required fields, category lists, photo limits, where the ticket number appears, CAPTCHA type. Scripts use it plus the saved form copies; anything unverified is TODO, never guessed. |
 | 8a | Localized messages | Progress steps, notifications and emails are stored as step codes with parameters and rendered in the user's language. |
-| 8b | TTS | On-device only in the MVP; `converse` returns text. Server TTS with Sarvam is Phase 2. |
+| 8b | TTS | On-device only in the MVP (replaced by decision 34). |
 | 8c | Email | Resend free tier sends to the team's own address for the demo; sender domain verified before production. |
 | 8d | App builds | SMS autofill needs a native module, so the app uses a custom EAS development build from day one, not Expo Go. |
 | 8e | Languages | MVP is English and Hindi. "Other" shows "coming soon" and defaults to English. |
@@ -438,6 +438,7 @@ Goal: an agent that takes input, by voice or text, and fills portal forms. Nothi
 | 31 | Accounts: one per mobile number (sign-in replaced by 32) | The web app has Sign in and Sign up pages (`/signin`, `/signup`), linked from the landing page. Both prove an Indian mobile number with a Firebase code; `link-phone` creates the account for a new number or signs into the number's one account (sign up also saves the name and consent). A verified number belongs to one account (unique index) and its owner cannot edit it. When the web build has the Firebase web settings, the app's tabs require an account; without them guests are let in as anonymous users, and the sign-in pages say so. The Android app still starts as a guest. Real SMS needs the Firebase Blaze plan (decision 16); test numbers are free. |
 | 32 | Google or e-mail accounts with required onboarding | Replaces the phone sign-in of decision 31 and anonymous use. Sign up and sign in are Google or e-mail and password; anyone may sign up. A first sign-in runs onboarding: preferred language, a demo built from the app's own screens (nothing sent or saved), then required full name, mobile and the signed-in e-mail, optional father's or spouse's name, address and city, consent and permissions. `complete_onboarding` sets `onboarded_at`; without it the database refuses new complaints and `converse` answers 403. A mobile number belongs to one account; verifying it by OTP is on hold for the demo, so ownership is not proven. The optional father's or spouse's name is offered to the portal form. The shared location is shown on a map on the Report screen as soon as it is known. Citizen reads filter on the signed-in user, so an admin can use the citizen app with the same account. |
 | 33 | Submit after the user's approval | Supersedes the "stop before submit" part of decisions 1, 2 and 13. The worker fills the form, then asks `submit_approval` (a Needs you request whose `preview` holds every filled value and a picture) and sends the OTP, verifies it and presses Submit only after the user allows it; declining cancels. Before the click it calls `worker_mark_submitting`: from then on the job is never claimed, released or retried again, and if no clear answer comes back the complaint fails with `submit_outcome_unknown`, which cannot be retried or cancelled (the user checks their SMS), so a grievance is never filed twice. A refusal by the portal is `portal_refused` and can be retried. `SUBMIT_MODE` on the worker is `rehearsal` by default: the recorded portal with local stand-ins for the OTP and save calls, all other traffic blocked, no ticket. `live` submits to the real portal and stores its grievance number. The live path has been run only against stand-ins, never against the real portal. Photos are not attached to the portal form yet. |
+| 34 | Server speech with Sarvam | Replaces 8b. For a voice turn `converse` also returns `replyAudio` (Sarvam Bulbul, `bulbul:v3`, MP3) and the app plays it; a new recording stops it. Bulbul speaks 11 of the 23 languages (en, hi, bn, gu, kn, ml, mr, od, pa, ta, te); for the others, on a typed turn (no call is made) and whenever speech fails, the reply still arrives and the app uses the device voice if it has one. `TTS_PROVIDER` is `sarvam` or `device`; unset, it is `sarvam` when `STT_PROVIDER` is. Each voice turn spends speech-to-text and text-to-speech credits, bounded by the daily audio limit. |
 | 16 | Phone OTP billing | Keep Firebase Phone Auth; Firebase test phone numbers in development; Blaze with a budget alert only from Phase 3 (also 8i). |
 
 # 15\. Repository and delivery (DevOps)

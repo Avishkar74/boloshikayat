@@ -81,7 +81,7 @@ the security model and deployment.
 ## Features
 
 - First-launch onboarding: language, a short demo, profile, consent and permissions with reasons (set `EXPO_PUBLIC_ONBOARDING=off` to skip)
-- Voice **or** text on every turn in **23 languages** (English and the 22 scheduled languages of India, as Sarvam AI supports them); voice replies spoken on-device
+- Voice **or** text on every turn in **23 languages** (English and the 22 scheduled languages of India, as Sarvam AI supports them); voice replies spoken by Sarvam AI in 11 of them (the device voice otherwise)
 - Structured complaint with category, urgency, summary and a portal-ready description
 - GPS location with a draggable map pin (OpenStreetMap, no API key), photos from the gallery (several at once) or the camera
 - Filing on Karnataka iPGRS: classification, district, taluk, ward officer and the complainant's details; the user sees what was filled and allows the submit (rehearsal by default)

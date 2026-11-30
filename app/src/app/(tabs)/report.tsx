@@ -1,8 +1,7 @@
-import { localeTag, type InputMode, type Language, type StructuredComplaint } from "@bolo/shared";
+import { type InputMode, type StructuredComplaint } from "@bolo/shared";
 import { requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { File, Paths } from "expo-file-system";
 import { router, useLocalSearchParams } from "expo-router";
-import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -24,16 +23,8 @@ import { SavedView } from "../../components/SavedView";
 import { currentLocation, describeLocation, type Place } from "../../lib/location";
 import { MAX_RECORDING_MS, meterLevel, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
 import { supabase } from "../../lib/supabase";
+import { speakReply, stopSpeaking } from "../../lib/voice";
 import { colors, radius, space, type } from "../../theme";
-
-// Speaks only when the device has a voice for the language; otherwise the reply is read on screen.
-// shortcut: on-device voices are missing for many Indian languages; Sarvam text-to-speech would cover them.
-async function speak(text: string, lang: Language) {
-  const tag = localeTag(lang);
-  const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
-  if (lang === "en" || voices.some((v) => v.language.replace("_", "-").toLowerCase().startsWith(tag.slice(0, tag.indexOf("-")).toLowerCase())))
-    Speech.speak(text, { language: tag });
-}
 
 export default function Home() {
   const { t } = useTranslation();
@@ -60,7 +51,7 @@ export default function Home() {
   const attempt = useRef<SaveAttempt>({}); // a failed Confirm continues where it stopped, so Retry never saves a second draft
 
   const alive = useRef(true);
-  useEffect(() => { alive.current = true; return () => { alive.current = false; Speech.stop(); }; }, []);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; stopSpeaking(); }; }, []);
 
   async function locate() {
     setLocStatus("locating");
@@ -115,7 +106,7 @@ export default function Home() {
       setTurns((prev) => mode === "text" || !res.transcript
         ? [...prev, agentTurn]
         : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
-      if (mode === "voice") void speak(res.reply, lang); // reply in the user's mode
+      if (mode === "voice" && alive.current) void speakReply(res.reply, lang, res.replyAudio); // reply in the user's mode
       setPending(res.ready ? res.complaint : null);
       attempt.current = {}; // the draft changed, so an earlier half-saved one no longer applies
       setFailedAudio(null);
@@ -150,7 +141,7 @@ export default function Home() {
       setMicDenied(false);
       setFailedAudio(null);
       setError(null);
-      Speech.stop();
+      stopSpeaking();
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
       await recorder.prepareToRecordAsync();
       recorder.record();
