@@ -9,11 +9,13 @@ const to = (place: RoutePlace, about: Parameters<typeof routeComplaint>[1] = pot
 // Places as Photon reports them (checked 30 Nov 2026): several cities come without a city name.
 const indiranagar: RoutePlace = { lat: 12.9784, lng: 77.6408, state: "Karnataka", city: "Bengaluru", country: "IN" };
 
-test("only a Bengaluru pothole is filled by the agent; the rest of Karnataka is handed over", () => {
+test("the agent fills any web portal; a chat-only channel is handed over", () => {
   assert.deepEqual([to(indiranagar), routeComplaint(indiranagar, pothole)!.assisted], ["karnataka_ipgrs", true]);
-  assert.equal(routeComplaint(indiranagar, { ...pothole, category: "garbage" })!.assisted, false);
+  assert.equal(routeComplaint(indiranagar, { ...pothole, category: "garbage" })!.assisted, true);
   const mysuru = routeComplaint({ lat: 12.2958, lng: 76.6394, state: "Karnataka", city: "Mysuru", country: "IN" }, pothole)!;
-  assert.deepEqual([mysuru.channel.id, mysuru.assisted], ["karnataka_ipgrs", false]);
+  assert.deepEqual([mysuru.channel.id, mysuru.assisted], ["karnataka_ipgrs", true]);
+  const pcmc = routeComplaint({ lat: 18.6279, lng: 73.8009, state: "Maharashtra", county: "Haveli Subdistrict", country: "IN" }, pothole)!;
+  assert.deepEqual([pcmc.channel.id, pcmc.assisted], ["pimpri_chinchwad_pcmc_whatsapp", false]);
 });
 
 test("a listed city gets its own channel, found by name or by position", () => {

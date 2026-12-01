@@ -68,7 +68,7 @@
     "needs_you": "تۄہُنٛد ضۆروٗر",
     "filed": "دَرٕج گٔیہِ",
     "failed": "ناکام",
-    "dryRunDone": "Test run: not sent to the government"
+    "dryRunDone": "تَسٛٹ پورو گۆو، جمع نوٛ گۆو"
   },
   "steps": {
     "confirmed": "تَصدیٖق شُدٕ",
@@ -87,7 +87,7 @@
     "retry_requested": "دوبارٕ کۆشِش کَرَن",
     "approved": "You allowed the submit",
     "submitting": "Submitting on the portal",
-    "submit_simulated": "Test submit finished. Nothing was sent"
+    "submit_simulated": "تَسٛٹ جمع پورو گۆو۔ کِہٛنٛہہ تہٛ جمع نوٛ گۆو"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -118,7 +118,7 @@
     "failed": "اسہِ ہٮ۪کو نہٕ یہِ جمع کٔرِتھ: {{reason}}",
     "retry": "دوبارہ کوٚشش کٔرِھو",
     "cancel": "رَد",
-    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "notSubmitted": "حکومتَس کُن جمع نوٛ گۆو۔",
     "documentTitle": "My complaint",
     "whatFiled": "What was filed",
     "show": "Show",
@@ -136,7 +136,7 @@
     "fileYourself": "Or file it yourself on {{portal}}",
     "deleteDraft": "Delete this draft",
     "deleteDraftTitle": "Delete this draft?",
-    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government.",
+    "deleteDraftBody": "یہِ چھُ میٚنٛہِ شکٲیت پؠٹھ کٲڑنہٕ آمُت۔ حکومتَس کُن کِہٛنٛہہ تہٛ جمع نوٛ گۆو۔",
     "live": "What the agent is doing now",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
@@ -154,7 +154,11 @@
     "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
     "portal_refused": "the portal did not accept the submission, so nothing was filed",
     "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
-    "otp_rejected": "the portal did not accept the code"
+    "otp_rejected": "the portal did not accept the code",
+    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
+    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
+    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
+    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
   },
   "settings": {
     "profile": "توهِ مُتلِق تفصیل",
@@ -256,7 +260,7 @@
     "otpPracticeTitle": "Practice OTP",
     "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
     "doneTitle": "Test run finished",
-    "doneBody": "Nothing was sent to the government. Tap to see it.",
+    "doneBody": "حکومتَس کُن کِہٛنٛہہ تہٛ جمع نوٛ گۆو۔ وُچھنہٕ خٲطرٕہ کَلِ کריو۔",
     "failedTitle": "As chhu na saknith file karin tuhunzu complaint",
     "failedBody": "Tap karith wachav kai tai koshish kar dobara.",
     "noAnswerTitle": "We stopped waiting",
@@ -314,7 +318,7 @@
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
     "restart": "Start again with a new code",
     "restartTitle": "Start again?",
-    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
+    "restartBody": "یہِ چھُ ازُک پورٹل فارم بَند کران تہٛ نوٛ برٛونٛہہ پکناوان۔ پورٹل چھُ اَکھ نوٛ کۆڈ تراوان، تہٛ تُہٛء چھُ دۄبارٕ وُچھان تہٛ منظور کران۔ حکومتَس کُن کِہٛنٛہہ تہٛ چھُنوٛ جمع گۆمت۔",
     "restartYes": "Start again"
   },
   "landing": {
@@ -349,7 +353,7 @@
     "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "سۆرس کۆڈ",
-    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
+    "testBody": "تُہٛء ہیٚکِو سٲرٕ چیز کَرِتھ۔ ایجنٹ چھُ پورٹل فارم بھران تہٛ جمع کرنہٕ برٛونٛہہ رُکان۔",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
     "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
     "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
@@ -530,11 +534,11 @@
     "liveTitle": "This files a real complaint",
     "submitTest": "Approve the test run",
     "keepDraft": "Keep as draft",
-    "keepDraftHint": "Stops the agent. Nothing is sent. The complaint stays in My complaints as a draft.",
+    "keepDraftHint": "ایجنٹ چھُ رُکان۔ کِہٛنٛہہ تہٛ جمع گۆو نوٛ۔ شکٲیت چھُ میٚنٛہِ شکٲیت مَنٛز ڈرافت پٲٹھؠ رِوان۔",
     "cancel": "Cancel this complaint",
     "cancelHint": "Asks you to confirm first",
     "cancelTitle": "Cancel this complaint?",
-    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is sent to the government.",
+    "cancelBody": "یہِ چھُ ایجنٹ رُکان، پورٹل فارم بَند کران تہٛ میٚنٛہِ شکٲیت پؠٹھ شکٲیت کٲڑان۔ حکومتَس کُن کِہٛنٛہہ تہٛ جمع گۆو نوٛ۔",
     "cancelYes": "Cancel the complaint",
     "cancelNo": "Go back",
     "group": {
@@ -571,12 +575,12 @@
       "later": "not yet"
     },
     "gov": {
-      "pending": "Nothing has reached the government yet. We send nothing until you allow it.",
-      "none": "Nothing reached the government.",
-      "practice": "Nothing was sent to the government. This was a test run.",
+      "pending": "ییلہٕ تام تُہٛء ہاں وَনِو، تِیلہٕ تام کِہٛنٛہہ تہٛ جمع گۆو نوٛ۔",
+      "none": "حکومتَس کُن کِہٛنٛہہ تہٛ جمع نوٛ گۆو۔",
+      "practice": "تَسٛٹ: حکومتَس کُن کِہٛنٛہہ تہٛ جمع نوٛ گۆو۔",
       "maybe": "Your complaint may have reached the government. Do not file it again yet.",
       "yes": "Your complaint has been filed with the government.",
-      "testMode": "Test mode: nothing is sent to the government."
+      "testMode": "تَسٛٹ موڈ: حکومتَس کُن کِہٛنٛہہ تہٛ جمع نوٛ گۆو۔"
     },
     "phase": {
       "ready": {
@@ -654,7 +658,7 @@
       "title": "We could not find that page",
       "body": "The link may be old or mistyped. Your complaints are safe."
     },
-    "testMode": "Test mode: nothing is sent to the government",
+    "testMode": "تَسٛٹ موڈ: حکومتَس کُن کِہٛنٛہہ تہٛ جمع نوٛ گۆو",
     "needsYou": {
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
@@ -713,7 +717,7 @@
     "code": "Enter OTP",
     "submitting": "Submitting",
     "filed": "Filed",
-    "practice_done": "Test finished, not sent",
+    "practice_done": "تَسٛٹ پورو گۆو، جمع نوٛ گۆو",
     "unknown": "Check the portal",
     "failed": "Not filed"
   },

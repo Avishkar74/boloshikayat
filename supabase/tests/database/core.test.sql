@@ -20,7 +20,7 @@ select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-1111111
 insert into public.complaints (id, category, summary, description, severity, city, portal_id)
   values ('aaaaaaaa-0000-0000-0000-000000000001', 'pothole', 'Pothole near bus stop', 'Big pothole', 'high', 'Bengaluru', 'karnataka_ipgrs');
 insert into public.complaints (id, category, summary, description, severity, city, portal_id)
-  values ('aaaaaaaa-0000-0000-0000-000000000003', 'pothole', 'Pothole', 'Big pothole', 'high', 'Pune', 'pune_pmc');
+  values ('aaaaaaaa-0000-0000-0000-000000000003', 'pothole', 'Pothole', 'Big pothole', 'high', 'Pimpri-Chinchwad', 'pimpri_chinchwad_pcmc_whatsapp');
 insert into public.complaints (id, category, summary, description, severity, city)
   values ('aaaaaaaa-0000-0000-0000-000000000002', 'garbage', 'Garbage', 'Not collected', 'medium', 'Mumbai');
 
@@ -29,7 +29,7 @@ select throws_ok($$ update public.complaints set state = 'filed' where id = 'aaa
 select throws_ok($$ select public.confirm_complaint('aaaaaaaa-0000-0000-0000-000000000002') $$,
   '23514', 'unsupported_location', 'confirm without a portal is rejected');
 select throws_ok($$ select public.confirm_complaint('aaaaaaaa-0000-0000-0000-000000000003') $$,
-  '23514', 'unsupported_location', 'confirm on a disabled portal (Pune PMC) is rejected');
+  '23514', 'unsupported_location', 'confirm on a chat-only channel, which the user files, is rejected');
 select isnt(public.confirm_complaint('aaaaaaaa-0000-0000-0000-000000000001'), null, 'confirm returns a job id');
 select is((select state::text from public.complaints where id = 'aaaaaaaa-0000-0000-0000-000000000001'), 'filing',
   'confirm moves the complaint to filing');

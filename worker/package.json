@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/main.ts",
-    "start:hosted": "node --env-file=.env.hosted src/main.ts",
+    "start:hosted": "node --env-file-if-exists=../supabase/functions/.env --env-file=.env.hosted src/main.ts",
     "connect:hosted": "node scripts/connect-hosted.ts",
     "record:ipgrs": "node scripts/record-ipgrs.ts",
     "typecheck": "tsc --noEmit",

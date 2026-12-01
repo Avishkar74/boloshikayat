@@ -68,7 +68,7 @@
     "needs_you": "तुंदी लोड़ ऐ",
     "filed": "दर्ज होई गेया",
     "failed": "फेल होइ गेया",
-    "dryRunDone": "Test run: not sent to the government"
+    "dryRunDone": "परीक्खआ मुक्की गी, जमा करा नी होई।"
   },
   "steps": {
     "confirmed": "पक्का होइ गेया",
@@ -87,7 +87,7 @@
     "retry_requested": "दोबारा कोशिश कीती रेदी ऐ",
     "approved": "You allowed the submit",
     "submitting": "Submitting on the portal",
-    "submit_simulated": "Test submit finished. Nothing was sent"
+    "submit_simulated": "परीक्खआ जमा करना मुक्की गी। कुच्छ बी जमा नी होईआ।"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -118,7 +118,7 @@
     "failed": "असां इसा की दर्ज नी करी सकीदे: {{reason}}",
     "retry": "फेंर कोशिश करो",
     "cancel": "रद्द करो",
-    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "notSubmitted": "सरकार कन्नै जमा नी होईआ।",
     "documentTitle": "My complaint",
     "whatFiled": "What was filed",
     "show": "Show",
@@ -136,7 +136,7 @@
     "fileYourself": "Or file it yourself on {{portal}}",
     "deleteDraft": "Delete this draft",
     "deleteDraftTitle": "Delete this draft?",
-    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government.",
+    "deleteDraftBody": "ऐ मिरीशिकाऐतूआ थमां हठाई दिती गी ऐ। सरकार कन्नै कुच्छ बी जमा नी होईआ।",
     "live": "What the agent is doing now",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
@@ -154,7 +154,11 @@
     "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
     "portal_refused": "the portal did not accept the submission, so nothing was filed",
     "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
-    "otp_rejected": "the portal did not accept the code"
+    "otp_rejected": "the portal did not accept the code",
+    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
+    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
+    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
+    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
   },
   "settings": {
     "profile": "तुहाडी जानकारी",
@@ -256,7 +260,7 @@
     "otpPracticeTitle": "अभ्यास ओटीपी",
     "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
     "doneTitle": "Test run finished",
-    "doneBody": "Nothing was sent to the government. Tap to see it.",
+    "doneBody": "सरकार कन्नै कुच्छ बी जमा नी होईआ। देख्ण आस्तै टैप करो।",
     "failedTitle": "असां तुंडी शिकायत दर्ज नी करी सकदे",
     "failedBody": "केंई ऐ ते दोबारा कोशिश करो, यह दिखणा आस्तै टैप करो।",
     "noAnswerTitle": "We stopped waiting",
@@ -314,7 +318,7 @@
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
     "restart": "Start again with a new code",
     "restartTitle": "Start again?",
-    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
+    "restartBody": "ऐ मौजूदा पोर्टल फार्म बंद करि गेई ते दोबारा शुरू करदा ऐ। पोर्टल इक नवां कोड भेज्दा ऐ, ते तुसां इक बार फेर जांच करी ते मंजूरी दंदे ओ। सरकार कन्नै कुच्छ बी जमा नी होईआ।",
     "restartYes": "Start again"
   },
   "landing": {
@@ -349,7 +353,7 @@
     "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "सोर्स कोड",
-    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
+    "testBody": "तुसां कुच्छ बी कोशिश करी सकदे ओ। एजेंट पोर्टल दा फार्म भरी गेई ते जमा करा दे कन्नै पैह्ले रुकी जांदा ऐ।",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
     "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
     "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
@@ -530,11 +534,11 @@
     "liveTitle": "This files a real complaint",
     "submitTest": "Approve the test run",
     "keepDraft": "Keep as draft",
-    "keepDraftHint": "Stops the agent. Nothing is sent. The complaint stays in My complaints as a draft.",
+    "keepDraftHint": "एजेंट रोकी दा ऐ। कुच्छ बी जमा नी हुंदा। शिकायत मिरी शिकायतें च इक ड्राफ्ट रूप च रेंदी ऐ।",
     "cancel": "Cancel this complaint",
     "cancelHint": "Asks you to confirm first",
     "cancelTitle": "Cancel this complaint?",
-    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is sent to the government.",
+    "cancelBody": "ऐ एजेंट गी रोकी दा ऐ, पोर्टल फार्म बंद करी दा ऐ ते मिरी शिकायतें थमां शिकायत हठाई दा ऐ। सरकार कन्नै कुच्छ बी जमा नी होईआ।",
     "cancelYes": "Cancel the complaint",
     "cancelNo": "Go back",
     "group": {
@@ -571,12 +575,12 @@
       "later": "not yet"
     },
     "gov": {
-      "pending": "Nothing has reached the government yet. We send nothing until you allow it.",
-      "none": "Nothing reached the government.",
-      "practice": "Nothing was sent to the government. This was a test run.",
+      "pending": "जद तगर तुसां हां नी बोलदे, कुच्छ बी जमा नी हुंदा।",
+      "none": "सरकार कन्नै कुच्छ बी जमा नी होईआ।",
+      "practice": "परीक्खआ: सरकार कन्नै कुच्छ बी जमा नी होईआ।",
       "maybe": "Your complaint may have reached the government. Do not file it again yet.",
       "yes": "Your complaint has been filed with the government.",
-      "testMode": "Test mode: nothing is sent to the government."
+      "testMode": "परीक्खआ मोड: सरकार कन्नै कुच्छ बी जमा नी होईआ।"
     },
     "phase": {
       "ready": {
@@ -654,7 +658,7 @@
       "title": "We could not find that page",
       "body": "The link may be old or mistyped. Your complaints are safe."
     },
-    "testMode": "Test mode: nothing is sent to the government",
+    "testMode": "परीक्खआ मोड: सरकार कन्नै कुच्छ बी जमा नी होईआ",
     "needsYou": {
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
@@ -713,7 +717,7 @@
     "code": "Enter OTP",
     "submitting": "Submitting",
     "filed": "Filed",
-    "practice_done": "Test finished, not sent",
+    "practice_done": "परीक्खआ मुक्की गी, जमा करा नी होई।",
     "unknown": "Check the portal",
     "failed": "Not filed"
   },

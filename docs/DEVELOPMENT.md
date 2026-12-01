@@ -197,6 +197,15 @@ user does not hold up the rest. It rehearses against the recorded portal unless 
 app. It has not been run against the real portal yet: switch it on only to file a genuine problem, from India,
 watch the first one (`HEADLESS=false`), and check the portal's terms allow assisted filing.
 
+### The AI browser agent
+
+With `GEMINI_API_KEY` set (`start:hosted` also reads it from `supabase/functions/.env`), the worker files on
+every portal in the coverage sheet (TRD decision 36); without it, only the iPGRS script runs. In rehearsal
+mode it still **opens the real government website and types the user's details into it**, then stops before
+submit. Each step is one model call (7 for a short two-page test form, at most 40).
+`worker/test/agent.fixture.test.ts` tests it against a made-up local portal and contacts nothing; use
+that while developing, not a real site.
+
 ## 5b. Portal channels
 
 `shared/src/data/channels.ts` comes from the "Channels" tab of the coverage sheet. After the sheet changes,

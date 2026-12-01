@@ -26,9 +26,9 @@ test("every dynamic key the filing screens build exists in English (and so, by t
   assert.deepEqual(missing, []);
 });
 
-test("a test run is never called filed, and never says it was sent", () => {
-  assert.match(String(at("state.dryRunDone")), /not sent/i);
-  assert.match(String(at("status.practice_done")), /not sent/i);
+test("a test run is never called filed, and never says it was submitted", () => {
+  assert.match(String(at("state.dryRunDone")), /not submitted/i);
+  assert.match(String(at("status.practice_done")), /not submitted/i);
   assert.doesNotMatch(String(at("status.practice_done")), /\bfiled\b/i);
   assert.doesNotMatch(String(at("progress.gov.practice")), /\bfiled\b/i);
 });

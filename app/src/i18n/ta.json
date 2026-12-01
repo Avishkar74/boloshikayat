@@ -68,7 +68,7 @@
     "needs_you": "உங்கள் உதவி தேவை",
     "filed": "தாக்கல் செய்யப்பட்டது",
     "failed": "தோல்வியுற்றது",
-    "dryRunDone": "சோதனை ஓட்டம்: அரசுக்கு அனுப்பப்படவில்லை"
+    "dryRunDone": "சோதனை முடிந்தது, சமர்ப்பிக்கப்படவில்லை"
   },
   "steps": {
     "confirmed": "உறுதி செய்யப்பட்டது",
@@ -87,7 +87,7 @@
     "retry_requested": "மீண்டும் முயற்சிக்கிறது",
     "approved": "சமர்ப்பிக்க நீங்கள் அனுமதித்தீர்கள்",
     "submitting": "போர்ட்டலில் சமர்ப்பிக்கப்படுகிறது",
-    "submit_simulated": "சோதனைச் சமர்ப்பிப்பு முடிந்தது. எதுவும் அனுப்பப்படவில்லை"
+    "submit_simulated": "சோதனை சமர்ப்பிப்பு முடிந்தது. எதுவும் சமர்ப்பிக்கப்படவில்லை"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -118,7 +118,7 @@
     "failed": "இதை எங்களால் தாக்கல் செய்ய முடியவில்லை: {{reason}}",
     "retry": "மீண்டும் முயற்சிக்கவும்",
     "cancel": "ரத்துசெய்",
-    "notSubmitted": "சமர்ப்பிக்கப்படவில்லை. அரசுக்கு எதுவும் அனுப்பப்படவில்லை.",
+    "notSubmitted": "அரசாங்கத்திற்கு சமர்ப்பிக்கப்படவில்லை.",
     "documentTitle": "My complaint",
     "whatFiled": "What was filed",
     "show": "Show",
@@ -136,7 +136,7 @@
     "fileYourself": "Or file it yourself on {{portal}}",
     "deleteDraft": "Delete this draft",
     "deleteDraftTitle": "Delete this draft?",
-    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government.",
+    "deleteDraftBody": "இது எனது புகார்களிலிருந்து அகற்றப்பட்டது. அரசாங்கத்திற்கு எதுவும் சமர்ப்பிக்கப்படவில்லை.",
     "live": "What the agent is doing now",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
@@ -154,7 +154,11 @@
     "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
     "portal_refused": "போர்ட்டல் சமர்ப்பிப்பை ஏற்கவில்லை, எனவே எதுவும் பதிவாகவில்லை",
     "submit_outcome_unknown": "போர்ட்டல் ஏற்றதா என்று அறிய முடியவில்லை. புகார் எண்ணுக்கு உங்கள் SMS-ஐப் பாருங்கள்",
-    "otp_rejected": "போர்ட்டல் குறியீட்டை ஏற்கவில்லை"
+    "otp_rejected": "போர்ட்டல் குறியீட்டை ஏற்கவில்லை",
+    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
+    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
+    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
+    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
   },
   "settings": {
     "profile": "உங்கள் விவரங்கள்",
@@ -256,7 +260,7 @@
     "otpPracticeTitle": "பயிற்சி OTP",
     "otpPracticeBody": "டெமோ: போர்ட்டல் SMS அனுப்பவில்லை, எனவே ஏதேனும் 5 இலக்கங்களைத் தட்டச்சு செய்யுங்கள். அரசுக்கு எதுவும் அனுப்பப்படாது.",
     "doneTitle": "சோதனை ஓட்டம் முடிந்தது",
-    "doneBody": "அரசுக்கு எதுவும் அனுப்பப்படவில்லை. பார்க்கத் தட்டுங்கள்.",
+    "doneBody": "அரசாங்கத்திற்கு எதுவும் சமர்ப்பிக்கப்படவில்லை. பார்க்க தட்டவும்.",
     "failedTitle": "உங்கள் புகாரைப் பதிவு செய்ய முடியவில்லை",
     "failedBody": "காரணம் என்னவென்று பார்க்கவும் மீண்டும் முயற்சிக்கவும் தட்டவும்.",
     "noAnswerTitle": "We stopped waiting",
@@ -314,7 +318,7 @@
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
     "restart": "Start again with a new code",
     "restartTitle": "Start again?",
-    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
+    "restartBody": "இது தற்போதைய போர்டல் படிவத்தை மூடிவிட்டு மீண்டும் தொடங்குகிறது. போர்டல் ஒரு புதிய குறியீட்டை அனுப்புகிறது, நீங்கள் மீண்டும் சரிபார்த்து ஒப்புதல் அளிக்கிறீர்கள். அரசாங்கத்திற்கு எதுவும் சமர்ப்பிக்கப்படவில்லை.",
     "restartYes": "Start again"
   },
   "landing": {
@@ -349,7 +353,7 @@
     "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat ஒரு சுயாதீன திறந்த மூலத் திட்டம், அரசுச் சேவை அல்ல. உங்கள் அனுமதிக்குப் பிறகே புகார்கள் உங்கள் பெயரில் அதிகாரப்பூர்வ போர்ட்டல்களில் சமர்ப்பிக்கப்படும்.",
     "source": "மூலக் குறியீடு",
-    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
+    "testBody": "நீங்கள் எதை வேண்டுமானாலும் முயற்சிக்கலாம். ஏஜென்ட் போர்டல் படிவத்தை நிரப்பி, சமர்ப்பிப்பதற்கு முன் நிறுத்துகிறார்.",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
     "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
     "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
@@ -530,11 +534,11 @@
     "liveTitle": "This files a real complaint",
     "submitTest": "Approve the test run",
     "keepDraft": "Keep as draft",
-    "keepDraftHint": "Stops the agent. Nothing is sent. The complaint stays in My complaints as a draft.",
+    "keepDraftHint": "ஏஜென்ட்டை நிறுத்துகிறது. எதுவும் சமர்ப்பிக்கப்படவில்லை. புகார் எனது புகார்களில் வரைவாக உள்ளது.",
     "cancel": "Cancel this complaint",
     "cancelHint": "Asks you to confirm first",
     "cancelTitle": "Cancel this complaint?",
-    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is sent to the government.",
+    "cancelBody": "இது ஏஜென்ட்டை நிறுத்துகிறது, போர்டல் படிவத்தை மூடுகிறது மற்றும் எனது புகார்களிலிருந்து புகாரை நீக்குகிறது. அரசாங்கத்திற்கு எதுவும் சமர்ப்பிக்கப்படவில்லை.",
     "cancelYes": "Cancel the complaint",
     "cancelNo": "Go back",
     "group": {
@@ -571,12 +575,12 @@
       "later": "not yet"
     },
     "gov": {
-      "pending": "Nothing has reached the government yet. We send nothing until you allow it.",
-      "none": "Nothing reached the government.",
-      "practice": "Nothing was sent to the government. This was a test run.",
+      "pending": "நீங்கள் சம்மதம் தெரிவிக்கும் வரை எதுவும் சமர்ப்பிக்கப்படாது.",
+      "none": "அரசாங்கத்திற்கு எதுவும் சமர்ப்பிக்கப்படவில்லை.",
+      "practice": "சோதனை: அரசாங்கத்திற்கு எதுவும் சமர்ப்பிக்கப்படவில்லை.",
       "maybe": "Your complaint may have reached the government. Do not file it again yet.",
       "yes": "Your complaint has been filed with the government.",
-      "testMode": "Test mode: nothing is sent to the government."
+      "testMode": "சோதனை முறை: அரசாங்கத்திற்கு எதுவும் சமர்ப்பிக்கப்படவில்லை."
     },
     "phase": {
       "ready": {
@@ -654,7 +658,7 @@
       "title": "We could not find that page",
       "body": "The link may be old or mistyped. Your complaints are safe."
     },
-    "testMode": "Test mode: nothing is sent to the government",
+    "testMode": "சோதனை முறை: அரசாங்கத்திற்கு எதுவும் சமர்ப்பிக்கப்படவில்லை",
     "needsYou": {
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
@@ -713,7 +717,7 @@
     "code": "Enter OTP",
     "submitting": "Submitting",
     "filed": "Filed",
-    "practice_done": "Test finished, not sent",
+    "practice_done": "சோதனை முடிந்தது, சமர்ப்பிக்கப்படவில்லை",
     "unknown": "Check the portal",
     "failed": "Not filed"
   },

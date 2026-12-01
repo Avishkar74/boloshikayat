@@ -68,7 +68,7 @@
     "needs_you": "توهان جي ضرورت آهي",
     "filed": "داخل ٿيل",
     "failed": "ناڪام",
-    "dryRunDone": "Test run: not sent to the government"
+    "dryRunDone": "جاچ مڪمل ٿي، جمع نه ڪئي وئي"
   },
   "steps": {
     "confirmed": "تصديق ٿيل",
@@ -87,7 +87,7 @@
     "retry_requested": "ٻيهر ڪوشش ڪري رهيو آهيان",
     "approved": "You allowed the submit",
     "submitting": "Submitting on the portal",
-    "submit_simulated": "Test submit finished. Nothing was sent"
+    "submit_simulated": "جاچ جمع ڪرائڻ جو عمل مڪمل ٿيو. ڪجھه به جمع نه ڪيو ويو"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -118,7 +118,7 @@
     "failed": "اسان هي داخل نه ڪري سگهياسين: {{reason}}",
     "retry": "دوباره ڪوشش ڪريو",
     "cancel": "رد ڪريو",
-    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "notSubmitted": "سرڪار کي جمع نه ڪيو ويو.",
     "documentTitle": "My complaint",
     "whatFiled": "What was filed",
     "show": "Show",
@@ -136,7 +136,7 @@
     "fileYourself": "Or file it yourself on {{portal}}",
     "deleteDraft": "Delete this draft",
     "deleteDraftTitle": "Delete this draft?",
-    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government.",
+    "deleteDraftBody": "اهو منهنجون شڪايتون مان هٽايو ويو آهي. سرڪار کي ڪجھه به جمع نه ڪيو ويو.",
     "live": "What the agent is doing now",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
@@ -154,7 +154,11 @@
     "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
     "portal_refused": "the portal did not accept the submission, so nothing was filed",
     "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
-    "otp_rejected": "the portal did not accept the code"
+    "otp_rejected": "the portal did not accept the code",
+    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
+    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
+    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
+    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
   },
   "settings": {
     "profile": "توهان جا تفصيل",
@@ -256,7 +260,7 @@
     "otpPracticeTitle": "مشقي OTP",
     "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
     "doneTitle": "Test run finished",
-    "doneBody": "Nothing was sent to the government. Tap to see it.",
+    "doneBody": "سرڪար کي ڪجھه به جمع نه ڪيو ويو. ڏسڻ لاءِ ٽॅप ڪريو.",
     "failedTitle": "اسان توهان جي شڪايت داخل نه ڪري سگهليا",
     "failedBody": "اهو ڏسڻ لاءِ ٽيپ ڪريو ته ڇو ۽ ٻيهر ڪوشش ڪريو.",
     "noAnswerTitle": "We stopped waiting",
@@ -314,7 +318,7 @@
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
     "restart": "Start again with a new code",
     "restartTitle": "Start again?",
-    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
+    "restartBody": "هي موجوده پورٽل فارم بند ڪري ٿو ۽ ٻيهر شروع ڪري ٿو. پورٽل هڪ نئون ڪوڊ موڪلي ٿو، ۽ توهان هڪ ڀيرو ٻيهر چيڪ ۽ منظور ڪريو ٿا. سرڪار کي ڪجھه به جمع نه ڪيو ويو آهي.",
     "restartYes": "Start again"
   },
   "landing": {
@@ -349,7 +353,7 @@
     "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "سورس ڪوڊ",
-    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
+    "testBody": "توهان هر شيءِ جي ڪوشش ڪري سگهو ٿا. ايجنٽ پورٽل جو فارم ڀري ٿو ۽ جمع ڪرائڻ کان پهريان بيهي ٿو.",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
     "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
     "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
@@ -530,11 +534,11 @@
     "liveTitle": "This files a real complaint",
     "submitTest": "Approve the test run",
     "keepDraft": "Keep as draft",
-    "keepDraftHint": "Stops the agent. Nothing is sent. The complaint stays in My complaints as a draft.",
+    "keepDraftHint": "ايجنٽ کي روڪي ٿو. ڪجھه به جمع نه ڪيو ويو. شڪايت منهنجون شڪايتون ۾ مسودعي طور رهي ٿي.",
     "cancel": "Cancel this complaint",
     "cancelHint": "Asks you to confirm first",
     "cancelTitle": "Cancel this complaint?",
-    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is sent to the government.",
+    "cancelBody": "هي ايجنٽ کي روڪي ٿو، پورٽل فارم بند ڪري ٿو ۽ منهنجون شڪايتون مان شڪايت هٽائي ٿو. سرڪار کي ڪجھه به جمع نه ڪيو ويو.",
     "cancelYes": "Cancel the complaint",
     "cancelNo": "Go back",
     "group": {
@@ -571,12 +575,12 @@
       "later": "not yet"
     },
     "gov": {
-      "pending": "Nothing has reached the government yet. We send nothing until you allow it.",
-      "none": "Nothing reached the government.",
-      "practice": "Nothing was sent to the government. This was a test run.",
+      "pending": "جيستائين توهان ها نه چئو ڪجھه به جمع نه ٿيندو.",
+      "none": "سرڪار کي ڪجھه به جمع نه ڪيو ويو.",
+      "practice": "جاچ: سرڪար کي ڪجھه به جمع نه ڪيو ويو.",
       "maybe": "Your complaint may have reached the government. Do not file it again yet.",
       "yes": "Your complaint has been filed with the government.",
-      "testMode": "Test mode: nothing is sent to the government."
+      "testMode": "جاچ موڊ: سرڪار کي ڪجھه به جمع نه ڪيو ويو."
     },
     "phase": {
       "ready": {
@@ -654,7 +658,7 @@
       "title": "We could not find that page",
       "body": "The link may be old or mistyped. Your complaints are safe."
     },
-    "testMode": "Test mode: nothing is sent to the government",
+    "testMode": "جاچ موڊ: سرڪار کي ڪجھه به جمع نه ڪيو ويو",
     "needsYou": {
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
@@ -713,7 +717,7 @@
     "code": "Enter OTP",
     "submitting": "Submitting",
     "filed": "Filed",
-    "practice_done": "Test finished, not sent",
+    "practice_done": "جاچ مڪمل ٿي، جمع نه ڪئي وئي",
     "unknown": "Check the portal",
     "failed": "Not filed"
   },

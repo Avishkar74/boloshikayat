@@ -68,7 +68,7 @@
     "needs_you": "మీరు కావాలి",
     "filed": "దాఖలు చేయబడింది",
     "failed": "విఫలమైంది",
-    "dryRunDone": "పరీక్ష రన్: ప్రభుత్వానికి పంపలేదు"
+    "dryRunDone": "పరీక్ష ముగిసింది, సమర్పించబడలేదు"
   },
   "steps": {
     "confirmed": "ధృవీకరించబడింది",
@@ -87,7 +87,7 @@
     "retry_requested": "మళ్లీ ప్రయత్నిస్తోంది",
     "approved": "సమర్పించడానికి మీరు అనుమతించారు",
     "submitting": "పోర్టల్‌లో సమర్పిస్తున్నాం",
-    "submit_simulated": "పరీక్ష సమర్పణ పూర్తయింది. ఏదీ పంపలేదు"
+    "submit_simulated": "పరీక్ష సమర్పణ ముగిసింది. ఏదీ సమర్పించబడలేదు"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -118,7 +118,7 @@
     "failed": "మేము దీన్ని ఫైల్ చేయలేకపోయాము: {{reason}}",
     "retry": "మళ్లీ ప్రయత్నించండి",
     "cancel": "రద్దు చేయండి",
-    "notSubmitted": "సమర్పించలేదు. ప్రభుత్వానికి ఏదీ పంపలేదు.",
+    "notSubmitted": "ప్రభుత్వానికి సమర్పించబడలేదు.",
     "documentTitle": "My complaint",
     "whatFiled": "What was filed",
     "show": "Show",
@@ -136,7 +136,7 @@
     "fileYourself": "Or file it yourself on {{portal}}",
     "deleteDraft": "Delete this draft",
     "deleteDraftTitle": "Delete this draft?",
-    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government.",
+    "deleteDraftBody": "ఇది నా ఫిర్యాదుల నుండి తొలగించబడింది. ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు.",
     "live": "What the agent is doing now",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
@@ -154,7 +154,11 @@
     "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
     "portal_refused": "పోర్టల్ సమర్పణను అంగీకరించలేదు, కాబట్టి ఏదీ నమోదు కాలేదు",
     "submit_outcome_unknown": "పోర్టల్ దాన్ని అంగీకరించిందో లేదో తెలియలేదు. ఫిర్యాదు సంఖ్య కోసం మీ SMS చూడండి",
-    "otp_rejected": "పోర్టల్ కోడ్‌ను అంగీకరించలేదు"
+    "otp_rejected": "పోర్టల్ కోడ్‌ను అంగీకరించలేదు",
+    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
+    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
+    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
+    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
   },
   "settings": {
     "profile": "మీ వివరాలు",
@@ -256,7 +260,7 @@
     "otpPracticeTitle": "ప్రాక్టీస్ OTP",
     "otpPracticeBody": "డెమో: పోర్టల్ SMS పంపలేదు, కాబట్టి ఏవైనా 5 అంకెలు టైప్ చేయండి. ప్రభుత్వానికి ఏదీ పంపబడదు.",
     "doneTitle": "పరీక్ష రన్ పూర్తయింది",
-    "doneBody": "ప్రభుత్వానికి ఏదీ పంపలేదు. చూడటానికి ట్యాప్ చేయండి.",
+    "doneBody": "ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు. చూడటానికి నొక్కండి.",
     "failedTitle": "మేము మీ ఫిర్యాదును ఫైల్ చేయలేకపోయాము",
     "failedBody": "ఎందుకు అని చూడటానికి మరియు మళ్లీ ప్రయత్నించడానికి నొక్కండి.",
     "noAnswerTitle": "We stopped waiting",
@@ -314,7 +318,7 @@
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
     "restart": "Start again with a new code",
     "restartTitle": "Start again?",
-    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
+    "restartBody": "ఇది ప్రస్తుత పోర్టల్ ఫారమ్‌ను మూసివేసి మళ్లీ ప్రారంభಿಸುತ್ತದೆ. పోర్టల్ కొత్త కోడ్‌ను పంపుతుంది, మీరు ఒకసారి తనిఖీ చేసి ఆమోదించండి. ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు.",
     "restartYes": "Start again"
   },
   "landing": {
@@ -349,7 +353,7 @@
     "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat ఒక స్వతంత్ర ఓపెన్-సోర్స్ ప్రాజెక్ట్, ప్రభుత్వ సేవ కాదు. మీ అనుమతి తర్వాతే ఫిర్యాదులు మీ పేరున అధికారిక పోర్టళ్లకు సమర్పించబడతాయి.",
     "source": "సోర్స్ కోడ్",
-    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
+    "testBody": "మీరు దేడినైనా ప్రయత్నించవచ్చు. ఏజెంట్ పోర్టల్ ఫారమ్‌ను పూరించి సమర్పించడానికి ముందు ఆగిపోతాడు.",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
     "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
     "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
@@ -530,11 +534,11 @@
     "liveTitle": "This files a real complaint",
     "submitTest": "Approve the test run",
     "keepDraft": "Keep as draft",
-    "keepDraftHint": "Stops the agent. Nothing is sent. The complaint stays in My complaints as a draft.",
+    "keepDraftHint": "ఏజెంట్‌ను ఆపివేస్తుంది. ఏదీ సమర్పించబడలేదు. ఫిర్యాదు నా ఫిర్యాదులలో డ్రాఫ్ట్‌గా ఉంటుంది.",
     "cancel": "Cancel this complaint",
     "cancelHint": "Asks you to confirm first",
     "cancelTitle": "Cancel this complaint?",
-    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is sent to the government.",
+    "cancelBody": "ఇది ఏజెంట్‌ను ఆపివేస్తుంది, పోర్టల్ ఫారమ్‌ను మూసివేస్తుంది మరియు నా ఫిర్యాదుల నుండి ఫిర్యాదును తొలగిస్తుంది. ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు.",
     "cancelYes": "Cancel the complaint",
     "cancelNo": "Go back",
     "group": {
@@ -571,12 +575,12 @@
       "later": "not yet"
     },
     "gov": {
-      "pending": "Nothing has reached the government yet. We send nothing until you allow it.",
-      "none": "Nothing reached the government.",
-      "practice": "Nothing was sent to the government. This was a test run.",
+      "pending": "మీరు అవును అని చెప్పే వరకు ఏదీ సమర్పించబడదు.",
+      "none": "ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు.",
+      "practice": "పరీక్ష: ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు.",
       "maybe": "Your complaint may have reached the government. Do not file it again yet.",
       "yes": "Your complaint has been filed with the government.",
-      "testMode": "Test mode: nothing is sent to the government."
+      "testMode": "పరీక్ష మోడ్: ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు."
     },
     "phase": {
       "ready": {
@@ -654,7 +658,7 @@
       "title": "We could not find that page",
       "body": "The link may be old or mistyped. Your complaints are safe."
     },
-    "testMode": "Test mode: nothing is sent to the government",
+    "testMode": "పరీక్ష మోడ్: ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు",
     "needsYou": {
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
@@ -713,7 +717,7 @@
     "code": "Enter OTP",
     "submitting": "Submitting",
     "filed": "Filed",
-    "practice_done": "Test finished, not sent",
+    "practice_done": "పరీక్ష ముగిసింది, సమర్పించబడలేదు",
     "unknown": "Check the portal",
     "failed": "Not filed"
   },

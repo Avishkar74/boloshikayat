@@ -8,6 +8,8 @@ import { NoAnswerError, PermanentError, type Citizen, type ClaimedJob, type Fili
 export type RunnerDeps = {
   queue: JobQueue;
   filers: Map<string, PortalFiler>;
+  /** Files on any other portal (the AI browser agent); without it those jobs fail with portal_not_supported. */
+  anyPortal?: PortalFiler;
   /** The citizen a filer may ask; without it the filer stops at the first page that needs them.
    *  `signal` aborts when the job times out or the worker shuts down: stop waiting then. */
   citizenFor?: (claimed: ClaimedJob, signal: AbortSignal) => Citizen;
@@ -89,7 +91,7 @@ export async function processJob(claimed: ClaimedJob, deps: RunnerDeps): Promise
   };
 
   if (job.mode !== "dry_run") return fail("submit_mode_disabled");
-  const filer = complaint.portal_id ? deps.filers.get(complaint.portal_id) : undefined;
+  const filer = complaint.portal_id ? deps.filers.get(complaint.portal_id) ?? deps.anyPortal : undefined;
   if (!filer) return fail("portal_not_supported");
 
   // Working-time budget: waiting for the user (citizen.ask/askOtp) is paused time, not counted.
