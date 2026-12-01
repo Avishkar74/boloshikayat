@@ -28,24 +28,25 @@
     "description": "ఏమి దాఖలు చేయబడుతుంది",
     "anonymous": "మీరు అనామకంగా ఉండాలని కోరారు. ఈ పోర్టల్ దీనిని అనుమతిస్తుంది.",
     "noPortal": "ఇది ఏ ప్రాంతమో తెలియలేదు. నగరం పేరు చేర్చండి.",
-    "fileForMe": "File it for me",
+    "fileForMe": "నా కోసం దీన్ని దాఖలు చేయండి",
     "saveGoto": "Save and go to {{portal}}",
-    "saveDraft": "Save as a draft",
-    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is."
+    "saveDraft": "డ్రాఫ్ట్‌గా సేవ్ చేయి",
+    "movePinNudge": "పిన్‌ను సరైన వీధిపైకి లాగండి లేదా సమస్య ఉన్న ప్రదేశంలో మ్యాప్‌పై నొక్కండి."
   },
   "done": {
     "title": "సేవ్ అయింది. మీ ఫిర్యాదును సిద్ధం చేస్తున్నాము.",
     "body": "{{portal}} లో మీ ఫిర్యాదును నింపుతున్నాం. నింపినది మీకు చూపించి, మీరు అనుమతిస్తేనే సమర్పిస్తాం.",
     "viewProgress": "పురోగతిని చూడండి",
     "noRouteTitle": "డ్రాఫ్ట్‌గా సేవ్ అయింది",
-    "noRouteBody": "ఇది ఏ ప్రాంతమో తెలియలేదు. స్థానం చేర్చి మళ్ళీ తెలియజేయండి."
+    "noRouteBody": "ఇది ఏ ప్రాంతమో తెలియలేదు. స్థానం చేర్చి మళ్ళీ తెలియజేయండి.",
+    "another": "మ another సమస్యను నివేదించండి"
   },
   "language": {
     "label": "భాష",
-    "change": "Change",
-    "search": "Search language",
-    "searchPlaceholder": "Type a language, for example Tamil",
-    "none": "No language matches what you typed."
+    "change": "మార్చు",
+    "search": "భాషను వెతుకు",
+    "searchPlaceholder": "భాషను టైప్ చేయండి, ఉదాహరణకు తమిళం",
+    "none": "మీరు టైప్ చేసిన దానికి సరిపోయే భాష ఏదీ లేదు."
   },
   "category": {
     "pothole": "గుంత",
@@ -119,25 +120,25 @@
     "retry": "మళ్లీ ప్రయత్నించండి",
     "cancel": "రద్దు చేయండి",
     "notSubmitted": "ప్రభుత్వానికి సమర్పించబడలేదు.",
-    "documentTitle": "My complaint",
+    "documentTitle": "నా ఫిర్యాదు",
     "whatFiled": "What was filed",
-    "show": "Show",
-    "hide": "Hide",
-    "showMore": "Show all",
-    "showLess": "Show less",
-    "close": "Close",
-    "fixAddress": "Fix the address",
-    "addressNow": "Address now: {{address}}",
-    "addressHelp": "Search for the street or a landmark and pick the right place.",
-    "addressNew": "New address: {{address}}",
-    "addressOutside": "This spot is outside what the agent can file, so we will save the address and you file it yourself.",
-    "saveAndRetry": "Save the address and try again",
-    "saveAddress": "Save the address",
-    "fileYourself": "Or file it yourself on {{portal}}",
-    "deleteDraft": "Delete this draft",
-    "deleteDraftTitle": "Delete this draft?",
+    "show": "చూపించు",
+    "hide": "దాచు",
+    "showMore": "అన్నీ చూపించు",
+    "showLess": "తక్కువ చూపించు",
+    "close": "మూసివేయి",
+    "fixAddress": "చిరునామాను సరిదిద్దు",
+    "addressNow": "ప్రస్తుత చిరునామా: {{address}}",
+    "addressHelp": "వీధి లేదా మైలురాయి కోసం వెతికి సరైన ప్రదేశాన్ని ఎంచుకోండి.",
+    "addressNew": "కొత్త చిరునామా: {{address}}",
+    "addressOutside": "ఈ ప్రదేశం ఏజెంట్ దాఖలు చేయగల పరిధికి બહાર ఉంది, కాబట్టి మేము చిరునామాను సేవ్ చేస్తాము మరియు మీరే దాన్ని దాఖలు చేయండి.",
+    "saveAndRetry": "చిరునామాను సేవ్ చేసి మళ్లీ ప్రయత్నించండి",
+    "saveAddress": "చిరునామాను సేవ్ చేయి",
+    "fileYourself": "లేదా {{portal}} లో మీరే దాఖలు చేయండి",
+    "deleteDraft": "ఈ డ్రాఫ్ట్‌ను తొలగించు",
+    "deleteDraftTitle": "ఈ డ్రాఫ్ట్‌ను తొలగించాలా?",
     "deleteDraftBody": "ఇది నా ఫిర్యాదుల నుండి తొలగించబడింది. ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు.",
-    "live": "What the agent is doing now",
+    "live": "ఏజెంట్ ప్రస్తుతం ఏమి చేస్తున్నారు",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
   "reasons": {
@@ -149,16 +150,16 @@
     "ipgrs_step2_rejected": "పోర్టల్ వర్గీకరణను అంగీకరించలేదు",
     "unexpected_error": "మా వైపు ఏదో తప్పు జరిగింది",
     "user_did_not_answer": "పోర్టల్‌కు కావలసిన వివరాలు మాకు సమయంలోపు అందలేదు. మీరు సిద్ధంగా ఉన్నప్పుడు మళ్లీ ప్రయత్నించండి నొక్కండి",
-    "job_timeout": "the portal took too long to respond",
-    "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "job_timeout": "పోర్టల్ స్పందించడానికి చాలా సమయం పట్టింది",
+    "worker_lost": "దాఖలు చేసే సేవకు అంతరాయం ఏర్పడింది",
+    "submit_mode_disabled": "చివరి సమర్పణ ఆపివేయబడింది, కాబట్టి మీ ఫిర్యాదు దాఖలు చేయడానికి సిద్ధంగా ఉంటుంది",
     "portal_refused": "పోర్టల్ సమర్పణను అంగీకరించలేదు, కాబట్టి ఏదీ నమోదు కాలేదు",
     "submit_outcome_unknown": "పోర్టల్ దాన్ని అంగీకరించిందో లేదో తెలియలేదు. ఫిర్యాదు సంఖ్య కోసం మీ SMS చూడండి",
     "otp_rejected": "పోర్టల్ కోడ్‌ను అంగీకరించలేదు",
-    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
-    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
-    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
-    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
+    "portal_login_required": "పోర్టల్‌లో మీరు ముందుగా సైన్ ఇన్ చేయాలి లేదా ఖాతాను సృష్టించాలి, కాబట్టి దయచేసి మీరే అక్కడ దాఖలు చేయండి",
+    "portal_captcha": "పోర్టల్ క్యాప్చాను అడుగుతుంది, దీన్ని మనుషులు మాత్రమే పరిష్కరించగలరు, కాబట్టి దయచేసి మీరే అక్కడ దాఖలు చేయండి",
+    "portal_form_unclear": "మా ఏజెంట్ ఈ పోర్టల్ ఫారమ్‌ను అర్థం చేసుకోలేకపోయారు, కాబట్టి దయచేసి మీరే అక్కడ దాఖలు చేయండి",
+    "portal_not_a_complaint_form": "ఈ పోర్టల్ పేజీ మా ఏజెంట్ పూరించగల ఫిర్యాదు ఫారమ్ కాదు, కాబట్టి దయచేసి మీరే అక్కడ దాఖలు చేయండి"
   },
   "settings": {
     "profile": "మీ వివరాలు",
@@ -193,12 +194,12 @@
   "errors": {
     "keyNotSet": "{{key}} సెట్ చేయబడలేదు, కాబట్టి ఈ ఫీచర్ ఆఫ్‌లో ఉంది. .env.exampleని చూడండి.",
     "backendUnavailable": "బ్యాకెండ్ లేకుండా నడుస్తోంది: {{reason}}",
-    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment.",
+    "dailyLimit": "మీరు నేటి పరిమితిని చేరుకున్నారు. దయచేసి రేపు మళ్లీ ప్రయత్నించండి.",
+    "busy": "సేవ ప్రస్తుతం బిజీగా ఉంది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
     "onboarding": "ముందుగా మీ ఖాతా సెటప్ పూర్తి చేయండి.",
-    "offline": "You are offline. Check your internet connection and try again.",
-    "offlineTitle": "No internet",
-    "backendTitle": "The app is not fully set up"
+    "offline": "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. మీ ఇంటర్నెట్ కనెక్షన్‌ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+    "offlineTitle": "ఇంటర్నెట్ లేదు",
+    "backendTitle": "యాప్ పూర్తిగా సెటప్ చేయబడలేదు"
   },
   "onboarding": {
     "progress": "{{total}}లో {{step}} వ అడుగు",
@@ -207,7 +208,7 @@
     "languageLead": "యాప్ ఈ భాషలో మాట్లాడగలదు మరియు వినగలదు. మీరు దీన్ని సెట్టింగ్‌లలో ఎప్పుడైనా మార్చుకోవచ్చు.",
     "profileTitle": "మీ వివరాలు",
     "profileLead": "ప్రభుత్వ పోర్టల్‌లు కోరినట్లుగా, ఫిర్యాదులు మీ అసలు పేరుతోనే ఫైల్ చేయబడతాయి. మీరు వీటిని సెట్టింగ్‌లలో మార్చుకోవచ్చు.",
-    "mobileNote": "Used only to fill the portal form. The portal sends its own OTP to this number.",
+    "mobileNote": "పోర్టల్ ఫారమ్‌ను పూరించడానికి మాత్రమే ఉపయోగించబడుతుంది. పోర్టల్ ఈ నంబర్‌కు తన సొంత OTPని పంపుతుంది.",
     "field": {
       "full_name": "పూర్తి పేరు",
       "mobile": "మొబైల్ నంబర్",
@@ -222,7 +223,7 @@
     },
     "consentTitle": "మేము మీ తరపున చర్య తీసుకోవడానికి ముందు",
     "consent1": "మీరు ఇచ్చిన పేరు మరియు మొబైల్ నంబర్‌ను ఉపయోగించి, మేము ప్రభుత్వ అధికారిక పోర్టల్‌లలో ఫిర్యాదులను ఫైల్ చేస్తాము.",
-    "consent2": "ఒక పోర్టల్‌కు ఖాతా అవసరమైతే, మేము మీ పేరుతో ఒకటి సృష్టించి మీకు లాగిన్‌ను చూపవచ్చు.",
+    "consent2": "పోర్టల్‌కు లాగిన్ లేదా క్యాప్చా అవసరమైతే, మీ ఫిర్యాదును అతికించడానికి సిద్ధంగా ఉంచడం ద్వారా మేము దానిని మీకు అందిస్తాము.",
     "consent3": "మేము వేసే ప్రతి అడుగూ మీరు చూస్తారు; మీ అనుమతి లేకుండా ఏదీ సమర్పించబడదు.",
     "consent4": "మీరు సెట్టింగ్‌లలో ఎప్పుడైనా మీ డేటాను తొలగించవచ్చు.",
     "readFull": "పూర్తి టెక్స్ట్‌ను చదవండి",
@@ -239,18 +240,18 @@
     },
     "allow": "అనుమతించు",
     "notNow": "ఇప్పుడు వద్దు",
-    "permissionNote": "Allow what you are comfortable with. You can change any of these later in Settings.",
+    "permissionNote": "మీకు సౌకర్యంగా ఉన్న వాటిని అనుమతించండి. వీటిలో దేనినైనా మీరు సెట్టింగ్‌లలో తర్వాత మార్చుకోవచ్చు.",
     "againTitle": "పరిచయం",
     "again": "పరిచయాన్ని మళ్లీ చూపించు",
     "optional": "ఐచ్ఛికం",
     "emailNote": "మీ సైన్ ఇన్ నుండి.",
     "mobileTaken": "ఈ మొబైల్ నంబర్ మరో ఖాతాలో ఉంది.",
-    "permissionsTitle": "Allow what the app needs",
-    "finish": "Continue to the app",
-    "watchDemo": "Watch a one-minute demo first",
-    "backToSetup": "Back to setup",
-    "tickFirst": "Tick the box to agree first.",
-    "fatherNote": "Government portals ask for this on most complaints. We keep it only for your next one."
+    "permissionsTitle": "యాప్‌కి అవసరమైన వాటిని అనుమతించండి",
+    "finish": "యాప్‌కి వెళ్ళు",
+    "watchDemo": "ముందుగా ఒక నిమిషం డెమో చూడండి",
+    "backToSetup": "సెటప్‌కి తిరిగి వెళ్లు",
+    "tickFirst": "ముందుగా అంగీకరించడానికి బాక్స్‌ను టిక్ చేయండి.",
+    "fatherNote": "చాలా ఫిర్యాదులపై ప్రభుత్వ పోర్టల్స్ దీనిని అడుగుతాయి. మీ తదుపరి దాని కోసం మాత్రమే మేము దీనిని ఉంచుతాము."
   },
   "push": {
     "needsInfoTitle": "మాకు మీ నుండి ఒక వివరాలు కావాలి",
@@ -263,8 +264,8 @@
     "doneBody": "ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు. చూడటానికి నొక్కండి.",
     "failedTitle": "మేము మీ ఫిర్యాదును ఫైల్ చేయలేకపోయాము",
     "failedBody": "ఎందుకు అని చూడటానికి మరియు మళ్లీ ప్రయత్నించడానికి నొక్కండి.",
-    "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "noAnswerTitle": "మేము వేచి ఉండటం ఆపేశాము",
+    "noAnswerBody": "సమయానికి మీ సమాధానం మాకు రాలేదు, కాబట్టి మేము ఆపేశాము. మీరు సిద్ధంగా ఉన్నప్పుడు మళ్లీ ప్రయత్నించడానికి నొక్కండి.",
     "approvalTitle": "సమర్పించే ముందు పరిశీలించండి",
     "approvalBody": "పోర్టల్ ఫారం నింపాం. తెరిచి, పరిశీలించి, సమర్పించడానికి అనుమతించండి.",
     "submittedTitle": "మీ ఫిర్యాదు సమర్పించబడింది",
@@ -304,31 +305,30 @@
       "female": "మహిళ",
       "other": "ఇతరులు"
     },
-    "sendCode": "Send code",
-    "sendAgain": "Send again",
-    "otpInvalid": "Enter the 4 to 8 digits from the SMS.",
-    "otpSent": "Code sent to the agent. Waiting for the portal to accept it.",
-    "sentApproval": "Approved. Next the portal sends a code to your mobile.",
-    "offlineTitle": "The agent could not be reached",
-    "expiredTitle": "This request has closed",
+    "sendCode": "కోడ్ పంపు",
+    "sendAgain": "మళ్ళీ పంపు",
+    "otpInvalid": "SMS నుండి 4 నుండి 8 అంకెలను నమోదు చేయండి.",
+    "otpSent": "కోడ్ ఏజెంట్‌కి పంపబడింది. పోర్టల్ దానిని అంగీకరించే వరకు వేచి ఉంది.",
+    "sentApproval": "ఆమోదించబడింది. తదుపరి పోర్టల్ మీ మొబైల్‌కు కోడ్‌ని పంపుతుంది.",
+    "offlineTitle": "ఏజెంట్‌ని సంప్రదించడం సాధ్యం కాలేదు",
+    "expiredTitle": "ఈ అభ్యర్థన ముగిసింది",
     "openUntil": "The portal form stays open until about {{time}}.",
-    "closingIn": "The form closes in {{seconds}} s",
-    "mayHaveClosed": "The form may have closed. If you see Not filed, tap Try again.",
-    "noCodeTitle": "Did not get the code?",
+    "closingIn": "ఫారమ్ {{seconds}} సెకన్లలో ముగుస్తుంది",
+    "mayHaveClosed": "ఫారమ్ మూసివేయబడి ఉండవచ్చు. మీరు దాఖలు చేయబడలేదు అని చూస్తే, మళ్లీ ప్రయత్నించు నొక్కండి.",
+    "noCodeTitle": "కోడ్ రాలేదా?",
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
-    "restart": "Start again with a new code",
-    "restartTitle": "Start again?",
+    "restart": "కొత్త కోడ్‌తో మళ్లీ ప్రారంభించండి",
+    "restartTitle": "మళ్ళీ ప్రారంభించాలా?",
     "restartBody": "ఇది ప్రస్తుత పోర్టల్ ఫారమ్‌ను మూసివేసి మళ్లీ ప్రారంభಿಸುತ್ತದೆ. పోర్టల్ కొత్త కోడ్‌ను పంపుతుంది, మీరు ఒకసారి తనిఖీ చేసి ఆమోదించండి. ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు.",
-    "restartYes": "Start again"
+    "restartYes": "మళ్ళీ ప్రారంభించు"
   },
   "landing": {
     "how": "ఇది ఎలా పనిచేస్తుంది",
     "languages": "భాషలు",
     "kicker": "భారతదేశంలోని ప్రతి పౌరుడి కోసం",
-    "title": "Speak your problem. We turn it into a complaint.",
-    "body": "Tell us about a pothole, garbage or a broken streetlight in your own language, by voice or text. We write the complaint, find the right portal and show you every step.",
+    "title": "వీధి దీపం విరిగిపోయిందా? కేవలం చెప్పండి.",
+    "body": "చెత్త, చీకటి వీధి దీపాలు, గుంతలు, నీటి లీకేజీలు: మీ స్వంత భాషలో చెప్పండి. బోలో షికాయత్ (Bolo Shikayat) ఫిర్యాదును వ్రాస్తుంది, మీ నగరం లేదా రాష్ట్ర పోర్టల్‌ను కనుగొంటుంది మరియు మీరు చూస్తుండగానే ఫారమ్‌ను నింపుతుంది.",
     "cta": "సమస్యను నివేదించండి",
-    "ctaSecondary": "ఇది ఎలా పనిచేస్తుందో చూడండి",
     "howTitle": "ఇది ఎలా పనిచేస్తుంది",
     "step1Title": "మాకు చెప్పండి",
     "step1Body": "మైక్‌పై నొక్కి మాట్లాడండి లేదా టైప్ చేయండి. ఇంగ్లీష్ లేదా హిందీతో కలిపిన 23 భాషలలో ఏదైనా సరే.",
@@ -350,18 +350,34 @@
     "languagesTitle": "మీ భాషలో మాట్లాడండి",
     "languagesBody": "యాప్, ఏజెంట్ మరియు స్పీచ్ రికగ్నిషన్ అన్నీ ఈ భాషలలోనే పనిచేస్తాయి.",
     "finalTitle": "మీ వీధిలో సమస్యను చూసారా?",
-    "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
+    "finalBody": "మాకు చెప్పడానికి దాదాపు ఒక నిమిషం పడుతుంది. వెబ్‌లో లేదా ఆండ్రాయిడ్ యాప్‌లో దీన్ని ఇక్కడ ఉపయోగించండి.",
     "footer": "Bolo Shikayat ఒక స్వతంత్ర ఓపెన్-సోర్స్ ప్రాజెక్ట్, ప్రభుత్వ సేవ కాదు. మీ అనుమతి తర్వాతే ఫిర్యాదులు మీ పేరున అధికారిక పోర్టళ్లకు సమర్పించబడతాయి.",
     "source": "సోర్స్ కోడ్",
     "testBody": "మీరు దేడినైనా ప్రయత్నించవచ్చు. ఏజెంట్ పోర్టల్ ఫారమ్‌ను పూరించి సమర్పించడానికి ముందు ఆగిపోతాడు.",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
-    "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
-    "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
-    "languagesCount": "{{n}} languages in all."
+    "sampleUser": "నాలుగు రోజులుగా బస్ స్టాండ్ దగ్గర చెత్తను తీసుకెళ్లలేదు.",
+    "sampleAgent": "అర్థమైంది. ఇది మీ మున్సిపల్ కార్పొరేషన్‌కు వెళుతుంది. నేను దీన్ని ఫైల్ చేయనా?",
+    "languagesCount": "మొత్తం {{n}} భాషలు.",
+    "promise": "వాయిస్ లేదా టెక్స్ట్. మీరు సరే అనే వరకు ఏదీ సమర్పించబడదు.",
+    "statLanguages": "భాషలు",
+    "statPortals": "అధికారిక ఛానెళ్లు",
+    "statSubmits": "మీ అనుమతి లేకుండా సమర్పించబడదు",
+    "sampleStep1": "సరైన పోర్టల్ కనుగొనబడింది",
+    "sampleStep2": "మీరు చూస్తుండగానే ఫారమ్ నింపబడింది",
+    "usesTitle": "ఒక స్వరం. ప్రతి పౌర సమస్య.",
+    "usesLead": "ప్రారంభించడానికి ఒకదానిపై నొక్కండి. మీరు మీ పొరుగువారికి చెప్పే విధంగా చెప్పండి.",
+    "use": {
+      "garbage": "“చెత్త వ్యాన్ వారం రోజుల నుంచి రాలేదు.”",
+      "streetlight": "“పాఠశాల వెలుపల వీధి దీపం పనిచేయడం లేదు.”",
+      "pothole": "“ఫ్లైఓవర్ దగ్గర గుంతల వల్ల బైక్‌లు పడిపోతున్నాయి.”",
+      "water_supply": "“నిన్నటి నుండి మా వీధిలో నీరు లేదు.”",
+      "drainage": "“కాలువ పూడుకుపోయి రోడ్డుపై నీరు నిలిచింది.”",
+      "illegal_dumping": "“ఖాళీ స్థలంలో ఎవరో చెత్త వేస్తున్నారు.”"
+    }
   },
   "otp": {
-    "requestClosed": "This code request has closed. Go back and start again.",
-    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+    "requestClosed": "ఈ కోడ్ అభ్యర్థన ముగిసింది. వెనక్కి వెళ్లి మళ్లీ ప్రారంభించండి.",
+    "workerUnreachable": "మేము దాఖలు చేసే సేవను చేరుకోలేకపోయాము, కాబట్టి మీ కోడ్ ఉపయోగించబడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి."
   },
   "ticket": {
     "reference": "బోలో రిఫరెన్స్",
@@ -372,85 +388,85 @@
     "shareText": "బోలో షికాయత్‌లో నా ఫిర్యాదు. రిఫరెన్స్: {{ref}}"
   },
   "loc": {
-    "locating": "Finding your location…",
-    "denied": "Location is off. Search for the address instead, or turn location on in settings.",
-    "unavailable": "We could not get your location. Try again, or search for the address.",
-    "retry": "Try again",
-    "openSettings": "Open settings",
-    "searchAddress": "Search address",
-    "searchLabel": "Search for an address",
-    "searchPlaceholder": "Type street, area or landmark",
-    "searchHint": "Type at least 3 letters",
-    "noResults": "No matching places found.",
-    "searchBusy": "Search is busy. Please try again in a moment.",
-    "searchRateLimited": "Too many searches. Please wait a little and try again.",
-    "searchFailed": "Search did not work. Check your connection and try again.",
-    "pickSuggestion": "Use this place: {{label}}",
+    "locating": "మీ స్థానాన్ని కనుగొంటోంది...",
+    "denied": "స్థానం ఆఫ్‌లో ఉంది. బదులుగా చిరునామా కోసం వెతకండి లేదా సెట్టింగ్‌లలో స్థానాన్ని ఆన్ చేయండి.",
+    "unavailable": "మేము మీ స్థానాన్ని పొందలేకపోయాము. మళ్లీ ప్రయత్నించండి లేదా చిరునామా కోసం వెతకండి.",
+    "retry": "మళ్ళీ ప్రయత్నించు",
+    "openSettings": "సెట్టింగ్‌లను తెరువు",
+    "searchAddress": "చిరునామాను వెతుకు",
+    "searchLabel": "చిరునామా కోసం వెతుకు",
+    "searchPlaceholder": "వీధి, ప్రాంతం లేదా మైలురాయిని టైప్ చేయండి",
+    "searchHint": "కనీసం 3 అక్షరాలను టైప్ చేయండి",
+    "noResults": "సరిపోలే ప్రదేశాలు కనుగొనబడలేదు.",
+    "searchBusy": "శోధన బిజీగా ఉంది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
+    "searchRateLimited": "చాలా శోధనలు జరిగాయి. దయచేసి కొంచెం వేచి ఉండి మళ్లీ ప్రయత్నించండి.",
+    "searchFailed": "శోధన పనిచేయలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+    "pickSuggestion": "ఈ ప్రదేశాన్ని ఉపయోగించు: {{label}}",
     "accuracy": "సుమారు {{m}} మీ. ఖచ్చితత్వం",
     "ward": "వార్డు: {{ward}}",
     "confirmBlocked": "ఈ ప్రాంతానికి ఇంకా మద్దతు లేనందున నిర్ధారణ అందుబాటులో లేదు.",
-    "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin",
-    "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "mapOffline": "మాప్ లోడ్ కాలేదు. మీ ఇంటర్నెట్ కనెక్షన్‌ని తనిఖీ చేయండి.",
+    "mapLabel": "ఫిర్యాదు చేసిన లొకేషన్ పిన్‌తో కూడిన మాప్",
+    "outsideTitle": "ఈ ప్రదేశం భారతదేశం వెలుపల ఉంది",
+    "outsideBody": "మేము భారతదేశంలోని ప్రదేశాలకు మాత్రమే సహాయం చేయగలము. అక్కడ చిరునామా కోసం శోధించండి.",
     "yourLocation": "మీ స్థానం",
-    "searching": "Searching"
+    "searching": "వెతుకుతోంది"
   },
   "phone": {
-    "title": "Verify your phone",
-    "lead": "Verify your number to keep your complaints safe. If you lose this phone or clear the app, sign in with the same number to get them back.",
-    "verifiedTitle": "Phone verified",
-    "verifiedBody": "Your complaints are saved to {{mobile}}. Sign in with this number on a new phone to get them back.",
-    "numberLabel": "Mobile number",
-    "countryCode": "Country code plus 91",
-    "sendCode": "Send code",
-    "sending": "Sending...",
-    "codeSent": "We sent a 6-digit code to {{mobile}}.",
-    "codeLabel": "6-digit code",
-    "verify": "Verify",
-    "verifying": "Verifying...",
-    "resend": "Resend code",
-    "resendIn": "Resend in {{s}} s",
-    "changeNumber": "Change number",
-    "cooldownNote": "You can ask for a new code every {{s}} seconds.",
-    "needsBuild": "Phone verification needs the Android app build. It is not available in Expo Go or this preview.",
-    "notConfigured": "Phone verification is not set up in this build.",
-    "switchTitle": "Use your saved account?",
-    "switchBody": "This number already has an account. If you continue, complaints on this phone that are not saved to a number will be left behind.",
-    "switchCancel": "Cancel",
-    "switchConfirm": "Continue",
-    "linked": "Phone verified. Your complaints are now saved to this number.",
-    "recovered": "Welcome back. Your complaints are restored.",
-    "verifyNow": "Verify now",
-    "hide": "Hide",
+    "title": "మీ ఫోన్‌ని ధృవీకరించండి",
+    "lead": "మీ ఫిర్యాదులను సురక్షితంగా ఉంచడానికి మీ నంబర్‌ని ధృవీకరించండి. మీరు ఈ ఫోన్‌ని పోగొట్టుకున్నా లేదా యాప్‌ని క్లియర్ చేసినా, వాటిని తిరిగి పొందడానికి అదే నంబర్‌తో సైన్ ఇన్ చేయండి.",
+    "verifiedTitle": "ఫోన్ ధృవీకరించబడింది",
+    "verifiedBody": "మీ ఫిర్యాదులు {{mobile}} నంబర్‌కు సేవ్ చేయబడ్డాయి. వాటిని తిరిగి పొందడానికి కొత్త ఫోన్‌లో ఈ నంబర్‌తో సైన్ ఇన్ చేయండి.",
+    "numberLabel": "మొబైల్ నంబర్",
+    "countryCode": "దేశ కోడ్ ప్లస్ 91",
+    "sendCode": "కోడ్ పంపు",
+    "sending": "పంపుతోంది...",
+    "codeSent": "మేము {{mobile}}కి 6-అంకెల కోడ్‌ను పంపాము.",
+    "codeLabel": "6-అంకెల కోడ్",
+    "verify": "ధృవీకరించు",
+    "verifying": "ధృవీకరిస్తోంది...",
+    "resend": "కోడ్ మళ్లీ పంపు",
+    "resendIn": "{{s}} సెకన్లలో మళ్లీ పంపండి",
+    "changeNumber": "నంబర్ మార్చు",
+    "cooldownNote": "మీరు ప్రతి {{s}} సెకన్లకు కొత్త కోడ్ కోసం అడగవచ్చు.",
+    "needsBuild": "ఫోన్ ధృవీకరణకు ఆండ్రాయిడ్ యాప్ బిల్డ్ అవసరం. ఇది ఎక్స్‌పో గో లేదా ఈ ప్రివ్యూలో అందుబాటులో లేదు.",
+    "notConfigured": "ఈ బిల్డ్‌లో ఫోన్ ధృవీకరణ సెట్ చేయబడలేదు.",
+    "switchTitle": "మీ సేవ్ చేసిన ఖాతాను ఉపయోగించాలా?",
+    "switchBody": "ఈ నంబర్‌లో ఇప్పటికే ఖాతా ఉంది. మీరు కొనసాగితే, నంబర్‌కు సేవ్ చేయని ఈ ఫోన్‌లోని ఫిర్యాదులు అలాగే ఉంటాయి.",
+    "switchCancel": "రద్దు చేయి",
+    "switchConfirm": "కొనసాగించు",
+    "linked": "ఫోన్ ధృవీకరించబడింది. మీ ఫిర్యాదులు ఇప్పుడు ఈ నంబర్‌కు సేవ్ చేయబడ్డాయి.",
+    "recovered": "స్వాగతం. మీ ఫిర్యాదులు పునరుద్ధరించబడ్డాయి.",
+    "verifyNow": "ఇప్పుడే ధృవీకరించు",
+    "hide": "దాచు",
     "error": {
-      "invalid_number": "Enter a valid 10-digit Indian mobile number.",
-      "invalid_code": "That code is not right. Check it and try again.",
-      "code_expired": "The code expired. Send a new one.",
-      "too_many_requests": "Too many tries. Please wait a while and try again.",
-      "network": "No connection. Check your internet and try again.",
-      "needs_native_build": "Phone verification needs the Android app build.",
-      "not_configured": "Phone verification is not set up in this build.",
-      "no_pending_code": "Send a code first.",
-      "rate_limited": "Too many attempts today. Try again tomorrow.",
-      "invalid_token": "We could not confirm this number. Send a new code.",
-      "already_permanent": "This account is already tied to another number.",
-      "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
-      "failed": "Something went wrong. Please try again."
+      "invalid_number": "సరైన 10-అంకెల భారతీయ మొబైల్ నంబర్‌ను నమోదు చేయండి.",
+      "invalid_code": "ఆ కోడ్ సరిగ్గా లేదు. దాన్ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+      "code_expired": "కోడ్ గడువు ముగిసింది. కొత్తది పంపండి.",
+      "too_many_requests": "చాలా ప్రయత్నాలు జరిగాయి. దಯచేసి కొంతసేపు ఆగి మళ్లీ ప్రయత్నించండి.",
+      "network": "కనెక్షన్ లేదు. మీ ఇంటర్నెట్‌ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+      "needs_native_build": "ఫోన్ ధృవీకరణకు ఆండ్రాయిడ్ యాప్ బిల్డ్ అవసరం.",
+      "not_configured": "ఈ బిల్డ్‌లో ఫోన్ ధృవీకరణ సెట్ చేయబడలేదు.",
+      "no_pending_code": "ముందుగా కోడ్ పంపండి.",
+      "rate_limited": "ఈరోజు చాలా ప్రయత్నాలు జరిగాయి. రేపు మళ్లీ ప్రయత్నించండి.",
+      "invalid_token": "మేము ఈ నంబర్‌ను నిర్ధారించలేకయాము. కొత్త కోడ్ పంపండి.",
+      "already_permanent": "ఈ ఖాతా ఇప్పటికే వేరే నంబర్‌కు జోడించబడింది.",
+      "verifier_unavailable": "ధృవీకరణ ప్రస్తుతం బిజీగా ఉంది. ఒక నిమిషంలో మళ్లీ ప్రయత్నించండి.",
+      "failed": "ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి."
     }
   },
   "handoff": {
-    "title": "File this on {{portal}}",
-    "untested": "We have not tested this portal's form.",
-    "login": "You will need to sign in or create an account there.",
-    "steps": "The portal asks you for: {{steps}}",
-    "place": "Location: {{place}}",
-    "copy": "Copy complaint text",
-    "copied": "Copied",
-    "share": "Share complaint text",
-    "open": "Open the portal",
+    "title": "దీన్ని {{portal}}లో ఫైల్ చేయండి",
+    "untested": "మేము ఈ పోర్టల్ ఫారమ్‌ను పరీక్షించలేదు.",
+    "login": "మీరు అక్కడ సైన్ ఇన్ చేయాలి లేదా ఖాతాను సృష్టించాలి.",
+    "steps": "పోర్టల్ మిమ్మల్ని అడుగుతుంది: {{steps}}",
+    "place": "స్థానం: {{place}}",
+    "copy": "ఫిర్యాదు టెక్స్ట్ కాపీ చేయండి",
+    "copied": "కాపీ చేయబడింది",
+    "share": "ఫిర్యాదు టెక్స్ట్ షేర్ చేయండి",
+    "open": "పోర్టల్‌ని తెరవండి",
     "view": "ఫిర్యాదు చూడండి",
-    "opensNew": "Opens the portal in a new tab"
+    "opensNew": "పోర్టల్‌ని కొత్త ట్యాబ్‌లో తెరుస్తుంది"
   },
   "auth": {
     "signIn": "సైన్ ఇన్",
@@ -480,9 +496,9 @@
       "emailBlocked": "ఈ చిరునామాకు ఇంకా ఇమెయిల్ పంపలేము. Google వాడండి లేదా బృందాన్ని అడగండి.",
       "failed": "సైన్ ఇన్ కాలేదు. మళ్ళీ ప్రయత్నించండి."
     },
-    "needEmail": "Enter a valid email address first.",
-    "needPassword": "Enter a password of at least {{n}} characters.",
-    "terms": "You will see every step, and nothing is submitted without your permission."
+    "needEmail": "ముందుగా సరైన ఇమెయిల్ చిరునామాను నమోదు చేయండి.",
+    "needPassword": "కనీసం {{n}} అంకెలు ఉన్న పాస్‌వర్డ్‌ను నమోదు చేయండి.",
+    "terms": "మీరు ప్రతి దశను చూస్తారు, మరియు మీ అనుమతి లేకుండా ఏదీ సమర్పించబడదు."
   },
   "tour": {
     "badge": "డెమో",
@@ -498,14 +514,14 @@
     "checkTitle": "సరిచూసి నిర్ధారించండి",
     "checkBody": "మీ ఫిర్యాదు, ప్రదేశం, పోర్టల్ చదవండి. మీరు నిర్ధారించే వరకు ఏదీ సేవ్ కాదు.",
     "savedTitle": "మీ రిఫరెన్స్ నంబర్ ఉంచుకోండి",
-    "savedBody": "బెంగళూరు రోడ్డు గుంత కోసం అధికారిక ఫారం నింపి, చూపించి, మీరు అనుమతిస్తేనే సమర్పిస్తాం. ఇతర సమస్యలకు సరైన పోర్టల్‌ను, అక్కడ నమోదు చేయాల్సిన మీ పాఠ్యాన్ని చూపిస్తాం.",
+    "savedBody": "మేము అధికారిక పోర్టల్‌ను పూరించగలిగితే, మేము చేస్తాము, ప్రతి విలువను మీకు చూపించి, మీ అనుమతి ఉంటేనే సమర్పిస్తాము. లేదంటె మీకు సరైన పోర్టల్ మరియు అక్కడ ఫైల్ చేయడానికి మీ వచనం లభిస్తాయి.",
     "trackTitle": "పురోగతి చూడండి",
     "trackBody": "‘నా ఫిర్యాదులు’లో చూడండి. ఏదైనా వివరం కావాలంటే తెలియజేస్తాము.",
-    "userSays": "డొమ్లూరు ఫ్లైఓవర్ దగ్గర 100 అడుగుల రోడ్డుపై పెద్ద గుంత ఉంది.",
-    "agentSays": "అర్థమైంది: డొమ్లూరు ఫ్లైఓవర్ దగ్గర గుంత. ఫిర్యాదు సిద్ధం చేయనా?",
-    "summary": "డొమ్లూరు ఫ్లైఓవర్ దగ్గర పెద్ద గుంత",
-    "description": "డొమ్లూరు ఫ్లైఓవర్ దగ్గర 100 అడుగుల రోడ్డుపై పెద్ద గుంత ద్విచక్ర వాహనాలకు ప్రమాదం.",
-    "address": "100 అడుగుల రోడ్డు, డొమ్లూరు ఫ్లైఓవర్ దగ్గర, బెంగళూరు",
+    "userSays": "నాలుగు రోజులుగా బస్ స్టాండ్ దగ్గర చెత్తను తీసుకెళ్లలేదు.",
+    "agentSays": "నాకు అర్థమైంది: బస్ స్టాండ్ దగ్గర చెత్తను సేకరించలేదు. నేను ఫిర్యాదును సిద్ధం చేయనా?",
+    "summary": "బస్ స్టాండ్ దగ్గర చెత్తను సేకరించలేదు",
+    "description": "నాలుగు రోజులుగా బస్ స్టాండ్ దగ్గర చెత్తను సేకరించలేదు మరియు అది రోడ్డుపైకి వస్తోంది.",
+    "address": "బస్ స్టాండ్ రోడ్, గాంధీపురం, కోయంబత్తూర్",
     "showLocation": "నా స్థానాన్ని మ్యాప్‌లో చూపించు",
     "locationFailed": "మీ స్థానం దొరకలేదు. అనుమతి ఇవ్వండి, లేదా నమూనాతో కొనసాగండి."
   },
@@ -531,48 +547,49 @@
       "category": "వర్గం",
       "officer": "అధికారి"
     },
-    "liveTitle": "This files a real complaint",
-    "submitTest": "Approve the test run",
-    "keepDraft": "Keep as draft",
+    "liveTitle": "ఇది నిజమైన ఫిర్యాదును ఫైల్ చేస్తుంది",
+    "submitTest": "టెస్ట్ రన్‌ని ఆమోదించండి",
+    "keepDraft": "డ్రాఫ్ట్‌గా ఉంచు",
     "keepDraftHint": "ఏజెంట్‌ను ఆపివేస్తుంది. ఏదీ సమర్పించబడలేదు. ఫిర్యాదు నా ఫిర్యాదులలో డ్రాఫ్ట్‌గా ఉంటుంది.",
-    "cancel": "Cancel this complaint",
-    "cancelHint": "Asks you to confirm first",
-    "cancelTitle": "Cancel this complaint?",
+    "cancel": "ఈ ఫిర్యాదును రద్దు చేయండి",
+    "cancelHint": "ముందుగా నిర్ధారించమని మిమ్మల్ని అడుగుతుంది",
+    "cancelTitle": "ఈ ఫిర్యాదును రద్దు చేయాలా?",
     "cancelBody": "ఇది ఏజెంట్‌ను ఆపివేస్తుంది, పోర్టల్ ఫారమ్‌ను మూసివేస్తుంది మరియు నా ఫిర్యాదుల నుండి ఫిర్యాదును తొలగిస్తుంది. ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు.",
-    "cancelYes": "Cancel the complaint",
-    "cancelNo": "Go back",
+    "cancelYes": "ఫిర్యాదును రద్దు చేయండి",
+    "cancelNo": "వెనక్కి వెళ్లు",
     "group": {
       "you": "Your details",
-      "problem": "The problem",
-      "portal": "How the portal files it"
+      "problem": "సమస్య",
+      "portal": "పోర్టల్ దీన్ని ఎలా ఫైల్ చేస్తుంది",
+      "form": "పోర్టల్ ఫారమ్‌లో"
     },
-    "pictureAlt": "Picture of the filled portal form",
-    "pictureOpen": "Open the picture full size"
+    "pictureAlt": "నింపిన పోర్టల్ ఫారమ్ చిత్రం",
+    "pictureOpen": "చిత్రాన్ని పూర్తి పరిమాణంలో తెరవండి"
   },
   "plan": {
     "agent": {
-      "title": "Bolo files this for you on {{portal}}",
+      "title": "{{portal}}లో బోలో దీన్ని మీ కోసం ఫైల్ చేస్తుంది",
       "body": "The agent fills in the portal form, shows you every value and a picture of it, and submits only after you say yes."
     },
     "you": {
-      "title": "You file this yourself on {{portal}}"
+      "title": "{{portal}}లో మీరే దీన్ని ఫైల్ చేస్తారు"
     },
     "nobody": {
-      "title": "We have no portal for this yet",
-      "body": "We could not tell which area this is. Add the city and we will choose the portal."
+      "title": "దీని కోసం మా వద్ద ఇంకా పోర్టల్ లేదు",
+      "body": "ఇది ఏ ప్రాంతం అని మేము గుర్తించలేకపోయాము. నగరத்தை జోడించండి మరియు మేము పోర్టల్‌ని ఎంచుకుంటాము."
     },
     "reason": {
       "category": "The Bolo agent can only file potholes in Bengaluru for now. It does not guess a department for a {{category}} complaint.",
       "area": "The Bolo agent only files in Bengaluru for now.",
       "gap": "We could not match this spot to a Bengaluru ward, so the agent cannot file it yet. The pin may only need a small move onto the street. You can also file it yourself."
     },
-    "adjustPin": "Adjust the pin"
+    "adjustPin": "పిన్‌ను సర్దుబాటు చేయండి"
   },
   "progress": {
     "stepState": {
-      "done": "done",
+      "done": "పూర్తయింది",
       "now": "now",
-      "later": "not yet"
+      "later": "ఇまだ లేదు"
     },
     "gov": {
       "pending": "మీరు అవును అని చెప్పే వరకు ఏదీ సమర్పించబడదు.",
@@ -584,12 +601,12 @@
     },
     "phase": {
       "ready": {
-        "title": "Ready to be filed"
+        "title": "ఫైల్ చేయడానికి సిద్ధంగా ఉంది"
       },
       "queued": {
         "title": "Waiting for the Bolo agent to pick this up",
         "next": "The agent opens the portal and fills in the form.",
-        "eta": "Usually within a minute."
+        "eta": "సాధారణంగా ఒక నిమిషంలోపు."
       },
       "offline": {
         "title": "Our filing agent is offline right now",
@@ -598,7 +615,7 @@
       "filling": {
         "title": "The Bolo agent is filling in the form",
         "next": "Then it shows you everything it filled and asks before submitting.",
-        "eta": "About 1 to 3 minutes."
+        "eta": "సుమారు 1 నుండి 3 నిమిషాలు."
       },
       "details": {
         "title": "The portal needs a few details from you"
@@ -609,128 +626,128 @@
       "code_wait": {
         "title": "Waiting for the portal to send your code",
         "next": "The portal sends it by SMS to your mobile. You will be asked for it here.",
-        "eta": "Usually within a minute or two."
+        "eta": "సాధారణంగా ఒకటి లేదా రెండు నిమిషాల్లో."
       },
       "code": {
         "title": "Enter the code the portal sent you"
       },
       "submitting": {
-        "title": "Submitting to the portal",
+        "title": "పోర్టల్‌కు సమర్పిస్తోంది",
         "next": "The result appears here as soon as the portal answers. Do not file it again.",
-        "eta": "Usually under a minute."
+        "eta": "సాధారణంగా ఒక నిమిషం లోపు."
       },
       "filed": {
-        "title": "Filed with the government portal",
+        "title": "सरकारी పోర్టల్‌లో దాఖలు చేయబడింది",
         "next": "Keep the Bolo reference and the grievance number below. The portal also sends the number to your mobile."
       },
       "practice_done": {
-        "title": "Test run finished"
+        "title": "టెస్ట్ రన్ పూర్తయింది"
       },
       "unknown": {
         "title": "We could not confirm the result",
         "next": "Check your SMS for a grievance number from the portal before filing it again yourself. We will not retry it for you."
       },
       "failed": {
-        "title": "The agent could not finish"
+        "title": "ఏజెంట్ పూర్తి చేయలేకపోయారు"
       }
     },
-    "railTitle": "Progress in 5 steps",
+    "railTitle": "5 దశలలో పురోగతి",
     "rail": {
-      "fill": "The agent fills in the form",
-      "approval": "You check and approve",
-      "code": "You enter the portal's code",
-      "submit": "The agent submits",
-      "result": "Result"
+      "fill": "ఏజెంట్ ఫారమ్‌ను నింపుతారు",
+      "approval": "మీరు తనిఖీ చేసి ఆమోదించండి",
+      "code": "మీరు పోర్టల్ కోడ్‌ను నమోదు చేస్తారు",
+      "submit": "ఏజెంట్ సమర్పించారు",
+      "result": "ఫలితం"
     },
-    "answerNow": "Open and answer",
-    "updating": "Updating live"
+    "answerNow": "తెరిచి సమాధానం ఇవ్వండి",
+    "updating": "లైవ్ అప్‌డేట్ అవుతోంది"
   },
   "shell": {
-    "skip": "Skip to content",
-    "dismiss": "Dismiss",
-    "home": "Go to home",
+    "skip": "విషయానికి వెళ్లండి",
+    "dismiss": "తీసివేయి",
+    "home": "హోమ్‌కి వెళ్లు",
     "title": {
-      "landing": "Report a civic problem by voice",
-      "onboarding": "Set up your account",
-      "complaint": "Complaint status"
+      "landing": "వాయిస్ ద్వారా పౌర సమస్యను నివేదించండి",
+      "onboarding": "మీ ఖాతాను సెటప్ చేయండి",
+      "complaint": "ఫిర్యాదు స్థితి"
     },
     "notFound": {
-      "title": "We could not find that page",
-      "body": "The link may be old or mistyped. Your complaints are safe."
+      "title": "మేము ఆ పేజీని కనుగొనలేకపోయాము",
+      "body": "లింక్ పాతది అయి ఉండవచ్చు లేదా తప్పుగా టైప్ చేయబడి ఉండవచ్చు. మీ ఫిర్యాదులు సురక్షితంగా ఉన్నాయి."
     },
     "testMode": "పరీక్ష మోడ్: ప్రభుత్వానికి ఏదీ సమర్పించబడలేదు",
     "needsYou": {
-      "one": "“{{summary}}” is waiting for your answer.",
-      "many": "{{count}} complaints are waiting for you.",
-      "review": "Review"
+      "one": "“{{summary}}” మీ సమాధానం కోసం వేచి ఉంది.",
+      "many": "{{count}} ఫిర్యాదులు మీకోసం వేచి ఉన్నాయి.",
+      "review": "సమీక్ష"
     },
-    "close": "Close",
-    "cancel": "Cancel"
+    "close": "మూసివేయి",
+    "cancel": "రద్దు చేయి"
   },
   "a11y": {
-    "tabWaiting": "{{name}}, {{count}} waiting for you",
-    "conversation": "Conversation",
-    "nudgeGroup": "Move the pin",
-    "nudgeHint": "Moves the pin about {{m}} metres.",
+    "tabWaiting": "{{name}}, {{count}} మీకోసం వేచి ఉన్నాయి",
+    "conversation": "సంభాషణ",
+    "nudgeGroup": "పిన్‌ను కదిలించు",
+    "nudgeHint": "పిన్‌ను దాదాపు {{m}} మీటర్లు కదుపుతుంది.",
     "nudge": {
-      "north": "Pin north",
-      "south": "Pin south",
-      "east": "Pin east",
-      "west": "Pin west"
+      "north": "పిన్‌ను ఉత్తరానికి జరుపు",
+      "south": "పిన్‌ను దక్షిణానికి జరుపు",
+      "east": "పిన్‌ను తూర్పునకు జరుపు",
+      "west": "పిన్‌ను పశ్చిమத்திற்கு జరుపు"
     },
-    "mainNav": "Main navigation"
+    "mainNav": "ప్రధాన నావిగేషన్"
   },
   "report": {
-    "title": "Report a problem",
+    "title": "ఒక సమస్యను నివేదించండి",
     "you": "You",
-    "agent": "Bolo",
-    "example": "For example: “Big pothole near the metro station.”",
-    "micOffTitle": "Microphone is off",
-    "recording": "Recording",
-    "limit": "You can speak for up to {{s}} seconds.",
-    "lastSeconds": "{{s}} seconds left",
-    "typeFirst": "Type your message first.",
+    "agent": "బోలో",
+    "example": "చెప్పండి: “చెత్తను సేకరించలేదు”, “వీధి దీపం పనిచేయడం లేదు”, “ఉదయం నుండి నీరు లేదు”.",
+    "micOffTitle": "మైక్రోఫోన్ ఆఫ్‌లో ఉంది",
+    "recording": "రికార్డ్ అవుతోంది",
+    "limit": "మీరు గరిష్టంగా {{s}} సెకన్ల పాటు మాట్లాడవచ్చు.",
+    "lastSeconds": "{{s}} సెకన్లు మిగిలి ఉన్నాయి",
+    "typeFirst": "ముందుగా మీ సందేశాన్ని టైప్ చేయండి.",
     "readbackReady": "Your complaint is ready. Check it below.",
-    "notSent": "Your message was not sent",
-    "sendFailed": "Something went wrong on our side. Your message is kept, so you can try again.",
-    "retry": "Try sending again",
-    "saveFailed": "Your complaint was not saved",
+    "notSent": "మీ సందేశం పంపబడలేదు",
+    "sendFailed": "మా వైపు ఏదో తప్పు జరిగింది. మీ సందేశం భద్రపరచబడింది, కాబట్టి మీరు మళ్లీ ప్రయత్నించవచ్చు.",
+    "retry": "మళ్లీ పంపడానికి ప్రయత్నించండి",
+    "saveFailed": "మీ ఫిర్యాదు సేవ్ చేయబడలేదు",
     "loc": {
-      "found": "Location found",
-      "off": "Location is off",
-      "offHint": "Tap to search for an address",
-      "open": "Opens the map and address search",
-      "sheetTitle": "Where is the problem?",
-      "useMine": "Use my location",
-      "done": "Done"
+      "found": "స్థానం కనుగొనబడింది",
+      "off": "స్థానం ఆఫ్‌లో ఉంది",
+      "offHint": "చిరునామా కోసం శోధించడానికి నొక్కండి",
+      "open": "మ్యాప్ మరియు చిరునామా శోధనను తెరుస్తుంది",
+      "sheetTitle": "సమస్య ఎక్కడ ఉంది?",
+      "useMine": "నా స్థానాన్ని ఉపయోగించండి",
+      "done": "పూర్తయింది"
     }
   },
   "status": {
-    "handoff": "You file this",
-    "ready": "Draft",
-    "queued": "Waiting for agent",
-    "offline": "Agent offline",
-    "filling": "Agent working",
-    "details": "Your turn",
-    "approval": "Check and approve",
-    "code_wait": "Waiting for the code",
-    "code": "Enter OTP",
-    "submitting": "Submitting",
-    "filed": "Filed",
+    "handoff": "మీరు దీన్ని దాఖలు చేస్తున్నారు",
+    "ready": "డ్రాఫ్ట్",
+    "queued": "ఏజెంట్ కోసం వేచి ఉంది",
+    "offline": "ఏజెంట్ ఆఫ్‌లైన్‌లో ఉన్నారు",
+    "filling": "ఏజెంట్ పని చేస్తున్నారు",
+    "details": "మీ వంతు",
+    "approval": "తనిఖీ చేసి ఆమోదించండి",
+    "code_wait": "కోడ్ కోసం వేచి ఉంది",
+    "code": "OTP ని నమోదు చేయండి",
+    "submitting": "సమర్పిస్తోంది",
+    "filed": "దాఖలు చేయబడింది",
     "practice_done": "పరీక్ష ముగిసింది, సమర్పించబడలేదు",
-    "unknown": "Check the portal",
-    "failed": "Not filed"
+    "unknown": "పోర్టల్‌ని తనిఖీ చేయండి",
+    "failed": "దాఖలు కాలేదు"
   },
   "list": {
     "section": {
-      "needsYou": "Needs you",
-      "inProgress": "In progress",
-      "done": "Done"
+      "needsYou": "మీ సహాయం కావాలి",
+      "inProgress": "పురోగతిలో ఉంది",
+      "done": " పూర్తయింది"
     },
-    "nothingNeedsYou": "Nothing needs you right now.",
-    "emptyTitle": "No complaints yet",
-    "emptyAction": "Report a problem",
-    "loading": "Loading your complaints…",
-    "loadError": "We could not load this. Check your connection and try again."
+    "nothingNeedsYou": "ప్రస్తుతం మీకు ఏదీ అవసరం లేదు.",
+    "emptyTitle": "ఇలాంటి ఫిర్యాదులు లేవు",
+    "emptyAction": "ఒక సమస్యను నివేదించండి",
+    "loading": "మీ ఫిర్యాదులు లోడ్ అవుతున్నాయి…",
+    "loadError": "మేము దీన్ని లోడ్ చేయలేకపోయాము. మీ కనెక్షన్‌ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
   }
 }

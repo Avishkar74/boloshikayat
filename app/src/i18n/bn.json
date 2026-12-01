@@ -28,24 +28,25 @@
     "description": "কী দাখিল করা হবে",
     "anonymous": "আপনি বেনামী থাকতে চেয়েছিলেন। এই পোর্টালে এটির অনুমতি আছে।",
     "noPortal": "এটি কোন এলাকা বোঝা যায়নি। শহরের নাম দিন।",
-    "fileForMe": "File it for me",
+    "fileForMe": "আমার হয়ে এটি জমা দিন",
     "saveGoto": "Save and go to {{portal}}",
-    "saveDraft": "Save as a draft",
-    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is."
+    "saveDraft": "খসড়া হিসেবে সংরক্ষণ করুন",
+    "movePinNudge": "পিনটিকে সঠিক রাস্তায় টেনে আনুন, অথবা মানচিত্রে যেখানে সমস্যা আছে সেখানে ট্যাপ করুন।"
   },
   "done": {
     "title": "সেভ হয়েছে। আমরা আপনার অভিযোগ তৈরি করছি।",
     "body": "আমরা {{portal}}-এ আপনার অভিযোগ পূরণ করছি। কী পূরণ করেছি তা দেখাব, এবং আপনি অনুমতি দিলেই জমা দেব।",
     "viewProgress": "অগ্রগতি দেখুন",
     "noRouteTitle": "খসড়া হিসেবে সেভ হয়েছে",
-    "noRouteBody": "এটি কোন এলাকা বোঝা যায়নি। অবস্থান যোগ করে আবার জানান।"
+    "noRouteBody": "এটি কোন এলাকা বোঝা যায়নি। অবস্থান যোগ করে আবার জানান।",
+    "another": "অন্য সমস্যা জানান"
   },
   "language": {
     "label": "ভাষা",
-    "change": "Change",
-    "search": "Search language",
-    "searchPlaceholder": "Type a language, for example Tamil",
-    "none": "No language matches what you typed."
+    "change": "পরিবর্তন করুন",
+    "search": "ভাষা খুঁজুন",
+    "searchPlaceholder": "একটি ভাষা টাইপ করুন, যেমন তামিল",
+    "none": "আপনি যা টাইপ করেছেন তার সাথে কোনো ভাষা মিলছে না।"
   },
   "category": {
     "pothole": "রাস্তার গর্ত",
@@ -115,29 +116,29 @@
     "activity": "আমরা যা করেছি",
     "noActivity": "এখনো কিছু না।",
     "screenshot": "তৈরি করা পোর্টাল ফর্ম",
-    "failed": "We could not file this: {{reason}}",
+    "failed": "আমরা এটি জমা দিতে পারিনি: {{reason}}",
     "retry": "আবার চেষ্টা করুন",
     "cancel": "বাতিল করুন",
     "notSubmitted": "সরকারের কাছে জমা দেওয়া হয়নি।",
-    "documentTitle": "My complaint",
+    "documentTitle": "আমার অভিযোগ",
     "whatFiled": "What was filed",
-    "show": "Show",
-    "hide": "Hide",
-    "showMore": "Show all",
-    "showLess": "Show less",
-    "close": "Close",
-    "fixAddress": "Fix the address",
-    "addressNow": "Address now: {{address}}",
-    "addressHelp": "Search for the street or a landmark and pick the right place.",
-    "addressNew": "New address: {{address}}",
-    "addressOutside": "This spot is outside what the agent can file, so we will save the address and you file it yourself.",
-    "saveAndRetry": "Save the address and try again",
-    "saveAddress": "Save the address",
-    "fileYourself": "Or file it yourself on {{portal}}",
-    "deleteDraft": "Delete this draft",
-    "deleteDraftTitle": "Delete this draft?",
+    "show": "দেখান",
+    "hide": "লুকান",
+    "showMore": "সব দেখান",
+    "showLess": "কম দেখান",
+    "close": "বন্ধ করুন",
+    "fixAddress": "ঠিকানা ঠিক করুন",
+    "addressNow": "বর্তমান ঠিকানা: {{address}}",
+    "addressHelp": "রাস্তা বা কোনো ল্যান্ডমার্ক দিয়ে খুঁজুন এবং সঠিক স্থানটি বেছে নিন।",
+    "addressNew": "নতুন ঠিকানা: {{address}}",
+    "addressOutside": "এই স্থানটি এজেন্টের ফাইল করার সীমার বাইরে, তাই আমরা ঠিকানাটি সংরক্ষণ করব এবং আপনি নিজে এটি ফাইল করবেন।",
+    "saveAndRetry": "ঠিকানা সংরক্ষণ করুন এবং আবার চেষ্টা করুন",
+    "saveAddress": "ঠিকানা সংরক্ষণ করুন",
+    "fileYourself": "অথবা {{portal}}-এ গিয়ে নিজে ফাইল করুন",
+    "deleteDraft": "এই খসড়াটি মুছুন",
+    "deleteDraftTitle": "এই খসড়াটি মুছবেন?",
     "deleteDraftBody": "এটি আমার অভিযোগ থেকে সরানো হয়েছে। সরকারের কাছে কিছুই জমা দেওয়া হয়নি।",
-    "live": "What the agent is doing now",
+    "live": "এজেন্ট এখন যা করছে",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
   "reasons": {
@@ -149,16 +150,16 @@
     "ipgrs_step2_rejected": "পোর্টালটি শ্রেণীবিভাগ গ্রহণ করেনি।",
     "unexpected_error": "আমাদের দিক থেকে কিছু ভুল হয়েছে।",
     "user_did_not_answer": "আমরা সময়মতো পোর্টালে প্রয়োজনীয় বিবরণ পাইনি। প্রস্তুত হলে আবার চেষ্টা করুন-এ ট্যাপ করুন।",
-    "job_timeout": "the portal took too long to respond",
-    "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "job_timeout": "পোর্টাল থেকে উত্তর আসতে অনেক দেরি হয়েছে",
+    "worker_lost": "ফাইলিং পরিষেবা ব্যাহত হয়েছে",
+    "submit_mode_disabled": "চূড়ান্ত জমা দেওয়া বন্ধ রাখা হয়েছে, তাই আপনার অভিযোগ ফাইলের জন্য তৈরি থাকে",
     "portal_refused": "পোর্টাল জমা গ্রহণ করেনি, তাই কিছু নথিভুক্ত হয়নি",
     "submit_outcome_unknown": "পোর্টাল এটি গ্রহণ করেছে কি না জানা যায়নি। অভিযোগ নম্বরের জন্য আপনার SMS দেখুন",
     "otp_rejected": "পোর্টাল কোডটি গ্রহণ করেনি",
-    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
-    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
-    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
-    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
+    "portal_login_required": "পোর্টাল থেকে আগে সাইন ইন বা অ্যাকাউন্ট তৈরি করতে বলা হচ্ছে, তাই অনুগ্রহ করে সেখানে গিয়ে নিজে ফাইল করুন",
+    "portal_captcha": "পোর্টাল একটি ক্যাপচা চাচ্ছে, যা কেবল মানুষই সমাধান করতে পারে, তাই অনুগ্রহ করে সেখানে গিয়ে নিজে ফাইল করুন",
+    "portal_form_unclear": "আমাদের এজেন্ট এই পোর্টালের ফর্ম বুঝতে পারেনি, তাই অনুগ্রহ করে সেখানে গিয়ে নিজে ফাইল করুন",
+    "portal_not_a_complaint_form": "এই পোর্টালের পাতাটি এমন কোনো অভিযোগের ফর্ম নয় যা আমাদের এজেন্ট পূরণ করতে পারে, তাই অনুগ্রহ করে সেখানে গিয়ে নিজে ফাইল করুন"
   },
   "settings": {
     "profile": "আপনার বিবরণ",
@@ -192,13 +193,13 @@
   },
   "errors": {
     "keyNotSet": "{{key}} সেট করা নেই, তাই এই বৈশিষ্ট্যটি বন্ধ আছে। .env.example দেখুন।",
-    "backendUnavailable": "Running without the backend: {{reason}}",
-    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment.",
+    "backendUnavailable": "ব্যাকএন্ড ছাড়াই চলছে: {{reason}}",
+    "dailyLimit": "আপনি আজকের সীমা পার করে ফেলেছেন। অনুগ্রহ করে আগামীকাল আবার চেষ্টা করুন।",
+    "busy": "পরিষেবাটি এখন ব্যস্ত আছে। অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।",
     "onboarding": "আগে আপনার অ্যাকাউন্ট সেটআপ শেষ করুন।",
-    "offline": "You are offline. Check your internet connection and try again.",
-    "offlineTitle": "No internet",
-    "backendTitle": "The app is not fully set up"
+    "offline": "আপনি অফলাইনে আছেন। আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+    "offlineTitle": "ইন্টারনেট নেই",
+    "backendTitle": "অ্যাপটি পুরোপুরি সেট আপ হয়নি"
   },
   "onboarding": {
     "progress": "{{total}} ধাপের মধ্যে {{step}}",
@@ -207,7 +208,7 @@
     "languageLead": "অ্যাপটি এই ভাষায় কথা বলে এবং শোনে। আপনি সেটিংস-এ গিয়ে যেকোনো সময় এটি পরিবর্তন করতে পারেন।",
     "profileTitle": "আপনার বিবরণ",
     "profileLead": "অভিযোগগুলি আপনার আসল নামে দায়ের করা হয়, কারণ সরকারি পোর্টালগুলির প্রয়োজন। আপনি সেটিংস-এ গিয়ে এগুলি সম্পাদনা করতে পারেন।",
-    "mobileNote": "Used only to fill the portal form. The portal sends its own OTP to this number.",
+    "mobileNote": "শুধুমাত্র পোর্টালে ফর্ম পূরণ করতে ব্যবহৃত হয়। পোর্টাল এই নম্বরে নিজস্ব OTP পাঠায়।",
     "field": {
       "full_name": "পুরো নাম",
       "mobile": "মোবাইল নম্বর",
@@ -222,7 +223,7 @@
     },
     "consentTitle": "আমরা আপনার জন্য কাজ করার আগে",
     "consent1": "আপনার দেওয়া নাম ও মোবাইল নম্বর ব্যবহার করে সরকারি পোর্টালে আপনার অভিযোগ দায়ের করি।",
-    "consent2": "যদি কোনো পোর্টালে অ্যাকাউন্টের প্রয়োজন হয়, তাহলে আমরা আপনার নামে একটি তৈরি করে লগইন দেখাতে পারি।",
+    "consent2": "যদি কোনো পোর্টালে লগইন বা ক্যাপচার প্রয়োজন হয়, আমরা আপনার অভিযোগ পেস্ট করার জন্য প্রস্তুত রেখে তা আপনার কাছে ফিরিয়ে দিই।",
     "consent3": "আমাদের প্রতিটি ধাপ আপনি দেখেন, এবং আপনার অনুমতি ছাড়া কিছুই জমা হয় না।",
     "consent4": "আপনি সেটিংস-এ গিয়ে যেকোনো সময় আপনার সমস্ত ডেটা মুছে ফেলতে পারেন।",
     "readFull": "পুরো লেখাটি পড়ুন",
@@ -239,18 +240,18 @@
     },
     "allow": "অনুমতি দিন",
     "notNow": "এখন নয়",
-    "permissionNote": "Allow what you are comfortable with. You can change any of these later in Settings.",
+    "permissionNote": "আপনার যা স্বাচ্ছন্দ্য লাগে তা অনুমতি দিন। আপনি পরে সেটিংস থেকে এর যেকোনোটি পরিবর্তন করতে পারেন।",
     "againTitle": "ভূমিকা",
     "again": "ভূমিকাটি আবার দেখান",
     "optional": "ঐচ্ছিক",
     "emailNote": "আপনার সাইন ইন থেকে।",
     "mobileTaken": "এই মোবাইল নম্বরটি অন্য অ্যাকাউন্টে আছে।",
-    "permissionsTitle": "Allow what the app needs",
-    "finish": "Continue to the app",
-    "watchDemo": "Watch a one-minute demo first",
-    "backToSetup": "Back to setup",
-    "tickFirst": "Tick the box to agree first.",
-    "fatherNote": "Government portals ask for this on most complaints. We keep it only for your next one."
+    "permissionsTitle": "অ্যাপটির যা প্রয়োজন তা অনুমতি দিন",
+    "finish": "অ্যাপে এগিয়ে যান",
+    "watchDemo": "প্রথমে এক মিনিটের একটি ডেমো দেখুন",
+    "backToSetup": "সেটআপে ফিরে যান",
+    "tickFirst": "প্রথমে সম্মত হতে বক্সে টিক দিন।",
+    "fatherNote": "বেশিরভাগ অভিযোগের ক্ষেত্রে সরকারি পোর্টালগুলি এটি চায়। আপনার পরবর্তী অভিযোগের জন্য আমরা এটি সংরক্ষণ করে রাখি।"
   },
   "push": {
     "needsInfoTitle": "আমাদের আপনার কাছ থেকে একটি বিবরণ প্রয়োজন",
@@ -263,8 +264,8 @@
     "doneBody": "সরকারের কাছে কিছুই জমা দেওয়া হয়নি। এটি দেখতে ট্যাপ করুন।",
     "failedTitle": "আমরা আপনার অভিযোগ দাখিল করতে পারিনি",
     "failedBody": "কেন তা দেখতে ট্যাপ করুন এবং আবার চেষ্টা করুন।",
-    "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "noAnswerTitle": "আমরা অপেক্ষা করা বন্ধ করে দিয়েছি",
+    "noAnswerBody": "আমরা সঠিক সময়ে আপনার উত্তর পাইনি, তাই থেমে গেছি। প্রস্তুত হলে আবার চেষ্টা করতে ট্যাপ করুন।",
     "approvalTitle": "জমা দেওয়ার আগে দেখে নিন",
     "approvalBody": "আমরা পোর্টালের ফর্ম পূরণ করেছি। খুলে দেখে জমা দেওয়ার অনুমতি দিন।",
     "submittedTitle": "আপনার অভিযোগ জমা হয়েছে",
@@ -304,31 +305,30 @@
       "female": "মহিলা",
       "other": "অন্যান্য"
     },
-    "sendCode": "Send code",
-    "sendAgain": "Send again",
-    "otpInvalid": "Enter the 4 to 8 digits from the SMS.",
-    "otpSent": "Code sent to the agent. Waiting for the portal to accept it.",
-    "sentApproval": "Approved. Next the portal sends a code to your mobile.",
-    "offlineTitle": "The agent could not be reached",
-    "expiredTitle": "This request has closed",
+    "sendCode": "কোড পাঠান",
+    "sendAgain": "আবার পাঠান",
+    "otpInvalid": "SMS থেকে ৪ থেকে ৮ ডিজিট লিখুন।",
+    "otpSent": "কোড এজেন্টের কাছে পাঠানো হয়েছে। পোর্টাল এটি গ্রহণ করার জন্য অপেক্ষা করা হচ্ছে।",
+    "sentApproval": "অনুমোদিত হয়েছে। এরপর পোর্টাল আপনার মোবাইলে একটি কোড পাঠাবে।",
+    "offlineTitle": "এজেন্টের সাথে যোগাযোগ করা যায়নি",
+    "expiredTitle": "এই অনুরোধটি বন্ধ হয়ে গেছে",
     "openUntil": "The portal form stays open until about {{time}}.",
-    "closingIn": "The form closes in {{seconds}} s",
-    "mayHaveClosed": "The form may have closed. If you see Not filed, tap Try again.",
-    "noCodeTitle": "Did not get the code?",
+    "closingIn": "ফর্মটি {{seconds}} সেকেন্ডে বন্ধ হয়ে যাবে",
+    "mayHaveClosed": "ফর্মটি বন্ধ হয়ে গিয়ে থাকতে পারে। যদি আপনি 'জমা হয়নি' দেখেন, তবে 'আবার চেষ্টা করুন' এ ট্যাপ করুন।",
+    "noCodeTitle": "কোড পাননি?",
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
-    "restart": "Start again with a new code",
-    "restartTitle": "Start again?",
+    "restart": "একটি নতুন কোড দিয়ে আবার শুরু করুন",
+    "restartTitle": "আবার শুরু করবেন?",
     "restartBody": "এটি বর্তমান পোর্টাল ফর্মটি বন্ধ করে আবার শুরু করে। পোর্টাল একটি নতুন কোড পাঠায়, এবং আপনি আরও একবার চেক করে অনুমোদন করেন। সরকারের কাছে এখনও কিছু জমা দেওয়া হয়নি।",
-    "restartYes": "Start again"
+    "restartYes": "আবার শুরু করুন"
   },
   "landing": {
     "how": "এটি কিভাবে কাজ করে",
     "languages": "ভাষা",
     "kicker": "ভারতের প্রতিটি নাগরিকের জন্য",
-    "title": "Speak your problem. We turn it into a complaint.",
-    "body": "Tell us about a pothole, garbage or a broken streetlight in your own language, by voice or text. We write the complaint, find the right portal and show you every step.",
+    "title": "ভাঙা রাস্তা? শুধু বলে দিন।",
+    "body": "আবর্জনা, অন্ধকার রাস্তার আলো, গর্ত, জলের লিক: আপনার নিজের ভাষায় বলুন। Bolo আপনার অভিযোগ লিখে, আপনার শহর বা রাজ্যের পোর্টাল খুঁজে আপনার সামনেই ফর্মটি পূরণ করে দেয়।",
     "cta": "একটি সমস্যা জানান",
-    "ctaSecondary": "দেখুন এটি কিভাবে কাজ করে",
     "howTitle": "এটি কিভাবে কাজ করে",
     "step1Title": "আমাদের বলুন",
     "step1Body": "মাইক টিপুন এবং বলুন, অথবা টাইপ করুন। ইংরেজি বা হিন্দি সহ 23টি ভাষার যেকোনো একটি ঠিক আছে।",
@@ -350,18 +350,34 @@
     "languagesTitle": "আপনার ভাষায় কথা বলুন",
     "languagesBody": "অ্যাপ, এজেন্ট এবং স্পিচ রিকগনিশন এই ভাষাগুলোতে কাজ করে।",
     "finalTitle": "আপনার রাস্তায় কোনো সমস্যা দেখেছেন?",
-    "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
+    "finalBody": "আমাদের জানাতে প্রায় এক মিনিট সময় লাগে। এটি এখানে ওয়েবে বা অ্যান্ড্রয়েড অ্যাপে ব্যবহার করুন।",
     "footer": "Bolo Shikayat একটি স্বাধীন ওপেন-সোর্স প্রকল্প, সরকারি পরিষেবা নয়। আপনার অনুমতির পরেই অভিযোগ আপনার নামে সরকারি পোর্টালে জমা হয়।",
     "source": "সোর্স কোড",
     "testBody": "আপনি সব কিছু চেষ্টা করতে পারেন। এজেন্ট পোর্টালের ফর্মটি পূরণ করে এবং জমা দেওয়ার আগে থামে।",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
-    "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
-    "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
-    "languagesCount": "{{n}} languages in all."
+    "sampleUser": "বাস স্ট্যান্ডের কাছে চার দিন ধরে আবর্জনা তোলা হয়নি।",
+    "sampleAgent": "বুঝেছি। এটি আপনার পৌর সংস্থায় পাঠানো হচ্ছে। আমি কি এটি জমা দেব?",
+    "languagesCount": "মোট {{n}} টি ভাষা।",
+    "promise": "ভয়েস বা টেক্সট। আপনার সম্মতি ছাড়া কিছুই জমা দেওয়া হয় না।",
+    "statLanguages": "ভাষাগুলি",
+    "statPortals": "দাপ্তরিক চ্যানেল",
+    "statSubmits": "আপনার অনুমতি ছাড়া জমা দেওয়া হয় না",
+    "sampleStep1": "সঠিক পোর্টাল পাওয়া গেছে",
+    "sampleStep2": "আপনার সামনেই ফর্ম পূরণ করা হয়",
+    "usesTitle": "একটি কণ্ঠস্বর। সমস্ত নাগরিক সমস্যা।",
+    "usesLead": "শুরু করতে একটিতে ট্যাপ করুন। ঠিক যেভাবে আপনি কোনো প্রতিবেশীকে বলবেন, সেভাবেই বলুন।",
+    "use": {
+      "garbage": "“পুরো সপ্তাহ ধরে আবর্জনার গাড়ি আসেনি।”",
+      "streetlight": "“স্কুলের বাইরের স্ট্রিটলাইটটি নষ্ট হয়ে গেছে।”",
+      "pothole": "“ফ্লাইওভারের কাছের একটি গর্তে বাইক উল্টে যাচ্ছে।”",
+      "water_supply": "“গতকাল থেকে আমাদের গলিতে জল নেই।”",
+      "drainage": "“নর্দমাটি বন্ধ হয়ে রাস্তায় জল জমে গেছে।”",
+      "illegal_dumping": "“কেউ খালি জমিতে জঞ্জাল ফেলছে।”"
+    }
   },
   "otp": {
-    "requestClosed": "This code request has closed. Go back and start again.",
-    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+    "requestClosed": "এই কোডের অনুরোধটি বন্ধ হয়ে গেছে। ফিরে যান এবং আবার শুরু করুন।",
+    "workerUnreachable": "ফাইলিং পরিষেবার সাথে যোগাযোগ করা যায়নি, তাই আপনার কোডটি ব্যবহার করা হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
   },
   "ticket": {
     "reference": "বোলো রেফারেন্স",
@@ -372,85 +388,85 @@
     "shareText": "বোলো শিকায়তে আমার অভিযোগ। রেফারেন্স: {{ref}}"
   },
   "loc": {
-    "locating": "Finding your location…",
-    "denied": "Location is off. Search for the address instead, or turn location on in settings.",
-    "unavailable": "We could not get your location. Try again, or search for the address.",
-    "retry": "Try again",
-    "openSettings": "Open settings",
-    "searchAddress": "Search address",
-    "searchLabel": "Search for an address",
-    "searchPlaceholder": "Type street, area or landmark",
-    "searchHint": "Type at least 3 letters",
-    "noResults": "No matching places found.",
-    "searchBusy": "Search is busy. Please try again in a moment.",
-    "searchRateLimited": "Too many searches. Please wait a little and try again.",
-    "searchFailed": "Search did not work. Check your connection and try again.",
-    "pickSuggestion": "Use this place: {{label}}",
+    "locating": "আপনার অবস্থান খোঁজা হচ্ছে…",
+    "denied": "লোকেশন বন্ধ আছে। তার পরিবর্তে ঠিকানা খুঁজুন, অথবা সেটিংসে গিয়ে লোকেশন চালু করুন।",
+    "unavailable": "আমরা আপনার লোকেশন পেতে পারিনি। আবার চেষ্টা করুন, অথবা ঠিকানা খুঁজুন।",
+    "retry": "আবার চেষ্টা করুন",
+    "openSettings": "সেটিংস খুলুন",
+    "searchAddress": "ঠিকানা খুঁজুন",
+    "searchLabel": "একটি ঠিকানা খুঁজুন",
+    "searchPlaceholder": "রাস্তা, এলাকা বা ল্যান্ডমার্ক টাইপ করুন",
+    "searchHint": "কমপক্ষে ৩টি অক্ষর টাইপ করুন",
+    "noResults": "মেলar কোনো জায়গা পাওয়া যায়নি।",
+    "searchBusy": "অনুসন্ধান পরিষেবা ব্যস্ত আছে। অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।",
+    "searchRateLimited": "খুব বেশি অনুসন্ধান করা হয়েছে। অনুগ্রহ করে একটু অপেক্ষা করে আবার চেষ্টা করুন।",
+    "searchFailed": "অনুসন্ধান কাজ করেনি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+    "pickSuggestion": "এই স্থানটি ব্যবহার করুন: {{label}}",
     "accuracy": "প্রায় {{m}} মিটার পর্যন্ত নির্ভুল",
     "ward": "ওয়ার্ড: {{ward}}",
     "confirmBlocked": "এই এলাকা এখনও সমর্থিত নয়, তাই নিশ্চিত করা যাচ্ছে না।",
-    "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin",
-    "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "mapOffline": "ম্যাপ লোড হতে পারেনি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।",
+    "mapLabel": "অভিযোগের অবস্থানের পিন সহ ম্যাপ",
+    "outsideTitle": "এই স্থানটি ভারতের বাইরে",
+    "outsideBody": "আমরা কেবল ভারতের স্থানগুলির ক্ষেত্রে সাহায্য করতে পারি। সেখানে একটি ঠিকানার জন্য অনুসন্ধান করুন।",
     "yourLocation": "আপনার অবস্থান",
-    "searching": "Searching"
+    "searching": "খোঁজা হচ্ছে"
   },
   "phone": {
-    "title": "Verify your phone",
-    "lead": "Verify your number to keep your complaints safe. If you lose this phone or clear the app, sign in with the same number to get them back.",
-    "verifiedTitle": "Phone verified",
-    "verifiedBody": "Your complaints are saved to {{mobile}}. Sign in with this number on a new phone to get them back.",
-    "numberLabel": "Mobile number",
-    "countryCode": "Country code plus 91",
-    "sendCode": "Send code",
-    "sending": "Sending...",
-    "codeSent": "We sent a 6-digit code to {{mobile}}.",
-    "codeLabel": "6-digit code",
-    "verify": "Verify",
-    "verifying": "Verifying...",
-    "resend": "Resend code",
-    "resendIn": "Resend in {{s}} s",
-    "changeNumber": "Change number",
-    "cooldownNote": "You can ask for a new code every {{s}} seconds.",
-    "needsBuild": "Phone verification needs the Android app build. It is not available in Expo Go or this preview.",
-    "notConfigured": "Phone verification is not set up in this build.",
-    "switchTitle": "Use your saved account?",
-    "switchBody": "This number already has an account. If you continue, complaints on this phone that are not saved to a number will be left behind.",
-    "switchCancel": "Cancel",
-    "switchConfirm": "Continue",
-    "linked": "Phone verified. Your complaints are now saved to this number.",
-    "recovered": "Welcome back. Your complaints are restored.",
-    "verifyNow": "Verify now",
-    "hide": "Hide",
+    "title": "আপনার ফোন যাচাই করুন",
+    "lead": "আপনার অভিযোগগুলি নিরাপদ রাখতে আপনার নম্বর যাচাই করুন। আপনি যদি এই ফোনটি হারিয়ে ফেলেন বা অ্যাপটি পরিষ্কার করেন, তবে সেগুলি ফিরে পেতে একই নম্বর দিয়ে সাইন ইন করুন।",
+    "verifiedTitle": "ফোন যাচাই করা হয়েছে",
+    "verifiedBody": "আপনার অভিযোগগুলি {{mobile}}-এ সংরক্ষিত আছে। সেগুলি ফিরে পেতে একটি নতুন ফোনে এই নম্বর দিয়ে সাইন ইন করুন।",
+    "numberLabel": "মোবাইল নম্বর",
+    "countryCode": "দেশের কোড যোগ ৯১",
+    "sendCode": "কোড পাঠান",
+    "sending": "পাঠানো হচ্ছে...",
+    "codeSent": "আমরা {{mobile}}-এ একটি ৬-সংখ্যার কোড পাঠিয়েছি।",
+    "codeLabel": "৬-সংখ্যার কোড",
+    "verify": "যাচাই করুন",
+    "verifying": "যাচাই করা হচ্ছে...",
+    "resend": "কোড পুনরায় পাঠান",
+    "resendIn": "{{s}} সেকেন্ডে আবার পাঠান",
+    "changeNumber": "নম্বর পরিবর্তন করুন",
+    "cooldownNote": "আপনি প্রতি {{s}} সেকেন্ডে একটি নতুন কোডের জন্য বলতে পারেন।",
+    "needsBuild": "ফোন যাচাই করার জন্য অ্যান্ড্রয়েড অ্যাপ বিল্ড প্রয়োজন। এটি এক্সপো গো বা এই প্রিভিউতে উপলব্ধ নয়।",
+    "notConfigured": "এই বিল্ডে ফোন যাচাইকরণ সেট আপ করা নেই।",
+    "switchTitle": "আপনার সংরক্ষিত অ্যাকাউন্ট ব্যবহার করবেন?",
+    "switchBody": "এই নম্বরে ইতিমধ্যেই একটি অ্যাকাউন্ট আছে। আপনি যদি চালিয়ে যান, তবে এই ফোনের যে অভিযোগগুলি কোনো নম্বরে সংরক্ষিত নেই তা পিছনে ফেলে দেওয়া হবে।",
+    "switchCancel": "বাতিল করুন",
+    "switchConfirm": "চালিয়ে যান",
+    "linked": "ফোন যাচাই করা হয়েছে। আপনার অভিযোগগুলি এখন এই নম্বরে সংরক্ষিত আছে।",
+    "recovered": "স্বাগত। আপনার অভিযোগগুলি পুনরুদ্ধার করা হয়েছে।",
+    "verifyNow": "এখনই যাচাই করুন",
+    "hide": "লুকান",
     "error": {
-      "invalid_number": "Enter a valid 10-digit Indian mobile number.",
-      "invalid_code": "That code is not right. Check it and try again.",
-      "code_expired": "The code expired. Send a new one.",
-      "too_many_requests": "Too many tries. Please wait a while and try again.",
-      "network": "No connection. Check your internet and try again.",
-      "needs_native_build": "Phone verification needs the Android app build.",
-      "not_configured": "Phone verification is not set up in this build.",
-      "no_pending_code": "Send a code first.",
-      "rate_limited": "Too many attempts today. Try again tomorrow.",
-      "invalid_token": "We could not confirm this number. Send a new code.",
-      "already_permanent": "This account is already tied to another number.",
-      "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
-      "failed": "Something went wrong. Please try again."
+      "invalid_number": "একটি সঠিক ১০-সংখ্যার ভারতীয় মোবাইল নম্বর লিখুন।",
+      "invalid_code": "কোডটি সঠিক নয়। এটি পরীক্ষা করে আবার চেষ্টা করুন।",
+      "code_expired": "কোডটির মেয়াদ শেষ হয়ে গেছে। একটি নতুন কোড পাঠান।",
+      "too_many_requests": "খատ বার চেষ্টা করা হয়েছে। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন এবং আবার চেষ্টা করুন।",
+      "network": "কোনো সংযোগ নেই। আপনার ইন্টারনেট পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
+      "needs_native_build": "ফোন যাচাই করার জন্য অ্যান্ড্রয়েড অ্যাপ বিল্ড প্রয়োজন।",
+      "not_configured": "এই বিল্ডে ফোন যাচাইকরণ সেট আপ করা নেই।",
+      "no_pending_code": "প্রথমে একটি কোড পাঠান।",
+      "rate_limited": "আজকে অনেকবার চেষ্টা করা হয়েছে। আগামীকাল আবার চেষ্টা করুন।",
+      "invalid_token": "আমরা এই নম্বরটি নিশ্চিত করতে পারিনি। একটি নতুন কোড পাঠান।",
+      "already_permanent": "এই অ্যাকাউন্টটি ইতিমধ্যেই অন্য একটি নম্বরের সাথে যুক্ত।",
+      "verifier_unavailable": "যাচাইকরণ বর্তমানে ব্যস্ত আছে। এক মিনিটের মধ্যে আবার চেষ্টা করুন।",
+      "failed": "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
     }
   },
   "handoff": {
-    "title": "File this on {{portal}}",
-    "untested": "We have not tested this portal's form.",
-    "login": "You will need to sign in or create an account there.",
-    "steps": "The portal asks you for: {{steps}}",
-    "place": "Location: {{place}}",
-    "copy": "Copy complaint text",
-    "copied": "Copied",
-    "share": "Share complaint text",
-    "open": "Open the portal",
+    "title": "এটি {{portal}}-এ দায়ের করুন",
+    "untested": "আমরা এই পোর্টালের ফর্ম পরীক্ষা করিনি।",
+    "login": "আপনাকে সেখানে সাইন ইন করতে হবে বা একটি অ্যাকাউন্ট তৈরি করতে হবে।",
+    "steps": "পোর্টালটি আপনার কাছে জানতে চায়: {{steps}}",
+    "place": "অবস্থান: {{place}}",
+    "copy": "অভিযোগের পাঠ্য অনুলিপি করুন",
+    "copied": "কপি করা হয়েছে",
+    "share": "অভিযোগের পাঠ্য শেয়ার করুন",
+    "open": "পোর্টাল খুলুন",
     "view": "অভিযোগ দেখুন",
-    "opensNew": "Opens the portal in a new tab"
+    "opensNew": "একটি নতুন ট্যাবে পোর্টাল খোলে"
   },
   "auth": {
     "signIn": "সাইন ইন",
@@ -480,9 +496,9 @@
       "emailBlocked": "এই ঠিকানায় এখনও ইমেল পাঠানো যাচ্ছে না। Google ব্যবহার করুন বা দলকে জানান।",
       "failed": "সাইন ইন হয়নি। আবার চেষ্টা করুন।"
     },
-    "needEmail": "Enter a valid email address first.",
-    "needPassword": "Enter a password of at least {{n}} characters.",
-    "terms": "You will see every step, and nothing is submitted without your permission."
+    "needEmail": "প্রথমে একটি সঠিক ইমেল ঠিকানা লিখুন।",
+    "needPassword": "কমপক্ষে {{n}} অক্ষরের একটি পাসওয়ার্ড লিখুন।",
+    "terms": "আপনি প্রতিটি ধাপে দেখতে পাবেন, এবং আপনার অনুমতি ছাড়া কিছুই জমা দেওয়া হয় না।"
   },
   "tour": {
     "badge": "ডেমো",
@@ -498,14 +514,14 @@
     "checkTitle": "দেখে নিশ্চিত করুন",
     "checkBody": "আপনার অভিযোগ, জায়গা ও পোর্টাল পড়ুন। নিশ্চিত না করা পর্যন্ত কিছুই সেভ হয় না।",
     "savedTitle": "আপনার রেফারেন্স নম্বর রাখুন",
-    "savedBody": "বেঙ্গালুরুর রাস্তার গর্তের জন্য আমরা সরকারি ফর্ম পূরণ করি, দেখাই এবং আপনি অনুমতি দিলেই জমা দিই। অন্য সমস্যার জন্য সঠিক পোর্টাল ও সেখানে নথিভুক্ত করার লেখা দেখাই।",
+    "savedBody": "যেখানে আমরা সরকারি পোর্টাল পূরণ করতে পারি, আমরা তা করি, আপনাকে প্রতিটি মান দেখাই এবং আপনার অনুমতি থাকলেই কেবল জমা দিই। অন্যথায় আপনি সঠিক পোর্টাল এবং সেখানে জমা দেওয়ার জন্য আপনার টেক্সট পেয়ে যাবেন।",
     "trackTitle": "অগ্রগতি দেখুন",
     "trackBody": "‘আমার অভিযোগ’-এ দেখুন। কোনো তথ্য লাগলে আমরা জানাব।",
-    "userSays": "ডোমলুর ফ্লাইওভারের কাছে 100 ফুট রোডে একটি বড় গর্ত আছে।",
-    "agentSays": "বুঝেছি: ডোমলুর ফ্লাইওভারের কাছে গর্ত। অভিযোগটি তৈরি করব?",
-    "summary": "ডোমলুর ফ্লাইওভারের কাছে বড় গর্ত",
-    "description": "ডোমলুর ফ্লাইওভারের কাছে 100 ফুট রোডের বড় গর্তটি দুই চাকার যানের জন্য বিপজ্জনক।",
-    "address": "100 ফুট রোড, ডোমলুর ফ্লাইওভারের কাছে, বেঙ্গালুরু",
+    "userSays": "বাস স্ট্যান্ডের কাছে চার দিন ধরে আবর্জনা তোলা হয়নি।",
+    "agentSays": "আমি বুঝতে পেরেছি: বাস স্ট্যান্ডের কাছে আবর্জনা তোলা হয়নি। আমি কি অভিযোগ প্রস্তুত করব?",
+    "summary": "বাস স্ট্যান্ডের কাছে আবর্জনা সংগ্রহ করা হয়নি",
+    "description": "বাস স্ট্যান্ডের কাছে চার দিন ধরে আবর্জনা সংগ্রহ করা হয়নি এবং তা রাস্তায় ছড়িয়ে পড়ছে।",
+    "address": "বাস স্ট্যান্ড রোড, গান্ধীপুরম, কোয়েম্বাটোর",
     "showLocation": "মানচিত্রে আমার অবস্থান দেখান",
     "locationFailed": "অবস্থান পাওয়া যায়নি। অনুমতি দিন, বা নমুনা দিয়ে চালিয়ে যান।"
   },
@@ -531,48 +547,49 @@
       "category": "শ্রেণি",
       "officer": "আধিকারিক"
     },
-    "liveTitle": "This files a real complaint",
-    "submitTest": "Approve the test run",
-    "keepDraft": "Keep as draft",
+    "liveTitle": "এটি একটি আসল অভিযোগ দায়ের করে",
+    "submitTest": "টেস্ট রান অনুমোদন করুন",
+    "keepDraft": "ড্রাফট হিসেবে রাখুন",
     "keepDraftHint": "এজেন্টকে থামায়। কিছুই জমা দেওয়া হয় না। অভিযোগটি আমার অভিযোগ-এ একটি খসড়া হিসেবে থাকে।",
-    "cancel": "Cancel this complaint",
-    "cancelHint": "Asks you to confirm first",
-    "cancelTitle": "Cancel this complaint?",
+    "cancel": "এই অভিযোগ বাতিল করুন",
+    "cancelHint": "প্রথমে আপনাকে নিশ্চিত করতে বলে",
+    "cancelTitle": "এই অভিযোগ বাতিল করবেন?",
     "cancelBody": "এটি এজেন্টকে থামায়, পোর্টাল ফর্ম বন্ধ করে এবং আমার অভিযোগ থেকে অভিযোগটি সরিয়ে দেয়। সরকারের কাছে কিছুই জমা দেওয়া হয়নি।",
-    "cancelYes": "Cancel the complaint",
-    "cancelNo": "Go back",
+    "cancelYes": "অভিযোগ বাতিল করুন",
+    "cancelNo": "ফিরে যান",
     "group": {
       "you": "Your details",
-      "problem": "The problem",
-      "portal": "How the portal files it"
+      "problem": "সমস্যাটি",
+      "portal": "পোর্টালটি কীভাবে এটি দায়ের করে",
+      "form": "পোর্টালে ফর্মে"
     },
-    "pictureAlt": "Picture of the filled portal form",
-    "pictureOpen": "Open the picture full size"
+    "pictureAlt": "পূর্ণ পোর্টাল ফর্মের ছবি",
+    "pictureOpen": "পূর্ণ আকারের ছবি খুলুন"
   },
   "plan": {
     "agent": {
-      "title": "Bolo files this for you on {{portal}}",
+      "title": "Bolo আপনার হয়ে এটি {{portal}}-এ দায়ের করে",
       "body": "The agent fills in the portal form, shows you every value and a picture of it, and submits only after you say yes."
     },
     "you": {
-      "title": "You file this yourself on {{portal}}"
+      "title": "আপনি এটি নিজে {{portal}}-এ দায়ের করেন"
     },
     "nobody": {
-      "title": "We have no portal for this yet",
-      "body": "We could not tell which area this is. Add the city and we will choose the portal."
+      "title": "এর জন্য আমাদের কাছে এখনও কোনো পোর্টাল নেই",
+      "body": "আমরা বলতে পারিনি এটি কোন এলাকা। শহরটি যোগ করুন এবং আমরা পোর্টাল বেছে নেব।"
     },
     "reason": {
       "category": "The Bolo agent can only file potholes in Bengaluru for now. It does not guess a department for a {{category}} complaint.",
       "area": "The Bolo agent only files in Bengaluru for now.",
       "gap": "We could not match this spot to a Bengaluru ward, so the agent cannot file it yet. The pin may only need a small move onto the street. You can also file it yourself."
     },
-    "adjustPin": "Adjust the pin"
+    "adjustPin": "পিন সামঞ্জস্য করুন"
   },
   "progress": {
     "stepState": {
-      "done": "done",
+      "done": "হয়েছে",
       "now": "now",
-      "later": "not yet"
+      "later": "এখনও নয়"
     },
     "gov": {
       "pending": "আপনি হ্যাঁ না বলা পর্যন্ত কিছুই জমা দেওয়া হয় না।",
@@ -584,12 +601,12 @@
     },
     "phase": {
       "ready": {
-        "title": "Ready to be filed"
+        "title": "দায়ের করার জন্য প্রস্তুত"
       },
       "queued": {
         "title": "Waiting for the Bolo agent to pick this up",
         "next": "The agent opens the portal and fills in the form.",
-        "eta": "Usually within a minute."
+        "eta": "সাধারণত এক মিনিটের মধ্যে।"
       },
       "offline": {
         "title": "Our filing agent is offline right now",
@@ -598,7 +615,7 @@
       "filling": {
         "title": "The Bolo agent is filling in the form",
         "next": "Then it shows you everything it filled and asks before submitting.",
-        "eta": "About 1 to 3 minutes."
+        "eta": "প্রায় ১ থেকে ৩ মিনিট।"
       },
       "details": {
         "title": "The portal needs a few details from you"
@@ -609,128 +626,128 @@
       "code_wait": {
         "title": "Waiting for the portal to send your code",
         "next": "The portal sends it by SMS to your mobile. You will be asked for it here.",
-        "eta": "Usually within a minute or two."
+        "eta": "সাধারণত এক বা দুই মিনিটের মধ্যে।"
       },
       "code": {
         "title": "Enter the code the portal sent you"
       },
       "submitting": {
-        "title": "Submitting to the portal",
+        "title": "পোর্টালে জমা দেওয়া হচ্ছে",
         "next": "The result appears here as soon as the portal answers. Do not file it again.",
-        "eta": "Usually under a minute."
+        "eta": "সাধারণত এক মিনিটের কম সময়ে।"
       },
       "filed": {
-        "title": "Filed with the government portal",
+        "title": "সরকারি পোর্টালে দাখিল করা হয়েছে",
         "next": "Keep the Bolo reference and the grievance number below. The portal also sends the number to your mobile."
       },
       "practice_done": {
-        "title": "Test run finished"
+        "title": "পরীক্ষামূলক কাজ শেষ হয়েছে"
       },
       "unknown": {
         "title": "We could not confirm the result",
         "next": "Check your SMS for a grievance number from the portal before filing it again yourself. We will not retry it for you."
       },
       "failed": {
-        "title": "The agent could not finish"
+        "title": "এজেন্ট কাজ শেষ করতে পারেনি"
       }
     },
-    "railTitle": "Progress in 5 steps",
+    "railTitle": "৫ ধাপে অগ্রগতি",
     "rail": {
-      "fill": "The agent fills in the form",
-      "approval": "You check and approve",
-      "code": "You enter the portal's code",
-      "submit": "The agent submits",
-      "result": "Result"
+      "fill": "এজেন্ট ফর্মটি পূরণ করে",
+      "approval": "আপনি যাচাই করে অনুমোদন করুন",
+      "code": "আপনি পোর্টালের কোডটি লিখুন",
+      "submit": "এজেন্ট জমা দেয়",
+      "result": "ফলাফল"
     },
-    "answerNow": "Open and answer",
-    "updating": "Updating live"
+    "answerNow": "খুলে উত্তর দিন",
+    "updating": "লাইভ আপডেট হচ্ছে"
   },
   "shell": {
-    "skip": "Skip to content",
-    "dismiss": "Dismiss",
-    "home": "Go to home",
+    "skip": "মূল বিষয়ে যান",
+    "dismiss": "খারিজ করুন",
+    "home": "হোমে যান",
     "title": {
-      "landing": "Report a civic problem by voice",
-      "onboarding": "Set up your account",
-      "complaint": "Complaint status"
+      "landing": "স্বরের মাধ্যমে একটি নাগরিক সমস্যার রিপোর্ট করুন",
+      "onboarding": "আপনার অ্যাকাউন্ট সেট আপ করুন",
+      "complaint": "অভিযোগের স্থিতি"
     },
     "notFound": {
-      "title": "We could not find that page",
-      "body": "The link may be old or mistyped. Your complaints are safe."
+      "title": "আমরা সেই পৃষ্ঠাটি খুঁজে পাইনি",
+      "body": "লিংকটি পুরোনো হতে পারে বা ভুল টাইপ করা হয়েছে। আপনার অভিযোগগুলো নিরাপদ।"
     },
     "testMode": "পরীক্ষা মোড: সরকারের কাছে কিছুই জমা দেওয়া হয় না",
     "needsYou": {
-      "one": "“{{summary}}” is waiting for your answer.",
-      "many": "{{count}} complaints are waiting for you.",
-      "review": "Review"
+      "one": "“{{summary}}” আপনার উত্তরের অপেক্ষায় আছে।",
+      "many": "{{count}}টি অভিযোগ আপনার অপেক্ষায় আছে।",
+      "review": "পর্যালোচনা"
     },
-    "close": "Close",
-    "cancel": "Cancel"
+    "close": "বন্ধ করুন",
+    "cancel": "বাতিল করুন"
   },
   "a11y": {
-    "tabWaiting": "{{name}}, {{count}} waiting for you",
-    "conversation": "Conversation",
-    "nudgeGroup": "Move the pin",
-    "nudgeHint": "Moves the pin about {{m}} metres.",
+    "tabWaiting": "{{name}}, {{count}}টি আপনার অপেক্ষায় আছে",
+    "conversation": "কথোপকথন",
+    "nudgeGroup": "পিন সরান",
+    "nudgeHint": "পিনটি প্রায় {{m}} মিটার সরায়।",
     "nudge": {
-      "north": "Pin north",
-      "south": "Pin south",
-      "east": "Pin east",
-      "west": "Pin west"
+      "north": "পিন উত্তরে",
+      "south": "পিন দক্ষিণে",
+      "east": "পিন পূর্বে",
+      "west": "পিন পশ্চিমে"
     },
-    "mainNav": "Main navigation"
+    "mainNav": "প্রধান নেভিগেশন"
   },
   "report": {
-    "title": "Report a problem",
+    "title": "একটি সমস্যার রিপোর্ট করুন",
     "you": "You",
-    "agent": "Bolo",
-    "example": "For example: “Big pothole near the metro station.”",
-    "micOffTitle": "Microphone is off",
-    "recording": "Recording",
-    "limit": "You can speak for up to {{s}} seconds.",
-    "lastSeconds": "{{s}} seconds left",
-    "typeFirst": "Type your message first.",
+    "agent": "বলো",
+    "example": "বলুন: “আবর্জনা সংগ্রহ করা হয়নি”, “স্ট্রিটলাইট নষ্ট হয়ে গেছে”, “সকাল থেকে জল নেই”।",
+    "micOffTitle": "মাইক্রোফোন বন্ধ আছে",
+    "recording": "রেকর্ড করা হচ্ছে",
+    "limit": "আপনি সর্বোচ্চ {{s}} সেকেন্ডের জন্য কথা বলতে পারেন।",
+    "lastSeconds": "{{s}} সেকেন্ড বাকি আছে",
+    "typeFirst": "প্রথমে আপনার বার্তাটি টাইপ করুন।",
     "readbackReady": "Your complaint is ready. Check it below.",
-    "notSent": "Your message was not sent",
-    "sendFailed": "Something went wrong on our side. Your message is kept, so you can try again.",
-    "retry": "Try sending again",
-    "saveFailed": "Your complaint was not saved",
+    "notSent": "আপনার বার্তা পাঠানো হয়নি",
+    "sendFailed": "আমাদের দিক থেকে কিছু ভুল হয়েছে। আপনার বার্তাটি সংরক্ষিত আছে, তাই আপনি আবার চেষ্টা করতে পারেন।",
+    "retry": "আবার পাঠানোর চেষ্টা করুন",
+    "saveFailed": "আপনার অভিযোগ সংরক্ষণ করা হয়নি",
     "loc": {
-      "found": "Location found",
-      "off": "Location is off",
-      "offHint": "Tap to search for an address",
-      "open": "Opens the map and address search",
-      "sheetTitle": "Where is the problem?",
-      "useMine": "Use my location",
-      "done": "Done"
+      "found": "অবস্থান পাওয়া গেছে",
+      "off": "লোকেশন বন্ধ আছে",
+      "offHint": "একটি ঠিকানা খুঁজতে ট্যাপ করুন",
+      "open": "ম্যাপ এবং ঠিকানা অনুসন্ধান খোলে",
+      "sheetTitle": "সমস্যাটি কোথায়?",
+      "useMine": "আমার লোকেশন ব্যবহার করুন",
+      "done": "সম্পন্ন"
     }
   },
   "status": {
-    "handoff": "You file this",
-    "ready": "Draft",
-    "queued": "Waiting for agent",
-    "offline": "Agent offline",
-    "filling": "Agent working",
-    "details": "Your turn",
-    "approval": "Check and approve",
-    "code_wait": "Waiting for the code",
-    "code": "Enter OTP",
-    "submitting": "Submitting",
-    "filed": "Filed",
+    "handoff": "আপনি এটি জমা দিচ্ছেন",
+    "ready": "ড্রাফট",
+    "queued": "এজেন্টের জন্য অপেক্ষা করা হচ্ছে",
+    "offline": "এজেন্ট অফলাইন",
+    "filling": "এজেন্ট কাজ করছেন",
+    "details": "আপনার পালা",
+    "approval": "যাচাই করে অনুমোদন করুন",
+    "code_wait": "কোডের জন্য অপেক্ষা করা হচ্ছে",
+    "code": "OTP দিন",
+    "submitting": "জমা দেওয়া হচ্ছে",
+    "filed": "দাখিল করা হয়েছে",
     "practice_done": "পরীক্ষা শেষ, জমা দেওয়া হয়নি",
-    "unknown": "Check the portal",
-    "failed": "Not filed"
+    "unknown": "পোর্টালটি চেক করুন",
+    "failed": "দাখিল করা হয়নি"
   },
   "list": {
     "section": {
-      "needsYou": "Needs you",
-      "inProgress": "In progress",
-      "done": "Done"
+      "needsYou": "আপনার মনোযোগ প্রয়োজন",
+      "inProgress": "চলমান",
+      "done": "সম্পন্ন"
     },
-    "nothingNeedsYou": "Nothing needs you right now.",
-    "emptyTitle": "No complaints yet",
-    "emptyAction": "Report a problem",
-    "loading": "Loading your complaints…",
-    "loadError": "We could not load this. Check your connection and try again."
+    "nothingNeedsYou": "এই মুহূর্তে আপনার কোনো মনোযোগের প্রয়োজন নেই।",
+    "emptyTitle": "এখনও কোনো অভিযোগ নেই",
+    "emptyAction": "একটি সমস্যা রিপোর্ট করুন",
+    "loading": "আপনার অভিযোগ লোড হচ্ছে…",
+    "loadError": "আমরা এটি লোড করতে পারিনি। আপনার কানেকশন চেক করে আবার চেষ্টা করুন।"
   }
 }

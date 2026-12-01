@@ -1,4 +1,4 @@
-import { LANGUAGE_INFO, LANGUAGES } from "@bolo/shared";
+import { CHANNELS, LANGUAGE_INFO, LANGUAGES, type Category } from "@bolo/shared";
 import { router } from "expo-router";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,12 +13,15 @@ import { ChatBubble } from "./Chat";
 import { LanguagePicker } from "./LanguagePicker";
 
 // The web landing page at "/" (TRD decision 25). Everything on it is translated like the app. It says what is true today:
-// the agent files one kind of complaint in one city, and production runs in test mode until the owner switches it to live.
+// the agent fills web portals (some end at a login or captcha), and production runs in test mode until the owner switches it to live.
 
 const SOURCE = "https://github.com/Avishkar74/boloshikayat";
 const WIDE = 900;
 const STEPS: readonly [IconName, string][] = [["mic", "step1"], ["map-pin", "step2"], ["file", "step3"], ["user", "step4"]];
 const FEATURES: readonly [IconName, string][] = [["globe", "f1"], ["check", "f2"], ["clock", "f3"], ["lock", "f4"]];
+/** What people report most, each with the sentence they might say. */
+const USES: readonly [Category, string][] = [["garbage", "🗑️"], ["streetlight", "💡"], ["pothole", "🚧"], ["water_supply", "🚰"], ["drainage", "🌊"], ["illegal_dumping", "🚯"]];
+const STATS: readonly [number, string][] = [[LANGUAGES.length, "statLanguages"], [CHANNELS.length, "statPortals"], [0, "statSubmits"]];
 
 export function Landing() {
   const { t } = useTranslation();
@@ -34,10 +37,11 @@ export function Landing() {
   const body = useFont("body");
   const caption = useFont("caption");
   const label = useFont("label");
+  const h1 = useFont("h1");
+  const h2 = useFont("h2");
   // Guests sign up first; a new account finishes onboarding; everyone else goes straight to Report.
   const start = () => router.push(status === "ready" ? "/report" : signedIn ? "/onboarding" : "/signup");
   const inner = [styles.inner, { paddingHorizontal: pad }];
-  const test = isTestMode();
 
   return (
     <ScrollView ref={scroll} style={styles.page} contentContainerStyle={styles.pageContent}>
@@ -59,34 +63,62 @@ export function Landing() {
         <View style={[inner, wide && styles.heroWide]}>
           <View style={[styles.heroText, wide && styles.flex]}>
             <Text style={[styles.kicker, label]}>{t("landing.kicker")}</Text>
-            <Heading level={1} token="display">{t("landing.title")}</Heading>
-            <Text style={[body, styles.lead]}>{t("landing.body")}</Text>
+            <Heading level={1} token="display" style={[styles.onDark, wide && styles.big]}>{t("landing.title")}</Heading>
+            <Text style={[body, styles.onDark]}>{t("landing.body")}</Text>
             <View style={styles.ctaRow}>
-              <Button label={t("landing.cta")} icon="chevron" size="lg" onPress={start} />
-              <Button label={t("landing.ctaSecondary")} variant="secondary" size="lg" onPress={() => go("how")} />
+              <Button label={t("landing.cta")} icon="mic" variant="secondary" size="lg" onPress={start} />
             </View>
-            {test && <Callout tone="testMode" title={t("shell.testMode")}>{t("landing.testBody")}</Callout>}
-            <Text style={[caption, { color: tokens.muted }]}>{t("landing.coverage")}</Text>
+            <Text style={[caption, styles.onDark]}>{t("landing.promise")}</Text>
+            <View style={styles.stats}>
+              {STATS.map(([n, key]) => (
+                <View key={key} style={styles.stat} accessible>
+                  <Text style={[h1, styles.statValue]}>{n}</Text>
+                  <Text style={[caption, styles.onDark]}>{t(`landing.${key}`)}</Text>
+                </View>
+              ))}
+            </View>
           </View>
           <View style={[styles.specimen, wide && styles.flex]} aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <Card>
               <ChatBubble role="user" text={t("landing.sampleUser")} />
               <ChatBubble role="agent" text={t("landing.sampleAgent")} />
-              <View style={styles.specimenRow}>
-                <Icon name="map-pin" size={18} color={tokens.muted} />
-                <Text style={[caption, styles.flex, { color: tokens.muted }]}>{t("tour.address")}</Text>
-              </View>
+              {["sampleStep1", "sampleStep2"].map((key) => (
+                <View key={key} style={styles.specimenRow}>
+                  <Icon name="check" size={18} color={tokens.success} />
+                  <Text style={[label, styles.flex, { color: tokens.ink }]}>{t(`landing.${key}`)}</Text>
+                </View>
+              ))}
               <StatusPill label={t("progress.phase.approval.title")} tone="needsYou" icon="check" />
             </Card>
           </View>
         </View>
       </View>
 
-      <Band id="how" mark={mark} title={t("landing.howTitle")} inner={inner}>
+      {isTestMode() && (
+        <View style={[...inner, styles.notice]}>
+          <Callout tone="testMode" title={t("shell.testMode")}>{t("landing.testBody")}</Callout>
+        </View>
+      )}
+
+      <Band title={t("landing.usesTitle")} lead={t("landing.usesLead")} inner={inner}>
+        <View style={styles.grid}>
+          {USES.map(([category, emoji]) => (
+            <View key={category} style={[styles.cell, styles.cellUse, wide && styles.cell3]}>
+              <Card onPress={start} style={styles.fill} accessibilityLabel={`${t(`category.${category}`)}. ${t(`landing.use.${category}`)}`}>
+                <Text style={styles.emoji} aria-hidden>{emoji}</Text>
+                <Text style={[h2, { color: tokens.ink }]}>{t(`category.${category}`)}</Text>
+                <Text style={[body, { color: tokens.muted }]}>{t(`landing.use.${category}`)}</Text>
+              </Card>
+            </View>
+          ))}
+        </View>
+      </Band>
+
+      <Band tint id="how" mark={mark} title={t("landing.howTitle")} lead={t("landing.coverage")} inner={inner}>
         <View style={styles.grid}>
           {STEPS.map(([icon, key], i) => (
             <View key={key} style={[styles.cell, wide && styles.cell4]}>
-              <Card>
+              <Card style={styles.fill}>
                 <View style={styles.stepTop}>
                   <View style={styles.stepNo}><Text style={[label, { color: tokens.primary }]}>{i + 1}</Text></View>
                   <Icon name={icon} size={24} color={tokens.primary} />
@@ -99,11 +131,11 @@ export function Landing() {
         </View>
       </Band>
 
-      <Band tint title={t("landing.featuresTitle")} inner={inner}>
+      <Band title={t("landing.featuresTitle")} inner={inner}>
         <View style={styles.grid}>
           {FEATURES.map(([icon, key]) => (
             <View key={key} style={[styles.cell, wide && styles.cell2]}>
-              <Card>
+              <Card style={styles.fill}>
                 <View style={styles.feature}>
                   <View style={styles.featureIcon}><Icon name={icon} size={24} color={tokens.primary} /></View>
                   <View style={styles.flex}>
@@ -117,7 +149,7 @@ export function Landing() {
         </View>
       </Band>
 
-      <Band id="languages" mark={mark} title={t("landing.languagesTitle")} lead={`${t("landing.languagesBody")} ${t("landing.languagesCount", { n: LANGUAGES.length })}`} inner={inner}>
+      <Band tint id="languages" mark={mark} title={t("landing.languagesTitle")} lead={`${t("landing.languagesBody")} ${t("landing.languagesCount", { n: LANGUAGES.length })}`} inner={inner}>
         <View style={styles.chips} {...web({ role: "list" })}>
           {LANGUAGES.map((l) => (
             <View key={l} style={styles.chip} {...web({ role: "listitem" })}>
@@ -127,8 +159,8 @@ export function Landing() {
         </View>
       </Band>
 
-      <Band tint title={t("landing.finalTitle")} lead={t("landing.finalBody")} inner={inner}>
-        <View style={styles.final}><Button label={t("landing.cta")} icon="chevron" size="lg" onPress={start} /></View>
+      <Band title={t("landing.finalTitle")} lead={t("landing.finalBody")} inner={inner}>
+        <View style={styles.final}><Button label={t("landing.cta")} icon="mic" size="lg" onPress={start} /></View>
       </Band>
 
       <View style={styles.footer} {...web({ role: "contentinfo" })}>
@@ -162,18 +194,24 @@ const styles = StyleSheet.create({
   pageContent: { minHeight: "100%" },
   inner: { width: "100%", maxWidth: MAX, alignSelf: "center" },
   flex: { flex: 1, minWidth: 0 },
+  fill: { flexGrow: 1 },
   nav: { backgroundColor: tokens.paper, borderBottomWidth: 1, borderColor: tokens.rule, paddingVertical: spacing[2] },
   navInner: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[3], flexWrap: "wrap" },
   navLinks: { flexDirection: "row", alignItems: "center", gap: spacing[2], flexWrap: "wrap" },
 
-  hero: { paddingVertical: spacing[8] },
+  hero: { backgroundColor: tokens.primary, paddingVertical: spacing[8] },
   heroWide: { flexDirection: "row", alignItems: "center", gap: spacing[12] },
   heroText: { gap: spacing[4], maxWidth: COLUMN_MAX_WIDTH + spacing[12] },
-  kicker: { alignSelf: "flex-start", backgroundColor: tokens.primarySoft, color: tokens.primary, paddingHorizontal: spacing[3], paddingVertical: spacing[1], borderRadius: radii.pill, overflow: "hidden" },
-  lead: { color: tokens.muted },
+  kicker: { alignSelf: "flex-start", backgroundColor: tokens.haldi, color: tokens.ink, paddingHorizontal: spacing[3], paddingVertical: spacing[1], borderRadius: radii.pill, overflow: "hidden" },
+  onDark: { color: tokens.onPrimary },
+  big: { fontSize: 56, lineHeight: 66 },
   ctaRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing[3] },
+  stats: { flexDirection: "row", gap: spacing[4], borderTopWidth: 1, borderColor: tokens.primarySoft, paddingTop: spacing[4] },
+  stat: { flex: 1, minWidth: 0 },
+  statValue: { color: tokens.haldi },
   specimen: { marginTop: spacing[8], maxWidth: COLUMN_MAX_WIDTH },
   specimenRow: { flexDirection: "row", alignItems: "center", gap: spacing[2] },
+  notice: { paddingTop: spacing[6] },
 
   section: { paddingVertical: spacing[8] },
   tint: { backgroundColor: tokens.surface, borderTopWidth: 1, borderBottomWidth: 1, borderColor: tokens.rule },
@@ -181,8 +219,11 @@ const styles = StyleSheet.create({
   sectionLead: { color: tokens.muted, maxWidth: COLUMN_MAX_WIDTH + spacing[8] },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: spacing[4] },
   cell: { flexGrow: 1, flexBasis: "100%" },
+  cellUse: { flexBasis: "42%" },
   cell4: { flexBasis: "22%" },
+  cell3: { flexBasis: "30%" },
   cell2: { flexBasis: "45%" },
+  emoji: { fontSize: 32, lineHeight: 40 },
   stepTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   stepNo: { width: hit.floor - spacing[2], height: hit.floor - spacing[2], borderRadius: radii.pill, backgroundColor: tokens.primarySoft, alignItems: "center", justifyContent: "center" },
   feature: { flexDirection: "row", gap: spacing[4], alignItems: "flex-start" },

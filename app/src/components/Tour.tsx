@@ -34,12 +34,12 @@ export function Tour({ onDone, doneLabel }: { onDone: () => void; doneLabel: str
   const next = () => (last ? onDone() : go(index + 1));
 
   const sample: Place = {
-    location: { lat: 12.9609, lng: 77.6387, address: t("tour.address"), city: "Bengaluru", ward: "Domluru", state: "Karnataka", country: "IN" },
-    ward: "Domluru", geocoded: true,
+    location: { lat: 11.0183, lng: 76.9725, address: t("tour.address"), city: "Coimbatore", ward: "Ward 52", state: "Tamil Nadu", country: "IN" },
+    ward: "Ward 52", geocoded: true,
   };
   const place = mine?.place ?? sample;
   const complaint: StructuredComplaint = {
-    category: "pothole", summary: t("tour.summary"), description: t("tour.description"), severity: "high",
+    category: "garbage", summary: t("tour.summary"), description: t("tour.description"), severity: "high",
     locationText: t("tour.address"), anonymousRequested: false, userWords: t("tour.userSays"),
   };
   const route = routeFor(place.location, complaint);
@@ -100,8 +100,8 @@ export function Tour({ onDone, doneLabel }: { onDone: () => void; doneLabel: str
             )}
             {step === "track" && (
               <>
-                <ComplaintCard onPress={next} item={{ category: "pothole", state: "needs_you", summary: complaint.summary,
-                  portal_id: "karnataka_ipgrs", ticket_number: null, created_at: new Date().toISOString() }} />
+                <ComplaintCard onPress={next} item={{ category: "garbage", state: "needs_you", summary: complaint.summary,
+                  portal_id: "coimbatore_coimbatore_corporation", ticket_number: null, created_at: new Date().toISOString() }} />
                 <Callout tone="needsYou" title={t("push.needsInfoTitle")}>{t("needsYou.field.father_spouse_name")}</Callout>
               </>
             )}

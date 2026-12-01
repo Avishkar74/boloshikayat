@@ -190,8 +190,15 @@ function ActionArea({ c, plan, assisted, reload, setFooter }: {
     );
   }
 
-  // filed for real: the number the government portal issued comes first, as the stamp
-  if (c.state === "filed" && c.ticket_number) return <PortalStamp ticket={c.ticket_number} />;
+  // finished: the number the government portal issued (if it was filed for real) comes first, as the stamp, then the next report
+  if (c.state === "filed") {
+    return (
+      <View style={{ gap: spacing[4] }}>
+        {c.ticket_number ? <PortalStamp ticket={c.ticket_number} /> : null}
+        <Button label={t("done.another")} icon="mic" fullWidth onPress={() => router.replace("/report")} />
+      </View>
+    );
+  }
   return error ? <>{error}</> : null;
 }
 

@@ -13,10 +13,10 @@
     "newComplaint": "نئين شايڪات",
     "transcribing": "Transcribing…",
     "cancelRecording": "Cancel",
-    "retryVoice": "Try sending again",
+    "retryVoice": "وري موڪلڻ جي ڪوشش ڪريو",
     "openSettings": "Open settings",
     "timeLeft": "{{left}} left",
-    "recordingTime": "Recording {{elapsed}}, {{left}} left"
+    "recordingTime": "رڪارڊنگ {{elapsed}}، {{left}} باقي"
   },
   "readback": {
     "title": "مهرباني ڪري پنهنجي شايڪات چيڪ ڪريو",
@@ -27,25 +27,26 @@
     "movePin": "پن کي ڇڪيو يا نقشي تي ٽئپ ڪريو جيڪڏهن جڳهه صحيح ناهي.",
     "description": "ڇا داخل ڪيو ويندو",
     "anonymous": "توهان گمنام رهڻ لاءِ چيو. هي پورٽل ان جي اجازت ڏئي ٿو.",
-    "noPortal": "We could not tell which area this is. Add the city.",
+    "noPortal": "اسان اهو معلوم نه ڪري سگهليا ته هي ڪهڙو علائقو آهي. شهر جو نالو شامل ڪريو.",
     "fileForMe": "File it for me",
     "saveGoto": "Save and go to {{portal}}",
-    "saveDraft": "Save as a draft",
-    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is."
+    "saveDraft": "مسودي طور محفوظ ڪريو",
+    "movePinNudge": "پن کي صحيح گهٽيءَ تي ڇڪيو، يا نقشي تي ٽيپ ڪريو جتي مسئلو آهي."
   },
   "done": {
     "title": "ٿي ويو. توهان ايپ بند ڪري سگهو ٿا.",
     "body": "We are filling your complaint on {{portal}}. We will show you what we filled, and submit it only if you allow it.",
     "viewProgress": "ترقي ڏسو",
-    "noRouteTitle": "Saved as a draft",
-    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
+    "noRouteTitle": "مسودي طور محفوظ ٿيل",
+    "noRouteBody": "اسان اهو معلوم نه ڪري سگهليا ته هي ڪهڙو علائقو آهي. پنهنجو هنڌ شامل ڪريو ۽ ٻيهر رپورٽ ڪريو.",
+    "another": "ٻيو مسئلو رپورٽ ڪريو"
   },
   "language": {
     "label": "ٻولي",
     "change": "Change",
-    "search": "Search language",
-    "searchPlaceholder": "Type a language, for example Tamil",
-    "none": "No language matches what you typed."
+    "search": "ٻولي ڳوليو",
+    "searchPlaceholder": "ڪا ٻولي لکو، مثال طور تاملي",
+    "none": "توهان جي لکيل ٻولي سان ڪا به ٻولي نه ٿي ملي."
   },
   "category": {
     "pothole": "کڏ",
@@ -79,14 +80,14 @@
     "uploading_photo": "توهان جو فوٽو اپلوڊ ڪري رهيا آهيون",
     "needs_you": "توهان جو انتظار ڪري رهيو آهيان",
     "resumed": "جاري رکڻ",
-    "dry_run_complete": "Form filled, not submitted",
+    "dry_run_complete": "فارم ڀريو ويو آهي، جمع نه ڪيو ويو آهي",
     "submitted": "جمع ڪرايو ويو",
     "filed": "داخل ٿيل",
     "failed": "داخل نٿਾ ڪري سگهيو",
     "cancelled": "منسوخ ڪيو ويو",
     "retry_requested": "ٻيهر ڪوشش ڪري رهيو آهيان",
-    "approved": "You allowed the submit",
-    "submitting": "Submitting on the portal",
+    "approved": "توهان جمع ڪرائڻ جي اجازت ڏني",
+    "submitting": "پورٽل تي جمع ڪرائجي رهيو آهي",
     "submit_simulated": "جاچ جمع ڪرائڻ جو عمل مڪمل ٿيو. ڪجھه به جمع نه ڪيو ويو"
   },
   "portal": {
@@ -108,7 +109,7 @@
   "complaints": {
     "title": "مف جون شڪايتون",
     "empty": "اب تائين ڪا شڪايت نه آهي. رپورٽ واري ٽيب تي اسان کي ڪنهن مسئلي بابت ٻڌايو.",
-    "noChannel": "No portal chosen"
+    "noChannel": "ڪو به پورٽل چونڊيل ناهի"
   },
   "detail": {
     "back": "واپس",
@@ -126,18 +127,18 @@
     "showMore": "Show all",
     "showLess": "Show less",
     "close": "Close",
-    "fixAddress": "Fix the address",
-    "addressNow": "Address now: {{address}}",
-    "addressHelp": "Search for the street or a landmark and pick the right place.",
-    "addressNew": "New address: {{address}}",
-    "addressOutside": "This spot is outside what the agent can file, so we will save the address and you file it yourself.",
-    "saveAndRetry": "Save the address and try again",
-    "saveAddress": "Save the address",
-    "fileYourself": "Or file it yourself on {{portal}}",
-    "deleteDraft": "Delete this draft",
-    "deleteDraftTitle": "Delete this draft?",
+    "fixAddress": "پتو درست ڪريو",
+    "addressNow": "هاڻوڪو پتو: {{address}}",
+    "addressHelp": "گهٽي يا ڪنهن مشهور جڳهه جي ڳولا ڪريو ۽ صحيح هنڌ چونڊيو.",
+    "addressNew": "نئون پتو: {{address}}",
+    "addressOutside": "هي هنڌ ان حد کان ٻاهر آهي جيڪو ايجنٽ داخل ڪري سگهي ٿو، تنهن ڪري اسان پتو محفوظ ڪنداسين ۽ توهان ان کي خودڪار طريقي سان داخل ڪندا.",
+    "saveAndRetry": "پتو محفوظ ڪريو ۽ ٻيهر ڪوشش ڪريو",
+    "saveAddress": "پتو محفوظ ڪريو",
+    "fileYourself": "يا ان کي پاڻ {{portal}} تي داخل ڪريو",
+    "deleteDraft": "هي مسودو ڊيليٽ ڪريو",
+    "deleteDraftTitle": "ڇا هي مسودو ڊيليٽ ڪجي؟",
     "deleteDraftBody": "اهو منهنجون شڪايتون مان هٽايو ويو آهي. سرڪار کي ڪجھه به جمع نه ڪيو ويو.",
-    "live": "What the agent is doing now",
+    "live": "ايجنٽ هاڻي ڇا ڪري رهيو آهي",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
   "reasons": {
@@ -149,16 +150,16 @@
     "ipgrs_step2_rejected": "پورٽل درجه بندي کي قبول نه ڪيو",
     "unexpected_error": "اسان جي پاسي کان ڪجهه غلط ٿي ويو",
     "user_did_not_answer": "اسان کي اهي تفصيل وقت تي نه مليا جيڪي پورٽل کي گهربل آهن. جڏهن توهان تيار آهيو ته ٻيهر ڪوشش ڪريو ٽيپ ڪريو",
-    "job_timeout": "the portal took too long to respond",
-    "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
-    "portal_refused": "the portal did not accept the submission, so nothing was filed",
-    "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
+    "job_timeout": "پورٽل جواب ڏيڻ ۾ گهڻو وقت ورتو",
+    "worker_lost": "فائيلنگ سروس ۾ رڪاوٽ آئي",
+    "submit_mode_disabled": "حتمي جمع ڪرائڻ بند آهي، تنهن ڪري توهان جي شڪایت فائل ٿيڻ لاء تيار رهي ٿي",
+    "portal_refused": "پورٽل جمع ڪرائڻ قبول نه ڪيو، تنهن ڪري ڪجھ به فائل نه ٿيو",
+    "submit_outcome_unknown": "اسان اهو معلوم نه ڪري سگهليا ته پورٽل ان کي قبول ڪيو يا نه. شڪايت نمبر لاء پنهنجو ايس ايم ايس چيڪ ڪريو",
     "otp_rejected": "the portal did not accept the code",
-    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
-    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
-    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
-    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
+    "portal_login_required": "پورٽل چاهي ٿو ته توهان پهرين سائن ان ڪريو يا اڪائونٽ ٺاهيو، تنهن ڪري مهرباني ڪري ان کي پاڻ اتي فائل ڪريو",
+    "portal_captcha": "پورٽل ڪيپچا ٿو گهري، جيڪو صرف ڪو ماڻهو حل ڪري سگهي ٿو، تنهن ڪري مهرباني ڪري ان کي پاڻ اتي فائل ڪريو",
+    "portal_form_unclear": "اسان جو ايجنٽ هن پورٽل جي فارم کي سمجهي نه سگهيو، تنهن ڪري مهرباني ڪري ان کي پاڻ اتي فائل ڪريو",
+    "portal_not_a_complaint_form": "هن پورٽل جو صفحو ڪا شڪايت وارو فارم ناهي جنهن کي اسان جو ايجنٽ ڀري سگهي، تنهن ڪري مهرباني ڪري ان کي پاڻ اتي فائل ڪريو"
   },
   "settings": {
     "profile": "توهان جا تفصيل",
@@ -188,17 +189,17 @@
     "deleted": "توهان جو ڊيٽا ڊليٽ ڪيو ويو.",
     "account": "Account",
     "signOut": "Sign out",
-    "signedInEmail": "Signed in with {{email}}"
+    "signedInEmail": "{{email}} سان سائن ان ٿيل آهيو"
   },
   "errors": {
     "keyNotSet": "{{key}} سيٽ ٿيل ناهي، تنهن ڪري هي فيچر بند آهي. .env.example ڏسو.",
     "backendUnavailable": "بيڪ اينڊ کان سواءِ هلي رهيو آهي: {{reason}}",
-    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment.",
-    "onboarding": "Finish setting up your account first.",
-    "offline": "You are offline. Check your internet connection and try again.",
+    "dailyLimit": "توهان اڄ جي حد تائين پهچي چڪا آهيو. مهرباني ڪري ڪل ٻيهر ڪوشش ڪريو.",
+    "busy": "سروس هن وقت مصروف آهي. مهرباني ڪري ٿوري دير ۾ ٻيهر ڪوشش ڪريو.",
+    "onboarding": "پهرين پنهنجو اڪائونٽ سيٽ اپ پورو ڪريو.",
+    "offline": "توهان آف لائن آهيو. پنهنجو انٽرنيٽ ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
     "offlineTitle": "No internet",
-    "backendTitle": "The app is not fully set up"
+    "backendTitle": "ايپ مڪمل طور تي سيٽ اپ نه ٿي آهي"
   },
   "onboarding": {
     "progress": "قدم {{step}} جو {{total}}",
@@ -207,13 +208,13 @@
     "languageLead": "ايپ هن ٻولي ۾ ڳالهائي ۽ ٻڌي ٿي. توهان ان کي سيٽنگز ۾ ڪنهن به وقت تبديل ڪري سگهو ٿا.",
     "profileTitle": "توهان جا تفصيل",
     "profileLead": "شڪايتون توهان جي اصل نالي سان داخل ڪيون وينديون آهن، جيئن سرڪاري پورٽلن کي گهربل هوندو آهي. توهان انهն کي سيٽنگس ۾ تبديل ڪري سگهو ٿا.",
-    "mobileNote": "Used only to fill the portal form. The portal sends its own OTP to this number.",
+    "mobileNote": "صرف پورٽل فارم ڀرڻ لاء استعمال ٿئي ٿو. پورٽل هن نمبر تي پنهنجو او ٽي پي موڪلي ٿو.",
     "field": {
       "full_name": "پورو نالو",
       "mobile": "موبائيل نمبر",
       "email": "اي ميل",
       "city": "شهر",
-      "father_name": "Father's or spouse's name",
+      "father_name": "پيءُ يا مڙس جو نالو",
       "address": "Home address"
     },
     "error": {
@@ -222,12 +223,12 @@
     },
     "consentTitle": "ان کان اڳ جو اسان توهان جي طرفان ڪم ڪريون",
     "consent1": "اسان سرڪاري پورٽلن تي توهان جي طرفان شڪايتون داخل ڪندا آهيون، انهي نالي ۽ موبائيل نمبر کي استعمال ڪندي جيڪو توهان ڏنو.",
-    "consent2": "جيڪڏهن ڪنهن پورٽل کي اڪائونٽ جي ضرورت هجي، ته اسان توهان جي نالي تي هڪ ٺاهي سگهون ٿا ۽ توهان کي لاگ ان ڏيکاريندا آهيون.",
-    "consent3": "You see every step we take, and nothing is submitted without your permission.",
+    "consent2": "جيڪڏهن پورٽل تي لاگ ان يا ڪيپچا جي ضرورت پوي ٿي، ته اسان شڪايت تيار ڪري توهان جي حوالي ڪون ٿا ته جيئن توهان پيسٽ ڪري سگهو.",
+    "consent3": "توهان اسان جو هر قدم ڏسو ٿا، ۽ توهان جي اجازت کان سواءِ ڪجھ به جمع نٿو ڪيو وڃي.",
     "consent4": "توهان ڪنهن به وقت سيٽنگس ۾ پنهنجو سڀ ڊيٽا ختم ڪري سگهو ٿا.",
     "readFull": "پورو متن پڙھو",
     "hideFull": "پورو متن لڪايو",
-    "consentFull": "Bolo Shikayat acts as your authorised representative to file civic complaints that you confirm, on official portals such as Karnataka iPGRS. We use your name, mobile number and email only to fill those forms, store them securely, and never share them for any other purpose. We fill the form and show it to you, and submit it only if you allow it. An OTP is always typed by you. You can withdraw consent and delete your data in Settings.",
+    "consentFull": "Bolo Shikayat توهان جي بااختيار نمائندي طور ڪم ڪري ٿو ته جيئن اهي شڪايتون سرڪاري پورٽلن جهڙوڪ Karnataka iPGRS تي فائيل ڪجن جن جي توهان تصديق ڪريو ٿا. اسان توهان جو نالو، موبائيل نمبر ۽ اي ميل صرف اهي فارم ڀرڻ لاء استعمال ڪندا آهيون، انهن کي محفوظ طريقي سان اسٽور ڪندا آهيون، ۽ ڪنهن ٻئي مقصد لاء ڪڏهن به شيئر نه ڪندا آهيون. اسان فارم ڀريون ٿا ۽ توهان کي ڏيکاريون ٿا، ۽ صرف ان صورت ۾ جمع ڪرايون ٿا جڏهن توهان اجازت ڏيو. هڪ او ٽي پي هميشه توهان طرفان داخل ڪيو ويندو آهي. توهان سيٽنگس ۾ رضامندي واپس وٺي سگهو ٿا ۽ پنهنجو ڊيٽا ڊيليٽ ڪري سگهو ٿا.",
     "consentCheck": "مان متفق آهيان ته Bolo Shikayat منهنجي طرفان شڪايتون داخل ڪري سگهي ٿو جيئن بيان ڪيو ويو آهي.",
     "agree": "متفق ٿيو ۽ اڳتي وڌو",
     "permissionCount": "اجازت {{n}} جو {{total}}",
@@ -239,18 +240,18 @@
     },
     "allow": "اجازت ڏيو",
     "notNow": "هاڻي نه",
-    "permissionNote": "Allow what you are comfortable with. You can change any of these later in Settings.",
+    "permissionNote": "جنهن سان توهان آرامده آهيو سا اجازت ڏيو. توهان انهن مان ڪنهن کي به بعد ۾ سيٽنگس ۾ تبديل ڪري سگهو ٿا.",
     "againTitle": "تعارف",
     "again": "تعارف ٻيهر ڏيکاريو",
     "optional": "optional",
-    "emailNote": "From your sign-in.",
-    "mobileTaken": "This mobile number already belongs to another account.",
-    "permissionsTitle": "Allow what the app needs",
-    "finish": "Continue to the app",
-    "watchDemo": "Watch a one-minute demo first",
+    "emailNote": "توهان جي سائن ان مان.",
+    "mobileTaken": "هي موبائيل نمبر پهريان ئي ڪنهن ٻئي اڪائونٽ سان لاڳاپيل آهي.",
+    "permissionsTitle": "سا اجازت ڏيو جنهن جي ايپ کي ضرورت آهي",
+    "finish": "ايپ ڏانهن جاري رکو",
+    "watchDemo": "پهرين هڪ منٽ جي ڊيمو ڏسو",
     "backToSetup": "Back to setup",
-    "tickFirst": "Tick the box to agree first.",
-    "fatherNote": "Government portals ask for this on most complaints. We keep it only for your next one."
+    "tickFirst": "پهرين اتفاق ڪرڻ لاء دٻي تي ٽِڪ ڪريو.",
+    "fatherNote": "سرڪاري پورٽل اڪثر شڪايتن تي هن جي گهرج ڪن ٿا. اسان ان کي صرف توهان جي ايندڙ شڪايت لاء رکون ٿا."
   },
   "push": {
     "needsInfoTitle": "اسان کي توهان کان هڪ تفصيل گهرجي",
@@ -258,17 +259,17 @@
     "otpTitle": "پنهنجو OTP داخل ڪريو",
     "otpBody": "پورٽل توهان جي موبائيل تي هڪ OTP موڪليو. ان کي داخل ڪرڻ لاءِ ٽيپ ڪريو.",
     "otpPracticeTitle": "مشقي OTP",
-    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
-    "doneTitle": "Test run finished",
+    "otpPracticeBody": "ڊيمو: پورٽل ڪو به ايس ايم ايس نه موڪليو، تنهن ڪري ڪي به 5 انگ لکو. حڪومت کي ڪجھ به نه ٿو موڪليو وڃي.",
+    "doneTitle": "ٽيسٽ رن مڪمل ٿيو",
     "doneBody": "سرڪար کي ڪجھه به جمع نه ڪيو ويو. ڏسڻ لاءِ ٽॅप ڪريو.",
     "failedTitle": "اسان توهان جي شڪايت داخل نه ڪري سگهليا",
     "failedBody": "اهو ڏسڻ لاءِ ٽيپ ڪريو ته ڇو ۽ ٻيهر ڪوشش ڪريو.",
-    "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
-    "approvalTitle": "Check before we submit",
-    "approvalBody": "We filled the portal form. Open it, check it and allow the submit.",
-    "submittedTitle": "Your complaint is submitted",
-    "submittedBody": "Tap to see your grievance number.",
+    "noAnswerTitle": "اسان انتظار ڪرڻ بند ڪيو",
+    "noAnswerBody": "اسان کي وقت تي توهان جو جواب نه مليو، تنهن ڪري اسان روڪي پياسين. تيار ٿيڻ تي ٻيهر ڪوشش ڪرڻ لاء ٽيپ ڪريو.",
+    "approvalTitle": "جمع ڪرائڻ کان پهريان چيڪ ڪريو",
+    "approvalBody": "اسان پورٽل فارم ڀريو آهي. ان کي کوليو، چيڪ ڪريو ۽ جمع ڪرائڻ جي اجازت ڏيو.",
+    "submittedTitle": "توهان جي شڪايت جمع ٿي چڪي آهي",
+    "submittedBody": "پنهنجو شڪايت نمبر ڏسڻ لاء ٽيپ ڪريو.",
     "unknownTitle": "Check your SMS"
   },
   "needsYou": {
@@ -306,17 +307,17 @@
     },
     "sendCode": "Send code",
     "sendAgain": "Send again",
-    "otpInvalid": "Enter the 4 to 8 digits from the SMS.",
-    "otpSent": "Code sent to the agent. Waiting for the portal to accept it.",
-    "sentApproval": "Approved. Next the portal sends a code to your mobile.",
-    "offlineTitle": "The agent could not be reached",
-    "expiredTitle": "This request has closed",
+    "otpInvalid": "SMS مان 4 کان 8 انگ داخل ڪريو.",
+    "otpSent": "ڪوڊ ايجنٽ ڏانهن موڪليو ويو. پورٽل جي قبول ڪرڻ جو انتظار آهي.",
+    "sentApproval": "منظور ٿيل. اڳتي پورٽل توهان جي موبائيل تي ڪوڊ موڪليندو.",
+    "offlineTitle": "ايجنٽ سان رابطو نه ٿي سگهيو",
+    "expiredTitle": "هي درخواست بند ٿي وئي آهي",
     "openUntil": "The portal form stays open until about {{time}}.",
-    "closingIn": "The form closes in {{seconds}} s",
-    "mayHaveClosed": "The form may have closed. If you see Not filed, tap Try again.",
-    "noCodeTitle": "Did not get the code?",
+    "closingIn": "فارم {{seconds}} سيڪنڊن ۾ بند ٿئي ٿو",
+    "mayHaveClosed": "فارم بند ٿي چڪو هوندو. جيڪڏهن توهان کي غير داخل ٿيل نظر اچي، ته ٻيهر ڪوشش ڪريو تي ٽيپ ڪريو.",
+    "noCodeTitle": "ڪوڊ نه مليو؟",
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
-    "restart": "Start again with a new code",
+    "restart": "نئين ڪوڊ سان ٻيهر شروع ڪريو",
     "restartTitle": "Start again?",
     "restartBody": "هي موجوده پورٽل فارم بند ڪري ٿو ۽ ٻيهر شروع ڪري ٿو. پورٽل هڪ نئون ڪوڊ موڪلي ٿو، ۽ توهان هڪ ڀيرو ٻيهر چيڪ ۽ منظور ڪريو ٿا. سرڪار کي ڪجھه به جمع نه ڪيو ويو آهي.",
     "restartYes": "Start again"
@@ -325,10 +326,9 @@
     "how": "اهو ڪ πως ڪم ڪري ٿو",
     "languages": "زبانون",
     "kicker": "هندستان جي هر شهر لاءِ",
-    "title": "Speak your problem. We turn it into a complaint.",
-    "body": "Tell us about a pothole, garbage or a broken streetlight in your own language, by voice or text. We write the complaint, find the right portal and show you every step.",
+    "title": "रستو خراب آهي؟ بس ٻڌايو.",
+    "body": "ڪچرو، اونداها اسٽريٽ بتيون، کڏا، پاڻي جون ليڪون: پنهنجي ٻوليءَ ۾ ٻڌايو. بولو شڪايت لکي ٿو، توهان جو شهر يا رياست جو پورٽل ڳولي ٿو ۽ توهان جي سامهون فارم پر ڪري ٿو.",
     "cta": "مسئلو رپورٽ ڪريو",
-    "ctaSecondary": "ڏسو ته اهو ڪيئن ڪم ڪري ٿو",
     "howTitle": "اهو ڪيئن ڪم ڪري ٿو",
     "step1Title": "اسان کي ٻڌايو",
     "step1Body": "مائڪ تي ٽيپ ڪريو ۽ ڳالهايو، يا ٽائپ ڪريو. 23 زبانن مان ڪا به، انگريزي يا هندي سان گڏيل، ٺيڪ آهي.",
@@ -342,7 +342,7 @@
     "f1Title": "توهان جا لفظ، توهان جي ٻولي",
     "f1Body": "انگريزي ۽ هندستان جي 22 شيڊول زبانن لاءِ سروم AI طرفان تقرير جي سڃاڻپ.",
     "f2Title": "توهان کان سواءِ ڪجهه به داخل نه ڪيو ويو",
-    "f2Body": "You confirm every complaint and allow every submit. OTPs go straight to the form and are never stored.",
+    "f2Body": "توهان هر شڪايت جي تصديق ڪريو ٿا ۽ هر جمع ڪرائڻ جي اجازت ڏيو ٿا. OTP سڌو سنئون فارم ڏانهن وڃن ٿا ۽ ڪڏهن به محفوظ نه ڪيا ويندا آهن.",
     "f3Title": "هر قدم ڏسو",
     "f3Body": "حقيقي وقت جي ترقي، اسڪ린 شاٽ جي طور تي ڀريل فارم، ۽ سادي سبب جيڪڏهن ڪجهه ناڪام ٿئي ٿو.",
     "f4Title": "ڊزائن طرفان خانگي",
@@ -350,18 +350,34 @@
     "languagesTitle": "پنهنجي ٻوليءَ ۾ ڳالهايو",
     "languagesBody": "ايپ، ايجنٽ ۽ تقرير جي سڃاڻپ سڀ انهن ٻولين ۾ ڪم ڪن ٿا.",
     "finalTitle": "پنهنجي گهٽي ۾ ڪو مسئلو ڏٺو؟",
-    "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
-    "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
+    "finalBody": "اسان کي ٻڌائڻ ۾ لڳ ڀڳ هڪ منٽ لڳندو آهي. ان کي هتي ويب تي يا اينڊرائيڊ ايپ ۾ استعمال ڪريو.",
+    "footer": "Bolo Shikayat هڪ آزاد کليل ذريعو پروجيڪٽ آهي، ڪا سرڪاري خدمت ناهي. شڪايتون توهان جي نالي تي سرڪاري پورٽلن تي جمع ڪيون وينديون آهن، صرف توهان جي اجازت کان پوءِ.",
     "source": "سورس ڪوڊ",
     "testBody": "توهان هر شيءِ جي ڪوشش ڪري سگهو ٿا. ايجنٽ پورٽل جو فارم ڀري ٿو ۽ جمع ڪرائڻ کان پهريان بيهي ٿو.",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
-    "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
-    "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
-    "languagesCount": "{{n}} languages in all."
+    "sampleUser": "بس اسٽينڊ جي ويجهو چار ڏينهن کان ڪچرو نه کنيو ويو آهي.",
+    "sampleAgent": "سمجهي ويس. هي توهان جي شهر جي ڪارپوريشن ڏانهن وڃي ٿو. ڇا مان ان کي داخل ڪريان؟",
+    "languagesCount": "مجموعي طور تي {{n}} زبانون.",
+    "promise": "آواز يا متن. جيستائين توهان ها نه چئو، ڪجھ به جمع نه ڪيو ويندو.",
+    "statLanguages": "ٻوليون",
+    "statPortals": "سرڪاري وسيلا",
+    "statSubmits": "توهان جي اجازت کان سواءِ جمع نٿو ٿئي",
+    "sampleStep1": "صحيح پورٽل ملي ويو",
+    "sampleStep2": "توهان جي سامهون فارم ڀريو ويو",
+    "usesTitle": "هڪ آواز. هر شهري مسئلو.",
+    "usesLead": "شروع ڪرڻ لղ لاءِ هڪ تي ٽيپ ڪريو. ان طريقي سان چئو جيئن توهان ڪنهن پاڙيسري کي چوندا.",
+    "use": {
+      "garbage": "”ڪچري جي گاڏي سڄو هفتو نه آئي آهي.“",
+      "streetlight": "”اسڪول جي ٻاهرئين اسٽريٽ بتي خراب آهي.“",
+      "pothole": "”فلائي اوور جي ويجهو کڏي جي ڪري سائيڪلون πεن ٿيون.“",
+      "water_supply": "”ڪلهه کان اسان جي گهٽيءَ ۾ پاڻي ناهي.“",
+      "drainage": "”نالو بند آهي ۽ روڊ تي پاڻي στεل آهي.“",
+      "illegal_dumping": "”ڪو ماڻهو خالي پلاٽ تي ملبو اڇلائي رهيو آهي.“"
+    }
   },
   "otp": {
-    "requestClosed": "This code request has closed. Go back and start again.",
-    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+    "requestClosed": "هي ڪوڊ جي درخواست بند ٿي وئي آهي. واپس وڃو ۽ ٻيهر شروع ڪريو.",
+    "workerUnreachable": "اسان فائلिنگ سروس تائين پهچي نه سگهياسين، تنهن ڪري توهان جو ڪوڊ استعمال نه ڪيو ويو. مهرباني ڪري ٻيهر ڪوشش ڪريو."
   },
   "ticket": {
     "reference": "Bolo reference",
@@ -369,210 +385,211 @@
     "copy": "Copy",
     "copied": "Copied",
     "share": "Share",
-    "shareText": "My complaint on Bolo Shikayat. Bolo reference: {{ref}}"
+    "shareText": "Bolo Shikayat تي منهنجي شڪايت. Bolo حوالو: {{ref}}"
   },
   "loc": {
-    "locating": "Finding your location…",
-    "denied": "Location is off. Search for the address instead, or turn location on in settings.",
-    "unavailable": "We could not get your location. Try again, or search for the address.",
+    "locating": "توهان جو مقام ڳولهي رهيو آهي…",
+    "denied": "مقام بند آهي. ان جي بدران ايڊريس ڳولھيو، يا سيٽنگس ۾ مقام آن ڪريو.",
+    "unavailable": "اسان توهان جو مقام حاصل نه ڪري سگهياسين. ٻيهر ڪوشش ڪريو، يا ايڊريس ڳولھيو.",
     "retry": "Try again",
     "openSettings": "Open settings",
     "searchAddress": "Search address",
-    "searchLabel": "Search for an address",
-    "searchPlaceholder": "Type street, area or landmark",
-    "searchHint": "Type at least 3 letters",
-    "noResults": "No matching places found.",
-    "searchBusy": "Search is busy. Please try again in a moment.",
-    "searchRateLimited": "Too many searches. Please wait a little and try again.",
-    "searchFailed": "Search did not work. Check your connection and try again.",
-    "pickSuggestion": "Use this place: {{label}}",
-    "accuracy": "Accurate to about {{m}} m",
+    "searchLabel": "ايڊريس ڳولھيو",
+    "searchPlaceholder": "رستو، علائقو يا لينڊ مارڪ ٽائپ ڪريو",
+    "searchHint": "گهٽ ۾ گهٽ 3 اکر ٽائپ ڪريو",
+    "noResults": "ڪو به ملندڙ هنڌ نه مليو.",
+    "searchBusy": "ڳولا مصروف آهي. مهرباني ڪري ٿوري دير ۾ ٻيهر ڪوشش ڪريو.",
+    "searchRateLimited": "تمام گهڻيون ڳولاهايون. مهرباني ڪري ٿورو انتظار ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+    "searchFailed": "ڳولا ڪم نه ڪيو. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+    "pickSuggestion": "هي هنڌ استعمال ڪريو: {{label}}",
+    "accuracy": "تقريبن {{m}} ميٽر تائين درست",
     "ward": "Ward: {{ward}}",
-    "confirmBlocked": "Confirm is off because this area is not supported yet.",
-    "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin",
-    "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "confirmBlocked": "تصديق بند آهي ڇاڪਾڻ ته هي علائقو اڃا تائين سپورٽ نه ڪيو ويو آهي.",
+    "mapOffline": "نقشو لوڊ نه ٿي سگهيو. پنهنجو انٽرنيٽ ڪنيڪشن چيڪ ڪريو.",
+    "mapLabel": "شڪايت جي مقام پن سان نقشو",
+    "outsideTitle": "هي هنڌ هندستان کان ٻاهر آهي",
+    "outsideBody": "اسان صرف هندستان جي هنڌن سان مدد ڪري سگهون ٿا. اتي هڪ ايڊريس ڳولھيو.",
     "yourLocation": "Your location",
     "searching": "Searching"
   },
   "phone": {
-    "title": "Verify your phone",
-    "lead": "Verify your number to keep your complaints safe. If you lose this phone or clear the app, sign in with the same number to get them back.",
+    "title": "پنهنجو فون تصديق ڪريو",
+    "lead": "پنهنجون شڪايتون محفوظ رکڻ لاءِ پنهنجو نمبر تصديق ڪريو. جيڪڏهن توهان هي فون χوئي ڇڏيو يا ايپ صاف ڪريو ٿا، ته انهن کي واپس حاصل ڪرڻ لاءِ ساڳئي نمبر سان سائن ان ڪريو.",
     "verifiedTitle": "Phone verified",
-    "verifiedBody": "Your complaints are saved to {{mobile}}. Sign in with this number on a new phone to get them back.",
+    "verifiedBody": "توهان جون شڪايتون {{mobile}} تي محفوظ ٿيل آهن. انهن کي واپس حاصل ڪرڻ لاءِ نئين فون تي هن نمبر سان سائن ان ڪريو.",
     "numberLabel": "Mobile number",
-    "countryCode": "Country code plus 91",
+    "countryCode": "ملڪ جو ڪوڊ پلس 91",
     "sendCode": "Send code",
     "sending": "Sending...",
-    "codeSent": "We sent a 6-digit code to {{mobile}}.",
+    "codeSent": "اسان {{mobile}} تي 6 عددي ڪوڊ موڪليو آهي.",
     "codeLabel": "6-digit code",
     "verify": "Verify",
     "verifying": "Verifying...",
     "resend": "Resend code",
-    "resendIn": "Resend in {{s}} s",
+    "resendIn": "{{s}} سيڪنڊن ۾ ٻيهر موڪليو",
     "changeNumber": "Change number",
-    "cooldownNote": "You can ask for a new code every {{s}} seconds.",
-    "needsBuild": "Phone verification needs the Android app build. It is not available in Expo Go or this preview.",
-    "notConfigured": "Phone verification is not set up in this build.",
-    "switchTitle": "Use your saved account?",
-    "switchBody": "This number already has an account. If you continue, complaints on this phone that are not saved to a number will be left behind.",
+    "cooldownNote": "توهان هر {{s}} سيڪنڊن بعد نئين ڪوڊ لاءِ پڇي سگهو ٿا.",
+    "needsBuild": "فون جي تصديق لاءِ اينڊرائيڊ ايپ بلڊ گهرجي. اهو ايڪسپو گو يا هن پريوو ۾ دستياب ناهي.",
+    "notConfigured": "فون جي تصديق هن بلڊ ۾ سيٽ اپ نه ڪئي وئي آهي.",
+    "switchTitle": "توهان جو محفوظ ڪيل اڪائونٽ استعمال ڪيو وڃي؟",
+    "switchBody": "هن نمبر تي پهريان ئي اڪائونٽ موجود آهي. جيڪڏهن توهان جاري رکو ٿا، ته هن فون تي شڪايتون جيڪي نمبر تي محفوظ نه آهن، اهي پوئتي رهجي وينديون.",
     "switchCancel": "Cancel",
     "switchConfirm": "Continue",
-    "linked": "Phone verified. Your complaints are now saved to this number.",
-    "recovered": "Welcome back. Your complaints are restored.",
+    "linked": "فون تصديق ٿي ويو. توهان جون شڪايتون هاڻي هن نمبر تي محفوظ آهن.",
+    "recovered": "واپس اچڻ تي خيرمقدم. توهان جون شڪايتون بحال ٿي ويون آهن.",
     "verifyNow": "Verify now",
     "hide": "Hide",
     "error": {
-      "invalid_number": "Enter a valid 10-digit Indian mobile number.",
-      "invalid_code": "That code is not right. Check it and try again.",
-      "code_expired": "The code expired. Send a new one.",
-      "too_many_requests": "Too many tries. Please wait a while and try again.",
-      "network": "No connection. Check your internet and try again.",
-      "needs_native_build": "Phone verification needs the Android app build.",
-      "not_configured": "Phone verification is not set up in this build.",
-      "no_pending_code": "Send a code first.",
-      "rate_limited": "Too many attempts today. Try again tomorrow.",
-      "invalid_token": "We could not confirm this number. Send a new code.",
-      "already_permanent": "This account is already tied to another number.",
-      "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
-      "failed": "Something went wrong. Please try again."
+      "invalid_number": "هڪ صحيح 10 عددي هندستاني موبائيل نمبر داخل ڪريو.",
+      "invalid_code": "اهو ڪوڊ صحيح ناهي. ان کي چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+      "code_expired": "ڪوڊ جي مدت ختم ٿي ગઈ. نئون موڪليو.",
+      "too_many_requests": "تمام گهڻيون ڪوششون. مهرباني ڪري ٿورو انتظار ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+      "network": "ڪو ڪنيڪشن ناهي. پنهنجو انٽرنيٽ چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+      "needs_native_build": "فون جي تصديق لاءِ اينڊرائيڊ ايپ بلڊ گهرجي.",
+      "not_configured": "فون جي تصديق هن بلڊ ۾ سيٽ اپ نه ڪئي وئي آهي.",
+      "no_pending_code": "پهرين ڪوڊ موڪليو.",
+      "rate_limited": "اڄ تمام گهڻيون ڪوششون. ڪالهه ٻيهر ڪوشش ڪريو.",
+      "invalid_token": "اسان هن نمبر جي تصديق نه ڪري سگهياسين. نئون ڪوڊ موڪليو.",
+      "already_permanent": "هي اڪائونٽ پهريان ئي ٻئي نمبر سان ڳنڍيل آهي.",
+      "verifier_unavailable": "تصديق هن وقت مصروف آهي. هڪ منٽ ۾ ٻيهر ڪوشش ڪريو.",
+      "failed": "ڪجهه غلط ٿي ويو. مهرباني ڪري ٻيهر ڪوشش ڪريو."
     }
   },
   "handoff": {
-    "title": "File this on {{portal}}",
-    "untested": "We have not tested this portal's form.",
-    "login": "You will need to sign in or create an account there.",
-    "steps": "The portal asks you for: {{steps}}",
-    "place": "Location: {{place}}",
-    "copy": "Copy complaint text",
+    "title": "هن کي {{portal}} تي فائل ڪريو",
+    "untested": "اسان هن پورٹل جو فارم چيڪ نه ڪيو آهي.",
+    "login": "توهان کي اتي سائن ان ڪرڻو پوندو يا اڪائونٽ ٺاهڻو پوندو.",
+    "steps": "پورٽل توهان کان پڇي ٿو: {{steps}}",
+    "place": "هنڌ: {{place}}",
+    "copy": "شڪايت جو متن ڪاپي ڪريو",
     "copied": "Copied",
-    "share": "Share complaint text",
-    "open": "Open the portal",
+    "share": "شڪايت جو متن شيئر ڪريو",
+    "open": "پورٽل کوليو",
     "view": "See complaint",
-    "opensNew": "Opens the portal in a new tab"
+    "opensNew": "پورٽل کي نئين ٽيب ۾ کوليندو آهي"
   },
   "auth": {
     "signIn": "Sign in",
     "signUp": "Sign up",
     "signInTitle": "Welcome back",
-    "signInLead": "Sign in to report a problem.",
-    "signUpTitle": "Create your account",
-    "signUpLead": "Anyone can sign up. Next we show you around and ask for a few details.",
-    "haveAccount": "Already have an account? Sign in",
-    "noAccount": "New here? Sign up",
+    "signInLead": "مسئلو رپورٽ ڪرڻ لاءِ سائن ان ڪريو.",
+    "signUpTitle": "پنهنجو اڪائونٽ ٺاهيو",
+    "signUpLead": "ڪو به سائن اپ ڪري سگهي ٿو. اڳتي اسان توهان کي گهمائينداسين ۽ ڪجھ تفصيل پڇنداسين.",
+    "haveAccount": "پهرين کان اڪائونٽ آهي؟ سائن ان ڪريو",
+    "noAccount": "هتي نوان آهيو؟ سائن اپ ڪريو",
     "home": "Home",
-    "google": "Continue with Google",
-    "googleOff": "Google sign-in is being set up. Please use your e-mail for now.",
+    "google": "گوگل سان جاري رکੋ",
+    "googleOff": "گوگل سائن ان تيار ٿي رهيو آهي. مهرباني ڪري هن وقت پنهنجو اي ميل استعمال ڪريو.",
     "or": "or",
     "email": "Email",
     "password": "Password",
-    "passwordHint": "At least {{n}} characters.",
+    "passwordHint": "گهٽ ۾ گهٽ {{n}} اکر.",
     "createAccount": "Create account",
-    "checkEmail": "We sent a link to {{email}}. Open it to finish signing up.",
+    "checkEmail": "اسان {{email}} تي هڪ لنڪ موڪلي آهي. سائن اپ مڪمل ڪرڻ لاءِ ان کي کوليو.",
     "error": {
-      "credentials": "Wrong email or password.",
-      "unconfirmed": "Please open the link we e-mailed you first.",
-      "exists": "This email already has an account. Sign in instead.",
-      "weak": "Choose a longer or harder password.",
-      "rate": "Too many tries. Please wait a few minutes.",
-      "email": "Please check your email address.",
-      "emailBlocked": "We cannot send email to this address yet. Use Google or ask the team.",
-      "failed": "Sign-in did not work. Please try again."
+      "credentials": "غلط اي ميل يا پاسورڊ.",
+      "unconfirmed": "مهرباني ڪري پهرين اها لنڪ کوليو جيڪا اسان توهان کي اي ميل ڪئي هئي.",
+      "exists": "هن اي ميل تي اڳ ۾ ئي هڪ اڪائونٽ موجود آهي. ان جي بدران سائن ان ڪريو.",
+      "weak": "وڌيڪ يا ڏکيو پاسورڊ چونڊيو.",
+      "rate": "تمام گهڻيون ڪوششون. مهرباني ڪري ڪجھ منٽ انتظار ڪريو.",
+      "email": "مهرباني ڪري پنهنجو اي ميل پتو چيڪ ڪريو.",
+      "emailBlocked": "اسان اڃا تائين هن اي ميل تي ميसेज نٿا موڪلي سگهون. گوگل استعمال ڪريو يا ٽيم کان پڇو.",
+      "failed": "سائن ان ڪم نه ڪيو. مهرباني ڪري ٻيهر ڪوشش ڪريو."
     },
-    "needEmail": "Enter a valid email address first.",
-    "needPassword": "Enter a password of at least {{n}} characters.",
-    "terms": "You will see every step, and nothing is submitted without your permission."
+    "needEmail": "پهرين صحيح اي ميل پتو داخل ڪريو.",
+    "needPassword": "گهٽ ۾ گهٽ {{n}} اکرن جو پاسورڊ داخل ڪريو.",
+    "terms": "توهان هر قدم ڏسندا، ۽ توهان جي اجازت کان سواءِ ڪجھ به جمع نه ڪيو ويندو."
   },
   "tour": {
     "badge": "Demo",
-    "progress": "{{step}} of {{total}}",
+    "progress": "{{total}} مان {{step}}",
     "skip": "Skip demo",
     "next": "Next",
-    "start": "Set up my account",
+    "start": "منهنجو اڪائونٽ سيٽ اپ ڪريو",
     "finish": "Finish demo",
-    "speakTitle": "Tell us the problem",
-    "speakBody": "Tap the mic and speak, or type. The assistant replies in your language.",
-    "placeTitle": "Share the place",
-    "placeBody": "Your location appears on the map. Drag the pin if the spot is not exact.",
-    "checkTitle": "Check and confirm",
-    "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
-    "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
-    "trackTitle": "Follow it",
-    "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
-    "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
-    "agentSays": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
-    "summary": "Large pothole near Domlur flyover",
-    "description": "A large pothole on 100 Feet Road near Domlur flyover is a risk to two-wheelers.",
-    "address": "100 Feet Road, near Domlur flyover, Bengaluru",
-    "showLocation": "Show my location on the map",
-    "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
+    "speakTitle": "اسان کي مسئلو ٻڌايو",
+    "speakBody": "مائڪ تي ٽॅप ڪريو ۽ ڳالهايو، يا لکو. اسسٽنٽ توهان جي ٻولي ۾ جواب ڏئي ٿو.",
+    "placeTitle": "هنڌ شيئر ڪريو",
+    "placeBody": "توهان جو هنڌ نقشي تي ظاهر ٿئي ٿو. جيڪڏهن هنڌ صحيح نه آهي ته پن کي ڇڪيو.",
+    "checkTitle": "چيڪ ڪريو ۽ تصديق ڪريو",
+    "checkBody": "پنهنجي شڪايت، هنڌ ۽ پورٽل پڙهو. جيستائين توهان تصديق نه ڪندا تستائين ڪجھ به محفوظ نه ٿيندو.",
+    "savedTitle": "پنهنجو حوالو رکو",
+    "savedBody": "جتي اسان سرڪاري پورٽل ڀري سگهون ٿا، اسان ائين ڪندا آهيون، توهان کي هر قدر ڏيکاريندا آهيون ۽ صرف تڏهن جمع ڪندا آهيون جڏهن توهان اجازت ڏيو. نه ته توهان کي صحيح پورٽل ۽ توهان جو متن اتي داخل ڪرڻ لاءِ ملندو.",
+    "trackTitle": "ان جو تعاقب ڪريو",
+    "trackBody": "منهنجون شڪايتون تحت پنهنجون شڪايتون ڏسو. جڏهن ڪنهن تفصيل جي ضرورت هوندي آهي ته اسان توهان کي ٻڌائيندا آهيون.",
+    "userSays": "بس اسٽينڊ جي ويجهو چار ڏينهن کان ڪچرو نه کنيو ويو آهي.",
+    "agentSays": "مون سمجهيو: بس اسٽينڊ جي ويجهو ڪچرو نه گڏ ڪيو ويو. ڇا مان شڪايت تيار ڪريان؟",
+    "summary": "بس اسٽينڊ جي ويجهو ڪچرو گڏ نه ڪيو ويو",
+    "description": "بس اسٽينڊ جي ويجهو چار ڏينهن کان ڪچرو نه کنيو ويو آهي ۽ روڊ تي پکڙجي رهيو آهي.",
+    "address": "بس اسٽينڊ روڊ، گاندھی پورم، ڪمبتور",
+    "showLocation": "نقشي تي منهنجو هنڌ ڏيکاريو",
+    "locationFailed": "اسان توهان جو هنڌ حاصل نه ڪري سگهtuk. هنڌ تائين پهچ جي اجازت ڏيو، يا نموني سان جاري رکو."
   },
   "approval": {
-    "live": "Real submission: this files a complaint with the government in your name. We cannot withdraw it for you.",
-    "otpNext": "If you allow it, the portal sends an OTP to your mobile. Enter it here to finish.",
+    "live": "حقيقي جمع ڪرائڻ: هي توهان جي نالي تي سرڪار وٽ شڪايت داخل ڪري ٿو. اسان ان کي توهان جي لاءِ واپس نٿا وٺي سگهون.",
+    "otpNext": "جيڪڏهن توهان اجازت ڏيو ٿا، ته پورٽل توهان جي موبایل تي OTP موڪلي ٿو. ان کي مڪمل ڪرڻ لاءِ هتي داخل ڪريو.",
     "otpNextRehearsal": "If you allow it, we ask for a practice OTP and finish the test run.",
     "submit": "Submit complaint",
-    "picture": "See the filled form",
+    "picture": "ڀريل فارم ڏسو",
     "yes": "Yes",
     "field": {
-      "name": "Name",
-      "mobile": "Mobile number",
-      "gender": "Gender",
-      "fatherSpouse": "Father's or spouse's name",
-      "anonymous": "Anonymous",
-      "description": "Complaint",
-      "address": "Address of the problem",
-      "pincode": "PIN code",
-      "district": "District",
-      "taluk": "Taluk",
-      "department": "Department",
-      "category": "Category",
-      "officer": "Officer"
+      "name": "نالو",
+      "mobile": "موبائيل نمبر",
+      "gender": "جنس",
+      "fatherSpouse": "پيءُ يا مڙس جو نالو",
+      "anonymous": "گمنام",
+      "description": "شڪايت",
+      "address": "مسئلي جو پتو",
+      "pincode": "پن ڪوڊ",
+      "district": "ضلعو",
+      "taluk": "تعلقو",
+      "department": "محکمو",
+      "category": "زمرو",
+      "officer": "افسر"
     },
-    "liveTitle": "This files a real complaint",
-    "submitTest": "Approve the test run",
-    "keepDraft": "Keep as draft",
+    "liveTitle": "هي هڪ حقيقي شڪايت داخل ڪري ٿو",
+    "submitTest": "ٽيسٽ رن جي منظوري ڏيو",
+    "keepDraft": "مسودو رکو",
     "keepDraftHint": "ايجنٽ کي روڪي ٿو. ڪجھه به جمع نه ڪيو ويو. شڪايت منهنجون شڪايتون ۾ مسودعي طور رهي ٿي.",
-    "cancel": "Cancel this complaint",
-    "cancelHint": "Asks you to confirm first",
-    "cancelTitle": "Cancel this complaint?",
+    "cancel": "هن شڪايت کي رد ڪريو",
+    "cancelHint": "پهرين تصديق ڪرڻ لاء پڇي ٿو",
+    "cancelTitle": "هي شڪايت رد ڪريون؟",
     "cancelBody": "هي ايجنٽ کي روڪي ٿو، پورٽل فارم بند ڪري ٿو ۽ منهنجون شڪايتون مان شڪايت هٽائي ٿو. سرڪار کي ڪجھه به جمع نه ڪيو ويو.",
-    "cancelYes": "Cancel the complaint",
-    "cancelNo": "Go back",
+    "cancelYes": "شڪايت رد ڪريو",
+    "cancelNo": "واپس وڃو",
     "group": {
       "you": "Your details",
-      "problem": "The problem",
-      "portal": "How the portal files it"
+      "problem": "مسئلو",
+      "portal": "پورٽل ان کي ڪيئن داخل ڪري ٿو",
+      "form": "پورٽل جي فارم ۾"
     },
-    "pictureAlt": "Picture of the filled portal form",
-    "pictureOpen": "Open the picture full size"
+    "pictureAlt": "ڀريل پورٽل فارم جي تصوير",
+    "pictureOpen": "تصوير مڪمل سائيز ۾ کوليو"
   },
   "plan": {
     "agent": {
-      "title": "Bolo files this for you on {{portal}}",
+      "title": "Bolo هي توهان جي لاءِ {{portal}} تي داخل ڪري ٿو",
       "body": "The agent fills in the portal form, shows you every value and a picture of it, and submits only after you say yes."
     },
     "you": {
-      "title": "You file this yourself on {{portal}}"
+      "title": "توهان هي پنهنجو پاڻ {{portal}} تي داخل ڪريو ٿا"
     },
     "nobody": {
-      "title": "We have no portal for this yet",
-      "body": "We could not tell which area this is. Add the city and we will choose the portal."
+      "title": "هن لاءِ اسان وٽ اڃا ڪو پورٽل ناهي",
+      "body": "اسان اهو نه ٻڌائي سگهياسين ته اهو ڪهڙو علائقو آهي. شهر شامل ڪريو ۽ اسان پورٽل چونڊينداسين."
     },
     "reason": {
       "category": "The Bolo agent can only file potholes in Bengaluru for now. It does not guess a department for a {{category}} complaint.",
       "area": "The Bolo agent only files in Bengaluru for now.",
       "gap": "We could not match this spot to a Bengaluru ward, so the agent cannot file it yet. The pin may only need a small move onto the street. You can also file it yourself."
     },
-    "adjustPin": "Adjust the pin"
+    "adjustPin": "پن کي درست ڪريو"
   },
   "progress": {
     "stepState": {
-      "done": "done",
+      "done": "ٿي ويو",
       "now": "now",
-      "later": "not yet"
+      "later": "اڃا نه"
     },
     "gov": {
       "pending": "جيستائين توهان ها نه چئو ڪجھه به جمع نه ٿيندو.",
@@ -584,12 +601,12 @@
     },
     "phase": {
       "ready": {
-        "title": "Ready to be filed"
+        "title": "داخل ڪرڻ لاءِ تيار"
       },
       "queued": {
         "title": "Waiting for the Bolo agent to pick this up",
         "next": "The agent opens the portal and fills in the form.",
-        "eta": "Usually within a minute."
+        "eta": "عام طور تي هڪ منٽ اندر."
       },
       "offline": {
         "title": "Our filing agent is offline right now",
@@ -598,7 +615,7 @@
       "filling": {
         "title": "The Bolo agent is filling in the form",
         "next": "Then it shows you everything it filled and asks before submitting.",
-        "eta": "About 1 to 3 minutes."
+        "eta": "لڳ ڀڳ 1 کان 3 منٽ."
       },
       "details": {
         "title": "The portal needs a few details from you"
@@ -609,128 +626,128 @@
       "code_wait": {
         "title": "Waiting for the portal to send your code",
         "next": "The portal sends it by SMS to your mobile. You will be asked for it here.",
-        "eta": "Usually within a minute or two."
+        "eta": "عام ਤੌਰ تي هڪ يا ٻن منٽن ۾."
       },
       "code": {
         "title": "Enter the code the portal sent you"
       },
       "submitting": {
-        "title": "Submitting to the portal",
+        "title": "پورٽل تي جمع ڪرائجي پيو",
         "next": "The result appears here as soon as the portal answers. Do not file it again.",
-        "eta": "Usually under a minute."
+        "eta": "عام ਤੌਰ تي هڪ منٽ کان گهٽ."
       },
       "filed": {
-        "title": "Filed with the government portal",
+        "title": "حڪومتي پورٽل تي داخل ڪيو ويو",
         "next": "Keep the Bolo reference and the grievance number below. The portal also sends the number to your mobile."
       },
       "practice_done": {
-        "title": "Test run finished"
+        "title": "ٽيسٽ run پورو ٿيو"
       },
       "unknown": {
         "title": "We could not confirm the result",
         "next": "Check your SMS for a grievance number from the portal before filing it again yourself. We will not retry it for you."
       },
       "failed": {
-        "title": "The agent could not finish"
+        "title": "ايجنٽ پورو نه ڪري سگهيو"
       }
     },
-    "railTitle": "Progress in 5 steps",
+    "railTitle": "5 مرحلن ۾ ترقي",
     "rail": {
-      "fill": "The agent fills in the form",
-      "approval": "You check and approve",
-      "code": "You enter the portal's code",
-      "submit": "The agent submits",
-      "result": "Result"
+      "fill": "ايجنٽ فارم ڀريندو آهي",
+      "approval": "توهان چيڪ ڪريو ۽ منظور ڪريو",
+      "code": "توهان پورٽل جو ڪوڊ داخل ڪريو",
+      "submit": "ايجنٽ جمع ڪرائي ٿو",
+      "result": "نتيجو"
     },
-    "answerNow": "Open and answer",
-    "updating": "Updating live"
+    "answerNow": "کڻو ۽ جواب ڏيو",
+    "updating": "سڌو سنئون اپڊيٽ ٿي رهيو آهي"
   },
   "shell": {
-    "skip": "Skip to content",
-    "dismiss": "Dismiss",
-    "home": "Go to home",
+    "skip": "مواد ڏانهن وڃو",
+    "dismiss": "رد ڪريو",
+    "home": "هوم ڏانهن وڃو",
     "title": {
-      "landing": "Report a civic problem by voice",
-      "onboarding": "Set up your account",
-      "complaint": "Complaint status"
+      "landing": "آواز ذريعي شهري مسئلي جي رپورٽ ڪريو",
+      "onboarding": "پنهنجو اڪائουνթ سيٽ اپ ڪريو",
+      "complaint": "شڪايت جي حالت"
     },
     "notFound": {
-      "title": "We could not find that page",
-      "body": "The link may be old or mistyped. Your complaints are safe."
+      "title": "اسان کي اهو صفحو نه مليو",
+      "body": "لنڪ پراڻي يا غلط ٿي سگهي ٿي. توهان جون شڪايتون محفوظ آهن."
     },
     "testMode": "جاچ موڊ: سرڪار کي ڪجھه به جمع نه ڪيو ويو",
     "needsYou": {
-      "one": "“{{summary}}” is waiting for your answer.",
-      "many": "{{count}} complaints are waiting for you.",
-      "review": "Review"
+      "one": "“{{summary}}” توهان جي جواب جو انتظار ڪري پيو.",
+      "many": "{{count}} شڪايتون توهان جي انتظار ۾ آهن.",
+      "review": "جائزو"
     },
-    "close": "Close",
-    "cancel": "Cancel"
+    "close": "بند ڪريو",
+    "cancel": "منسوخ ڪريو"
   },
   "a11y": {
-    "tabWaiting": "{{name}}, {{count}} waiting for you",
-    "conversation": "Conversation",
-    "nudgeGroup": "Move the pin",
-    "nudgeHint": "Moves the pin about {{m}} metres.",
+    "tabWaiting": "{{name}}, {{count}} توهان جي انتظار ۾ آهن",
+    "conversation": "ڳالهه ٻولهه",
+    "nudgeGroup": "پن کي همايو",
+    "nudgeHint": "پن کي لڳ ڀڳ {{m}} ميٽر هٽائي ٿو.",
     "nudge": {
-      "north": "Pin north",
-      "south": "Pin south",
-      "east": "Pin east",
-      "west": "Pin west"
+      "north": "پن اتر طرف",
+      "south": "پن ڏکڻ طرف",
+      "east": "پن اوڀر طرف",
+      "west": "پن اولهه طرف"
     },
-    "mainNav": "Main navigation"
+    "mainNav": "مکيه نيويگيشن"
   },
   "report": {
-    "title": "Report a problem",
+    "title": "هڪ مسئلي جي رپورٽ ڪريو",
     "you": "You",
-    "agent": "Bolo",
-    "example": "For example: “Big pothole near the metro station.”",
-    "micOffTitle": "Microphone is off",
-    "recording": "Recording",
-    "limit": "You can speak for up to {{s}} seconds.",
-    "lastSeconds": "{{s}} seconds left",
-    "typeFirst": "Type your message first.",
+    "agent": "بولو",
+    "example": "چئو: ”ڪچرو گڏ نه ڪيو ويو“، ”اسٽريٽ بتي خراب آهي“، ”صبح کان پاڻي ناهي“.",
+    "micOffTitle": "مائڪروفون بند آهي",
+    "recording": "رڪارڊنگ",
+    "limit": "توهان وڌ ۾ وڌ {{s}} سيڪنڊن تائين ڳالهائي سگهو ٿا.",
+    "lastSeconds": "{{s}} سيڪنڊ باقي آهن",
+    "typeFirst": "پهرين پنهنجو پيغام ٽائپ ڪريو.",
     "readbackReady": "Your complaint is ready. Check it below.",
-    "notSent": "Your message was not sent",
-    "sendFailed": "Something went wrong on our side. Your message is kept, so you can try again.",
-    "retry": "Try sending again",
-    "saveFailed": "Your complaint was not saved",
+    "notSent": "توهان جو پيغام موڪليو نه ويو",
+    "sendFailed": "اسان جي پاسي کان ڪجهه غلط ٿي ويو. توهان جو پيغام محفوظ آهي، تنهنڪري توهان ٻيهر ڪوشش ڪري سگهو ٿا.",
+    "retry": "ٻيهر موڪلڻ جي ڪوشش ڪريو",
+    "saveFailed": "توهان جي شڪايت محفوظ نه ڪئي وئي هئي",
     "loc": {
-      "found": "Location found",
-      "off": "Location is off",
-      "offHint": "Tap to search for an address",
-      "open": "Opens the map and address search",
-      "sheetTitle": "Where is the problem?",
-      "useMine": "Use my location",
-      "done": "Done"
+      "found": "مقام ملي ويو",
+      "off": "مقام بند آهي",
+      "offHint": "پتي جي ڳولا لاء ٽॅप ڪريو",
+      "open": "نقشو ۽ پتي جي ڳولا کولي ٿو",
+      "sheetTitle": "مسئلو ڪٿي آهي؟",
+      "useMine": "منهنجو مقام استعمال ڪريو",
+      "done": "مڪمل"
     }
   },
   "status": {
-    "handoff": "You file this",
-    "ready": "Draft",
-    "queued": "Waiting for agent",
-    "offline": "Agent offline",
-    "filling": "Agent working",
-    "details": "Your turn",
-    "approval": "Check and approve",
-    "code_wait": "Waiting for the code",
-    "code": "Enter OTP",
-    "submitting": "Submitting",
-    "filed": "Filed",
+    "handoff": "توهان اها داخل ڪريو",
+    "ready": "مسودو",
+    "queued": "ايجنٽ جو انتظار آهي",
+    "offline": "ايجنٽ آف لائن آهي",
+    "filling": "ايجنٽ ڪم ڪري رهيو آهي",
+    "details": "توهان جي واري",
+    "approval": "چيڪ ڪريو ۽ منظور ڪريو",
+    "code_wait": "ڪوڊ جو انتظار آهي",
+    "code": "OTP داخل ڪريو",
+    "submitting": "جمع ڪرائڻ",
+    "filed": "داخل ٿيل",
     "practice_done": "جاچ مڪمل ٿي، جمع نه ڪئي وئي",
-    "unknown": "Check the portal",
-    "failed": "Not filed"
+    "unknown": "پورٽل چيڪ ڪريو",
+    "failed": "داخل نه ٿيو"
   },
   "list": {
     "section": {
-      "needsYou": "Needs you",
-      "inProgress": "In progress",
-      "done": "Done"
+      "needsYou": "توهان جي ضرورت آهي",
+      "inProgress": "هلندڙ",
+      "done": "ٿي ويو"
     },
-    "nothingNeedsYou": "Nothing needs you right now.",
-    "emptyTitle": "No complaints yet",
-    "emptyAction": "Report a problem",
-    "loading": "Loading your complaints…",
-    "loadError": "We could not load this. Check your connection and try again."
+    "nothingNeedsYou": "هن وقت توهان جي ڪا ضرورت ناهي.",
+    "emptyTitle": "اڃا تائين ڪا شڪايت ناهي",
+    "emptyAction": "هڪ مسئلي جي رپورٽ ڪريو",
+    "loading": "توهան جون شڪايتون لوڊ ٿي رهيون آهن…",
+    "loadError": "اسان هن کي لوڊ نه ڪري سگهαسي. پنهنجو ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو."
   }
 }
