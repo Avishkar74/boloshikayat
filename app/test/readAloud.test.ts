@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { routeComplaint } from "@bolo/shared";
-import { otpToAnnounce, readBackLines } from "../src/lib/readAloud.ts";
+import { otpToAnnounce, readBackText } from "../src/lib/readAloud.ts";
 
 const t = ((key: string, p?: { portal?: string; defaultValue?: string }) => p?.defaultValue ?? (p?.portal ? `${key} ${p.portal}` : key)) as never;
 const complaint = { category: "garbage" as const, summary: "s", description: "Garbage is not collected. It smells.", severity: "medium" as const,
@@ -11,18 +11,14 @@ test("the read-back says the whole complaint, the place and the portal, then ask
   const location = { lat: 11.0183, lng: 76.9725, address: "Cross Cut Road, Coimbatore", city: "Coimbatore", state: "Tamil Nadu", country: "IN" };
   const route = routeComplaint(location, complaint);
   assert.ok(route, "Coimbatore has a portal");
-  const lines = readBackLines(t, "hi", complaint, location, route);
-  assert.deepEqual(lines.map((l) => l.lang), ["hi", "en", "hi", "en", "hi", "hi"]);
-  assert.equal(lines[1]!.text, complaint.description);
-  assert.equal(lines[3]!.text, location.address);
-  assert.match(lines[4]!.text, /^plan\./);
-  assert.equal(lines[5]!.text, "readback.title");
+  const said = readBackText(t, complaint, location, route);
+  const parts = [complaint.description, location.address, `plan.agent.title ${route.channel.name}`, "readback.title"].map((p) => said.indexOf(p));
+  assert.ok(parts.every((at, i) => at >= 0 && at > (parts[i - 1] ?? -1)), said);
 });
 
 test("without a portal it says so, and uses the place the user named", () => {
-  const lines = readBackLines(t, "en", complaint, null, null);
-  assert.equal(lines[3]!.text, "near the bus stand");
-  assert.equal(lines[4]!.text, "plan.nobody.title");
+  const said = readBackText(t, complaint, null, null);
+  assert.match(said, /near the bus stand\. plan\.nobody\.title\. readback\.title$/);
 });
 
 test("each code request is called out once, and only code requests", () => {

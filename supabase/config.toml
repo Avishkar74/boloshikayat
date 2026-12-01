@@ -417,6 +417,10 @@ verify_jwt = true
 # zod and other npm imports used by shared/src resolve through this import map.
 import_map = "./functions/deno.json"
 
+[functions.speak]
+verify_jwt = true
+import_map = "./functions/deno.json"
+
 [functions.send-otp]
 verify_jwt = true
 import_map = "./functions/deno.json"

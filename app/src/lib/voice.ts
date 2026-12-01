@@ -1,56 +1,54 @@
-import { localeTag, type ConverseResponse, type Language } from "@bolo/shared";
+import { MAX_SPEAK_CHARS, SARVAM_SPOKEN, type ConverseResponse, type Language } from "@bolo/shared";
 import { type AudioPlayer, createAudioPlayer } from "expo-audio";
-import * as Speech from "expo-speech";
-import type { Line } from "./readAloud";
+import { supabase } from "./supabase";
 
-// Speaks the agent's reply to a voice turn (TRD decision 34): the server's audio when it sent some, else the
-// device's own voice when it has one for the language. Read-backs and the OTP call use the device voice only,
-// which costs nothing (decision 37). Without a voice for a language, it is read on screen.
+// Everything the app says is in Sarvam's voice (TRD decisions 34 and 37): the reply to a voice turn arrives with
+// `converse`; the read-back and the OTP call come from `speak`. A language Sarvam does not speak, no credits or no
+// network: the app stays quiet and the words are on screen.
+type Audio = NonNullable<ConverseResponse["replyAudio"]>;
+
 let player: AudioPlayer | null = null;
-let turn = 0; // bumped by every stop, so words still being prepared are dropped
+let turn = 0; // bumped by every stop, so speech still on its way is dropped
+const made = new Map<string, Promise<Audio | null>>(); // the same words are paid for once
+
+export const canSpeak = (language: Language) => SARVAM_SPOKEN.includes(language);
 
 export function stopSpeaking() {
   turn++;
-  Speech.stop();
   player?.remove();
   player = null;
 }
 
-/** Says the lines with the device's voice, one sentence at a time (it queues them; Chrome cuts off long ones). */
-export async function sayLines(lines: Line[]) {
+function play(audio: Audio) {
+  try {
+    player = createAudioPlayer({ uri: `data:${audio.mimeType};base64,${audio.base64}` });
+    player.play();
+  } catch { /* a clip that cannot be played stays on screen as text */ }
+}
+
+function fetchSpeech(text: string, language: Language): Promise<Audio | null> {
+  const key = `${language} ${text}`;
+  let audio = made.get(key);
+  if (!audio) {
+    audio = supabase.functions.invoke<{ audio: Audio | null }>("speak", { body: { text, language } })
+      .then(({ data }) => data?.audio ?? null, () => null);
+    made.set(key, audio);
+    void audio.then((a) => { if (!a) made.delete(key); }); // a failed try may work next time
+  }
+  return audio;
+}
+
+/** Says the words, instead of whatever is being said. */
+export async function say(text: string, language: Language) {
+  stopSpeaking();
+  if (!canSpeak(language) || !text.trim()) return;
   const mine = turn;
-  const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
-  if (mine !== turn) return;
-  for (const { text, lang } of lines) {
-    const tag = localeTag(lang);
-    const prefix = tag.slice(0, tag.indexOf("-")).toLowerCase();
-    if (lang !== "en" && !voices.some((v) => v.language.replace("_", "-").toLowerCase().startsWith(prefix))) continue;
-    for (const part of text.split(/(?<=[.!?।])\s+/)) if (part.trim()) Speech.speak(part, { language: tag });
-  }
+  const audio = await fetchSpeech(text.slice(0, MAX_SPEAK_CHARS), language);
+  if (audio && mine === turn) play(audio);
 }
 
-/** Reads these lines now, instead of whatever is being said. */
-export function sayNow(lines: Line[]) {
+/** The reply to a voice turn, which arrives already spoken. */
+export function speakReply(audio: Audio | undefined) {
   stopSpeaking();
-  return sayLines(lines);
-}
-
-/** The agent's reply, then `after` (the complaint read back) once it has finished. */
-export async function speakReply(text: string, lang: Language, audio?: ConverseResponse["replyAudio"], after: Line[] = []) {
-  stopSpeaking();
-  if (audio) {
-    try {
-      player = createAudioPlayer({ uri: `data:${audio.mimeType};base64,${audio.base64}` });
-      if (after.length) {
-        const done = player.addListener("playbackStatusUpdate", (status) => {
-          if (!status.didJustFinish) return;
-          done.remove();
-          void sayLines(after);
-        });
-      }
-      player.play();
-      return;
-    } catch { /* a clip that cannot be played: fall back to the device voice */ }
-  }
-  await sayLines([{ text, lang }, ...after]);
+  if (audio) play(audio);
 }

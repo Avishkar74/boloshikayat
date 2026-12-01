@@ -12,8 +12,8 @@ import { currentLocation, describeLocation, type Place } from "../../lib/locatio
 import { useOnline } from "../../lib/online";
 import { MAX_RECORDING_MS, meterLevel, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
 import { canRetry, classifySendFailure, failureKey, type SendFailure } from "../../lib/reportErrors";
-import { readBackLines } from "../../lib/readAloud";
-import { sayLines, speakReply, stopSpeaking } from "../../lib/voice";
+import { readBackText } from "../../lib/readAloud";
+import { say, speakReply, stopSpeaking } from "../../lib/voice";
 import { Announcer } from "../../components/Announcer";
 import { ChatBubble, Composer } from "../../components/Chat";
 import { LanguagePicker } from "../../components/LanguagePicker";
@@ -127,10 +127,9 @@ export default function Home() {
         : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
       // a finished complaint is read back in full, with its portal, however it was told
       const complaint = res.ready ? res.complaint : null;
-      const readBack = complaint ? readBackLines(t, lang, complaint, location, routeFor(location, complaint)) : [];
       if (alive.current) {
-        if (mode === "voice") void speakReply(res.reply, lang, res.replyAudio, readBack); // reply in the user's mode
-        else void sayLines(readBack);
+        if (complaint) void say(readBackText(t, complaint, location, routeFor(location, complaint)), lang);
+        else if (mode === "voice") speakReply(res.replyAudio); // reply in the user's mode
       }
       setPending(res.ready ? res.complaint : null);
       if (res.ready) { setAnnounce(t("report.readbackReady")); Keyboard.dismiss(); }

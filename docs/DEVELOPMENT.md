@@ -380,7 +380,7 @@ migration history matches the file names, so after `supabase login`:
 ```
 supabase link --project-ref liuidllpsqzjxfbmdapl
 supabase db push
-supabase functions deploy converse send-otp geocode link-phone --project-ref liuidllpsqzjxfbmdapl
+supabase functions deploy converse speak send-otp geocode link-phone --project-ref liuidllpsqzjxfbmdapl
 ```
 
 Still to do on it: switch on anonymous sign-ins, set the function secrets (`GEMINI_API_KEY`, `SARVAM_API_KEY`,

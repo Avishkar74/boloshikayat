@@ -6,6 +6,11 @@ import { Language, StructuredComplaint } from "./complaint.ts";
 export const InputMode = z.enum(["voice", "text"]);
 export type InputMode = z.infer<typeof InputMode>;
 
+/** The longest text one request to `speak` may carry (Bulbul's own limit). */
+export const MAX_SPEAK_CHARS = 2500;
+/** Contract of the `speak` Edge Function (TRD decision 37). */
+export const SpeakRequest = z.object({ language: Language, text: z.string().trim().min(1).max(MAX_SPEAK_CHARS) });
+
 export const ChatMessage = z.object({
   role: z.enum(["user", "agent"]),
   text: z.string().min(1).max(4000),

@@ -33,3 +33,6 @@ export const sarvamCode = (l: Language): string => `${l}-IN`;
 
 /** A BCP-47 tag for dates and text-to-speech. Odia is "or" there, not Sarvam's "od". */
 export const localeTag = (l: Language): string => (l === "od" ? "or-IN" : `${l}-IN`);
+
+/** The languages Sarvam's text-to-speech (Bulbul) speaks; for the others the app stays quiet. */
+export const SARVAM_SPOKEN: readonly Language[] = ["bn", "en", "gu", "hi", "kn", "ml", "mr", "od", "pa", "ta", "te"];
