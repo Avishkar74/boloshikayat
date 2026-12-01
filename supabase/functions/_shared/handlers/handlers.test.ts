@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createConverseHandler, type TurnAgent } from "./converse.ts";
 import { createSendOtpHandler } from "./sendOtp.ts";
+import { createSpeakHandler } from "./speak.ts";
 import { createGeocodeHandler } from "./geocode.ts";
 import { createLinkPhoneHandler } from "./linkPhone.ts";
 import { MissingKeyError, ProviderError } from "../ai/ports.ts";
@@ -39,7 +40,7 @@ const post = (body: unknown, headers: Record<string, string> = { authorization: 
 const errorOf = async (r: Response) => (await r.json() as { error: string }).error;
 const hasCors = (r: Response) => assert.equal(r.headers.get("access-control-allow-origin"), "*");
 
-// ------------------------------------------------------------------ shared behaviour, all four functions
+// ------------------------------------------------------------------ shared behaviour, all five functions
 
 const handlers = (): [string, (r: Request) => Promise<Response>][] => {
   const { f } = fakeFetch();
@@ -47,6 +48,7 @@ const handlers = (): [string, (r: Request) => Promise<Response>][] => {
   return [
     ["converse", createConverseHandler({ url: URL_BASE, serviceKey: KEY, limits: { daily: 5, audio: 2 }, buildAgent: () => ({ turn: async () => { throw new Error("x"); } }), fetch: f, log: quiet })],
     ["send-otp", createSendOtpHandler({ url: URL_BASE, serviceKey: KEY, fetch: f })],
+    ["speak", createSpeakHandler({ url: URL_BASE, serviceKey: KEY, limits: { daily: 5, audio: 2 }, speak: async () => null, fetch: f, log: quiet })],
     ["geocode", createGeocodeHandler({ url: URL_BASE, serviceKey: KEY, geo, fetch: f, log: quiet })],
     ["link-phone", createLinkPhoneHandler({ url: URL_BASE, serviceKey: KEY, projectId: "p", admin: {} as PhoneAdmin, fetchJwks: async () => [], fetch: f, log: quiet })],
   ];
@@ -139,6 +141,41 @@ test("converse: a voice turn carries the spoken reply; a typed one does not; a f
     assert.equal(r.status, 200);
     assert.equal("replyAudio" in (await r.json() as object), false);
   }
+});
+
+test("converse: a finished complaint is not spoken here, the app reads it back whole", async () => {
+  let spoken = 0;
+  const { handler } = converse({
+    agent: () => ({ turn: async () => ({ ...turnOk, ready: true }) as never }),
+    speak: async () => { spoken++; return { base64: "SUQz", mimeType: "audio/mpeg" }; },
+  });
+  const r = await handler(post({ language: "hi", mode: "voice", history: [], audioBase64: "QUFB", audioMimeType: "audio/mp4" }));
+  assert.deepEqual([r.status, spoken, "replyAudio" in (await r.json() as object)], [200, 0, false]);
+});
+
+test("speak: counts the request, then returns the audio; nothing is paid for a stranger's, too long or over-limit one", async () => {
+  const run = (body: unknown, over: { usage?: Response; profile?: Response; speak?: () => Promise<never> } = {}) => {
+    const said: unknown[] = [];
+    const { f, calls } = fakeFetch((url) => {
+      if (url.includes("/rest/v1/profiles?")) return over.profile ?? reply([{ onboarded_at: "2026-11-30T00:00:00Z" }]);
+      if (url.endsWith("/rpc/consume_usage")) return over.usage ?? reply([{ allowed: true, converse_calls: 1, audio_calls: 0 }]);
+    });
+    const handler = createSpeakHandler({ url: URL_BASE, serviceKey: KEY, limits: { daily: 5, audio: 2 }, fetch: f, log: quiet,
+      speak: over.speak ?? (async (...a) => { said.push(a); return { base64: "SUQz", mimeType: "audio/mpeg" }; }) });
+    return handler(post(body)).then(async (r) => ({ status: r.status, json: await r.json() as Record<string, unknown>, said, counted: calls.filter((c) => c.url.endsWith("consume_usage")).length }));
+  };
+  const ok = await run({ text: " नमस्ते ", language: "hi" });
+  assert.deepEqual([ok.status, ok.json.audio, ok.said, ok.counted], [200, { base64: "SUQz", mimeType: "audio/mpeg" }, [["नमस्ते", "hi"]], 1]);
+  for (const body of [{ text: "x".repeat(2501), language: "en" }, { text: "  ", language: "en" }, { text: "hi", language: "xx" }]) {
+    const r = await run(body);
+    assert.deepEqual([r.status, r.said.length, r.counted], [400, 0, 0]);
+  }
+  const stranger = await run({ text: "hi", language: "en" }, { profile: reply([]) });
+  assert.deepEqual([stranger.status, stranger.said.length, stranger.counted], [403, 0, 0]);
+  const over = await run({ text: "hi", language: "en" }, { usage: reply([{ allowed: false, converse_calls: 5, audio_calls: 0 }]) });
+  assert.deepEqual([over.status, over.said.length], [429, 0]);
+  const broke = await run({ text: "hi", language: "en" }, { speak: async () => { throw new ProviderError("sarvam", 402, "No credits available."); } });
+  assert.deepEqual([broke.status, broke.json.error], [502, "speech_failed"]);
 });
 
 test("converse: a user who has not finished onboarding is refused before any quota or model call", async () => {

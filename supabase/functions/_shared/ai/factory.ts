@@ -34,13 +34,13 @@ export function createChatModel(env: Env): JsonChatModel {
 }
 
 /** Spoken replies (TRD decision 34). Null: the app speaks with the device's own voice. */
-export function createSynthesizer(env: Env): Synthesizer | null {
+export function createSynthesizer(env: Env, timeoutMs?: number): Synthesizer | null {
   const provider = env("TTS_PROVIDER") || (env("STT_PROVIDER") === "sarvam" ? "sarvam" : "device");
   switch (provider) {
     case "device":
       return null;
     case "sarvam":
-      return new SarvamSynthesizer({ apiKey: required(env, "SARVAM_API_KEY"), model: env("SARVAM_TTS_MODEL") || "bulbul:v3" });
+      return new SarvamSynthesizer({ apiKey: required(env, "SARVAM_API_KEY"), model: env("SARVAM_TTS_MODEL") || "bulbul:v3", timeoutMs });
     default:
       throw new Error(`unknown TTS_PROVIDER: ${provider}`);
   }

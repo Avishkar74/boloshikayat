@@ -24,7 +24,7 @@ export type ConverseDeps = {
 /** audioBase64 is capped at 8M characters by the schema; the rest of the body is small. */
 export const MAX_BODY_BYTES = 8_500_000;
 
-async function isOnboarded(deps: ConverseDeps, userId: string): Promise<boolean> {
+export async function isOnboarded(deps: Pick<ConverseDeps, "url" | "serviceKey" | "fetch">, userId: string): Promise<boolean> {
   const res = await (deps.fetch ?? fetch)(`${deps.url}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=onboarded_at`, {
     headers: { apikey: deps.serviceKey, authorization: `Bearer ${deps.serviceKey}` },
     signal: AbortSignal.timeout(INTERNAL_TIMEOUT_MS),
@@ -78,8 +78,9 @@ export function createConverseHandler(deps: ConverseDeps) {
 
     const turn = await agent.turn({ ...parsed.data, history: capHistory(parsed.data.history) });
     if (tracker.busy) return json({ error: "provider_busy", retry_after_seconds: 30 }, 503, { "retry-after": "30" });
-    // A voice turn is answered aloud, never at the cost of the turn: without audio the app uses the device voice.
-    const replyAudio = parsed.data.mode === "voice" && deps.speak
+    // A voice turn is answered aloud, never at the cost of the turn. A finished complaint is instead read back whole
+    // by the app through `speak` (TRD decision 37), so its short reply is not paid for as well.
+    const replyAudio = parsed.data.mode === "voice" && !turn.ready && deps.speak
       ? await deps.speak(turn.reply, parsed.data.language).catch((e) => {
         log(`converse: speech failed (${errorTag(e)}${e instanceof ProviderError ? ` ${e.status}` : ""})`);
         return null;

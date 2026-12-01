@@ -3,8 +3,8 @@ import { useRef, useState, type ElementRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, Text, View } from "react-native";
 import { portalName } from "../lib/portalName";
-import { readBackLines } from "../lib/readAloud";
-import { sayNow, stopSpeaking } from "../lib/voice";
+import { readBackText } from "../lib/readAloud";
+import { canSpeak, say, stopSpeaking } from "../lib/voice";
 import { spacing, tokens } from "../theme";
 import { Button, Callout, Card, LinkButton, StickyActions, useReducedMotion } from "../ui";
 import { useFooter, type FooterHost } from "./footerHost";
@@ -57,10 +57,12 @@ export function ReadBack({ complaint: c, location, route, unsupported, busy, onC
       {unsupported ? <Callout tone="danger">{t("loc.confirmBlocked")}</Callout> : null}
 
       <Heading level={2}>{t("readback.title")}</Heading>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[4] }}>
-        <LinkButton label={t("readback.listen")} onPress={() => { void sayNow(readBackLines(t, i18n.language as Language, c, location, route)); }} />
-        <LinkButton label={t("readback.stop")} tone="muted" onPress={stopSpeaking} />
-      </View>
+      {canSpeak(i18n.language as Language) ? (
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[4] }}>
+          <LinkButton label={t("readback.listen")} onPress={() => { void say(readBackText(t, c, location, route), i18n.language as Language); }} />
+          <LinkButton label={t("readback.stop")} tone="muted" onPress={stopSpeaking} />
+        </View>
+      ) : null}
       <View ref={mapBox} style={{ gap: spacing[2] }}>
         <Card>
           <Text style={text("body")}>{location?.address || c.locationText || t("readback.noLocation")}</Text>
