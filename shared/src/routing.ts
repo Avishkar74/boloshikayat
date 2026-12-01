@@ -124,16 +124,18 @@ const CENTRAL = /\b(passport|railways?|income tax|pension|provident fund|epfo|po
 const CIVIC = /civic|local bod|roads|sanitation|garbage|streetlight|sewage|drain|pothole|urban/i;
 const typeRank = (type: string) => (type.startsWith("WhatsApp") ? 2 : type.includes("Helpline") ? 1 : 0);
 
-/** Whether the agent can fill this channel's form itself (and submit it once the user allows it). */
-export const isAssisted = (channelId: string | null, place: RoutePlace, category: Category): boolean =>
-  channelId === "karnataka_ipgrs" && hasPoint(place) && inBengaluru(place.lat, place.lng) && ASSISTED_CATEGORIES.includes(category);
+/** Whether the agent files on this channel itself (and submits once the user allows it): every web portal in the
+ * coverage sheet (TRD decision 36). iPGRS potholes in Bengaluru use the tested script, the rest the AI browser agent;
+ * chat-only channels are filed by the user. */
+export const isAssisted = (channelId: string | null): boolean =>
+  !!channelId && /portal/i.test(BY_ID.get(channelId)?.type ?? "");
 
 export function routeComplaint(place: RoutePlace, about: About): Route | null {
   if (place.country && place.country.toUpperCase() !== "IN") return null;
   const words = `${about.summary ?? ""} ${about.description ?? ""}`;
   const route = (channel: Channel): Route => ({
     channel,
-    assisted: isAssisted(channel.id, place, about.category),
+    assisted: isAssisted(channel.id),
   });
   if (about.category === "other" && CENTRAL.test(words)) return route(BY_ID.get("in_cpgrams")!);
 

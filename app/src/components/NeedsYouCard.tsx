@@ -251,7 +251,7 @@ function Approval({ preview, error, busy, onCancel, until }: { preview: SubmitPr
   const known = new Set(GROUPS.flatMap((g) => g.keys));
   const extra = Object.keys(preview.fields).filter((k) => !known.has(k));
   const group = (g: (typeof GROUPS)[number]) => {
-    const keys = [...g.keys, ...(g.id === "portal" ? extra : [])].filter((k) => preview.fields[k] !== undefined);
+    const keys = [...g.keys, ...(g.id === "problem" ? extra : [])].filter((k) => preview.fields[k] !== undefined);
     if (!keys.length) return null;
     return (
       <Card key={g.id}>

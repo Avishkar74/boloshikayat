@@ -386,8 +386,8 @@ anonymous sign-ins switched on and the `GEMINI_API_KEY` secret set before the ap
 
 ## 11. Known limitations
 
-- Only **potholes** have a verified iPGRS classification. Other categories stop with a clear reason
-  (see TRD Appendix A).
+- Only **potholes** have a verified iPGRS classification. Everything else goes to the AI browser agent
+  (TRD decision 36), which has not yet been tried on real portals and cannot pass a login or a captcha.
 - The ward officer is matched from a ward name in the address text. An address without a ward name stops
   the dry run (by design: no guessing).
 - No push notifications or email yet (Phase 2), no phone OTP onboarding (Phase 3).

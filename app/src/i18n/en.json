@@ -68,7 +68,7 @@
     "needs_you": "Needs you",
     "filed": "Filed",
     "failed": "Failed",
-    "dryRunDone": "Test finished, not sent"
+    "dryRunDone": "Test finished, not submitted"
   },
   "steps": {
     "confirmed": "Confirmed",
@@ -87,7 +87,7 @@
     "retry_requested": "Trying again",
     "approved": "You allowed the submit",
     "submitting": "Submitting on the portal",
-    "submit_simulated": "Test submit finished. Nothing was sent"
+    "submit_simulated": "Test submit finished. Nothing was submitted"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -118,7 +118,7 @@
     "failed": "We could not file this: {{reason}}",
     "retry": "Try again",
     "cancel": "Cancel",
-    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "notSubmitted": "Not submitted to the government.",
     "documentTitle": "My complaint",
     "whatFiled": "Your complaint",
     "show": "Show",
@@ -136,7 +136,7 @@
     "fileYourself": "Or file it yourself on {{portal}}",
     "deleteDraft": "Delete this draft",
     "deleteDraftTitle": "Delete this draft?",
-    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government.",
+    "deleteDraftBody": "It is removed from My complaints. Nothing was submitted to the government.",
     "live": "What the agent is doing now",
     "liveNote": "Live view. Your OTP is hidden."
   },
@@ -154,7 +154,11 @@
     "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
     "portal_refused": "the portal did not accept the submission, so nothing was filed",
     "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
-    "otp_rejected": "the portal did not accept the code. Try again and we will ask for a new one"
+    "otp_rejected": "the portal did not accept the code. Try again and we will ask for a new one",
+    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
+    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
+    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
+    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
   },
   "settings": {
     "profile": "Your details",
@@ -256,7 +260,7 @@
     "otpPracticeTitle": "Demo OTP",
     "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
     "doneTitle": "Test run finished",
-    "doneBody": "Nothing was sent to the government. Tap to see it.",
+    "doneBody": "Nothing was submitted to the government. Tap to see it.",
     "failedTitle": "We could not file your complaint",
     "failedBody": "Tap to see why and try again.",
     "noAnswerTitle": "We stopped waiting",
@@ -314,7 +318,7 @@
     "noCodeBody": "It can take a few minutes.",
     "restart": "Start again with a new code",
     "restartTitle": "Start again?",
-    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
+    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been submitted to the government.",
     "restartYes": "Start again"
   },
   "landing": {
@@ -330,7 +334,7 @@
     "step1Body": "Tap the mic and speak, or type. Any of 23 languages, mixed with English or Hindi, is fine.",
     "step2Title": "Check",
     "step2Body": "We read the complaint back with the spot on a map and your photos. Nothing happens until you confirm.",
-    "step3Title": "We file it, or hand it over ready",
+    "step3Title": "The agent fills the portal",
     "step3Body": "Where our agent can fill the portal, it does, shows you every value and submits only when you allow it. Everywhere else you get the finished text and the right portal, one tap away.",
     "step4Title": "We ask only when needed",
     "step4Body": "If the portal asks for something we do not know, like a parent's name or an OTP, you get a notification and answer in the app.",
@@ -349,8 +353,8 @@
     "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "Source code",
-    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
-    "coverage": "The agent fills the official form today in Bengaluru (Karnataka iPGRS) and is being added to more state and city portals. For every other place we prepare the complaint for the right portal.",
+    "testBody": "You can try everything. The agent fills the portal's form and stops before submitting.",
+    "coverage": "The agent fills the official form on state and city web portals. Some need a login or captcha; then you finish it yourself with the text we prepared.",
     "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
     "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
     "languagesCount": "{{n}} languages in all."
@@ -530,11 +534,11 @@
     "liveTitle": "This files a real complaint",
     "submitTest": "Approve the test run",
     "keepDraft": "Keep as draft",
-    "keepDraftHint": "Stops the agent. Nothing is sent. The complaint stays in My complaints as a draft.",
+    "keepDraftHint": "Stops the agent. Nothing is submitted. The complaint stays in My complaints as a draft.",
     "cancel": "Cancel this complaint",
     "cancelHint": "Asks you to confirm first",
     "cancelTitle": "Cancel this complaint?",
-    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is sent to the government.",
+    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is submitted to the government.",
     "cancelYes": "Cancel the complaint",
     "cancelNo": "Go back",
     "group": {
@@ -559,7 +563,7 @@
     },
     "reason": {
       "category": "Bolo cannot file {{category}} complaints yet.",
-      "area": "Bolo files only in Bengaluru for now.",
+      "area": "This place takes complaints only by chat or phone, so you file it yourself.",
       "gap": "We could not match this spot to a ward. Move the pin onto the street, or file it yourself."
     },
     "adjustPin": "Adjust the pin"
@@ -571,12 +575,12 @@
       "later": "not yet"
     },
     "gov": {
-      "pending": "Nothing is sent until you say yes.",
-      "none": "Nothing reached the government.",
-      "practice": "Test: nothing was sent to the government.",
+      "pending": "Nothing is submitted until you say yes.",
+      "none": "Nothing was submitted to the government.",
+      "practice": "Test: nothing was submitted to the government.",
       "maybe": "It may have reached the government. Do not file again yet.",
       "yes": "Filed with the government.",
-      "testMode": "Test mode: nothing is sent to the government."
+      "testMode": "Test mode: nothing is submitted to the government."
     },
     "phase": {
       "ready": {
@@ -654,7 +658,7 @@
       "title": "We could not find that page",
       "body": "The link may be old or mistyped. Your complaints are safe."
     },
-    "testMode": "Test mode: nothing is sent to the government",
+    "testMode": "Test mode: nothing is submitted to the government",
     "needsYou": {
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
@@ -713,7 +717,7 @@
     "code": "Enter OTP",
     "submitting": "Submitting",
     "filed": "Filed",
-    "practice_done": "Test finished, not sent",
+    "practice_done": "Test finished, not submitted",
     "unknown": "Check the portal",
     "failed": "Not filed"
   },

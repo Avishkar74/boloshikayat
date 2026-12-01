@@ -25,33 +25,35 @@ With Bolo Shikayat a citizen **speaks or types the problem in any of 23 Indian l
 read-back with a map, and confirms. An LLM turns their words into a structured complaint and the app says
 up front **who files it**:
 
-- **The agent files it** (potholes in Bengaluru today): a background worker fills the official
-  **Karnataka iPGRS** grievance form in a real browser, choosing the department, district, taluk and ward
-  officer itself. The app shows live progress and a live picture of the form, asks for any missing detail,
+- **The agent files it** (any civic problem, on any web portal in the coverage list): a background worker
+  opens the official grievance portal in a real browser and fills it. Bengaluru potholes on **Karnataka
+  iPGRS** use a tested script; every other portal is filled by an **AI browser agent** that reads each page
+  and acts on it. The app shows live progress and a live picture of the form, asks for any missing detail,
   then shows **every filled value for approval**. Only after the citizen approves and types the OTP does
-  the agent submit.
-- **You file it** (other problems or places): the app prepares the text and links to the right portal,
-  chosen from 66 complaint channels across India.
+  the agent submit. A portal that needs a login or a captcha is handed back to the citizen.
+- **You file it** (WhatsApp and phone channels, or a portal the agent could not finish): the app prepares
+  the text and links to the right channel, chosen from 66 across India.
 
-> **Demo safety:** by default the worker runs in **rehearsal** (test) mode against a recorded copy of the
-> portal with all other network blocked, so nothing reaches the government, and the app says
-> "Test mode: nothing is sent to the government". Filing for real needs `SUBMIT_MODE=live` on the worker
-> (TRD decision 33) and has not been run against the real portal yet.
+> **Demo safety:** by default the worker runs in **rehearsal** (test) mode and **never submits**. The iPGRS
+> script uses a recorded copy of the portal with all other network blocked. The AI agent opens the **real**
+> portal, types the citizen's details into it and stops before submit. Filing for real needs
+> `SUBMIT_MODE=live` on the worker (TRD decisions 33 and 36). Neither live path has been run against a real
+> portal, and the AI agent has so far been tested only on local stand-in pages.
 
 ## Screenshots
 
 <img src="docs/screenshots/v2-00-landing.png" width="820" alt="Landing page on the web">
 
-| Tell it the problem | The agent files this one | You file this one |
+| Tell it the problem | Check where it goes | Filing, with a live view of the form |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/v2-01-report.png" width="240" alt="Report screen with the microphone"> | <img src="docs/screenshots/v2-02-agent-files.png" width="240" alt="Read-back: Bolo files this for you"> | <img src="docs/screenshots/v2-03-you-file.png" width="240" alt="Read-back: you file this yourself"> |
-| **Filing, with a live view of the form** | **Check every value, then approve** | **Enter the OTP** |
-| <img src="docs/screenshots/v2-04-filling-live.png" width="240" alt="Bolo is filling the form, with a live picture"> | <img src="docs/screenshots/v2-05-approval.png" width="240" alt="Check, then approve"> | <img src="docs/screenshots/v2-06-otp.png" width="240" alt="Enter the OTP"> |
-| **Done (test mode)** | **My complaints** | |
-| <img src="docs/screenshots/v2-07-test-done.png" width="240" alt="Test run finished, nothing sent"> | <img src="docs/screenshots/v2-08-my-complaints.png" width="240" alt="My complaints in three groups"> | |
+| <img src="docs/screenshots/v2-01-report.png" width="240" alt="Report screen with the microphone"> | <img src="docs/screenshots/v2-02-agent-files.png" width="240" alt="Read-back: Bolo files this for you"> | <img src="docs/screenshots/v2-04-filling-live.png" width="240" alt="Bolo is filling the form, with a live picture"> |
+| **Check every value, then approve** | **Enter the OTP** | **Done (test mode)** |
+| <img src="docs/screenshots/v2-05-approval.png" width="240" alt="Check, then approve"> | <img src="docs/screenshots/v2-06-otp.png" width="240" alt="Enter the OTP"> | <img src="docs/screenshots/v2-07-test-done.png" width="240" alt="Test run finished, nothing submitted"> |
+| **My complaints** | | |
+| <img src="docs/screenshots/v2-08-my-complaints.png" width="240" alt="My complaints in three groups"> | | |
 
-*Web build at phone width with sample data (1 December 2026). The agent runs in test mode, so nothing reaches
-the government; the live picture shows the recorded copy of the portal.*
+*Web build at phone width with sample data (1 December 2026), in test mode with the recorded copy of the
+iPGRS portal.*
 
 ## How it works
 
@@ -63,15 +65,15 @@ flowchart LR
     F -- "JSON reply" --> L["LLM<br/>(Gemini / OpenAI)"]
     A -- "confirm, answers, approval" --> D[("Postgres<br/>job queue + state machine")]
     W["Filing worker<br/>Playwright"] -- "claim job, steps,<br/>questions, live picture" --> D
-    W -- "fill, OTP, submit" --> P["iPGRS form<br/>(recorded copy by default)"]
+    W -- "fill, OTP, submit" --> P["Government portal<br/>(iPGRS script or AI browser agent)"]
     D -- "Realtime" --> A
 ```
 
 1. **Understand.** The `converse` Edge Function transcribes voice (Sarvam), sends the conversation to the
    LLM with a strict JSON schema, validates the answer, shapes the description to the portal's rules and,
    for a voice turn, returns the reply as speech. The citizen sees and confirms the exact text that will be filed.
-2. **Route.** The app takes a GPS fix, lets the citizen adjust a map pin, and picks the channel. A Bengaluru
-   pothole (inside a ward, or up to 3 km outside the ward map) goes to the agent; everything else is handed off.
+2. **Route.** The app takes a GPS fix, lets the citizen adjust a map pin, and picks the channel. A complaint whose
+   channel is a web portal goes to the agent; WhatsApp and phone channels are handed off.
 3. **Act.** Confirm queues a job. The worker claims it (`FOR UPDATE SKIP LOCKED`, up to 3 at once, with a
    heartbeat so the app knows it is online), fills the form, asks the citizen for anything missing, and
    sends a picture of its browser every 2 seconds.
@@ -127,8 +129,8 @@ Open http://localhost:8080. The web build talks to the hosted Supabase project, 
 conversation and filing work as on the live site; anything that needs a key that is not set says
 "<KEY> is not set" instead of crashing. Every setting is listed in [.env.example](.env.example).
 
-To try a filing: sign up, report a pothole in Bengaluru (for example near Domlur flyover), confirm, and
-follow the complaint screen. Filing moves only while a filing worker is connected to the project (see
+To try a filing without touching a real portal: sign up, report a pothole in Bengaluru (for example near
+Domlur flyover), confirm, and follow the complaint screen. Filing moves only while a filing worker is connected to the project (see
 [DEVELOPMENT.md](docs/DEVELOPMENT.md) section 5a); without one the app says the filing agent is offline.
 
 **Full local development** needs Node 24, Docker, the Supabase CLI 2.106 and, for the app, the Android SDK:
@@ -161,11 +163,12 @@ Run the worker and build the app with the steps in [docs/DEVELOPMENT.md](docs/DE
 | Accounts: Google or e-mail, onboarding and first-time demo | Done, live |
 | Report, read-back with "who files this", map pin, photos, hand-off to 66 channels | Done, live |
 | Filing agent for Bengaluru potholes: fill, ask, live picture, approval, OTP, submit | Done in rehearsal mode; live mode not yet run against the real portal |
+| AI browser agent for every other portal and civic problem | Built and tested on local stand-in pages; not yet run on a real portal |
 | Complaint screens, My complaints, notifications, admin dashboard | Done, live |
 | Database: RLS, state machine, job queue, approval-gated submit, worker heartbeat | Done, 141 pgTAP checks |
-| Tests and CI: typecheck, 313 unit tests, pgTAP, worker image | Green |
+| Tests and CI: typecheck, 324 unit tests, pgTAP, worker image | Green |
 | Translations of the newest screens | English and Hindi; 21 languages show English for new text |
-| Always-on hosted worker, more iPGRS categories, live submission, Android build with the new icons | Next |
+| Always-on hosted worker, checking the AI agent portal by portal, live submission, Android build with the new icons | Next |
 
 ## License
 

@@ -4,6 +4,8 @@ import { createCitizen } from "./citizen.ts";
 import { loadConfig } from "./config.ts";
 import { startHeartbeat } from "./heartbeat.ts";
 import { createNotifier, pushMessage } from "./notify.ts";
+import { AgentFiler, withAgentFallback } from "./portals/agent/filer.ts";
+import { geminiModel } from "./portals/agent/model.ts";
 import { IpgrsFiler } from "./portals/ipgrs/filer.ts";
 import { SupabaseJobQueue } from "./queue.ts";
 import { pollJobs, processJob, type RunnerDeps } from "./runner.ts";
@@ -47,12 +49,16 @@ async function getBrowser(): Promise<Browser> {
   }).finally(() => { launching = undefined; });
   return launching;
 }
-const filers = new Map([["karnataka_ipgrs", new IpgrsFiler(getBrowser, { mode: cfg.submitMode })]]);
+// The AI browser agent asks Gemini for each step; without the key only Karnataka iPGRS potholes are filed.
+const agent = env("GEMINI_API_KEY") ? new AgentFiler(getBrowser, geminiModel(env("GEMINI_API_KEY"), env("GEMINI_MODEL") || undefined), { mode: cfg.submitMode }) : undefined;
+if (!agent) console.log("AI browser agent off: GEMINI_API_KEY is not set, so only Karnataka iPGRS potholes are filed");
+const ipgrs = new IpgrsFiler(getBrowser, { mode: cfg.submitMode });
+const filers = new Map([["karnataka_ipgrs", agent ? withAgentFallback(ipgrs, agent) : ipgrs]]);
 const notifier = createNotifier(env, console.log, (tokens) => queue.dropPushTokens(tokens));
 const send = async (c: ClaimedJob, kind: Parameters<typeof pushMessage>[1], reason?: string) =>
   notifier.send(c.push_tokens ?? [], pushMessage(c.profile?.language ?? "en", kind, `/complaint/${c.complaint.id}`, { reason }));
 const deps: RunnerDeps = {
-  queue, filers, notify: send, shutdown: shutdown.signal,
+  queue, filers, anyPortal: agent, notify: send, shutdown: shutdown.signal,
   timeoutMs: cfg.jobTimeoutMs, // working time; waiting for the user is excluded
   citizenFor: (c, signal) => createCitizen(c, {
     queue, notify: (kind) => send(c, kind), signal,

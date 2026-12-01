@@ -1,7 +1,7 @@
 import type { Category } from "./complaint.ts";
 import { BENGALURU_WARDS } from "./data/bengaluruWards.ts";
 import { inBengaluru } from "./geo.ts";
-import { ASSISTED_CATEGORIES } from "./routing.ts";
+import { isAssisted } from "./routing.ts";
 import type { ComplaintState, NeedsYouReason } from "./stateMachine.ts";
 import type { StepCode } from "./steps.ts";
 
@@ -35,16 +35,11 @@ export function inWardGap(lat: number, lng: number): boolean {
   return false;
 }
 
-/** The agent files only the categories in ASSISTED_CATEGORIES, only in Bengaluru, only on Karnataka iPGRS. */
+/** The agent files on every web portal (TRD decision 36); the user files only on chat-only channels. */
 export function filingPlan(about: { channelId: string | null; lat?: number | null; lng?: number | null; category: Category }): FilingPlan {
   if (!about.channelId) return { who: "nobody", reason: "no_portal" };
-  const inCity = typeof about.lat === "number" && typeof about.lng === "number" && inBengaluru(about.lat, about.lng);
-  if (about.channelId === "karnataka_ipgrs" && inCity && ASSISTED_CATEGORIES.includes(about.category)) return { who: "agent", reason: "supported" };
-  const supportedKind = ASSISTED_CATEGORIES.includes(about.category);
-  // a point between ward polygons beside Bengaluru is probably in the city: say the area could not be matched, so the user can nudge the pin
-  const gap = about.channelId === "karnataka_ipgrs" && typeof about.lat === "number" && typeof about.lng === "number" && inWardGap(about.lat, about.lng);
-  if (inCity || (gap && !supportedKind)) return { who: "you", reason: "category" };
-  return { who: "you", reason: gap ? "gap" : "area" };
+  if (isAssisted(about.channelId)) return { who: "agent", reason: "supported" };
+  return { who: "you", reason: "area" }; // a chat-only channel
 }
 
 // ---------------------------------------------------------------- where it stands, after confirming
@@ -210,6 +205,7 @@ export type RecoveryAction = "edit_address" | "retry" | "file_yourself";
 export function failureRecovery(failureReason: string | null | undefined): RecoveryAction {
   const code = (failureReason ?? "").split(":")[0];
   if (code === "ipgrs_ward_officer_not_found" || code === "location_missing" || code === "ipgrs_step1_rejected") return "edit_address";
-  if (code === "ipgrs_category_not_mapped" || code === "portal_not_supported") return "file_yourself";
+  if (code === "ipgrs_category_not_mapped" || code === "portal_not_supported" || code === "portal_login_required" || code === "portal_captcha"
+    || code === "portal_form_unclear" || code === "portal_not_a_complaint_form") return "file_yourself";
   return "retry";
 }

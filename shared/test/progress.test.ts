@@ -11,14 +11,15 @@ test("who files: the agent only for a supported category in Bengaluru on iPGRS",
   assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...BLR, category: "pothole" }), { who: "agent", reason: "supported" });
 });
 
-test("who files: garbage in Bengaluru is the user's job because the portal has no verified menu for it", () => {
-  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...BLR, category: "garbage" }), { who: "you", reason: "category" });
-  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...BLR, category: "other" }), { who: "you", reason: "category" });
+test("who files: the agent files any civic problem on any web portal", () => {
+  const agent = { who: "agent", reason: "supported" };
+  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...BLR, category: "garbage" }), agent);
+  assert.deepEqual(filingPlan({ channelId: "pune_pmc", ...PUNE, category: "pothole" }), agent);
+  assert.deepEqual(filingPlan({ channelId: "mumbai_bmc_mybmc_portal", category: "streetlight" }), agent);
 });
 
-test("who files: a pothole elsewhere is the user's job because of the area", () => {
-  assert.deepEqual(filingPlan({ channelId: "pune_pmc", ...PUNE, category: "pothole" }), { who: "you", reason: "area" });
-  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", category: "pothole" }), { who: "you", reason: "area" }); // no coordinates
+test("who files: a chat-only channel is the user's job", () => {
+  assert.deepEqual(filingPlan({ channelId: "pimpri_chinchwad_pcmc_whatsapp", category: "pothole" }), { who: "you", reason: "area" });
 });
 
 test("who files: no portal means nobody can file yet", () => {
@@ -112,8 +113,6 @@ test("who files: a pothole in a gap between ward polygons goes to the nearest wa
   const gap = { lat: 12.9719, lng: 77.6412 }; // inside Indiranagar's neighbourhood, between two ward polygons
   assert.equal(inWardGap(gap.lat, gap.lng), false); // the nearest ward within EDGE_KM claims it
   assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...gap, category: "pothole" }), { who: "agent", reason: "supported" });
-  // a wrong kind of complaint is still about the category, and a far-away point is still about the area
-  assert.deepEqual(filingPlan({ channelId: "karnataka_ipgrs", ...gap, category: "garbage" }), { who: "you", reason: "category" });
   assert.equal(inWardGap(PUNE.lat, PUNE.lng), false);
   assert.equal(inWardGap(BLR.lat, BLR.lng), false); // inside a ward: not a gap
   assert.equal(inWardGap(Number.NaN, 77), false);

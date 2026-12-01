@@ -68,7 +68,7 @@
     "needs_you": "নহাক মথৌ তাই",
     "filed": "থাদোক্লে",
     "failed": "ঙমদ্রে",
-    "dryRunDone": "Test run: not sent to the government"
+    "dryRunDone": "টেস্ত লোইখ্রে, থারকখিদ্রে"
   },
   "steps": {
     "confirmed": "কনফর্ম তৌরবনি",
@@ -87,7 +87,7 @@
     "retry_requested": "অমুক হন্না হোৎনবীয়ু",
     "approved": "You allowed the submit",
     "submitting": "Submitting on the portal",
-    "submit_simulated": "Test submit finished. Nothing was sent"
+    "submit_simulated": "টেস্ত থারকপা লোইখ্রে। করিগুম্বা থারকখিদে"
   },
   "portal": {
     "karnataka_ipgrs": "Karnataka iPGRS",
@@ -118,7 +118,7 @@
     "failed": "অসি থোকহন্দনবা মরমশিং: {{reason}}",
     "retry": "অমুক হন্না হোৎনবীয়ু",
     "cancel": "ত্বাথোকপা",
-    "notSubmitted": "Not submitted. Nothing was sent to the government.",
+    "notSubmitted": "সরকারদা থারকখিদ্রে।",
     "documentTitle": "My complaint",
     "whatFiled": "What was filed",
     "show": "Show",
@@ -136,7 +136,7 @@
     "fileYourself": "Or file it yourself on {{portal}}",
     "deleteDraft": "Delete this draft",
     "deleteDraftTitle": "Delete this draft?",
-    "deleteDraftBody": "It is removed from My complaints. Nothing was sent to the government.",
+    "deleteDraftBody": "ঐগী শেম্নবা মফমদগী লৌথোকখ্রে। সরকারদা করিগুম্বা থারকখিদে।",
     "live": "What the agent is doing now",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
@@ -154,7 +154,11 @@
     "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
     "portal_refused": "the portal did not accept the submission, so nothing was filed",
     "submit_outcome_unknown": "we could not tell whether the portal accepted it. Check your SMS for a grievance number",
-    "otp_rejected": "the portal did not accept the code"
+    "otp_rejected": "the portal did not accept the code",
+    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
+    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
+    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
+    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
   },
   "settings": {
     "profile": "নগী মরোলশিং",
@@ -256,7 +260,7 @@
     "otpPracticeTitle": "চহি কুহ্থনি ও.টি.পি",
     "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
     "doneTitle": "Test run finished",
-    "doneBody": "Nothing was sent to the government. Tap to see it.",
+    "doneBody": "সরকারদা করিগুম্বা থারকখিদে। উনবগীদমক তানবা পীরকউ।",
     "failedTitle": "ঐখোয়না নহাক্কী সিকাইত থাবফম থোকদে",
     "failedBody": "মরম অদু উনবা অমদি অমুক হন্না হোৎনবা তপ তৌবিয়ু।",
     "noAnswerTitle": "We stopped waiting",
@@ -314,7 +318,7 @@
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
     "restart": "Start again with a new code",
     "restartTitle": "Start again?",
-    "restartBody": "This closes the current portal form and starts again. The portal sends a new code, and you check and approve once more. Nothing has been sent to the government.",
+    "restartBody": "মসি্না হৌজিক্কী পোর্তল ফোরম থিংদুনা অমুক হৌগনি। পোর্তলনা অনৌবা কোদ অম থারকগনি, অমসুং নহাক্না অমুক হেন্না চেকশিন্না পীরকগনি। সরকারদা করিগুম্বা থারকখিদ্রে।",
     "restartYes": "Start again"
   },
   "landing": {
@@ -349,7 +353,7 @@
     "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
     "footer": "Bolo Shikayat is an independent open-source project, not a government service. Complaints are submitted to official portals in your name, only after you allow it.",
     "source": "সোর্স কোদ",
-    "testBody": "You can try everything. The agent fills a saved copy of the portal and stops there.",
+    "testBody": "নহাক্না পুম্নমক হোৎনবা য়াই। এজেন্তনা পোর্তলগী ফোরম মপুং ফাদনা থারকপা থিংগনি।",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
     "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
     "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
@@ -530,11 +534,11 @@
     "liveTitle": "This files a real complaint",
     "submitTest": "Approve the test run",
     "keepDraft": "Keep as draft",
-    "keepDraftHint": "Stops the agent. Nothing is sent. The complaint stays in My complaints as a draft.",
+    "keepDraftHint": "এজেন্ত থিংবা। করিগুম্বা থারকখিদে।কমপ্লেন অসি ঐগী কমপ্লেনশিংদা দ্রাফ ওইনা লৈগনি।",
     "cancel": "Cancel this complaint",
     "cancelHint": "Asks you to confirm first",
     "cancelTitle": "Cancel this complaint?",
-    "cancelBody": "This stops the agent, closes the portal form and removes the complaint from My complaints. Nothing is sent to the government.",
+    "cancelBody": "মসি্না এজেন্ত থিংগনি, পোর্তল ফোরম থিংগনি অমসুং ঐগী কমপ্লেনশিংদগী কমপ্লেন লৌথোকগনি। সরকারদা করিগুম্বা থারকখিদ্রে।",
     "cancelYes": "Cancel the complaint",
     "cancelNo": "Go back",
     "group": {
@@ -571,12 +575,12 @@
       "later": "not yet"
     },
     "gov": {
-      "pending": "Nothing has reached the government yet. We send nothing until you allow it.",
-      "none": "Nothing reached the government.",
-      "practice": "Nothing was sent to the government. This was a test run.",
+      "pending": "নহাক্না হিংঙমদ্রিবা ফাওবা করিগুম্বা থারকখিদে।",
+      "none": "সরকারদা করিগুম্বা থারকখিদ্রে।",
+      "practice": "টেস্ত: সরকারদা করিগুম্বা থারকখিদ্রে।",
       "maybe": "Your complaint may have reached the government. Do not file it again yet.",
       "yes": "Your complaint has been filed with the government.",
-      "testMode": "Test mode: nothing is sent to the government."
+      "testMode": "টেস্ত মোদ: সরকারদা করিগুম্বা থারকখিদে।"
     },
     "phase": {
       "ready": {
@@ -654,7 +658,7 @@
       "title": "We could not find that page",
       "body": "The link may be old or mistyped. Your complaints are safe."
     },
-    "testMode": "Test mode: nothing is sent to the government",
+    "testMode": "টেস্ত মোদ: সরকারদা করিগুম্বা থারকখিদে",
     "needsYou": {
       "one": "“{{summary}}” is waiting for your answer.",
       "many": "{{count}} complaints are waiting for you.",
@@ -713,7 +717,7 @@
     "code": "Enter OTP",
     "submitting": "Submitting",
     "filed": "Filed",
-    "practice_done": "Test finished, not sent",
+    "practice_done": "টেস্ত লোইখ্রে, থারকখিদ্রে",
     "unknown": "Check the portal",
     "failed": "Not filed"
   },
