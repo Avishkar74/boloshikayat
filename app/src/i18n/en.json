@@ -31,7 +31,9 @@
     "fileForMe": "File it for me",
     "saveGoto": "Save, then I file it on {{portal}}",
     "saveDraft": "Save as a draft",
-    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is."
+    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is.",
+    "listen": "Read it to me",
+    "stop": "Stop reading"
   },
   "done": {
     "title": "Saved. The agent files it next.",
@@ -259,7 +261,7 @@
     "otpTitle": "Enter your OTP",
     "otpBody": "The portal sent an OTP to your mobile. Tap to enter it.",
     "otpPracticeTitle": "Demo OTP",
-    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is sent to the government.",
+    "otpPracticeBody": "Demo: the portal sent no SMS, so type any 5 digits. Nothing is submitted to the government.",
     "doneTitle": "Test run finished",
     "doneBody": "Nothing was submitted to the government. Tap to see it.",
     "failedTitle": "We could not file your complaint",

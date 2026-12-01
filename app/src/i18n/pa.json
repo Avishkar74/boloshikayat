@@ -31,7 +31,9 @@
     "fileForMe": "ਇਸਨੂੰ ਮੇਰੇ ਲਈ ਦਰਜ ਕਰੋ",
     "saveGoto": "Save and go to {{portal}}",
     "saveDraft": "ਡ੍ਰਾਫ্ট ਵਜੋਂ ਸੇਵ ਕਰੋ",
-    "movePinNudge": "ਪਿੰਨ ਨੂੰ ਸਹੀ ਗਲੀ 'ਤੇ ਖਿੱਚੋ, ਜਾਂ ਨਕਸ਼ੇ 'ਤੇ ਟੈਪ ਕਰੋ ਜਿੱਥੇ ਸਮੱਸਿਆ ਹੈ।"
+    "movePinNudge": "ਪਿੰਨ ਨੂੰ ਸਹੀ ਗਲੀ 'ਤੇ ਖਿੱਚੋ, ਜਾਂ ਨਕਸ਼ੇ 'ਤੇ ਟੈਪ ਕਰੋ ਜਿੱਥੇ ਸਮੱਸਿਆ ਹੈ।",
+    "listen": "Read it to me",
+    "stop": "Stop reading"
   },
   "done": {
     "title": "ਹੋ ਗਿਆ। ਤੁਸੀਂ ਐਪ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।",

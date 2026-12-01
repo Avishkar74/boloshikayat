@@ -12,7 +12,8 @@ import { currentLocation, describeLocation, type Place } from "../../lib/locatio
 import { useOnline } from "../../lib/online";
 import { MAX_RECORDING_MS, meterLevel, RECORDING_MIME, RECORDING_OPTIONS } from "../../lib/recorder";
 import { canRetry, classifySendFailure, failureKey, type SendFailure } from "../../lib/reportErrors";
-import { speakReply, stopSpeaking } from "../../lib/voice";
+import { readBackLines } from "../../lib/readAloud";
+import { sayLines, speakReply, stopSpeaking } from "../../lib/voice";
 import { Announcer } from "../../components/Announcer";
 import { ChatBubble, Composer } from "../../components/Chat";
 import { LanguagePicker } from "../../components/LanguagePicker";
@@ -104,6 +105,7 @@ export default function Home() {
     setBusy(true);
     setSendingVoice(mode === "voice");
     setFailed(null);
+    stopSpeaking(); // an earlier read-back must not talk over the next turn
     // On a retry of a typed message its bubble is already on screen and must not be sent as history as well.
     const history = (retrying && mode === "text" ? turns.slice(0, -1) : turns).map(({ role, text }) => ({ role, text }));
     // A typed message shows at once; a voice message shows when its transcript comes back.
@@ -123,7 +125,13 @@ export default function Home() {
       setTurns((prev) => mode === "text" || !res.transcript
         ? [...prev, agentTurn]
         : [...prev, { role: "user", text: res.transcript, mode }, agentTurn]);
-      if (mode === "voice" && alive.current) void speakReply(res.reply, lang, res.replyAudio); // reply in the user's mode
+      // a finished complaint is read back in full, with its portal, however it was told
+      const complaint = res.ready ? res.complaint : null;
+      const readBack = complaint ? readBackLines(t, lang, complaint, location, routeFor(location, complaint)) : [];
+      if (alive.current) {
+        if (mode === "voice") void speakReply(res.reply, lang, res.replyAudio, readBack); // reply in the user's mode
+        else void sayLines(readBack);
+      }
       setPending(res.ready ? res.complaint : null);
       if (res.ready) { setAnnounce(t("report.readbackReady")); Keyboard.dismiss(); }
       attempt.current = {}; // the draft changed, so an earlier half-saved one no longer applies
@@ -200,6 +208,7 @@ export default function Home() {
   }
 
   function reset() {
+    stopSpeaking();
     setTurns([]); setPending(null); setSaveError(null); setPhotos([]); setFailed(null); attempt.current = {}; setText("");
   }
 

@@ -31,7 +31,9 @@
     "fileForMe": "File it for me",
     "saveGoto": "Save and go to {{portal}}",
     "saveDraft": "مسودي طور محفوظ ڪريو",
-    "movePinNudge": "پن کي صحيح گهٽيءَ تي ڇڪيو، يا نقشي تي ٽيپ ڪريو جتي مسئلو آهي."
+    "movePinNudge": "پن کي صحيح گهٽيءَ تي ڇڪيو، يا نقشي تي ٽيپ ڪريو جتي مسئلو آهي.",
+    "listen": "Read it to me",
+    "stop": "Stop reading"
   },
   "done": {
     "title": "ٿي ويو. توهان ايپ بند ڪري سگهو ٿا.",

@@ -31,7 +31,9 @@
     "fileForMe": "हमरा लेल ई दर्ता करू",
     "saveGoto": "Save and go to {{portal}}",
     "saveDraft": "ड्राफ्ट क रूप में सुरक्षित करू",
-    "movePinNudge": "पिन कs सही सड़क पर खिंचू, अथवा नक्शा पर ओहि ठाम क्लिक करू जतय समस्या अछि।"
+    "movePinNudge": "पिन कs सही सड़क पर खिंचू, अथवा नक्शा पर ओहि ठाम क्लिक करू जतय समस्या अछि।",
+    "listen": "Read it to me",
+    "stop": "Stop reading"
   },
   "done": {
     "title": "भेल। अहाँ एप बन्द कए सकै छी।",

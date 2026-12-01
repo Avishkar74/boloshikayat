@@ -31,7 +31,9 @@
     "fileForMe": "मेरे आस्त दर्ज़ करो",
     "saveGoto": "Save and go to {{portal}}",
     "saveDraft": "Draft de roop ch save karo",
-    "movePinNudge": "Pin nu sahi sadak te khincho, ya map te tap karo jithe samasya hai."
+    "movePinNudge": "Pin nu sahi sadak te khincho, ya map te tap karo jithe samasya hai.",
+    "listen": "Read it to me",
+    "stop": "Stop reading"
   },
   "done": {
     "title": "होइ गेया। तुस ऐप बंद करी सकदे ओ।",

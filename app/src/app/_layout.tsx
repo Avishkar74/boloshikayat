@@ -11,6 +11,7 @@ import { useAccount } from "../lib/account";
 import { pageTitle, routeTitleKey } from "../lib/pageTitle";
 import { enablePush, onNotificationOpen } from "../lib/push";
 import { missingBackendKey } from "../lib/supabase";
+import { useOtpCallout } from "../lib/useOtpCallout";
 import { installWebFonts } from "../lib/webFonts";
 import { spacing, tokens } from "../theme";
 import { Callout, Column } from "../ui";
@@ -21,6 +22,7 @@ export default function RootLayout() {
   const pathname = usePathname();
   const pendingUrl = useRef<string | null>(null);
   const flush = useRef<() => void>(() => {});
+  useOtpCallout(status === "ready");
   // If the backend is not configured, the app still opens and says why (graceful degradation).
   const problem = missingBackendKey ? t("errors.keyNotSet", { key: missingBackendKey }) : null;
 
