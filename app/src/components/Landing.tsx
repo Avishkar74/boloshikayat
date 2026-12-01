@@ -49,8 +49,8 @@ export function Landing() {
             {wide && <LinkButton label={t("landing.languages")} onPress={() => go("languages")} tone="muted" />}
             <LanguagePicker compact />
             {!signedIn && <LinkButton label={t("auth.signIn")} onPress={() => router.push("/signin")} />}
-            {wide && <Button label={t(signedIn ? "landing.open" : "auth.signUp")} onPress={signedIn ? start : () => router.push("/signup")} />}
-            {!wide && signedIn && <LinkButton label={t("landing.open")} onPress={start} />}
+            {wide && <Button label={t(signedIn ? "landing.cta" : "auth.signUp")} onPress={signedIn ? start : () => router.push("/signup")} />}
+            {!wide && signedIn && <LinkButton label={t("landing.cta")} onPress={start} />}
           </View>
         </View>
       </View>
