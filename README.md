@@ -40,26 +40,18 @@ up front **who files it**:
 
 ## Screenshots
 
-| Talk in Hinglish | Read-back with map pin | Done, close the app |
+<img src="docs/screenshots/v2-00-landing.png" width="820" alt="Landing page on the web">
+
+| Tell it the problem | The agent files this one | You file this one |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/01-conversation.png" width="240" alt="Conversation"> | <img src="docs/screenshots/02-readback-map.png" width="240" alt="Read-back card with map"> | <img src="docs/screenshots/03-done.png" width="240" alt="Done screen"> |
-| **Live progress and retry** | **A real failure, explained** | **My complaints** |
-| <img src="docs/screenshots/04-live-progress.png" width="240" alt="Live progress"> | <img src="docs/screenshots/05-failed-retry.png" width="240" alt="Failed with Try again"> | <img src="docs/screenshots/06-my-complaints.png" width="240" alt="My complaints"> |
-| **Settings in Hindi** | **The filled portal form, stopped at the OTP gate** | |
-| <img src="docs/screenshots/07-settings-hindi.png" width="240" alt="Settings in Hindi"> | <img src="docs/screenshots/08-portal-otp-gate.png" width="360" alt="iPGRS form filled by the worker"> | |
+| <img src="docs/screenshots/v2-01-report.png" width="240" alt="Report screen with the microphone"> | <img src="docs/screenshots/v2-02-agent-files.png" width="240" alt="Read-back: Bolo files this for you"> | <img src="docs/screenshots/v2-03-you-file.png" width="240" alt="Read-back: you file this yourself"> |
+| **Filing, with a live view of the form** | **Check every value, then approve** | **Enter the OTP** |
+| <img src="docs/screenshots/v2-04-filling-live.png" width="240" alt="Bolo is filling the form, with a live picture"> | <img src="docs/screenshots/v2-05-approval.png" width="240" alt="Check, then approve"> | <img src="docs/screenshots/v2-06-otp.png" width="240" alt="Enter the OTP"> |
+| **Done (test mode)** | **My complaints** | |
+| <img src="docs/screenshots/v2-07-test-done.png" width="240" alt="Test run finished, nothing sent"> | <img src="docs/screenshots/v2-08-my-complaints.png" width="240" alt="My complaints in three groups"> | |
 
-**First launch: onboarding** (welcome, language, a three-card demo, your details with validation, consent, then permissions one at a time):
-
-| | | | | | |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/10-onboarding-welcome.png" width="130" alt="Welcome"> | <img src="docs/screenshots/11-onboarding-language.png" width="130" alt="Language"> | <img src="docs/screenshots/12-onboarding-demo.png" width="130" alt="Demo"> | <img src="docs/screenshots/13-onboarding-profile.png" width="130" alt="Profile validation"> | <img src="docs/screenshots/14-onboarding-consent.png" width="130" alt="Consent"> | <img src="docs/screenshots/15-onboarding-permission.png" width="130" alt="Permission"> |
-
-**Admin dashboard** at `/admin` on the web build (read-only, live; see [DEVELOPMENT.md §6.1](docs/DEVELOPMENT.md)):
-
-<img src="docs/screenshots/17-admin-complaint.jpg" width="640" alt="Admin dashboard with a complaint expanded">
-
-*These screenshots are from an earlier build on the Android emulator; the current screens (redesign of
-30 November, see [DESIGN.md](docs/DESIGN.md)) are on the live site.*
+*Web build at phone width with sample data (1 December 2026). The agent runs in test mode, so nothing reaches
+the government; the live picture shows the recorded copy of the portal.*
 
 ## How it works
 
