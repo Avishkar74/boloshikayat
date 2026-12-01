@@ -69,7 +69,7 @@ const deps: RunnerDeps = {
 
 const modeNote = cfg.submitMode === "live"
   ? "LIVE: approved complaints are submitted to the government portal"
-  : "rehearsal: recorded portal, nothing is submitted";
+  : agent ? "rehearsal: nothing is submitted; the AI agent opens real portals" : "rehearsal: recorded portal, nothing is submitted";
 console.log(`filing worker started (${modeNote}), polling every ${cfg.pollMs} ms, up to ${cfg.concurrency} at once; web push ${env("VAPID_PRIVATE_KEY") ? "on" : "off"}`);
 
 startHeartbeat({ beat: () => queue.beat(), intervalMs: 15_000, signal: shutdown.signal });
