@@ -31,7 +31,9 @@
     "fileForMe": "میرے لیے درج کریں",
     "saveGoto": "Save and go to {{portal}}",
     "saveDraft": "ڈرافٹ کے طور پر محفوظ کریں",
-    "movePinNudge": "پن کو صحیح سڑک پر گھسیٹیں، یا نقشے پر اس جگہ کو ٹیپ کریں جہاں مسئلہ ہے۔"
+    "movePinNudge": "پن کو صحیح سڑک پر گھسیٹیں، یا نقشے پر اس جگہ کو ٹیپ کریں جہاں مسئلہ ہے۔",
+    "listen": "Read it to me",
+    "stop": "Stop reading"
   },
   "done": {
     "title": "ہو گیا۔ آپ ایپ بند کر سکتے ہیں۔",

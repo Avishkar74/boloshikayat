@@ -31,7 +31,9 @@
     "fileForMe": "आंनि थाखै बेखौ थारिफ्रि",
     "saveGoto": "Save and go to {{portal}}",
     "saveDraft": "Khutrai rokhonao",
-    "movePinNudge": "Pin khou sothik rastaao lothraoba, ba samasya thakao thaonithao map ao khamao."
+    "movePinNudge": "Pin khou sothik rastaao lothraoba, ba samasya thakao thaonithao map ao khamao.",
+    "listen": "Read it to me",
+    "stop": "Stop reading"
   },
   "done": {
     "title": "जाबाय। नों आपखौ बन्द खालामनो हागोन।",

@@ -126,6 +126,7 @@ the security model and deployment.
 - Google or e-mail sign-in, onboarding with a first-time demo built from the real screens, one mobile number per account
 - Voice **or** text on every turn in **23 languages** (English and the 22 scheduled languages of India); speech-to-text by Sarvam AI, replies spoken by Sarvam AI in 11 of them (the device voice otherwise)
 - Structured complaint with category, urgency, summary and a portal-ready description
+- **Read aloud**: the whole complaint and its portal are spoken back, and the app calls out when the agent needs the OTP (device voice)
 - GPS location with a draggable map pin and address search (OpenStreetMap, no API key), photos from the gallery or camera
 - "Who files this" shown before confirming, with the reason when the citizen must file it themselves
 - AI browser agent for any web portal and any civic problem, with a live picture, approval and OTP

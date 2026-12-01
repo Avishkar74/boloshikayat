@@ -1,10 +1,12 @@
-import { filingPlan, type GeoLocation, type Route, type StructuredComplaint } from "@bolo/shared";
+import { filingPlan, type GeoLocation, type Language, type Route, type StructuredComplaint } from "@bolo/shared";
 import { useRef, useState, type ElementRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, Text, View } from "react-native";
 import { portalName } from "../lib/portalName";
+import { readBackLines } from "../lib/readAloud";
+import { sayNow, stopSpeaking } from "../lib/voice";
 import { spacing, tokens } from "../theme";
-import { Button, Callout, Card, StickyActions, useReducedMotion } from "../ui";
+import { Button, Callout, Card, LinkButton, StickyActions, useReducedMotion } from "../ui";
 import { useFooter, type FooterHost } from "./footerHost";
 import { FilingPlanNotice } from "./FilingPlanNotice";
 import { MapPicker } from "./MapPicker";
@@ -20,7 +22,7 @@ export function ReadBack({ complaint: c, location, route, unsupported, busy, onC
   photos: string[]; onPhotos: (uris: string[]) => void; onMovePin: (lat: number, lng: number) => void;
   onFooter?: FooterHost;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const text = useTextStyle();
   const reduced = useReducedMotion();
   const mapBox = useRef<ElementRef<typeof View>>(null);
@@ -55,6 +57,10 @@ export function ReadBack({ complaint: c, location, route, unsupported, busy, onC
       {unsupported ? <Callout tone="danger">{t("loc.confirmBlocked")}</Callout> : null}
 
       <Heading level={2}>{t("readback.title")}</Heading>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[4] }}>
+        <LinkButton label={t("readback.listen")} onPress={() => { void sayNow(readBackLines(t, i18n.language as Language, c, location, route)); }} />
+        <LinkButton label={t("readback.stop")} tone="muted" onPress={stopSpeaking} />
+      </View>
       <View ref={mapBox} style={{ gap: spacing[2] }}>
         <Card>
           <Text style={text("body")}>{location?.address || c.locationText || t("readback.noLocation")}</Text>
