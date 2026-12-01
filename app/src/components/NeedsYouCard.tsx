@@ -249,9 +249,10 @@ function Approval({ preview, error, busy, onCancel, until }: { preview: SubmitPr
   useEffect(() => { signedUrl("dry-run-screenshots", preview.screenshotPath).then(setPicture).catch(() => {}); }, [preview.screenshotPath]);
   const live = preview.mode === "live";
   const known = new Set(GROUPS.flatMap((g) => g.keys));
-  const extra = Object.keys(preview.fields).filter((k) => !known.has(k));
+  // the AI agent's fields are named as on the portal's form; the database loses their order, so short answers come first
+  const extra = Object.keys(preview.fields).filter((k) => !known.has(k)).sort((a, b) => preview.fields[a]!.length - preview.fields[b]!.length);
   const group = (g: (typeof GROUPS)[number]) => {
-    const keys = [...g.keys, ...(g.id === "problem" ? extra : [])].filter((k) => preview.fields[k] !== undefined);
+    const keys = g.keys.filter((k) => preview.fields[k] !== undefined);
     if (!keys.length) return null;
     return (
       <Card key={g.id}>
@@ -267,6 +268,12 @@ function Approval({ preview, error, busy, onCancel, until }: { preview: SubmitPr
     <View style={{ gap: spacing[4] }}>
       {live ? <Callout tone="needsYou" title={t("approval.liveTitle")}>{t("approval.live")}</Callout> : null}
       {GROUPS.map((g) => g.id === "portal" ? null : group(g))}
+      {extra.length ? (
+        <Card>
+          <Heading level={3}>{t("approval.group.form")}</Heading>
+          {extra.map((k) => <Row key={k} label={k} value={preview.fields[k]!} />)}
+        </Card>
+      ) : null}
       {portal || picture ? (
         <Disclosure title={t("approval.picture")}>
           {portal}

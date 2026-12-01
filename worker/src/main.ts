@@ -50,7 +50,7 @@ async function getBrowser(): Promise<Browser> {
   return launching;
 }
 // The AI browser agent asks Gemini for each step; without the key only Karnataka iPGRS potholes are filed.
-const agent = env("GEMINI_API_KEY") ? new AgentFiler(getBrowser, geminiModel(env("GEMINI_API_KEY"), env("GEMINI_MODEL") || undefined), { mode: cfg.submitMode }) : undefined;
+const agent = env("GEMINI_API_KEY") ? new AgentFiler(getBrowser, geminiModel(env("GEMINI_API_KEY"), env("GEMINI_MODEL") || undefined), { mode: cfg.submitMode, log: console.log }) : undefined;
 if (!agent) console.log("AI browser agent off: GEMINI_API_KEY is not set, so only Karnataka iPGRS potholes are filed");
 const ipgrs = new IpgrsFiler(getBrowser, { mode: cfg.submitMode });
 const filers = new Map([["karnataka_ipgrs", agent ? withAgentFallback(ipgrs, agent) : ipgrs]]);

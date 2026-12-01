@@ -28,24 +28,25 @@
     "description": "काय दाखल केले जाईल",
     "anonymous": "तुम्ही अनामिक राहण्यास सांगितले आहे. हे पोर्टल याची परवानगी देते.",
     "noPortal": "हा कोणता भाग आहे ते कळले नाही. शहराचे नाव जोडा.",
-    "fileForMe": "File it for me",
+    "fileForMe": "हे माझ्यासाठी नोंदवा",
     "saveGoto": "Save and go to {{portal}}",
-    "saveDraft": "Save as a draft",
-    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is."
+    "saveDraft": "ड्राफ्ट म्हणून जतन करा",
+    "movePinNudge": "पिन योग्य रस्त्यावर ओढून आणा किंवा समस्येच्या ठिकाणावर नकाशावर टॅप करा."
   },
   "done": {
     "title": "सेव्ह झाले. आम्ही तुमची तक्रार तयार करत आहोत.",
     "body": "आम्ही {{portal}} वर तुमची तक्रार भरत आहोत. काय भरले ते दाखवू आणि तुमच्या परवानगीनेच सादर करू.",
     "viewProgress": "प्रगती पहा",
     "noRouteTitle": "मसुदा म्हणून सेव्ह झाले",
-    "noRouteBody": "हा कोणता भाग आहे ते कळले नाही. स्थान जोडून पुन्हा कळवा."
+    "noRouteBody": "हा कोणता भाग आहे ते कळले नाही. स्थान जोडून पुन्हा कळवा.",
+    "another": "दुसरी समस्या नोंदवा"
   },
   "language": {
     "label": "भाषा",
-    "change": "Change",
-    "search": "Search language",
-    "searchPlaceholder": "Type a language, for example Tamil",
-    "none": "No language matches what you typed."
+    "change": "बदला",
+    "search": "भाषा शोधा",
+    "searchPlaceholder": "एका भाषेचे नाव टाइप करा, उदाहरणार्थ तमिळ",
+    "none": "तुम्ही टाइप केलेल्या नावाशी कोणतीही भाषा जुळत नाही."
   },
   "category": {
     "pothole": "खड्डा",
@@ -119,25 +120,25 @@
     "retry": "पुन्हा प्रयत्न करा",
     "cancel": "रद्द करा",
     "notSubmitted": "सरकारकडे सबमिट केले नाही.",
-    "documentTitle": "My complaint",
+    "documentTitle": "माझी तक्रार",
     "whatFiled": "What was filed",
-    "show": "Show",
-    "hide": "Hide",
-    "showMore": "Show all",
-    "showLess": "Show less",
-    "close": "Close",
-    "fixAddress": "Fix the address",
-    "addressNow": "Address now: {{address}}",
-    "addressHelp": "Search for the street or a landmark and pick the right place.",
-    "addressNew": "New address: {{address}}",
-    "addressOutside": "This spot is outside what the agent can file, so we will save the address and you file it yourself.",
-    "saveAndRetry": "Save the address and try again",
-    "saveAddress": "Save the address",
-    "fileYourself": "Or file it yourself on {{portal}}",
-    "deleteDraft": "Delete this draft",
-    "deleteDraftTitle": "Delete this draft?",
+    "show": "दाखवा",
+    "hide": "लपवा",
+    "showMore": "सर्व दाखवा",
+    "showLess": "कमी दाखवा",
+    "close": "बंद करा",
+    "fixAddress": "पत्ता दुरुस्त करा",
+    "addressNow": "सध्याचा पत्ता: {{address}}",
+    "addressHelp": "रस्ता किंवा खुण शोधा आणि योग्य ठिकाण निवडा.",
+    "addressNew": "नवीन पत्ता: {{address}}",
+    "addressOutside": "हे ठिकाण एजंटच्या कार्यक्षेत्राबाहेर आहे, त्यामुळे आम्ही पत्ता जतन करू आणि तुम्ही तो स्वतः दाखल करा.",
+    "saveAndRetry": "पत्ता जतन करा आणि पुन्हा प्रयत्न करा",
+    "saveAddress": "पत्ता जतन करा",
+    "fileYourself": "किंवा {{portal}} वर तो स्वतः दाखल करा",
+    "deleteDraft": "हा ड्राफ्ट हटवा",
+    "deleteDraftTitle": "हा ड्राफ्ट हटवायचा का?",
     "deleteDraftBody": "हे माझ्या तक्रारींमधून काढून टाकले आहे. सरकारकडे काहीही सबमिट केले गेले नाही.",
-    "live": "What the agent is doing now",
+    "live": "एजंट आता काय करत आहे",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
   "reasons": {
@@ -149,16 +150,16 @@
     "ipgrs_step2_rejected": "पोर्टलने वर्गीकरण स्वीकारले नाही",
     "unexpected_error": "आमच्या बाजूने काहीतरी चूक झाली",
     "user_did_not_answer": "पोर्टलला हवी असलेली माहिती आम्हाला वेळेत मिळाली नाही. तुम्ही तयार झाल्यावर पुन्हा प्रयत्न करा वर टॅप करा",
-    "job_timeout": "the portal took too long to respond",
-    "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "job_timeout": "पोर्टलने उत्तर देण्यासाठी खूप वेळ घेतला",
+    "worker_lost": "दाखल करण्याची सेवा खंडित झाली",
+    "submit_mode_disabled": "अंतिम सादर करणे बंद केले आहे, त्यामुळे तुमची तक्रार दाखल करण्यासाठी तयार राहते",
     "portal_refused": "पोर्टलने सबमिशन स्वीकारले नाही, त्यामुळे काहीही नोंदले गेले नाही",
     "submit_outcome_unknown": "पोर्टलने ती स्वीकारली की नाही हे कळले नाही. तक्रार क्रमांकासाठी तुमचा SMS तपासा",
     "otp_rejected": "पोर्टलने कोड स्वीकारला नाही",
-    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
-    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
-    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
-    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
+    "portal_login_required": "पोर्टलवर तुम्हाला आधी साइन इन किंवा खाते तयार करावे लागेल, त्यामुळे कृपया तिथे जाऊन स्वतः तक्रार दाखल करा",
+    "portal_captcha": "पोर्टल कॅप्चा विचारत आहे, जो फक्त माणूसच सोडवू शकतो, त्यामुळे कृपया तिथे जाऊन स्वतः तक्रार दाखल करा",
+    "portal_form_unclear": "आमचा एजंट या पोर्टलचा अर्ज समजू शकला नाही, त्यामुळे कृपया तिथे जाऊन स्वतः तक्रार दाखल करा",
+    "portal_not_a_complaint_form": "या पोर्टलचे पृष्ठ तक्रार अर्ज नाही जो आमचा एजंट भरू शकेल, त्यामुळे कृपया तिथे जाऊन स्वतः तक्रार दाखल करा"
   },
   "settings": {
     "profile": "तुमची माहिती",
@@ -193,12 +194,12 @@
   "errors": {
     "keyNotSet": "{{key}} सेट केलेले नाही, त्यामुळे हे वैशिष्ट्य बंद आहे. .env.example पहा.",
     "backendUnavailable": "बॅकएंडशिवाय सुरू आहे: {{reason}}",
-    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment.",
+    "dailyLimit": "तुम्ही आजची मर्यादा गाठली आहे. कृपया उद्या पुन्हा प्रयत्न करा.",
+    "busy": "सेवा सध्या व्यस्त आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.",
     "onboarding": "आधी तुमचे खाते पूर्ण सेट करा.",
-    "offline": "You are offline. Check your internet connection and try again.",
-    "offlineTitle": "No internet",
-    "backendTitle": "The app is not fully set up"
+    "offline": "तुम्ही ऑफलाइन आहात. तुमचे इंटरनेट कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+    "offlineTitle": "इंटरनेट नाही",
+    "backendTitle": "अॅप पूर्णपणे सेट अप झालेला नाही"
   },
   "onboarding": {
     "progress": "पायरी {{step}} पैकी {{total}}",
@@ -207,7 +208,7 @@
     "languageLead": "अॅप या भाषेत बोलतो आणि ऐकतो. तुम्ही सेटिंग्जमध्ये केव्हाही भाषा बदलू शकता.",
     "profileTitle": "तुमची माहिती",
     "profileLead": "सरकारी पोर्टलनुसार तक्रारी तुमच्या खऱ्या नावावर दाखल केल्या जातात. तुम्ही 'सेटिंग्ज'मध्ये बदल करू शकता.",
-    "mobileNote": "Used only to fill the portal form. The portal sends its own OTP to this number.",
+    "mobileNote": "फक्त पोर्टलचा अर्ज भरण्यासाठी वापरले जाते. पोर्टल या क्रमांकावर स्वतःचा OTP पाठवते.",
     "field": {
       "full_name": "संपूर्ण नाव",
       "mobile": "मोबाइल नंबर",
@@ -222,7 +223,7 @@
     },
     "consentTitle": "आम्ही तुमच्यासाठी कृती करण्यापूर्वी",
     "consent1": "तुम्ही दिलेले नाव आणि मोबाइल नंबर वापरून आम्ही तुमच्यासाठी अधिकृत सरकारी पोर्टलवर तक्रारी दाखल करतो.",
-    "consent2": "पोर्टलला खात्याची आवश्यकता असल्यास, आम्ही तुमच्या नावावर खाते तयार करू शकतो आणि तुम्हाला लॉगिन दाखवू शकतो.",
+    "consent2": "जर पोर्टलला लॉगिन किंवा कॅप्चाची गरज असेल, तर आम्ही तुमची तक्रार कॉपी-पेस्टसाठी तयार करून ती तुम्हाला परत देतो.",
     "consent3": "आमचे प्रत्येक पाऊल तुम्हाला दिसते आणि तुमच्या परवानगीशिवाय काहीही सादर होत नाही.",
     "consent4": "तुम्ही सेटिंग्जमधून कधीही तुमचा सर्व डेटा हटवू शकता.",
     "readFull": "पूर्ण मजकूर वाचा",
@@ -239,18 +240,18 @@
     },
     "allow": "परवांगी द्या",
     "notNow": "आत्ता नाही",
-    "permissionNote": "Allow what you are comfortable with. You can change any of these later in Settings.",
+    "permissionNote": "तुम्हाला ज्या गोष्टी सुकर वाटतील त्या परवानगी द्या. तुम्ही यातील कोणतेही बदल नंतर सेटिंग्जमध्ये करू शकता.",
     "againTitle": "परिचय",
     "again": "परिचय पुन्हा दाखवा",
     "optional": "ऐच्छिक",
     "emailNote": "तुमच्या साइन इनमधून.",
     "mobileTaken": "हा मोबाइल क्रमांक दुसऱ्या खात्यात आहे.",
-    "permissionsTitle": "Allow what the app needs",
-    "finish": "Continue to the app",
-    "watchDemo": "Watch a one-minute demo first",
-    "backToSetup": "Back to setup",
-    "tickFirst": "Tick the box to agree first.",
-    "fatherNote": "Government portals ask for this on most complaints. We keep it only for your next one."
+    "permissionsTitle": "अॅपला ज्याची गरज आहे ते परवानगी द्या",
+    "finish": "अॅप सुरू ठेवा",
+    "watchDemo": "आधी एक मिनिटाचा डेमो पहा",
+    "backToSetup": "सेटअपवर परत जा",
+    "tickFirst": "संमती देण्यासाठी आधी बॉक्सवर खूण करा.",
+    "fatherNote": "बहुतेक तक्रारींसाठी सरकारी पोर्टल याची मागणी करतात. आम्ही ते फक्त तुमच्या पुढील तक्रारीसाठी ठेवतो."
   },
   "push": {
     "needsInfoTitle": "आम्हाला तुमच्याकडून एक तपशील हवा आहे",
@@ -263,8 +264,8 @@
     "doneBody": "सरकारकडे काहीही सबमिट केले गेले नाही. पाहण्यासाठी टॅप करा.",
     "failedTitle": "आम्ही तुमची तक्रार दाखल करू शकलो नाही",
     "failedBody": "का ते पाहण्यासाठी आणि पुन्हा प्रयत्न करण्यासाठी टॅप करा.",
-    "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "noAnswerTitle": "आम्ही वाट पाहणे थांबवले",
+    "noAnswerBody": "आम्हाला वेळेत तुमचे उत्तर मिळाले नाही, म्हणून आम्ही थांबलो. तुम्ही तयार असाल तेव्हा पुन्हा प्रयत्न करण्यासाठी टॅप करा.",
     "approvalTitle": "सादर करण्यापूर्वी तपासा",
     "approvalBody": "आम्ही पोर्टलचा फॉर्म भरला आहे. उघडा, तपासा आणि सादर करण्याची परवानगी द्या.",
     "submittedTitle": "तुमची तक्रार सादर झाली",
@@ -304,31 +305,30 @@
       "female": "स्त्री",
       "other": "इतर"
     },
-    "sendCode": "Send code",
-    "sendAgain": "Send again",
-    "otpInvalid": "Enter the 4 to 8 digits from the SMS.",
-    "otpSent": "Code sent to the agent. Waiting for the portal to accept it.",
-    "sentApproval": "Approved. Next the portal sends a code to your mobile.",
-    "offlineTitle": "The agent could not be reached",
-    "expiredTitle": "This request has closed",
+    "sendCode": "कोड पाठवा",
+    "sendAgain": "पुन्हा पाठवा",
+    "otpInvalid": "SMS मधील ४ ते ८ अंकी कोड प्रविष्ट करा.",
+    "otpSent": "एजंटकडे कोड पाठवला आहे. पोर्टल तो स्वीकारण्याची वाट पाहत आहोत.",
+    "sentApproval": "मंजूर. त्यानंतर पोर्टल तुमच्या मोबाईलवर एक कोड पाठवते.",
+    "offlineTitle": "एजंटशी संपर्क साधता आला नाही",
+    "expiredTitle": "ही विनंती बंद झाली आहे",
     "openUntil": "The portal form stays open until about {{time}}.",
-    "closingIn": "The form closes in {{seconds}} s",
-    "mayHaveClosed": "The form may have closed. If you see Not filed, tap Try again.",
-    "noCodeTitle": "Did not get the code?",
+    "closingIn": "फॉर्म {{seconds}} सेकंदात बंद होईल",
+    "mayHaveClosed": "फॉर्म कदाचित बंद झाला असावा. जर तुम्हाला दाखल केलेले नाही असे दिसले, तर पुन्हा प्रयत्न करा वर टॅप करा.",
+    "noCodeTitle": "कोड मिळाला नाही?",
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
-    "restart": "Start again with a new code",
-    "restartTitle": "Start again?",
+    "restart": "नवीन कोडसह पुन्हा सुरू करा",
+    "restartTitle": "पुन्हा सुरू करायचे का?",
     "restartBody": "यामुळे वर्तमान पोर्टल फॉर्म बंद होतो आणि पुन्हा सुरू होतो. पोर्टल नवीन कोड पाठवते, आणि तुम्ही पुन्हा एकदा तेकून मंजुरी देता. सरकारकडे काहीही सबमिट केले गेले नाही.",
-    "restartYes": "Start again"
+    "restartYes": "पुन्हा सुरू करा"
   },
   "landing": {
     "how": "हे कसे काम करते",
     "languages": "भाषा",
     "kicker": "भारतातील प्रत्येक नागरिकासाठी",
-    "title": "Speak your problem. We turn it into a complaint.",
-    "body": "Tell us about a pothole, garbage or a broken streetlight in your own language, by voice or text. We write the complaint, find the right portal and show you every step.",
+    "title": "रस्ता खराब झालाय? फक्त सांगा.",
+    "body": "कचरा, बंद पथदिवे, खड्डे, पाण्याची गळती: तुमच्या स्वतःच्या भाषेत सांगा. बोलो तक्रार लिहितो, तुमचे शहर किंवा राज्याचे पोर्टल शोधतो आणि तुम्ही पाहत असताना फॉर्म भरतो.",
     "cta": "समस्येची तक्रार करा",
-    "ctaSecondary": "हे कसे काम करते ते पहा",
     "howTitle": "हे कसे काम करते",
     "step1Title": "आम्हाला सांगा",
     "step1Body": "मायक्रोफोनवर टॅप करा आणि बोला, किंवा टाइप करा. इंग्रजी किंवा हिंदीसह मिश्रित २३ भाषांपैकी कोणतीही भाषा चालेल.",
@@ -350,18 +350,34 @@
     "languagesTitle": "तुमच्या भाषेत बोला",
     "languagesBody": "अ‍ॅप, एजंट आणि स्पीच रेकग्निशन हे सर्व या भाषांमध्ये काम करतात.",
     "finalTitle": "तुमच्या रस्त्यावर समस्या दिसली?",
-    "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
+    "finalBody": "आमच्याशी बोलायला साधारण एक मिनिट लागतो. तो येथे वेबवर किंवा अँड्रॉइड अॅपमध्ये वापर.",
     "footer": "Bolo Shikayat हा स्वतंत्र ओपन-सोर्स प्रकल्प आहे, सरकारी सेवा नाही. तुमच्या परवानगीनंतरच तक्रारी तुमच्या नावाने अधिकृत पोर्टलवर सादर होतात.",
     "source": "स्त्रोत कोड",
     "testBody": "तुम्ही सर्वकाही वापरून पाहू शकता. एजंट पोर्टलचा फॉर्म भरतो आणि सबमिट करण्यापूर्वी थांबतो.",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
-    "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
-    "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
-    "languagesCount": "{{n}} languages in all."
+    "sampleUser": "बस स्टँडजवळ चार दिवसांपासून कचरा उचललेला नाही.",
+    "sampleAgent": "समजले. हे तुमच्या महानगरपालिकेडे जात आहे. मी ते दाखल करू का?",
+    "languagesCount": "एकूण {{n}} भाषा.",
+    "promise": "आवाज किंवा मजकूर. तुम्ही हो म्हणेपर्यंत काहीही सबमिट केले जात नाही.",
+    "statLanguages": "भाषा",
+    "statPortals": "अधिकृत चॅनेल",
+    "statSubmits": "तुमच्या संमतीशिवाय सबमिट होत नाही",
+    "sampleStep1": "योग्य पोर्टल सापडले",
+    "sampleStep2": "तुम्ही पाहत असताना फॉर्म भरला",
+    "usesTitle": "एक आवाज. प्रत्येक नागरी समस्या.",
+    "usesLead": "सुरुवात करण्यासाठी एकावर टॅप करा. तुम्ही जसे शेजाऱ्याला सांगाल तसे सांगा.",
+    "use": {
+      "garbage": "“संपूर्ण आठवडा कचऱ्याची गाडी आली नाही.”",
+      "streetlight": "“शाळेबाहेरचा पथदिवा बंद पडला आहे.”",
+      "pothole": "“पुलाजवळच्या खड्ड्यामुळे बाईक्स घसरत आहेत.”",
+      "water_supply": "“कालपासून आमच्या गल्लीत पाणी नाही.”",
+      "drainage": "“गटार तुटले आहे आणि रस्त्यावर पाणी साचले आहे.”",
+      "illegal_dumping": "“कोणीतरी रिकाम्या भूखंडावर राडारोडा टाकत आहे.”"
+    }
   },
   "otp": {
-    "requestClosed": "This code request has closed. Go back and start again.",
-    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+    "requestClosed": "ही कोड विनंती बंद झाली आहे. मागे जा आणि पुन्हा सुरू करा.",
+    "workerUnreachable": "आम्ही दाखल करण्याच्या सेवांपर्यंत पोहोचू शकलो नाही, त्यामुळे तुमचा कोड वापरला गेला नाही. कृपया पुन्हा प्रयत्न करा."
   },
   "ticket": {
     "reference": "बोलो संदर्भ क्रमांक",
@@ -372,85 +388,85 @@
     "shareText": "बोलो शिकायतवरील माझी तक्रार. संदर्भ क्रमांक: {{ref}}"
   },
   "loc": {
-    "locating": "Finding your location…",
-    "denied": "Location is off. Search for the address instead, or turn location on in settings.",
-    "unavailable": "We could not get your location. Try again, or search for the address.",
-    "retry": "Try again",
-    "openSettings": "Open settings",
-    "searchAddress": "Search address",
-    "searchLabel": "Search for an address",
-    "searchPlaceholder": "Type street, area or landmark",
-    "searchHint": "Type at least 3 letters",
-    "noResults": "No matching places found.",
-    "searchBusy": "Search is busy. Please try again in a moment.",
-    "searchRateLimited": "Too many searches. Please wait a little and try again.",
-    "searchFailed": "Search did not work. Check your connection and try again.",
-    "pickSuggestion": "Use this place: {{label}}",
+    "locating": "तुमचे स्थान शोधत आहे…",
+    "denied": "लोकेशन बंद आहे. त्याऐवजी पत्ता शोधा किंवा सेटिंग्जमध्ये जाऊन लोकेशन चालू करा.",
+    "unavailable": "आम्हाला तुमचे स्थान मिळवता आले नाही. पुन्हा प्रयत्न करा किंवा पत्ता शोधा.",
+    "retry": "पुन्हा प्रयत्न करा",
+    "openSettings": "सेटिंग्ज उघडा",
+    "searchAddress": "पत्ता शोधा",
+    "searchLabel": "पत्ता शोधा",
+    "searchPlaceholder": "रस्ता, परिसर किंवा खुण टाइप करा",
+    "searchHint": "किमान ३ अक्षरे टाइप करा",
+    "noResults": "कोणतीही जुळणारी ठिकाणे सापडली नाहीत.",
+    "searchBusy": "शोध सेवा व्यस्त आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.",
+    "searchRateLimited": "खूप Search झाले आहेत. कृपया थोडा वेळ थांबा आणि पुन्हा प्रयत्न करा.",
+    "searchFailed": "शोध कार्य केले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+    "pickSuggestion": "हे ठिकाण वापरा: {{label}}",
     "accuracy": "अंदाजे {{m}} मी. अचूकता",
     "ward": "वॉर्ड: {{ward}}",
     "confirmBlocked": "या भागाला अजून सेवा नसल्याने पुष्टी बंद आहे.",
-    "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin",
-    "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "mapOffline": "नकाशा लोड होऊ शकला नाही. तुमचे इंटरनेट कनेक्शन तपासा.",
+    "mapLabel": "तक्रार केलेल्या ठिकाणाच्या पिनसह नकाशा",
+    "outsideTitle": "हे ठिकाण भारताबाहेर आहे",
+    "outsideBody": "आम्ही फक्त भारतातील ठिकाणांसाठी मदत करू शकतो. तिथे पत्ता शोधा.",
     "yourLocation": "तुमचे स्थान",
-    "searching": "Searching"
+    "searching": "शोधत आहे"
   },
   "phone": {
-    "title": "Verify your phone",
-    "lead": "Verify your number to keep your complaints safe. If you lose this phone or clear the app, sign in with the same number to get them back.",
-    "verifiedTitle": "Phone verified",
-    "verifiedBody": "Your complaints are saved to {{mobile}}. Sign in with this number on a new phone to get them back.",
-    "numberLabel": "Mobile number",
-    "countryCode": "Country code plus 91",
-    "sendCode": "Send code",
-    "sending": "Sending...",
-    "codeSent": "We sent a 6-digit code to {{mobile}}.",
-    "codeLabel": "6-digit code",
-    "verify": "Verify",
-    "verifying": "Verifying...",
-    "resend": "Resend code",
-    "resendIn": "Resend in {{s}} s",
-    "changeNumber": "Change number",
-    "cooldownNote": "You can ask for a new code every {{s}} seconds.",
-    "needsBuild": "Phone verification needs the Android app build. It is not available in Expo Go or this preview.",
-    "notConfigured": "Phone verification is not set up in this build.",
-    "switchTitle": "Use your saved account?",
-    "switchBody": "This number already has an account. If you continue, complaints on this phone that are not saved to a number will be left behind.",
-    "switchCancel": "Cancel",
-    "switchConfirm": "Continue",
-    "linked": "Phone verified. Your complaints are now saved to this number.",
-    "recovered": "Welcome back. Your complaints are restored.",
-    "verifyNow": "Verify now",
-    "hide": "Hide",
+    "title": "तुमचा फोन तपासा",
+    "lead": "तुमच्या तक्रारी सुरक्षित ठेवण्यासाठी तुमचा नंबर सत्यापित करा. जर तुमचा हा फोन हरवला किंवा तुम्ही ॲप डेटा साफ केला, तर ते परत मिळवण्यासाठी त्याच नंबरने साइन इन करा.",
+    "verifiedTitle": "फोन सत्यापित झाला",
+    "verifiedBody": "तुमच्या तक्रारी {{mobile}} वर जतन केल्या आहेत. त्या परत मिळवण्यासाठी नवीन फोनवर या नंबरने साइन इन करा.",
+    "numberLabel": "मोबाईल क्रमांक",
+    "countryCode": "देश कोड प्लस 91",
+    "sendCode": "कोड पाठवा",
+    "sending": "पाठवत आहे...",
+    "codeSent": "आम्ही {{mobile}} वर 6 अंकी कोड पाठवला आहे.",
+    "codeLabel": "६-अंकी कोड",
+    "verify": "तपासा",
+    "verifying": "तपासत आहे...",
+    "resend": "कोड पुन्हा पाठवा",
+    "resendIn": "{{s}} सेकंदात पुन्हा पाठवा",
+    "changeNumber": "नंबर बदला",
+    "cooldownNote": "तुम्ही दर {{s}} सेकंदांनी नवीन कोड मागू शकता.",
+    "needsBuild": "फोन पडताळणीसाठी अँड्रॉइड ॲप बिल्ड आवश्यक आहे. हे एक्सपोज गो (Expo Go) किंवा या पूर्वावलोकनात उपलब्ध नाही.",
+    "notConfigured": "या बिल्डमध्ये फोन पडताळणी सेट केलेली नाही.",
+    "switchTitle": "तुमचे सेव्ह केलेले खाते वापरूया का?",
+    "switchBody": "या नंबरवर आधीपासूनच एक खाते आहे. तुम्ही सुरू ठेवल्यास, या फोनवरील ज्या तक्रारी नंबरवर जतन केलेल्या नाहीत त्या मागे सुटतील.",
+    "switchCancel": "रद्द करा",
+    "switchConfirm": "पुढे सुरू ठेवा",
+    "linked": "फोन सत्यापित झाला. तुमच्या तक्रारी आता या नंबरवर जतन केल्या आहेत.",
+    "recovered": "पुन्हा स्वागत आहे. तुमच्या तक्रारी पुनर्संचयित केल्या आहेत.",
+    "verifyNow": "आता तपासा",
+    "hide": "लपवा",
     "error": {
-      "invalid_number": "Enter a valid 10-digit Indian mobile number.",
-      "invalid_code": "That code is not right. Check it and try again.",
-      "code_expired": "The code expired. Send a new one.",
-      "too_many_requests": "Too many tries. Please wait a while and try again.",
-      "network": "No connection. Check your internet and try again.",
-      "needs_native_build": "Phone verification needs the Android app build.",
-      "not_configured": "Phone verification is not set up in this build.",
-      "no_pending_code": "Send a code first.",
-      "rate_limited": "Too many attempts today. Try again tomorrow.",
-      "invalid_token": "We could not confirm this number. Send a new code.",
-      "already_permanent": "This account is already tied to another number.",
-      "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
-      "failed": "Something went wrong. Please try again."
+      "invalid_number": "वैध 10 अंकी भारतीय मोबाईल नंबर प्रविष्ट करा.",
+      "invalid_code": "तो कोड बरोबर नाही. तपासा आणि पुन्हा प्रयत्न करा.",
+      "code_expired": "कोड कालबाह्य झाला आहे. नवीन पाठवा.",
+      "too_many_requests": "खूप प्रयत्न झाले. कृपया काही वेळ थांबा आणि पुन्हा प्रयत्न करा.",
+      "network": "कोणतेही कनेक्शन नाही. तुमचे इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
+      "needs_native_build": "फोन पडताळणीसाठी अँड्रॉइड ॲप बिल्ड आवश्यक आहे.",
+      "not_configured": "या बिल्डमध्ये फोन पडताळणी सेट केलेली नाही.",
+      "no_pending_code": "आधी कोड पाठवा.",
+      "rate_limited": "आज खूप प्रयत्न झाले. उद्या पुन्हा प्रयत्न करा.",
+      "invalid_token": "आम्ही हा नंबर पुष्टी करू शकलो नाही. नवीन कोड पाठवा.",
+      "already_permanent": "हे खाते आधीपासूनच άλλω नंबरशी जोडलेले आहे.",
+      "verifier_unavailable": "सध्या पडताळणी व्यस्त आहे. एका मिनिटात पुन्हा प्रयत्न करा.",
+      "failed": "काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा."
     }
   },
   "handoff": {
-    "title": "File this on {{portal}}",
-    "untested": "We have not tested this portal's form.",
-    "login": "You will need to sign in or create an account there.",
-    "steps": "The portal asks you for: {{steps}}",
-    "place": "Location: {{place}}",
-    "copy": "Copy complaint text",
-    "copied": "Copied",
-    "share": "Share complaint text",
-    "open": "Open the portal",
+    "title": "हे {{portal}} वर दाखल करा",
+    "untested": "आम्ही या पोर्टलचा फॉर्म तपासलेला नाही.",
+    "login": "तुम्हाला तिथे साइन इन करावे लागेल किंवा खाते तयार करावे लागेल.",
+    "steps": "पोर्टल तुम्हाला विचारते: {{steps}}",
+    "place": "स्थान: {{place}}",
+    "copy": "तक्रारीचा मजकूर कॉपी करा",
+    "copied": "कॉपी केले",
+    "share": "तक्रारीचा मजकूर शेअर करा",
+    "open": "पोर्टल उघडा",
     "view": "तक्रार पाहा",
-    "opensNew": "Opens the portal in a new tab"
+    "opensNew": "नवीन टॅबमध्ये पोर्टल उघडते"
   },
   "auth": {
     "signIn": "साइन इन",
@@ -480,9 +496,9 @@
       "emailBlocked": "या पत्त्यावर अजून ईमेल पाठवता येत नाही. Google वापरा किंवा टीमला विचारा.",
       "failed": "साइन इन झाले नाही. पुन्हा प्रयत्न करा."
     },
-    "needEmail": "Enter a valid email address first.",
-    "needPassword": "Enter a password of at least {{n}} characters.",
-    "terms": "You will see every step, and nothing is submitted without your permission."
+    "needEmail": "आधी वैध ईमेल पत्ता प्रविष्ट करा.",
+    "needPassword": "किमान {{n}} वर्ण असलेला पासवर्ड प्रविष्ट करा.",
+    "terms": "तुम्हाला प्रत्येक पायरी दिसेल आणि तुमच्या परवानगीशिवाय काहीही सबमिट केले जाणार नाही."
   },
   "tour": {
     "badge": "डेमो",
@@ -498,14 +514,14 @@
     "checkTitle": "तपासा आणि पुष्टी करा",
     "checkBody": "तुमची तक्रार, ठिकाण आणि पोर्टल वाचा. पुष्टी करेपर्यंत काहीही सेव्ह होत नाही.",
     "savedTitle": "तुमचा संदर्भ क्रमांक ठेवा",
-    "savedBody": "बेंगळुरूतील खड्ड्यासाठी आम्ही अधिकृत फॉर्म भरतो, दाखवतो आणि तुमच्या परवानगीनेच सादर करतो. इतर समस्यांसाठी योग्य पोर्टल आणि तिथे नोंदवायचा मजकूर दाखवतो.",
+    "savedBody": "जिथे शक्य आहे तिथे आम्ही अधिकृत पोर्टलवर फॉर्म भरतो, तुम्हाला प्रत्येक माहिती दाखवतो आणि तुमच्या परवानगीनेच सबमिट करतो. अन्यथा तुम्हाला योग्य पोर्टल आणि दाखल करण्यासाठी तुमचा मजकूर मिळतो.",
     "trackTitle": "प्रगती पाहा",
     "trackBody": "‘माझ्या तक्रारी’ मध्ये पाहा. एखादी माहिती हवी असल्यास आम्ही कळवू.",
-    "userSays": "डोमलूर उड्डाणपुलाजवळ 100 फूट रस्त्यावर मोठा खड्डा आहे.",
-    "agentSays": "समजले: डोमलूर उड्डाणपुलाजवळ खड्डा. तक्रार तयार करू का?",
-    "summary": "डोमलूर उड्डाणपुलाजवळ मोठा खड्डा",
-    "description": "डोमलूर उड्डाणपुलाजवळ 100 फूट रस्त्यावरील मोठा खड्डा दुचाकींसाठी धोकादायक आहे.",
-    "address": "100 फूट रस्ता, डोमलूर उड्डाणपुलाजवळ, बेंगळुरू",
+    "userSays": "बस स्टँडजवळ चार दिवसांपासून कचरा उचललेला नाही.",
+    "agentSays": "मला समजले: बस स्टँडजवळ कचरा उचलला नाही. मी तक्रार तयार करू का?",
+    "summary": "बस स्टँडजवळ कचरा उचलला नाही",
+    "description": "बस स्टँडजवळ चार दिवसांपासून कचरा उचललेला नाही आणि तो रस्त्यावर पसरत आहे.",
+    "address": "बस स्टँड रोड, गांधीपुरम, कोईम्बतूर",
     "showLocation": "माझे स्थान नकाशावर दाखवा",
     "locationFailed": "तुमचे स्थान मिळाले नाही. परवानगी द्या, किंवा नमुन्यासह पुढे जा."
   },
@@ -531,48 +547,49 @@
       "category": "प्रकार",
       "officer": "अधिकारी"
     },
-    "liveTitle": "This files a real complaint",
-    "submitTest": "Approve the test run",
-    "keepDraft": "Keep as draft",
+    "liveTitle": "यामुळे वास्तविक तक्रार दाखल होते",
+    "submitTest": "चाचणी चालवण्यास मान्यता द्या",
+    "keepDraft": "मसुदा म्हणून ठेवा",
     "keepDraftHint": "एजंटला थांबवतो. काहीही सबमिट केले जात नाही. तक्रार मसुदा म्हणून माझ्या तक्रारींमध्ये राहते.",
-    "cancel": "Cancel this complaint",
-    "cancelHint": "Asks you to confirm first",
-    "cancelTitle": "Cancel this complaint?",
+    "cancel": "ही तक्रार रद्द करा",
+    "cancelHint": "आधी पुष्टी करण्यास सांगते",
+    "cancelTitle": "ही तक्रार रद्द करायची?",
     "cancelBody": "हे एजंटला थांबवते, पोर्टल फॉर्म बंद करते आणि माझ्या तक्रारींमधून तक्रार काढून टाकते. सरकारकडे काहीही सबमिट केले जात नाही.",
-    "cancelYes": "Cancel the complaint",
-    "cancelNo": "Go back",
+    "cancelYes": "तक्रार रद्द करा",
+    "cancelNo": "मागे जा",
     "group": {
       "you": "Your details",
-      "problem": "The problem",
-      "portal": "How the portal files it"
+      "problem": "समस्या",
+      "portal": "पोर्टल ते कसे दाखल करते",
+      "form": "पोर्टलच्या फॉर्ममध्ये"
     },
-    "pictureAlt": "Picture of the filled portal form",
-    "pictureOpen": "Open the picture full size"
+    "pictureAlt": "भरलेल्या पोर्टल फॉर्मचे चित्र",
+    "pictureOpen": "चित्र पूर्ण आकारा AN उघडा"
   },
   "plan": {
     "agent": {
-      "title": "Bolo files this for you on {{portal}}",
+      "title": "Bolo हे तुमच्यासाठी {{portal}} वर दाखल करते",
       "body": "The agent fills in the portal form, shows you every value and a picture of it, and submits only after you say yes."
     },
     "you": {
-      "title": "You file this yourself on {{portal}}"
+      "title": "तुम्ही हे स्वतः {{portal}} वर दाखल करा"
     },
     "nobody": {
-      "title": "We have no portal for this yet",
-      "body": "We could not tell which area this is. Add the city and we will choose the portal."
+      "title": "यासाठी आमच्याकडे अद्याप कोणतेही पोर्टल नाही",
+      "body": "हे कोणते क्षेत्र आहे हे आम्ही सांगू शकलो नाही. शहर जोडा आणि आम्ही पोर्टल निवडू."
     },
     "reason": {
       "category": "The Bolo agent can only file potholes in Bengaluru for now. It does not guess a department for a {{category}} complaint.",
       "area": "The Bolo agent only files in Bengaluru for now.",
       "gap": "We could not match this spot to a Bengaluru ward, so the agent cannot file it yet. The pin may only need a small move onto the street. You can also file it yourself."
     },
-    "adjustPin": "Adjust the pin"
+    "adjustPin": "पिन समायोजित करा"
   },
   "progress": {
     "stepState": {
-      "done": "done",
+      "done": "पूर्ण झाले",
       "now": "now",
-      "later": "not yet"
+      "later": "अजून नाही"
     },
     "gov": {
       "pending": "तुम्ही हो म्हणेपर्यंत काहीही सबमिट केले जात नाही.",
@@ -584,12 +601,12 @@
     },
     "phase": {
       "ready": {
-        "title": "Ready to be filed"
+        "title": "दाखल करण्यासाठी तयार"
       },
       "queued": {
         "title": "Waiting for the Bolo agent to pick this up",
         "next": "The agent opens the portal and fills in the form.",
-        "eta": "Usually within a minute."
+        "eta": "सामान्यतः एका मिनिटात."
       },
       "offline": {
         "title": "Our filing agent is offline right now",
@@ -598,7 +615,7 @@
       "filling": {
         "title": "The Bolo agent is filling in the form",
         "next": "Then it shows you everything it filled and asks before submitting.",
-        "eta": "About 1 to 3 minutes."
+        "eta": "सुमारे 1 ते 3 मिनिटे."
       },
       "details": {
         "title": "The portal needs a few details from you"
@@ -609,128 +626,128 @@
       "code_wait": {
         "title": "Waiting for the portal to send your code",
         "next": "The portal sends it by SMS to your mobile. You will be asked for it here.",
-        "eta": "Usually within a minute or two."
+        "eta": "सामान्यतः एक किंवा दोन मिनिटांत."
       },
       "code": {
         "title": "Enter the code the portal sent you"
       },
       "submitting": {
-        "title": "Submitting to the portal",
+        "title": "पोर्टलवर सबमिट करत आहे",
         "next": "The result appears here as soon as the portal answers. Do not file it again.",
-        "eta": "Usually under a minute."
+        "eta": "नेहमी एका मिनिटापेक्षा कमी."
       },
       "filed": {
-        "title": "Filed with the government portal",
+        "title": "सरकारी पोर्टलवर दाखल केले",
         "next": "Keep the Bolo reference and the grievance number below. The portal also sends the number to your mobile."
       },
       "practice_done": {
-        "title": "Test run finished"
+        "title": "चाचणी पूर्ण झाली"
       },
       "unknown": {
         "title": "We could not confirm the result",
         "next": "Check your SMS for a grievance number from the portal before filing it again yourself. We will not retry it for you."
       },
       "failed": {
-        "title": "The agent could not finish"
+        "title": "एजंट पूर्ण करू शकला नाही"
       }
     },
-    "railTitle": "Progress in 5 steps",
+    "railTitle": "५ टप्प्यांत प्रगती",
     "rail": {
-      "fill": "The agent fills in the form",
-      "approval": "You check and approve",
-      "code": "You enter the portal's code",
-      "submit": "The agent submits",
-      "result": "Result"
+      "fill": "एजंट अर्ज भरतो",
+      "approval": "तुम्ही तपासा आणि मंजुरी द्या",
+      "code": "तुम्ही पोर्टलचा कोड प्रविष्ट करता",
+      "submit": "एजंट सबमिट करतो",
+      "result": "निकाल"
     },
-    "answerNow": "Open and answer",
-    "updating": "Updating live"
+    "answerNow": "उघडा आणि उत्तर द्या",
+    "updating": "थेट अपडेट होत आहे"
   },
   "shell": {
-    "skip": "Skip to content",
-    "dismiss": "Dismiss",
-    "home": "Go to home",
+    "skip": "मुख्य मजकुरावर जा",
+    "dismiss": "डिसमिस करा",
+    "home": "मुख्यपृष्ठावर जा",
     "title": {
-      "landing": "Report a civic problem by voice",
-      "onboarding": "Set up your account",
-      "complaint": "Complaint status"
+      "landing": "आवाजाद्वारे नागरी समस्या नोंदवा",
+      "onboarding": "तुमचे खाते सेट करा",
+      "complaint": "तक्रार स्थिती"
     },
     "notFound": {
-      "title": "We could not find that page",
-      "body": "The link may be old or mistyped. Your complaints are safe."
+      "title": "आम्हाला ते पृष्ठ सापडले नाही",
+      "body": "दुवा जुना किंवा चुकीचा असू शकतो. तुमच्या तक्रारी सुरक्षित आहेत."
     },
     "testMode": "चाचणी मोड: सरकारकडे काहीही सबमिट केले जात नाही",
     "needsYou": {
-      "one": "“{{summary}}” is waiting for your answer.",
-      "many": "{{count}} complaints are waiting for you.",
-      "review": "Review"
+      "one": "“{{summary}}” तुमच्या उत्तराची वाट पाहत आहे.",
+      "many": "{{count}} तक्रारी तुमची वाट पाहत आहेत.",
+      "review": "पुनरावलोकन"
     },
-    "close": "Close",
-    "cancel": "Cancel"
+    "close": "बंद करा",
+    "cancel": "रद्द करा"
   },
   "a11y": {
-    "tabWaiting": "{{name}}, {{count}} waiting for you",
-    "conversation": "Conversation",
-    "nudgeGroup": "Move the pin",
-    "nudgeHint": "Moves the pin about {{m}} metres.",
+    "tabWaiting": "{{name}}, {{count}} तुमच्या प्रतीक्षेत आहेत",
+    "conversation": "संभाषण",
+    "nudgeGroup": "पिन हलवा",
+    "nudgeHint": "पिन सुमारे {{m}} मीटर हलवते.",
     "nudge": {
-      "north": "Pin north",
-      "south": "Pin south",
-      "east": "Pin east",
-      "west": "Pin west"
+      "north": "पिन उत्तरेकडे",
+      "south": "पिन दक्षिणेकडे",
+      "east": "पिन पूर्वेकडे",
+      "west": "पिन पश्चिमेकडे"
     },
-    "mainNav": "Main navigation"
+    "mainNav": "मुख्य नेव्हिगेशन"
   },
   "report": {
-    "title": "Report a problem",
+    "title": "समस्या नोंदवा",
     "you": "You",
-    "agent": "Bolo",
-    "example": "For example: “Big pothole near the metro station.”",
-    "micOffTitle": "Microphone is off",
-    "recording": "Recording",
-    "limit": "You can speak for up to {{s}} seconds.",
-    "lastSeconds": "{{s}} seconds left",
-    "typeFirst": "Type your message first.",
+    "agent": "बोलो",
+    "example": "सांगा: “कचरा उचलला नाही”, “पथदिवा बंद आहे”, “सकाळपासून पाणी नाही”.",
+    "micOffTitle": "मायक्रोफोन बंद आहे",
+    "recording": "रेकॉर्डिंग सुरू आहे",
+    "limit": "तुम्ही जास्तीत जास्त {{s}} सेकंद बोलू शकता.",
+    "lastSeconds": "{{s}} सेकंद बाकी",
+    "typeFirst": "आधी तुमचा संदेश टाइप करा.",
     "readbackReady": "Your complaint is ready. Check it below.",
-    "notSent": "Your message was not sent",
-    "sendFailed": "Something went wrong on our side. Your message is kept, so you can try again.",
-    "retry": "Try sending again",
-    "saveFailed": "Your complaint was not saved",
+    "notSent": "तुमचा संदेश पाठवला गेला नाही",
+    "sendFailed": "आमच्या बाजूने काहीतरी चूक झाली. तुमचा संदेश जतन केला आहे, त्यामुळे तुम्ही पुन्हा प्रयत्न करू शकता.",
+    "retry": "पुन्हा पाठवण्याचा प्रयत्न करा",
+    "saveFailed": "तुमची तक्रार जतन केली गेली नाही",
     "loc": {
-      "found": "Location found",
-      "off": "Location is off",
-      "offHint": "Tap to search for an address",
-      "open": "Opens the map and address search",
-      "sheetTitle": "Where is the problem?",
-      "useMine": "Use my location",
-      "done": "Done"
+      "found": "स्थान सापडले",
+      "off": "स्थान बंद आहे",
+      "offHint": "पत्ता शोधण्यासाठी टॅप करा",
+      "open": "नकाशा आणि पत्ता शोध उघडते",
+      "sheetTitle": "समस्या कुठे आहे?",
+      "useMine": "माझे स्थान वापर ⁠वा",
+      "done": "पूर्ण झाले"
     }
   },
   "status": {
-    "handoff": "You file this",
-    "ready": "Draft",
-    "queued": "Waiting for agent",
-    "offline": "Agent offline",
-    "filling": "Agent working",
-    "details": "Your turn",
-    "approval": "Check and approve",
-    "code_wait": "Waiting for the code",
-    "code": "Enter OTP",
-    "submitting": "Submitting",
-    "filed": "Filed",
+    "handoff": "तुम्ही हे नोंदवता",
+    "ready": "मसुदा",
+    "queued": "एजंटची वाट पाहत आहे",
+    "offline": "एजंट ऑफलाइन",
+    "filling": "एजंट काम करत आहे",
+    "details": "तुमची पाळी",
+    "approval": "तपासा आणि मंजूर करा",
+    "code_wait": "कोऑर्डची वाट पाहत आहे",
+    "code": "ओटीपी प्रविष्ट करा",
+    "submitting": "सबमिट करत आहे",
+    "filed": "नोंदवली",
     "practice_done": "चाचणी पूर्ण झाली, सबमिट केली नाही",
-    "unknown": "Check the portal",
-    "failed": "Not filed"
+    "unknown": "पोर्टल तपासा",
+    "failed": "नोंदवली नाही"
   },
   "list": {
     "section": {
-      "needsYou": "Needs you",
-      "inProgress": "In progress",
-      "done": "Done"
+      "needsYou": "आपली गरज आहे",
+      "inProgress": "प्रगतीपथावर",
+      "done": "पूर्ण झाले"
     },
-    "nothingNeedsYou": "Nothing needs you right now.",
-    "emptyTitle": "No complaints yet",
-    "emptyAction": "Report a problem",
-    "loading": "Loading your complaints…",
-    "loadError": "We could not load this. Check your connection and try again."
+    "nothingNeedsYou": "सध्या तुम्हाला कशाचीही गरज नाही.",
+    "emptyTitle": "अद्याप कोणतीही तक्रार नाही",
+    "emptyAction": "समस्या नोंदवा",
+    "loading": "तुमच्या तक्रारी लोड होत आहेत…",
+    "loadError": "आम्ही हे लोड करू शकलो नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा."
   }
 }

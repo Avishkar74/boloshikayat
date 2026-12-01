@@ -204,7 +204,9 @@ every portal in the coverage sheet (TRD decision 36); without it, only the iPGRS
 mode it still **opens the real government website and types the user's details into it**, then stops before
 submit. Each step is one model call (7 for a short two-page test form, at most 40).
 `worker/test/agent.fixture.test.ts` tests it against a made-up local portal and contacts nothing; use
-that while developing, not a real site.
+that while developing, not a real site. The worker prints one line per step (action, field label and how
+it went, never the typed value), so a portal that fails can be read from its log. A free Gemini key allows
+only a few calls a minute; the agent waits and carries on.
 
 ## 5b. Portal channels
 

@@ -38,7 +38,8 @@
     "body": "The Bolo agent fills your complaint on {{portal}}, shows you everything it filled, and submits it only if you allow it.",
     "viewProgress": "See progress",
     "noRouteTitle": "Saved as a draft",
-    "noRouteBody": "We could not tell which area this is. Add your location and report it again."
+    "noRouteBody": "We could not tell which area this is. Add your location and report it again.",
+    "another": "Report another problem"
   },
   "language": {
     "label": "Language",
@@ -222,7 +223,7 @@
     },
     "consentTitle": "Before we act for you",
     "consent1": "We file complaints on official government portals for you, using the name and mobile number you gave.",
-    "consent2": "If a portal needs an account, we may create one in your name and show you the login.",
+    "consent2": "If a portal needs a login or a captcha, we hand it back to you with your complaint ready to paste.",
     "consent3": "You see every step we take, and nothing is submitted without your permission.",
     "consent4": "You can delete all your data at any time in Settings.",
     "readFull": "Read the full text",
@@ -325,10 +326,9 @@
     "how": "How it works",
     "languages": "Languages",
     "kicker": "For every citizen of India",
-    "title": "Speak any civic problem. We take it to the right portal.",
-    "body": "Potholes, garbage, broken streetlights, drains, water supply: tell us in your own language, by voice or text. We write the complaint, pick the right state or city portal from 66 across India, and show you every step.",
+    "title": "Broken street?\nJust say it.",
+    "body": "Garbage, dark streetlights, potholes, water leaks: say it in your own language. Bolo writes the complaint, finds your city or state portal and fills the form while you watch.",
     "cta": "Report a problem",
-    "ctaSecondary": "See how it works",
     "howTitle": "How it works",
     "step1Title": "Tell us",
     "step1Body": "Tap the mic and speak, or type. Any of 23 languages, mixed with English or Hindi, is fine.",
@@ -355,9 +355,25 @@
     "source": "Source code",
     "testBody": "You can try everything. The agent fills the portal's form and stops before submitting.",
     "coverage": "The agent fills the official form on state and city web portals. Some need a login or captcha; then you finish it yourself with the text we prepared.",
-    "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
-    "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
-    "languagesCount": "{{n}} languages in all."
+    "sampleUser": "Garbage has not been picked up near the bus stand for four days.",
+    "sampleAgent": "Got it. This goes to your city corporation. Shall I file it?",
+    "languagesCount": "{{n}} languages in all.",
+    "promise": "Voice or text. Nothing is submitted until you say yes.",
+    "statLanguages": "languages",
+    "statPortals": "official channels",
+    "statSubmits": "submits without your OK",
+    "sampleStep1": "Right portal found",
+    "sampleStep2": "Form filled while you watch",
+    "usesTitle": "One voice. Every civic problem.",
+    "usesLead": "Tap one to start. Say it the way you would tell a neighbour.",
+    "use": {
+      "garbage": "“The garbage van has not come all week.”",
+      "streetlight": "“The streetlight outside the school is dead.”",
+      "pothole": "“A pothole near the flyover is tripping bikes.”",
+      "water_supply": "“No water in our lane since yesterday.”",
+      "drainage": "“The drain is blocked and flooding the road.”",
+      "illegal_dumping": "“Someone is dumping rubble on the empty plot.”"
+    }
   },
   "otp": {
     "requestClosed": "This code request has closed. Go back and start again.",
@@ -498,14 +514,14 @@
     "checkTitle": "Check and confirm",
     "checkBody": "Read your complaint, the place and the portal. Nothing is saved until you confirm.",
     "savedTitle": "Keep your reference",
-    "savedBody": "For a Bengaluru pothole we fill the official form, show it to you and submit it only if you allow it. For other problems we show the right portal and your text to file there.",
+    "savedBody": "Where we can fill the official portal, we do, show you every value and submit only if you allow it. Otherwise you get the right portal and your text to file there.",
     "trackTitle": "Follow it",
     "trackBody": "See your complaints under My complaints. We tell you when a detail is needed.",
-    "userSays": "There is a big pothole on 100 Feet Road near Domlur flyover.",
-    "agentSays": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
-    "summary": "Large pothole near Domlur flyover",
-    "description": "A large pothole on 100 Feet Road near Domlur flyover is a risk to two-wheelers.",
-    "address": "100 Feet Road, near Domlur flyover, Bengaluru",
+    "userSays": "Garbage has not been picked up near the bus stand for four days.",
+    "agentSays": "I understood: garbage not collected near the bus stand. Shall I prepare the complaint?",
+    "summary": "Garbage not collected near the bus stand",
+    "description": "Garbage has not been collected near the bus stand for four days and is spilling onto the road.",
+    "address": "Bus Stand Road, Gandhipuram, Coimbatore",
     "showLocation": "Show my location on the map",
     "locationFailed": "We could not get your location. Allow location access, or continue with the sample."
   },
@@ -544,7 +560,8 @@
     "group": {
       "you": "Sent in your name",
       "problem": "The problem",
-      "portal": "How the portal files it"
+      "portal": "How the portal files it",
+      "form": "In the portal's form"
     },
     "pictureAlt": "Picture of the filled portal form",
     "pictureOpen": "Open the picture full size"
@@ -684,7 +701,7 @@
     "title": "Report a problem",
     "you": "You",
     "agent": "Bolo",
-    "example": "Say: “Big pothole near the metro station.”",
+    "example": "Say: “Garbage not collected”, “Streetlight is dead”, “No water since morning”.",
     "micOffTitle": "Microphone is off",
     "recording": "Recording",
     "limit": "You can speak for up to {{s}} seconds.",

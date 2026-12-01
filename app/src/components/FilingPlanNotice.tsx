@@ -16,7 +16,7 @@ export function planReason(t: TFunction, plan: FilingPlan, category: Category): 
 }
 
 const LOOK: Record<FilingPlan["who"], { accent: ToneName; icon: IconName }> = {
-  agent: { accent: "info", icon: "refresh" },
+  agent: { accent: "info", icon: "send" },
   you: { accent: "needsYou", icon: "user" },
   nobody: { accent: "neutral", icon: "info" },
 };

@@ -28,24 +28,25 @@
     "description": "ಏನನ್ನು ದಾಖಲಿಸಲಾಗುತ್ತದೆ",
     "anonymous": "ನೀವು ಅನಾಮಧೇಯರಾಗಿರಲು ಕೇಳಿದ್ದೀರಿ. ಈ ಪೋರ್ಟಲ್ ಇದನ್ನು ಅನುಮತಿಸುತ್ತದೆ.",
     "noPortal": "ಇದು ಯಾವ ಪ್ರದೇಶ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ನಗರದ ಹೆಸರು ಸೇರಿಸಿ.",
-    "fileForMe": "File it for me",
+    "fileForMe": "ನನಗಾಗಿ ದಾಖಲಿಸಿ",
     "saveGoto": "Save and go to {{portal}}",
-    "saveDraft": "Save as a draft",
-    "movePinNudge": "Drag the pin onto the right street, or tap the map where the problem is."
+    "saveDraft": "ಕರಡು ಆಗಿ ಉಳಿಸಿ",
+    "movePinNudge": "ಪಿನ್ ಅನ್ನು ಸರಿಯಾದ ಬೀದಿಗೆ ಎಳೆದು ಹಾಕಿ, ಅಥವಾ ಸಮಸ್ಯೆ ಇರುವ ಜಾಗದಲ್ಲಿ ನಕ್ಷೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ."
   },
   "done": {
     "title": "ಉಳಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ದೂರನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತಿದ್ದೇವೆ.",
     "body": "ನಾವು {{portal}} ನಲ್ಲಿ ನಿಮ್ಮ ದೂರನ್ನು ತುಂಬುತ್ತಿದ್ದೇವೆ. ತುಂಬಿದ್ದನ್ನು ನಿಮಗೆ ತೋರಿಸಿ, ನೀವು ಅನುಮತಿಸಿದರೆ ಮಾತ್ರ ಸಲ್ಲಿಸುತ್ತೇವೆ.",
     "viewProgress": "ಪ್ರಗತಿಯನ್ನು ನೋಡಿ",
     "noRouteTitle": "ಕರಡಾಗಿ ಉಳಿಸಲಾಗಿದೆ",
-    "noRouteBody": "ಇದು ಯಾವ ಪ್ರದೇಶ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ಸ್ಥಳ ಸೇರಿಸಿ ಮತ್ತೆ ತಿಳಿಸಿ."
+    "noRouteBody": "ಇದು ಯಾವ ಪ್ರದೇಶ ಎಂದು ತಿಳಿಯಲಿಲ್ಲ. ಸ್ಥಳ ಸೇರಿಸಿ ಮತ್ತೆ ತಿಳಿಸಿ.",
+    "another": "ಮತ್ತೊಂದು ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ"
   },
   "language": {
     "label": "ಭಾಷೆ",
-    "change": "Change",
-    "search": "Search language",
-    "searchPlaceholder": "Type a language, for example Tamil",
-    "none": "No language matches what you typed."
+    "change": "ಬದಲಾಯಿಸಿ",
+    "search": "ಭಾಷೆಯನ್ನು ಹುಡುಕಿ",
+    "searchPlaceholder": "ಭಾಷೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ, ಉದಾಹರಣೆಗೆ ತಮಿಳು",
+    "none": "ನೀವು ಟೈಪ್ ಮಾಡಿರುವ ಭಾಷೆ ಯಾವುದೂ ತಾಳೆಯಾಗುತ್ತಿಲ್ಲ."
   },
   "category": {
     "pothole": "ಗುಂಡಿ",
@@ -119,25 +120,25 @@
     "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
     "cancel": "ರದ್ದುಮಾಡು",
     "notSubmitted": "ಸರ್ಕಾರಕ್ಕೆ ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ.",
-    "documentTitle": "My complaint",
+    "documentTitle": "ನನ್ನ ದೂರು",
     "whatFiled": "What was filed",
-    "show": "Show",
-    "hide": "Hide",
-    "showMore": "Show all",
-    "showLess": "Show less",
-    "close": "Close",
-    "fixAddress": "Fix the address",
-    "addressNow": "Address now: {{address}}",
-    "addressHelp": "Search for the street or a landmark and pick the right place.",
-    "addressNew": "New address: {{address}}",
-    "addressOutside": "This spot is outside what the agent can file, so we will save the address and you file it yourself.",
-    "saveAndRetry": "Save the address and try again",
-    "saveAddress": "Save the address",
-    "fileYourself": "Or file it yourself on {{portal}}",
-    "deleteDraft": "Delete this draft",
-    "deleteDraftTitle": "Delete this draft?",
+    "show": "ತೋರಿಸಿ",
+    "hide": "ಮರೆಮಾಚಿ",
+    "showMore": "ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ",
+    "showLess": "ಕمی ತೋರಿಸಿ",
+    "close": "ಮುಚ್ಚಿ",
+    "fixAddress": "ವಿಳಾಸವನ್ನು ಸರಿಪಡಿಸಿ",
+    "addressNow": "ಈಗಿನ ವಿಳಾಸ: {{address}}",
+    "addressHelp": "ಬೀದಿ ಅಥವಾ ಹೆಗ್ಗುರುತನ್ನು ಹುಡುಕಿ ಮತ್ತು ಸರಿಯಾದ ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "addressNew": "ಹೊಸ ವಿಳಾಸ: {{address}}",
+    "addressOutside": "ಈ ಸ್ಥಳವು ಏಜೆಂಟ್ ದಾಖಲಿಸಬಹುದಾದ ವ್ಯಾಪ್ತಿಯ ಹೊರಗಿದೆ, ಆದ್ದರಿಂದ ನಾವು ವಿಳಾಸವನ್ನು ಉಳಿಸುತ್ತೇವೆ ಮತ್ತು ನೀವೇ ಅದನ್ನು ದಾಖಲಿಸಿ.",
+    "saveAndRetry": "ವಿಳಾಸವನ್ನು ಉಳಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "saveAddress": "ವಿಳಾಸವನ್ನು ಉಳಿಸಿ",
+    "fileYourself": "ಅಥವಾ {{portal}} ನಲ್ಲಿ ನೀವೇ ದಾಖಲಿಸಿ",
+    "deleteDraft": "ಈ ಕರಡನ್ನು ಅಳಿಸಿಹಾಕಿ",
+    "deleteDraftTitle": "ಈ ಕರಡನ್ನು ಅಳಿಸಬೇಕೇ?",
     "deleteDraftBody": "ಇದನ್ನು ನನ್ನ ದೂರುಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಸರ್ಕಾರಕ್ಕೆ ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ.",
-    "live": "What the agent is doing now",
+    "live": "ಏಜೆಂಟ್ ಈಗ ಏನು ಮಾಡುತ್ತಿದ್ದಾರೆ",
     "liveNote": "A live picture of the portal form, updated every few seconds. Your code is hidden."
   },
   "reasons": {
@@ -149,16 +150,16 @@
     "ipgrs_step2_rejected": "ಪೋರ್ಟಲ್ ವರ್ಗೀಕರಣವನ್ನು ಸ್ವೀಕರಿಸಿಲ್ಲ",
     "unexpected_error": "ನಮ್ಮ ಕಡೆಯಿಂದ ಏನಾದರೂ ತಪ್ಪಾಗಿದೆ",
     "user_did_not_answer": "ಪೋರ್ಟಲ್ ಗೆ ಅಗತ್ಯವಿರುವ ವಿವರಗಳು ನಮಗೆ ಸರಿಯಾದ ಸಮಯದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ. ನೀವು ಸಿದ್ಧರಾದಾಗ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ",
-    "job_timeout": "the portal took too long to respond",
-    "worker_lost": "the filing service was interrupted",
-    "submit_mode_disabled": "final submission is switched off, so your complaint stays ready to file",
+    "job_timeout": "ಪೋರ್ಟಲ್ ಪ್ರತಿಕ್ರಿಯಿಸಲು ಬಹಳ ಸಮಯ ತೆಗೆದುಕೊಂಡಿತು",
+    "worker_lost": "ದಾಖಲಾತಿ ಸೇವೆಯಲ್ಲಿ ಅಡಚಣೆಯಾಗಿದೆ",
+    "submit_mode_disabled": "ಅಂತಿಮ ಸಲ್ಲಿಕೆ ಆಫ್ ಮಾಡಲಾಗಿದೆ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ದೂರು ದಾಖಲಿಸಲು ಸಿದ್ಧವಾಗಿರುತ್ತದೆ",
     "portal_refused": "ಪೋರ್ಟಲ್ ಸಲ್ಲಿಕೆಯನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನೂ ದಾಖಲಾಗಿಲ್ಲ",
     "submit_outcome_unknown": "ಪೋರ್ಟಲ್ ಅದನ್ನು ಸ್ವೀಕರಿಸಿದೆಯೇ ಎಂದು ತಿಳಿಯಲಾಗಲಿಲ್ಲ. ದೂರು ಸಂಖ್ಯೆಗಾಗಿ ನಿಮ್ಮ SMS ನೋಡಿ",
     "otp_rejected": "ಪೋರ್ಟಲ್ ಕೋಡ್ ಸ್ವೀಕರಿಸಲಿಲ್ಲ",
-    "portal_login_required": "the portal needs you to sign in or create an account first, so please file it there yourself",
-    "portal_captcha": "the portal asks for a captcha, which only a person can solve, so please file it there yourself",
-    "portal_form_unclear": "our agent could not make sense of this portal's form, so please file it there yourself",
-    "portal_not_a_complaint_form": "this portal's page is not a complaint form our agent can fill, so please file it there yourself"
+    "portal_login_required": "ಪೋರ್ಟಲ್‌ಗೆ ಮೊದಲು ನೀವು ಸೈನ್ ಇನ್ ಮಾಡಬೇಕು ಅಥವಾ ಖಾತೆಯನ್ನು ರಚಿಸಬೇಕು, ಆದ್ದರಿಂದ ದಯವಿಟ್ಟು ಅದನ್ನು ಅಲ್ಲಿ ನೀವೇ ದಾಖಲಿಸಿ",
+    "portal_captcha": "ಪೋರ್ಟಲ್ ಕ್ಯಾಪ್ಚಾವನ್ನು ಕೇಳುತ್ತದೆ, ಅದನ್ನು ಮನುಷ್ಯ ಮಾತ್ರ ಪರಿಹರಿಸಬಹುದು, ಆದ್ದರಿಂದ ದಯವಿಟ್ಟು ಅದನ್ನು ಅಲ್ಲಿ ನೀವೇ ದಾಖಲಿಸಿ",
+    "portal_form_unclear": "ನಮ್ಮ ಏಜೆಂಟ್‌ಗೆ ಈ ಪೋರ್ಟಲ್‌ನ ಫಾರ್ಮ್ ಅರ್ಥವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ದಯವಿಟ್ಟು ಅದನ್ನು ಅಲ್ಲಿ ನೀವೇ ದಾಖಲಿಸಿ",
+    "portal_not_a_complaint_form": "ಈ ಪೋರ್ಟಲ್‌ನ ಪುಟವು ನಮ್ಮ ಏಜೆಂಟ್ ಭರ್ತಿ ಮಾಡಬಹುದಾದ ದೂರಿನ ಫಾರ್ಮ್ ಅಲ್ಲ, ಆದ್ದರಿಂದ ದಯವಿಟ್ಟು ಅದನ್ನು ಅಲ್ಲಿ ನೀವೇ ದಾಖಲಿಸಿ"
   },
   "settings": {
     "profile": "ನಿಮ್ಮ ವಿವರಗಳು",
@@ -193,12 +194,12 @@
   "errors": {
     "keyNotSet": "{{key}} ಅನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ವೈಶಿಷ್ಟ್ಯವು ಆಫ್ ಆಗಿದೆ. .env.example ನೋಡಿ.",
     "backendUnavailable": "ಬ್ಯಾಕೆಂಡ್ ಇಲ್ಲದೆ ಚಾಲನೆ ಮಾಡಲಾಗುತ್ತಿದೆ: {{reason}}",
-    "dailyLimit": "You have reached today's limit. Please try again tomorrow.",
-    "busy": "The service is busy right now. Please try again in a moment.",
+    "dailyLimit": "ನೀವು ಇಂದಿನ ಮಿತಿಯನ್ನು ತಲುಪಿದ್ದೀರಿ. ದಯವಿಟ್ಟು ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "busy": "ಸೇವೆಯು ಈಗ ಕಾರ್ಯನಿರತವಾಗಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "onboarding": "ಮೊದಲು ನಿಮ್ಮ ಖಾತೆಯ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ.",
-    "offline": "You are offline. Check your internet connection and try again.",
-    "offlineTitle": "No internet",
-    "backendTitle": "The app is not fully set up"
+    "offline": "ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "offlineTitle": "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ",
+    "backendTitle": "ಅಪ್ಲಿಕೇಶನ್ ಸಂಪೂರ್ಣವಾಗಿ ಸಿದ್ಧಗೊಂಡಿಲ್ಲ"
   },
   "onboarding": {
     "progress": "ಹಂತ {{step}}, ಒಟ್ಟು {{total}} ರಲ್ಲಿ",
@@ -207,7 +208,7 @@
     "languageLead": "ಅಪ್ಲಿಕೇಶನ್ ಈ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡುತ್ತದೆ ಮತ್ತು ಕೇಳುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್ ಗಳಲ್ಲಿ ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಅದನ್ನು ಬದಲಾಯಿಸಬಹುದು.",
     "profileTitle": "ನಿಮ್ಮ ವಿವರಗಳು",
     "profileLead": "ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ಗಳ ಅಗತ್ಯವಿರುವಂತೆ ದೂರುಗಳನ್ನು ನಿಮ್ಮ ನಿಜವಾದ ಹೆಸರಿನಲ್ಲಿ ದಾಖಲಿಸಲಾಗುತ್ತದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಇವುಗಳನ್ನು ಸಂಪಾದಿಸಬಹುದು.",
-    "mobileNote": "Used only to fill the portal form. The portal sends its own OTP to this number.",
+    "mobileNote": "ಪೋರ್ಟಲ್ ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಪೋರ್ಟಲ್ ಈ ಸಂಖ್ಯೆಗೆ ತನ್ನದೇ ಆದ OTP ಕಳುಹಿಸುತ್ತದೆ.",
     "field": {
       "full_name": "ಪೂರ್ಣ ಹೆಸರು",
       "mobile": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
@@ -222,7 +223,7 @@
     },
     "consentTitle": "ನಾವು ನಿಮಗಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮೊದಲು",
     "consent1": "ನೀವು ನೀಡಿದ ಹೆಸರು ಮತ್ತು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿ, ನಾವು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ಗಳಲ್ಲಿ ದೂರುಗಳನ್ನು ದಾಖಲಿಸುತ್ತೇವೆ.",
-    "consent2": "ಪೋರ್ಟಲ್‌ಗೆ ಖಾತೆಯ ಅಗತ್ಯವಿದ್ದರೆ, ನಾವು ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಖಾತೆಯನ್ನು ಸೃಷ್ಟಿಸಿ ನಿಮಗೆ ಲಾಗಿನ್ ತೋರಿಸಬಹುದು.",
+    "consent2": "ಪೋರ್ಟಲ್‌ಗೆ ಲಾಗಿನ್ ಅಥವಾ ಕ್ಯಾಪ್ಚಾ ಅಗತ್ಯವಿದ್ದರೆ, ನಾವು ಅದನ್ನು ನಿಮ್ಮ ದೂರಿನೊಂದಿಗೆ ಅಂಟಿಸಲು ಸಿದ್ಧವಾಗಿ ನಿಮಗೆ ಹಿಂದಿರುಗಿಸುತ್ತೇವೆ.",
     "consent3": "ನಮ್ಮ ಪ್ರತಿ ಹೆಜ್ಜೆಯನ್ನೂ ನೀವು ನೋಡುತ್ತೀರಿ, ನಿಮ್ಮ ಅನುಮತಿಯಿಲ್ಲದೆ ಏನೂ ಸಲ್ಲಿಕೆಯಾಗುವುದಿಲ್ಲ.",
     "consent4": "ನೀವು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ ಎಲ್ಲಾ ಡೇಟಾವನ್ನು ಅಳಿಸಬಹುದು.",
     "readFull": "ಪೂರ್ಣ ಪಠ್ಯವನ್ನು ಓದಿ",
@@ -239,18 +240,18 @@
     },
     "allow": "ಅನುಮತಿಸಿ",
     "notNow": "ಈಗ ಬೇಡ",
-    "permissionNote": "Allow what you are comfortable with. You can change any of these later in Settings.",
+    "permissionNote": "ನಿಮಗೆ ಸರಿಹೊಂದುವುದನ್ನು ಅನುಮತಿಸಿ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಇವುಗಳಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ನಂತರ ಬದಲಾಯಿಸಬಹುದು.",
     "againTitle": "ಪರಿಚಯ",
     "again": "ಪರಿಚಯವನ್ನು ಮತ್ತೆ ತೋರಿಸಿ",
     "optional": "ಐಚ್ಛಿಕ",
     "emailNote": "ನಿಮ್ಮ ಸೈನ್ ಇನ್‌ನಿಂದ.",
     "mobileTaken": "ಈ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತೊಂದು ಖಾತೆಯಲ್ಲಿದೆ.",
-    "permissionsTitle": "Allow what the app needs",
-    "finish": "Continue to the app",
-    "watchDemo": "Watch a one-minute demo first",
-    "backToSetup": "Back to setup",
-    "tickFirst": "Tick the box to agree first.",
-    "fatherNote": "Government portals ask for this on most complaints. We keep it only for your next one."
+    "permissionsTitle": "ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಬೇಕಾಗಿರುವುದನ್ನು ಅನುಮತಿಸಿ",
+    "finish": "ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ",
+    "watchDemo": "ಮೊದಲು ಒಂದು ನಿಮಿಷದ ವೀಡಿಯೊವನ್ನು ನೋಡಿ",
+    "backToSetup": "ಸೆಟಪ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+    "tickFirst": "ಮೊದಲು ಒಪ್ಪಿಕೊಳ್ಳಲು ಬಾಕ್ಸ್ ಅನ್ನು ಟಿಕ್ ಮಾಡಿ.",
+    "fatherNote": "ಹೆಚ್ಚಿನ ದೂರುಗಳಲ್ಲಿ ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ಗಳು ಇದನ್ನು ಕೇಳುತ್ತವೆ. ನಿಮ್ಮ ಮುಂದಿನ ದೂರಿಗಾಗಿ ಮಾತ್ರ ನಾವು ಇದನ್ನು ಇರಿಸಿಕೊಳ್ಳುತ್ತೇವೆ."
   },
   "push": {
     "needsInfoTitle": "ನಿಮ್ಮಿಂದ ನಮಗೆ ಒಂದು ವಿವರ ಬೇಕಿದೆ",
@@ -263,8 +264,8 @@
     "doneBody": "ಸರ್ಕಾರಕ್ಕೆ ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ. ವೀಕ್ಷಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
     "failedTitle": "ನಿಮ್ಮ ದೂರು ದಾಖಲಿಸಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
     "failedBody": "ಏಕೆ ಎಂದು ನೋಡಲು ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
-    "noAnswerTitle": "We stopped waiting",
-    "noAnswerBody": "We did not get your answer in time, so we stopped. Tap to try again when you are ready.",
+    "noAnswerTitle": "ನಾವು ಕಾಯುವುದನ್ನು ನಿಲ್ಲಿಸಿದ್ದೇವೆ",
+    "noAnswerBody": "ನಿಮ್ಮ ಉತ್ತರವು ನಮಗೆ ಸಮಯದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ನಾವು ನಿಲ್ಲಿಸಿದೆವು. ನೀವು ಸಿದ್ಧರಾದಾಗ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
     "approvalTitle": "ಸಲ್ಲಿಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ",
     "approvalBody": "ನಾವು ಪೋರ್ಟಲ್ ಫಾರ್ಮ್ ತುಂಬಿದ್ದೇವೆ. ತೆರೆದು, ಪರಿಶೀಲಿಸಿ, ಸಲ್ಲಿಸಲು ಅನುಮತಿಸಿ.",
     "submittedTitle": "ನಿಮ್ಮ ದೂರು ಸಲ್ಲಿಕೆಯಾಗಿದೆ",
@@ -304,31 +305,30 @@
       "female": "ಮಹಿಳೆ",
       "other": "ಇತರ"
     },
-    "sendCode": "Send code",
-    "sendAgain": "Send again",
-    "otpInvalid": "Enter the 4 to 8 digits from the SMS.",
-    "otpSent": "Code sent to the agent. Waiting for the portal to accept it.",
-    "sentApproval": "Approved. Next the portal sends a code to your mobile.",
-    "offlineTitle": "The agent could not be reached",
-    "expiredTitle": "This request has closed",
+    "sendCode": "ಕೋಡ್ ಕಳುಹಿಸಿ",
+    "sendAgain": "ಮತ್ತೆ ಕಳುಹಿಸಿ",
+    "otpInvalid": "SMS ನಿಂದ 4 ರಿಂದ 8 ಅಂಕilerini ನಮೂದಿಸಿ.",
+    "otpSent": "ಏಜೆಂಟ್‌ಗೆ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿದೆ. ಅದನ್ನು ಸ್ವೀಕರಿಸಲು ಪೋರ್ಟಲ್ ಕಾಯುತ್ತಿದೆ.",
+    "sentApproval": "ಅನುಮೋದಿಸಲಾಗಿದೆ. ಮುಂದೆ ಪೋರ್ಟಲ್ ನಿಮ್ಮ ಮೊಬೈಲ್‌ಗೆ ಕೋಡ್ ಕಳುಹಿಸುತ್ತದೆ.",
+    "offlineTitle": "ಏಜೆಂಟ್ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+    "expiredTitle": "ಈ ವಿನಂತಿಯು ಮುಕ್ತಾಯಗೊಂಡಿದೆ",
     "openUntil": "The portal form stays open until about {{time}}.",
-    "closingIn": "The form closes in {{seconds}} s",
-    "mayHaveClosed": "The form may have closed. If you see Not filed, tap Try again.",
-    "noCodeTitle": "Did not get the code?",
+    "closingIn": "ಫಾರ್ಮ್ {{seconds}} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮುಕ್ತಾಯಗೊಳ್ಳುತ್ತದೆ",
+    "mayHaveClosed": "ಫಾರ್ಮ್ ಮುಕ್ತಾಯಗೊಂಡಿರಬಹುದು. ನೀವು ದಾಖಲಾಗಿಲ್ಲ ಎಂದು ನೋಡಿದರೆ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "noCodeTitle": "ಕೋಡ್ ಸಿಗಲಿಲ್ಲವೇ?",
     "noCodeBody": "The portal sends it by SMS to the mobile number on your complaint. It can take a few minutes.",
-    "restart": "Start again with a new code",
-    "restartTitle": "Start again?",
+    "restart": "ಹೊಸ ಕೋಡ್‌ನೊಂದಿಗೆ ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+    "restartTitle": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಬೇಕೇ?",
     "restartBody": "ಇದು ಪ್ರಸ್ತುತ ಪೋರ್ಟಲ್ ನಮೂನೆಯನ್ನು ಮುಚ್ಚುತ್ತದೆ ಮತ್ತು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸುತ್ತದೆ. ಪೋರ್ಟಲ್ ಹೊಸ ಕೋಡ್ ಅನ್ನು ಕಳುಹಿಸುತ್ತದೆ, ಮತ್ತು ನೀವು ಒಮ್ಮೆ ಪರಿಶೀಲಿಸಿ ಅನುಮೋದಿಸುತ್ತೀರಿ. ಸರ್ಕಾರಕ್ಕೆ ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ.",
-    "restartYes": "Start again"
+    "restartYes": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ"
   },
   "landing": {
     "how": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
     "languages": "ಭಾಷೆಗಳು",
     "kicker": "ಭಾರತದ ಪ್ರತಿಯೊಬ್ಬ ನಾಗರಿಕರಿಗಾಗಿ",
-    "title": "Speak your problem. We turn it into a complaint.",
-    "body": "Tell us about a pothole, garbage or a broken streetlight in your own language, by voice or text. We write the complaint, find the right portal and show you every step.",
+    "title": "ಮುರಿದ ರಸ್ತೆಯೇ? ಸುಮ್ಮನೆ ಹೇಳಿ.",
+    "body": "ಕಸ, ಕತ್ತಲೆಯಾದ ಬೀದಿ ದೀಪಗಳು, ಗುಂಡಿಗಳು, ನೀರು ಸೋರಿಕೆ: ನಿಮ್ಮ ಸ್ವಂತ ಭಾಷೆಯಲ್ಲಿ ಹೇಳಿ. ಬೋಲೋ ದೂರು ಬರೆಯುತ್ತದೆ, ನಿಮ್ಮ ನಗರ ಅಥವಾ ರಾಜ್ಯ ಪೋರ್ಟಲ್ ಅನ್ನು ಹುಡುಕುತ್ತದೆ ಮತ್ತು ನೀವು ನೋಡುತ್ತಿರುವಾಗ ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡುತ್ತದೆ.",
     "cta": "ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ",
-    "ctaSecondary": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ನೋಡಿ",
     "howTitle": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
     "step1Title": "ನಮಗೆ ತಿಳಿಸಿ",
     "step1Body": "ಮೈಕ್ ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ. ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಹಿಂದಿಯೊಂದಿಗೆ ಬೆರೆಸಿದ 23 ಭಾಷೆಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಪರವಾಗಿಲ್ಲ.",
@@ -350,18 +350,34 @@
     "languagesTitle": "ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿ",
     "languagesBody": "ಅಪ್ಲಿಕೇಶನ್, ಏಜೆಂಟ್ ಮತ್ತು ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಎಲ್ಲವೂ ಈ ಭಾಷೆಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ.",
     "finalTitle": "ನಿಮ್ಮ ಬೀದಿಯಲ್ಲಿ ಸಮಸ್ಯೆ ಕಂಡುಬಂದಿದೆಯೇ?",
-    "finalBody": "It takes about a minute to tell us. Use it here on the web or in the Android app.",
+    "finalBody": "ನಮಗೆ ತಿಳಿಸಲು ಸುಮಾರು ಒಂದು ನಿಮಿಷ ಬೇಕಾಗುತ್ತದೆ. ವೆಬ್‌ನಲ್ಲಿ ಅಥವಾ ಆಂಡ್ರಾಯ್ದ್ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿ ಇದನ್ನು ಬಳಸಿ.",
     "footer": "Bolo Shikayat ಒಂದು ಸ್ವತಂತ್ರ ಮುಕ್ತ-ಮೂಲ ಯೋಜನೆ, ಸರ್ಕಾರಿ ಸೇವೆಯಲ್ಲ. ನಿಮ್ಮ ಅನುಮತಿಯ ನಂತರ ಮಾತ್ರ ದೂರುಗಳು ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗಳಿಗೆ ಸಲ್ಲಿಕೆಯಾಗುತ್ತವೆ.",
     "source": "ಮೂಲ ಕೋಡ್",
     "testBody": "ನೀವು ಎಲ್ಲವನ್ನೂ ಪ್ರಯತ್ನಿಸಬಹುದು. ಏಜೆಂಟ್ ಪೋರ್ಟಲ್ ನಮೂನೆಯನ್ನು ಭರ್ತಿ ಮಾಡುತ್ತಾರೆ ಮತ್ತು ಸಲ್ಲಿಸುವ ಮೊದಲು ನಿಲ್ಲಿಸುತ್ತಾರೆ.",
     "coverage": "Today the agent fills the official form only for potholes in Bengaluru. For every other problem we prepare the text and take you to the right portal.",
-    "sampleUser": "There is a big pothole on 100 Feet Road near Domlur flyover.",
-    "sampleAgent": "I understood: a pothole near Domlur flyover. Shall I prepare the complaint?",
-    "languagesCount": "{{n}} languages in all."
+    "sampleUser": "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ನಾಲ್ಕು ದಿನಗಳಿಂದ ಕಸ ವಿಲೇವಾರಿಯಾಗಿಲ್ಲ.",
+    "sampleAgent": "ಅರ್ಥವಾಯಿತು. ಇದು ನಿಮ್ಮ ನಗರ ಪಾಲಿಕೆಗೆ ಹೋಗುತ್ತದೆ. ನಾನು ಇದನ್ನು ದಾಖಲಿಸಲೆ?",
+    "languagesCount": "ಒಟ್ಟು {{n}} ಭಾಷೆಗಳು.",
+    "promise": "ಧ್ವನಿ ಅಥವಾ ಪಠ್ಯ. ನೀವು ಹೌದು ಎನ್ನುವವರೆಗೆ ಯಾವುದನ್ನೂ ಸಲ್ಲಿಸಲಾಗುವುದಿಲ್ಲ.",
+    "statLanguages": "ಭಾಷೆಗಳು",
+    "statPortals": "ಅಧಿಕೃತ ಮಾರ್ಗಗಳು",
+    "statSubmits": "ನಿಮ್ಮ ಒಪ್ಪಿಗೆಯಿಲ್ಲದೆ ಸಲ್ಲಿಸುತ್ತದೆ",
+    "sampleStep1": "ಸರಿಯಾದ ಪೋರ್ಟಲ್ ಕಂಡುಬಂದಿದೆ",
+    "sampleStep2": "ನೀವು ನೋಡುತ್ತಿರುವಾಗ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡಲಾಗಿದೆ",
+    "usesTitle": "ಒಂದು ಧ್ವನಿ. ಪ್ರತಿ ನಾಗರಿಕ ಸಮಸ್ಯೆ.",
+    "usesLead": "ಪ್ರಾರಂಭಿಸಲು ಒಂದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ. ನೀವು ನೆರೆಹೊರೆಯವರಿಗೆ ಹೇಳುವ ರೀತಿಯಲ್ಲಿಯೇ ಹೇಳಿ.",
+    "use": {
+      "garbage": "“ಕಸದ ಗಾಡಿ ಇಡೀ ವಾರ ಬಂದಿಲ್ಲ.”",
+      "streetlight": "“ಶಾಲೆ ಹೊರಗಿನ ಬೀದಿ ದೀಪ ಕೆಟ್ಟುಹೋಗಿದೆ.”",
+      "pothole": "“ಫ್ಲೈಓವರ್ ಬಳಿಯ ಗುಂಡಿಯಲ್ಲಿ ಬೈಕ್‌ಗಳು ಬೀಳುತ್ತಿವೆ.”",
+      "water_supply": "“ನಿನ್ನೆ_{‌}ಯಿಂದ ನಮ್ಮ ಗಲ್ಲಿಯಲ್ಲಿ ನೀರಿಲ್ಲ.”",
+      "drainage": "“ಚರಂಡಿ ಬ್ಲಾಕ್ ಆಗಿ ರಸ್ತೆಯಲ್ಲಿ ನೀರು ನಿಲ್ಲುತ್ತಿದೆ.”",
+      "illegal_dumping": "“ಯಾರೋ ಖಾಲಿ ಜಾಗದಲ್ಲಿ ಕಟ್ಟಡದ ತ್ಯಾಜ್ಯ ಸುರಿಯುತ್ತಿದ್ದಾರೆ.”"
+    }
   },
   "otp": {
-    "requestClosed": "This code request has closed. Go back and start again.",
-    "workerUnreachable": "We could not reach the filing service, so your code was not used. Please try again."
+    "requestClosed": "ಈ ಕೋಡ್ ವಿನಂತಿಯು ಮುಕ್ತಾಯಗೊಂಡಿದೆ. ಹಿಂದೆ ಹೋಗಿ ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ.",
+    "workerUnreachable": "ನಾವು ದಾಖಲಾತಿ ಸೇವೆಯನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಕೋಡ್ ಅನ್ನು ಬಳಸಲಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
   },
   "ticket": {
     "reference": "ಬೋಲೋ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ",
@@ -372,85 +388,85 @@
     "shareText": "ಬೋಲೋ ಶಿಕಾಯತ್‌ನಲ್ಲಿ ನನ್ನ ದೂರು. ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ: {{ref}}"
   },
   "loc": {
-    "locating": "Finding your location…",
-    "denied": "Location is off. Search for the address instead, or turn location on in settings.",
-    "unavailable": "We could not get your location. Try again, or search for the address.",
-    "retry": "Try again",
-    "openSettings": "Open settings",
-    "searchAddress": "Search address",
-    "searchLabel": "Search for an address",
-    "searchPlaceholder": "Type street, area or landmark",
-    "searchHint": "Type at least 3 letters",
-    "noResults": "No matching places found.",
-    "searchBusy": "Search is busy. Please try again in a moment.",
-    "searchRateLimited": "Too many searches. Please wait a little and try again.",
-    "searchFailed": "Search did not work. Check your connection and try again.",
-    "pickSuggestion": "Use this place: {{label}}",
+    "locating": "ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ...",
+    "denied": "ಸ್ಥಳವು ಆಫ್ ಆಗಿದೆ. ಬದಲಿಗೆ ವಿಳಾಸಕ್ಕಾಗಿ ಹುಡುಕಿ, ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸ್ಥಳವನ್ನು ಆನ್ ಮಾಡಿ.",
+    "unavailable": "ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ನಮಗೆ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ವಿಳಾಸಕ್ಕಾಗಿ ಹುಡುಕಿ.",
+    "retry": "ಪುನಃ ಪ್ರಯತ್ನಿಸಿ",
+    "openSettings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
+    "searchAddress": "ವಿಳಾಸ ಹುಡುಕಿ",
+    "searchLabel": "ವಿಳಾಸಕ್ಕಾಗಿ ಹುಡುಕಿ",
+    "searchPlaceholder": "ಬೀದಿ, ಪ್ರದೇಶ ಅಥವಾ ಹೆಗ್ಗುರುತನ್ನು ಟೈಪ್ ಮಾಡಿ",
+    "searchHint": "ಕನಿಷ್ಠ 3 ಅಕ್ಷರಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ",
+    "noResults": "ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಯ ಸ್ಥಳಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+    "searchBusy": "ಹುಡುಕಾಟವು ಕಾರ್ಯನಿರತವಾಗಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "searchRateLimited": "ಅತಿಯಾದ ಹುಡುಕಾಟಗಳು. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾಯ್ದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "searchFailed": "ಹುಡುಕಾಟವು ಕೆಲಸ ಮಾಡಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "pickSuggestion": "ಈ ಸ್ಥಳವನ್ನು ಬಳಸಿ: {{label}}",
     "accuracy": "ಸುಮಾರು {{m}} ಮೀ. ನಿಖರತೆ",
     "ward": "ವಾರ್ಡ್: {{ward}}",
     "confirmBlocked": "ಈ ಪ್ರದೇಶಕ್ಕೆ ಇನ್ನೂ ಬೆಂಬಲವಿಲ್ಲದ ಕಾರಣ ದೃಢೀಕರಣ ಲಭ್ಯವಿಲ್ಲ.",
-    "mapOffline": "The map could not load. Check your internet connection.",
-    "mapLabel": "Map with the complaint location pin",
-    "outsideTitle": "This place is outside India",
-    "outsideBody": "We can only help with places in India. Search for an address there.",
+    "mapOffline": "ನಕ್ಷೆಯು ಲೋಡ್ ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "mapLabel": "ದೂರಿನ ಸ್ಥಳದ ಪಿನ್ ಇರುವ ನಕ್ಷೆ",
+    "outsideTitle": "ಈ ಸ್ಥಳವು ಭಾರತದ ಹೊರಗಿದೆ",
+    "outsideBody": "ನಾವು ಭಾರತದಲ್ಲಿರುವ ಸ್ಥಳಗಳಿಗೆ ಮಾತ್ರ ಸಹಾಯ ಮಾಡಬಹುದು. ಅಲ್ಲಿ ವಿಳಾಸವನ್ನು ಹುಡುಕಿ.",
     "yourLocation": "ನಿಮ್ಮ ಸ್ಥಳ",
-    "searching": "Searching"
+    "searching": "ಹುಡುಕಲಾಗುತ್ತಿದೆ"
   },
   "phone": {
-    "title": "Verify your phone",
-    "lead": "Verify your number to keep your complaints safe. If you lose this phone or clear the app, sign in with the same number to get them back.",
-    "verifiedTitle": "Phone verified",
-    "verifiedBody": "Your complaints are saved to {{mobile}}. Sign in with this number on a new phone to get them back.",
-    "numberLabel": "Mobile number",
-    "countryCode": "Country code plus 91",
-    "sendCode": "Send code",
-    "sending": "Sending...",
-    "codeSent": "We sent a 6-digit code to {{mobile}}.",
-    "codeLabel": "6-digit code",
-    "verify": "Verify",
-    "verifying": "Verifying...",
-    "resend": "Resend code",
-    "resendIn": "Resend in {{s}} s",
-    "changeNumber": "Change number",
-    "cooldownNote": "You can ask for a new code every {{s}} seconds.",
-    "needsBuild": "Phone verification needs the Android app build. It is not available in Expo Go or this preview.",
-    "notConfigured": "Phone verification is not set up in this build.",
-    "switchTitle": "Use your saved account?",
-    "switchBody": "This number already has an account. If you continue, complaints on this phone that are not saved to a number will be left behind.",
-    "switchCancel": "Cancel",
-    "switchConfirm": "Continue",
-    "linked": "Phone verified. Your complaints are now saved to this number.",
-    "recovered": "Welcome back. Your complaints are restored.",
-    "verifyNow": "Verify now",
-    "hide": "Hide",
+    "title": "ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "lead": "ನಿಮ್ಮ ದೂರುಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿರಿಸಲು ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ. ನೀವು ಈ ಫೋನ್ ಅನ್ನು ಕಳೆದುಕೊಂಡರೆ ಅಥವಾ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ತೆರವುಗೊಳಿಸಿದರೆ, ಅವುಗಳನ್ನು ಮರಳಿ ಪಡೆಯಲು ಅದೇ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+    "verifiedTitle": "ಫೋನ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+    "verifiedBody": "ನಿಮ್ಮ ದೂರುಗಳನ್ನು {{mobile}} ಗೆ ಉಳಿಸಲಾಗಿದೆ. ಅವುಗಳನ್ನು ಮರಳಿ ಪಡೆಯಲು ಹೊಸ ಫೋನ್‌ನಲ್ಲಿ ಈ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+    "numberLabel": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+    "countryCode": "ದೇಶದ ಕೋಡ್ ಪ್ಲಸ್ 91",
+    "sendCode": "ಕೋಡ್ ಕಳುಹಿಸಿ",
+    "sending": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...",
+    "codeSent": "ನಾವು {{mobile}} ಗೆ 6-ಅಂಕಿಯ ಕೋಡ್ ಅನ್ನು ಕಳುಹಿಸಿದ್ದೇವೆ.",
+    "codeLabel": "6-ಅಂಕಿಯ ಕೋಡ್",
+    "verify": "ಪರಿಶೀಲಿಸಿ",
+    "verifying": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+    "resend": "ಕೋಡ್ ಮರುಕಳುಹಿಸಿ",
+    "resendIn": "{{s}} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಮರುಕಳುಹಿಸಿ",
+    "changeNumber": "ಸಂಖ್ಯೆಯನ್ನು ಬದಲಾಯಿಸಿ",
+    "cooldownNote": "ನೀವು ಪ್ರತಿ {{s}} ಸೆಕೆಂಡುಗಳಿಗೆ ಹೊಸ ಕೋಡ್ ಅನ್ನು ಕೇಳಬಹುದು.",
+    "needsBuild": "ಫೋನ್ ಪರಿಶೀಲನೆಗೆ ಆಂಡ್ರಾಯ್ಡ್ ಅಪ್ಲಿಕೇಶನ್ ಬಿಲ್ಡ್ ಅಗತ್ಯವಿದೆ. ಇದು ಎಕ್ಸ್‌ಪೋ ಗೋ (Expo Go) ಅಥವಾ ಈ ಪೂರ್ವವೀಕ್ಷಣೆಯಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ.",
+    "notConfigured": "ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ ಫೋನ್ ಪರಿಶೀಲನೆಯನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ.",
+    "switchTitle": "ನಿಮ್ಮ ಉಳಿಸಿದ ಖಾತೆಯನ್ನು ಬಳಸಿ?",
+    "switchBody": "ಈ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ಖಾತೆಯನ್ನು ಹೊಂದಿದೆ. ನೀವು ಮುಂದುವರಿದರೆ, ಸಂಖ್ಯೆಗೆ ಉಳಿಸದ ಈ ಫೋನ್‌ನಲ್ಲಿರುವ ದೂರುಗಳು ಉಳಿಯುತ್ತವೆ.",
+    "switchCancel": "ರದ್ದುಮಾಡಿ",
+    "switchConfirm": "ಮುಂದುವರಿಸಿ",
+    "linked": "ಫೋನ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ದೂರುಗಳನ್ನು ಈಗ ಈ ಸಂಖ್ಯೆಗೆ ಉಳಿಸಲಾಗಿದೆ.",
+    "recovered": "ಮತ್ತೆ ಸ್ವಾಗತ. ನಿಮ್ಮ ದೂರುಗಳನ್ನು ಪುನಃಸ್ಥಾಪಿಸಲಾಗಿದೆ.",
+    "verifyNow": "ಈಗ ಪರಿಶೀಲಿಸಿ",
+    "hide": "ಮರೆಮಾಚಿ",
     "error": {
-      "invalid_number": "Enter a valid 10-digit Indian mobile number.",
-      "invalid_code": "That code is not right. Check it and try again.",
-      "code_expired": "The code expired. Send a new one.",
-      "too_many_requests": "Too many tries. Please wait a while and try again.",
-      "network": "No connection. Check your internet and try again.",
-      "needs_native_build": "Phone verification needs the Android app build.",
-      "not_configured": "Phone verification is not set up in this build.",
-      "no_pending_code": "Send a code first.",
-      "rate_limited": "Too many attempts today. Try again tomorrow.",
-      "invalid_token": "We could not confirm this number. Send a new code.",
-      "already_permanent": "This account is already tied to another number.",
-      "verifier_unavailable": "Verification is busy right now. Try again in a minute.",
-      "failed": "Something went wrong. Please try again."
+      "invalid_number": "ಮಾನ್ಯವಾದ 10-ಅಂಕಿಯ ಭಾರತೀಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",
+      "invalid_code": "ಆ ಕೋಡ್ ಸರಿಯಿಲ್ಲ. ಅದನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "code_expired": "ಕೋಡ್ ಮುಕ್ತಾಯಗೊಂಡಿದೆ. ಹೊಸದನ್ನು ಕಳುಹಿಸಿ.",
+      "too_many_requests": "ತುಂಬಾ ಪ್ರಯತ್ನಗಳು. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾಯ್ದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "network": "ಯಾವುದೇ ಸಂಪರ್ಕವಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "needs_native_build": "ಫೋನ್ ಪರಿಶೀಲನೆಗೆ ಆಂಡ್ರಾಯ್ಡ್ ಅಪ್ಲಿಕೇಶನ್ ಬಿಲ್ಡ್ ಅಗತ್ಯವಿದೆ.",
+      "not_configured": "ಈ ಬಿಲ್ಡ್‌ನಲ್ಲಿ ಫೋನ್ ಪರಿಶೀಲನೆಯನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ.",
+      "no_pending_code": "ಮೊದಲು ಕೋಡ್ ಕಳುಹಿಸಿ.",
+      "rate_limited": "ಇಂದು ತುಂಬಾ ಪ್ರಯತ್ನಗಳು ನಡೆದಿವೆ. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "invalid_token": "ನಾವು ಈ ಸಂಖ್ಯೆಯನ್ನು ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಹೊಸ ಕೋಡ್ ಕಳುಹಿಸಿ.",
+      "already_permanent": "ಈ ಖಾತೆಯು ಈಗಾಗಲೇ മറ്റൊരു ಸಂಖ್ಯೆಗೆ ಲಿಂಕ್ ಆಗಿದೆ.",
+      "verifier_unavailable": "ಪರಿಶೀಲನೆಯು ಈಗ ಕಾರ್ಯನಿರತವಾಗಿದೆ. ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "failed": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
     }
   },
   "handoff": {
-    "title": "File this on {{portal}}",
-    "untested": "We have not tested this portal's form.",
-    "login": "You will need to sign in or create an account there.",
-    "steps": "The portal asks you for: {{steps}}",
-    "place": "Location: {{place}}",
-    "copy": "Copy complaint text",
-    "copied": "Copied",
-    "share": "Share complaint text",
-    "open": "Open the portal",
+    "title": "ಇದನ್ನು {{portal}} ನಲ್ಲಿ ದಾಖಲಿಸಿ",
+    "untested": "ನಾವು ಈ ಪೋರ್ಟಲ್‌ನ ನಮೂನೆಯನ್ನು ಪರೀಕ್ಷಿಸಿಲ್ಲ.",
+    "login": "ನೀವು ಅಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡಬೇಕಾಗುತ್ತದೆ ಅಥವಾ ಖಾತೆಯನ್ನು ರಚಿಸಬೇಕಾಗುತ್ತದೆ.",
+    "steps": "ಪೋರ್ಟಲ್ ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ: {{steps}}",
+    "place": "ಸ್ಥಳ: {{place}}",
+    "copy": "ದೂರಿನ ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ",
+    "copied": "ಕಾಪಿ ಮಾಡಲಾಗಿದೆ",
+    "share": "ದೂರಿನ ಪಠ್ಯವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
+    "open": "ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ",
     "view": "ದೂರು ನೋಡಿ",
-    "opensNew": "Opens the portal in a new tab"
+    "opensNew": "ಪೋರ್ಟಲ್ ಅನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ"
   },
   "auth": {
     "signIn": "ಸೈನ್ ಇನ್",
@@ -480,9 +496,9 @@
       "emailBlocked": "ಈ ವಿಳಾಸಕ್ಕೆ ಇನ್ನೂ ಇಮೇಲ್ ಕಳುಹಿಸಲಾಗದು. Google ಬಳಸಿ ಅಥವಾ ತಂಡವನ್ನು ಕೇಳಿ.",
       "failed": "ಸೈನ್ ಇನ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
     },
-    "needEmail": "Enter a valid email address first.",
-    "needPassword": "Enter a password of at least {{n}} characters.",
-    "terms": "You will see every step, and nothing is submitted without your permission."
+    "needEmail": "ಮೊದಲು ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.",
+    "needPassword": "ಕನಿಷ್ಠ {{n}} ಅಕ್ಷರಗಳ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ನಮೂದಿಸಿ.",
+    "terms": "ನೀವು ಪ್ರತಿಯೊಂದು ಹಂತವನ್ನು ನೋಡುತ್ತೀರಿ, ಮತ್ತು ನಿಮ್ಮ ಅನುಮತಿಯಿಲ್ಲದೆ ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗುವುದಿಲ್ಲ."
   },
   "tour": {
     "badge": "ಡೆಮೊ",
@@ -498,14 +514,14 @@
     "checkTitle": "ಪರಿಶೀಲಿಸಿ ದೃಢೀಕರಿಸಿ",
     "checkBody": "ನಿಮ್ಮ ದೂರು, ಸ್ಥಳ ಮತ್ತು ಪೋರ್ಟಲ್ ಓದಿ. ನೀವು ದೃಢೀಕರಿಸುವವರೆಗೆ ಏನೂ ಉಳಿಸುವುದಿಲ್ಲ.",
     "savedTitle": "ನಿಮ್ಮ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ ಇಟ್ಟುಕೊಳ್ಳಿ",
-    "savedBody": "ಬೆಂಗಳೂರಿನ ರಸ್ತೆ ಗುಂಡಿಗೆ ನಾವು ಅಧಿಕೃತ ಫಾರ್ಮ್ ತುಂಬಿ, ತೋರಿಸಿ, ನೀವು ಅನುಮತಿಸಿದರೆ ಮಾತ್ರ ಸಲ್ಲಿಸುತ್ತೇವೆ. ಇತರ ಸಮಸ್ಯೆಗಳಿಗೆ ಸರಿಯಾದ ಪೋರ್ಟಲ್ ಮತ್ತು ಅಲ್ಲಿ ದಾಖಲಿಸಲು ನಿಮ್ಮ ಪಠ್ಯ ತೋರಿಸುತ್ತೇವೆ.",
+    "savedBody": "ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಲು ಸಾಧ್ಯವಿರುವಲ್ಲಿ ನಾವು ಮಾಡುತ್ತೇವೆ, ಪ್ರತಿ ಮೌಲ್ಯವನ್ನು ನಿಮಗೆ ತೋರಿಸುತ್ತೇವೆ ಮತ್ತು ನಿಮ್ಮ ಅನುಮತಿಯಿದ್ದರೆ ಮಾತ್ರ ಸಲ್ಲಿಸುತ್ತೇವೆ. ಇಲ್ಲದಿದ್ದರೆ ನಿಮಗೆ ಸರಿಯಾದ ಪೋರ್ಟಲ್ ಸಿಗುತ್ತದೆ ಮತ್ತು ಅಲ್ಲಿ ಸಲ್ಲಿಸಲು ನಿಮ್ಮ ಪಠ್ಯ ಸಿಗುತ್ತದೆ.",
     "trackTitle": "ಪ್ರಗತಿ ನೋಡಿ",
     "trackBody": "‘ನನ್ನ ದೂರುಗಳು’ ವಿಭಾಗದಲ್ಲಿ ನೋಡಿ. ಯಾವುದಾದರೂ ವಿವರ ಬೇಕಾದರೆ ತಿಳಿಸುತ್ತೇವೆ.",
-    "userSays": "ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ 100 ಅಡಿ ರಸ್ತೆಯಲ್ಲಿ ದೊಡ್ಡ ಗುಂಡಿ ಇದೆ.",
-    "agentSays": "ಅರ್ಥವಾಯಿತು: ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ ಗುಂಡಿ. ದೂರು ಸಿದ್ಧಪಡಿಸಲೇ?",
-    "summary": "ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ ದೊಡ್ಡ ಗುಂಡಿ",
-    "description": "ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ 100 ಅಡಿ ರಸ್ತೆಯ ದೊಡ್ಡ ಗುಂಡಿ ದ್ವಿಚಕ್ರ ವಾಹನಗಳಿಗೆ ಅಪಾಯವಾಗಿದೆ.",
-    "address": "100 ಅಡಿ ರಸ್ತೆ, ದೊಮ್ಮಲೂರು ಫ್ಲೈಓವರ್ ಬಳಿ, ಬೆಂಗಳೂರು",
+    "userSays": "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ನಾಲ್ಕು ದಿನಗಳಿಂದ ಕಸ ವಿಲೇವಾರಿಯಾಗಿಲ್ಲ.",
+    "agentSays": "ನನಗೆ ಅರ್ಥವಾಯಿತು: ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ಕಸ ಸಂಗ್ರಹಿಸಿಲ್ಲ. ನಾನು ದೂರು ಸಿದ್ಧಪಡಿಸಲೆ?",
+    "summary": "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ಕಸ ಸಂಗ್ರಹಿಸಿಲ್ಲ",
+    "description": "ಬಸ್ ನಿಲ್ದಾಣದ ಬಳಿ ನಾಲ್ಕು ದಿನಗಳಿಂದ ಕಸ ಸಂಗ್ರಹಿಸಿಲ್ಲ ಮತ್ತು ಅದು ರಸ್ತೆಯ ಮೇಲೆ ಹರಡಿಕೊಳ್ಳುತ್ತಿದೆ.",
+    "address": "ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ರೋಡ್, ಗಾಂಧಿಪುರಂ, Coimbatore",
     "showLocation": "ನನ್ನ ಸ್ಥಳವನ್ನು ನಕ್ಷೆಯಲ್ಲಿ ತೋರಿಸಿ",
     "locationFailed": "ನಿಮ್ಮ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಅನುಮತಿ ನೀಡಿ, ಅಥವಾ ಮಾದರಿಯೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ."
   },
@@ -531,48 +547,49 @@
       "category": "ವರ್ಗ",
       "officer": "ಅಧಿಕಾರಿ"
     },
-    "liveTitle": "This files a real complaint",
-    "submitTest": "Approve the test run",
-    "keepDraft": "Keep as draft",
+    "liveTitle": "ಇದು ನಿಜವಾದ ದೂರಿನ ದಾಖಲಾತಿ",
+    "submitTest": "ಪರೀಕ್ಷಾ ರನ್‌ ಅನ್ನು ಅನುಮೋದಿಸಿ",
+    "keepDraft": "ಡ್ರಾಫ್ಟ್ ಆಗಿ ಉಳಿಸಿ",
     "keepDraftHint": "ಏಜೆಂಟ್ ಅನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ. ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ. ದೂರು ಡ್ರಾಫ್ಟ್ ಆಗಿ ನನ್ನ ದೂರುಗಳಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.",
-    "cancel": "Cancel this complaint",
-    "cancelHint": "Asks you to confirm first",
-    "cancelTitle": "Cancel this complaint?",
+    "cancel": "ಈ ದೂರು ರದ್ದುಗೊಳಿಸಿ",
+    "cancelHint": "ಮೊದಲು ದೃಢೀಕರಿಸಲು ಕೇಳುತ್ತದೆ",
+    "cancelTitle": "ಈ ದೂರು ರದ್ದುಗೊಳಿಸಬೇಕೆ?",
     "cancelBody": "ಇದು ಏಜೆಂಟ್ ಅನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ, ಪೋರ್ಟಲ್ ನಮೂನೆಯನ್ನು ಮುಚ್ಚುತ್ತದೆ ಮತ್ತು ನನ್ನ ದೂರುಗಳಿಂದ ದೂರುಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ. ಸರ್ಕಾರಕ್ಕೆ ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ.",
-    "cancelYes": "Cancel the complaint",
-    "cancelNo": "Go back",
+    "cancelYes": "ದೂರು ರದ್ದುಗೊಳಿಸಿ",
+    "cancelNo": "ಹಿಂದಕ್ಕೆ ಹೋಗಿ",
     "group": {
       "you": "Your details",
-      "problem": "The problem",
-      "portal": "How the portal files it"
+      "problem": "ಸಮಸ್ಯೆ",
+      "portal": "ಪೋರ್ಟಲ್ ಅದನ್ನು ಹೇಗೆ ದಾಖಲಿಸುತ್ತದೆ",
+      "form": "ಪೋರ್ಟಲ್‌ನ ಫಾರ್ಮ್‌ನಲ್ಲಿ"
     },
-    "pictureAlt": "Picture of the filled portal form",
-    "pictureOpen": "Open the picture full size"
+    "pictureAlt": "ತುಂಬಿದ ಪೋರ್ಟಲ್ ನಮೂನೆಯ ಚಿತ್ರ",
+    "pictureOpen": "ಚಿತ್ರವನ್ನು ಪೂರ್ಣ ಗಾತ್ರದಲ್ಲಿ ತೆರೆಯಿರಿ"
   },
   "plan": {
     "agent": {
-      "title": "Bolo files this for you on {{portal}}",
+      "title": "Bolo ಇದನ್ನು ನಿಮಗಾಗಿ {{portal}} ನಲ್ಲಿ ದಾಖಲಿಸುತ್ತದೆ",
       "body": "The agent fills in the portal form, shows you every value and a picture of it, and submits only after you say yes."
     },
     "you": {
-      "title": "You file this yourself on {{portal}}"
+      "title": "ನೀವು ಇದನ್ನು ಸ್ವತಃ {{portal}} ನಲ್ಲಿ ದಾಖಲಿಸುತ್ತೀರಿ"
     },
     "nobody": {
-      "title": "We have no portal for this yet",
-      "body": "We could not tell which area this is. Add the city and we will choose the portal."
+      "title": "ಇದಕ್ಕಾಗಿ ನಮ್ಮ ಬಳಿ ಇನ್ನೂ ಯಾವುದೇ ಪೋರ್ಟಲ್ ಇಲ್ಲ",
+      "body": "ಇದು ಯಾವ ಪ್ರದೇಶ ಎಂದು ನಮಗೆ ಹೇಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಗರವನ್ನು ಸೇರಿಸಿ ಮತ್ತು ನಾವೇ ಪೋರ್ಟಲ್ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡುತ್ತೇವೆ."
     },
     "reason": {
       "category": "The Bolo agent can only file potholes in Bengaluru for now. It does not guess a department for a {{category}} complaint.",
       "area": "The Bolo agent only files in Bengaluru for now.",
       "gap": "We could not match this spot to a Bengaluru ward, so the agent cannot file it yet. The pin may only need a small move onto the street. You can also file it yourself."
     },
-    "adjustPin": "Adjust the pin"
+    "adjustPin": "ಪಿನ್ ಅನ್ನು ಸರಿಹೊಂದಿಸಿ"
   },
   "progress": {
     "stepState": {
-      "done": "done",
+      "done": "ಆಗಿದೆ",
       "now": "now",
-      "later": "not yet"
+      "later": "ಇಲ್ಲ"
     },
     "gov": {
       "pending": "ನೀವು ಹೌದು ಎಂದು ಹೇಳುವವರೆಗೆ ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗುವುದಿಲ್ಲ.",
@@ -584,12 +601,12 @@
     },
     "phase": {
       "ready": {
-        "title": "Ready to be filed"
+        "title": "ದಾಖಲಿಸಲು ಸಿದ್ಧವಾಗಿದೆ"
       },
       "queued": {
         "title": "Waiting for the Bolo agent to pick this up",
         "next": "The agent opens the portal and fills in the form.",
-        "eta": "Usually within a minute."
+        "eta": "ಸಾಮಾನ್ಯವಾಗಿ ಒಂದು ನಿಮಿಷದಲ್ಲಿ."
       },
       "offline": {
         "title": "Our filing agent is offline right now",
@@ -598,7 +615,7 @@
       "filling": {
         "title": "The Bolo agent is filling in the form",
         "next": "Then it shows you everything it filled and asks before submitting.",
-        "eta": "About 1 to 3 minutes."
+        "eta": "ಸುಮಾರು 1 ರಿಂದ 3 ನಿಮಿಷಗಳು."
       },
       "details": {
         "title": "The portal needs a few details from you"
@@ -609,128 +626,128 @@
       "code_wait": {
         "title": "Waiting for the portal to send your code",
         "next": "The portal sends it by SMS to your mobile. You will be asked for it here.",
-        "eta": "Usually within a minute or two."
+        "eta": "ಸಾಮಾನ್ಯವಾಗಿ ಒಂದು ಅಥವಾ ಎರಡು ನಿಮಿಷಗಳಲ್ಲಿ."
       },
       "code": {
         "title": "Enter the code the portal sent you"
       },
       "submitting": {
-        "title": "Submitting to the portal",
+        "title": "ಪೋರ್ಟಲ್‌ಗೆ ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ",
         "next": "The result appears here as soon as the portal answers. Do not file it again.",
-        "eta": "Usually under a minute."
+        "eta": "ಸಾಮಾನ್ಯವಾಗಿ ಒಂದು ನಿಮಿಷದೊಳಗೆ."
       },
       "filed": {
-        "title": "Filed with the government portal",
+        "title": "ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ದಾಖಲಿಸಲಾಗಿದೆ",
         "next": "Keep the Bolo reference and the grievance number below. The portal also sends the number to your mobile."
       },
       "practice_done": {
-        "title": "Test run finished"
+        "title": "ಪರೀಕ್ಷಾ ರನ್ ಮುಗಿದಿದೆ"
       },
       "unknown": {
         "title": "We could not confirm the result",
         "next": "Check your SMS for a grievance number from the portal before filing it again yourself. We will not retry it for you."
       },
       "failed": {
-        "title": "The agent could not finish"
+        "title": "ಏಜೆಂಟ್ ಮುಗಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
       }
     },
-    "railTitle": "Progress in 5 steps",
+    "railTitle": "5 ಹಂತಗಳಲ್ಲಿ ಪ್ರಗತಿ",
     "rail": {
-      "fill": "The agent fills in the form",
-      "approval": "You check and approve",
-      "code": "You enter the portal's code",
-      "submit": "The agent submits",
-      "result": "Result"
+      "fill": "ಏಜೆಂಟ್ ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡುತ್ತಾರೆ",
+      "approval": "ನೀವು ಪರಿಶೀಲಿಸಿ ಅನುಮೋದಿಸಿ",
+      "code": "ನೀವು ಪೋರ್ಟಲ್ ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ",
+      "submit": "ಏಜೆಂಟ್ ಸಲ್ಲಿಸುತ್ತಾರೆ",
+      "result": "ಫಲಿತಾಂಶ"
     },
-    "answerNow": "Open and answer",
-    "updating": "Updating live"
+    "answerNow": "ತೆರೆಯಿರಿ ಮತ್ತು ಉತ್ತರಿಸಿ",
+    "updating": "ಲೈವ್ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ"
   },
   "shell": {
-    "skip": "Skip to content",
-    "dismiss": "Dismiss",
-    "home": "Go to home",
+    "skip": "ವಿಷಯಕ್ಕೆ ತೆーಳಿ",
+    "dismiss": "ವಜಾಗೊಳಿಸಿ",
+    "home": "ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ",
     "title": {
-      "landing": "Report a civic problem by voice",
-      "onboarding": "Set up your account",
-      "complaint": "Complaint status"
+      "landing": "ಧ್ವನಿಯ ಮೂಲಕ ನಾಗರಿಕ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ",
+      "onboarding": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಹೊಂದಿಸಿ",
+      "complaint": "ದೂರಿನ ಸ್ಥಿತಿ"
     },
     "notFound": {
-      "title": "We could not find that page",
-      "body": "The link may be old or mistyped. Your complaints are safe."
+      "title": "ನಾವು ಆ ಪುಟವನ್ನು ಕಂಡುಹಿಡಿಯಲಾಗಲಿಲ್ಲ",
+      "body": "ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು ಅಥವಾ ತಪ್ಪಾಗಿ ಟೈಪ್ ಮಾಡಿರಬಹುದು. ನಿಮ್ಮ ದೂರುಗಳು ಸುರಕ್ಷಿತವಾಗಿವೆ."
     },
     "testMode": "ಟೆಸ್ಟ್ ಮೋಡ್: ಸರ್ಕಾರಕ್ಕೆ ಏನನ್ನೂ ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ",
     "needsYou": {
-      "one": "“{{summary}}” is waiting for your answer.",
-      "many": "{{count}} complaints are waiting for you.",
-      "review": "Review"
+      "one": "“{{summary}}” ನಿಮ್ಮ ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ.",
+      "many": "{{count}} ದೂರುಗಳು உங்களுக்காக ಕಾಯುತ್ತಿವೆ.",
+      "review": "ವಿಮರ್ಶೆ"
     },
-    "close": "Close",
-    "cancel": "Cancel"
+    "close": "ಮುಚ್ಚಿ",
+    "cancel": "ರದ್ದುಮಾಡಿ"
   },
   "a11y": {
-    "tabWaiting": "{{name}}, {{count}} waiting for you",
-    "conversation": "Conversation",
-    "nudgeGroup": "Move the pin",
-    "nudgeHint": "Moves the pin about {{m}} metres.",
+    "tabWaiting": "{{name}}, {{count}} உங்களுக்காக ಕಾಯುತ್ತಿವೆ",
+    "conversation": "ಸಂಭಾಷಣೆ",
+    "nudgeGroup": "ಪಿನ್ ಅನ್ನು ಸರಿಸಿ",
+    "nudgeHint": "ಪಿನ್ ಅನ್ನು ಸುಮಾರು {{m}} ಮೀಟರ್‌ಗಳಷ್ಟು ಸರಿಸುತ್ತದೆ.",
     "nudge": {
-      "north": "Pin north",
-      "south": "Pin south",
-      "east": "Pin east",
-      "west": "Pin west"
+      "north": "ಪಿನ್ ಉತ್ತರಕ್ಕೆ",
+      "south": "ಪಿನ್ ದಕ್ಷಿಣಕ್ಕೆ",
+      "east": "ಪಿನ್ ಪೂರ್ವಕ್ಕೆ",
+      "west": "ಪಿನ್ ಪಶ್ಚಿಮಕ್ಕೆ"
     },
-    "mainNav": "Main navigation"
+    "mainNav": "ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್"
   },
   "report": {
-    "title": "Report a problem",
+    "title": "ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ",
     "you": "You",
-    "agent": "Bolo",
-    "example": "For example: “Big pothole near the metro station.”",
-    "micOffTitle": "Microphone is off",
-    "recording": "Recording",
-    "limit": "You can speak for up to {{s}} seconds.",
-    "lastSeconds": "{{s}} seconds left",
-    "typeFirst": "Type your message first.",
+    "agent": "ಬೋಲೋ",
+    "example": "ಹೇಳಿ: “ಕಸ ಸಂಗ್ರಹಿಸಿಲ್ಲ”, “ಬೀದಿ ದೀಪ ಕೆಟ್ಟುಹೋಗಿದೆ”, “ಬೆಳಗ್ಗಿನಿಂದ ನೀರಿಲ್ಲ”.",
+    "micOffTitle": "ಮೈಕ್ರೊಫೋನ್ ಆಫ್ ಆಗಿದೆ",
+    "recording": "ರೆಕಾರ್ಡಿಂಗ್ ಮಾಡಲಾಗುತ್ತಿದೆ",
+    "limit": "ನೀವು ಗರಿಷ್ಠ {{s}} ಸೆಕೆಂಡುಗಳವರೆಗೆ ಮಾತನಾಡಬಹುದು.",
+    "lastSeconds": "{{s}} ಸೆಕೆಂಡುಗಳು ಉಳಿದಿವೆ",
+    "typeFirst": "ಮೊದಲಿಗೆ ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ.",
     "readbackReady": "Your complaint is ready. Check it below.",
-    "notSent": "Your message was not sent",
-    "sendFailed": "Something went wrong on our side. Your message is kept, so you can try again.",
-    "retry": "Try sending again",
-    "saveFailed": "Your complaint was not saved",
+    "notSent": "ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಲಾಗಿಲ್ಲ",
+    "sendFailed": "ನಮ್ಮ ಕಡೆಯಿಂದ ಏನೋ ತಪ್ಪಾಗಿದೆ. ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಇರಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ನೀವು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಬಹುದು.",
+    "retry": "다시 ಕಳುಹಿಸಲು ಪ್ರಯತ್ನಿಸಿ",
+    "saveFailed": "ನಿಮ್ಮ ದೂರು ಉಳಿಸಲಾಗಿಲ್ಲ",
     "loc": {
-      "found": "Location found",
-      "off": "Location is off",
-      "offHint": "Tap to search for an address",
-      "open": "Opens the map and address search",
-      "sheetTitle": "Where is the problem?",
-      "useMine": "Use my location",
-      "done": "Done"
+      "found": "ಸ್ಥಳ ಸಿಕ್ಕಿದೆ",
+      "off": "ಸ್ಥಳವು ಆಫ್ ಆಗಿದೆ",
+      "offHint": "ವಿಳಾಸಕ್ಕಾಗಿ ಹುಡುಕಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+      "open": "ನಕ್ಷೆ ಮತ್ತು ವಿಳಾಸ ಹುಡುಕಾಟವನ್ನು ತೆರೆಯುತ್ತದೆ",
+      "sheetTitle": "ಸಮಸ್ಯೆ ಎಲ್ಲಿದೆ?",
+      "useMine": "ನನ್ನ ಸ್ಥಳವನ್ನು ಬಳಸಿ",
+      "done": "ಆಗಿದೆ"
     }
   },
   "status": {
-    "handoff": "You file this",
-    "ready": "Draft",
-    "queued": "Waiting for agent",
-    "offline": "Agent offline",
-    "filling": "Agent working",
-    "details": "Your turn",
-    "approval": "Check and approve",
-    "code_wait": "Waiting for the code",
-    "code": "Enter OTP",
-    "submitting": "Submitting",
-    "filed": "Filed",
+    "handoff": "ನೀವು ಇದನ್ನು ದಾಖಲಿಸುತ್ತೀರಿ",
+    "ready": "ಡ್ರಾಫ್ಟ್",
+    "queued": "ಏಜೆಂಟ್ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ",
+    "offline": "ಏಜೆಂಟ್ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದಾರೆ",
+    "filling": "ಏಜೆಂಟ್ ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+    "details": "ನಿಮ್ಮ ಸರದಿ",
+    "approval": "ಪರಿಶೀಲಿಸಿ ಅನುಮೋದಿಸಿ",
+    "code_wait": "ಕೋಡ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ",
+    "code": "OTP ನುಡಿಸಿ",
+    "submitting": "ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ",
+    "filed": "ದಾಖಲಾಗಿದೆ",
     "practice_done": "ಪರೀಕ್ಷೆ ಮುಗಿದಿದೆ, ಸಲ್ಲಿಸಲಾಗಿಲ್ಲ",
-    "unknown": "Check the portal",
-    "failed": "Not filed"
+    "unknown": "ಪೋರ್ಟಲ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "failed": "ದಾಖಲಾಗಿಲ್ಲ"
   },
   "list": {
     "section": {
-      "needsYou": "Needs you",
-      "inProgress": "In progress",
-      "done": "Done"
+      "needsYou": "ನಿಮ್ಮ ಗಮನ ಬೇಕಿದೆ",
+      "inProgress": "ಪ್ರಗತಿಯಲ್ಲಿದೆ",
+      "done": "ಮುಗಿದಿದೆ"
     },
-    "nothingNeedsYou": "Nothing needs you right now.",
-    "emptyTitle": "No complaints yet",
-    "emptyAction": "Report a problem",
-    "loading": "Loading your complaints…",
-    "loadError": "We could not load this. Check your connection and try again."
+    "nothingNeedsYou": "ಈಗ ನಿಮಗೆ ಏನೂ ಅಗತ್ಯವಿಲ್ಲ.",
+    "emptyTitle": "ಇತರ ದೂರುಗಳಿಲ್ಲ",
+    "emptyAction": "ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ",
+    "loading": "ನಿಮ್ಮ ದೂರುಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…",
+    "loadError": "ಇದನ್ನು ಲೋಡ್ ಮಾಡಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
   }
 }

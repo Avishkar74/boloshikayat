@@ -13,7 +13,7 @@ import { enablePush } from "../lib/push";
 import { completeOnboarding, getProfile } from "../lib/profile";
 import { normalizeProfile, validateProfile, type ProfileErrors, type ProfileInput } from "../lib/validation";
 import { hit, radii, spacing, tokens } from "../theme";
-import { Button, Callout, Card, Field, Heading, Icon, LinkButton, Screen, StatusPill, useFocusRing, useFont, type IconName } from "../ui";
+import { Button, Callout, Card, Field, Heading, Icon, LinkButton, Screen, StatusPill, StickyActions, useFocusRing, useFont, type IconName } from "../ui";
 
 // First sign-in (TRD decision 32), in three steps: choose a language, give the required details and agree, then allow what the
 // app needs on one screen. A short demo on the real screens is offered at the end and can be replayed from Settings.
@@ -78,12 +78,14 @@ function Flow({ replay }: { replay: boolean }) {
 
   return (
     <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "web" ? undefined : "padding"}>
-      <Screen contentStyle={styles.page}>
+      {/* the language list is long: its Continue stays pinned so nobody has to scroll past 23 rows to find it */}
+      <Screen contentStyle={styles.page}
+        footer={step === "language" ? <StickyActions><Button label={t("onboarding.continue")} onPress={() => setStep("details")} size="lg" fullWidth /></StickyActions> : undefined}>
         <View style={styles.top}>
           {index > 0 && step !== "permissions" ? <LinkButton label={t("detail.back")} icon="chevron" tone="muted" onPress={back} /> : <View />}
           <Progress index={index} />
         </View>
-        {step === "language" && <LanguageStep onNext={() => setStep("details")} />}
+        {step === "language" && <LanguageStep />}
         {step === "details" && (
           <DetailsStep initial={details} taken={taken} onTaken={() => setTaken(false)} onDetails={setDetails} onDone={() => setStep("permissions")} onMobileTaken={() => setTaken(true)} />
         )}
@@ -105,7 +107,7 @@ function Progress({ index }: { index: number }) {
   );
 }
 
-function LanguageStep({ onNext }: { onNext: () => void }) {
+function LanguageStep() {
   const { t } = useTranslation();
   const body = useFont("body");
   return (
@@ -115,7 +117,6 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
         <Text style={[body, { color: tokens.muted }]}>{t("onboarding.languageLead")}</Text>
       </View>
       <LanguagePicker />
-      <Button label={t("onboarding.continue")} onPress={onNext} size="lg" fullWidth />
     </>
   );
 }

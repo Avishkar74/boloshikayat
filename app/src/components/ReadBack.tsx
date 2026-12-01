@@ -2,7 +2,6 @@ import { filingPlan, type GeoLocation, type Route, type StructuredComplaint } fr
 import { useRef, useState, type ElementRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, Text, View } from "react-native";
-import { BUILD_FILING_MODE } from "../lib/filingMode";
 import { portalName } from "../lib/portalName";
 import { spacing, tokens } from "../theme";
 import { Button, Callout, Card, StickyActions, useReducedMotion } from "../ui";
@@ -53,7 +52,6 @@ export function ReadBack({ complaint: c, location, route, unsupported, busy, onC
   return (
     <View style={{ gap: spacing[4], marginTop: spacing[4] }}>
       <FilingPlanNotice plan={plan} portal={portal} category={c.category} onAdjustPin={location ? adjustPin : undefined} />
-      {assisted && BUILD_FILING_MODE === "rehearsal" ? <Callout tone="testMode" title={t("progress.gov.testMode")} /> : null}
       {unsupported ? <Callout tone="danger">{t("loc.confirmBlocked")}</Callout> : null}
 
       <Heading level={2}>{t("readback.title")}</Heading>
