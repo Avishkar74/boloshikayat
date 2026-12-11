@@ -77,10 +77,10 @@ The AI picks the next step; these rules are in the code, whatever it picks:
 ## Who files it
 
 - **The agent files it** (any civic problem, on any web portal in the coverage list). Bengaluru potholes on
-  **Karnataka iPGRS** use a tested script; every other portal is filled by an **AI browser agent** that reads
-  each page and acts on it, following the portal's links to its complaint system.
+  **Karnataka iPGRS** use a tested script; every other portal is handled by an **AI browser agent** that reads each page
+  and acts on it. It completes stand-in forms end to end; it has not yet completed a real portal.
 - **You file it** (WhatsApp and phone channels, or a portal the agent could not finish): the app prepares
-  the text and links to the right channel, chosen from 66 across India.
+  the text and links to the right channel, chosen from the 66 mapped channels across India.
 
 > **Test mode and real portals.** By default the worker runs in **rehearsal** mode and **never submits**
 > (filing for real needs `SUBMIT_MODE=live`, TRD decisions 33 and 36; no live path has been run against a real
@@ -132,7 +132,7 @@ the security model and deployment.
 - AI browser agent for any web portal and any civic problem, with a live picture, approval and OTP
 - Scripted filing on Karnataka iPGRS: classification, district, taluk, ward officer and the complainant's details; live progress and a live picture of the form; approval of every filled value; OTP; submit
 - **Needs you**: when the portal asks for something the agent does not know (a parent's name, gender, the OTP) the citizen is notified, sees what is needed and why, and answers; OTPs are never stored
-- Hand-off for everything else: the prepared text, Copy, and a link to the right one of 66 portals and helplines
+- Hand-off for everything else: the prepared text, Copy, and a link to the right one of the 66 mapped portals and helplines
 - Push notifications (Expo on Android, Web Push in the browser) and an in-app "Needs you" callout
 - My complaints grouped into Needs you, In progress and Done; failure reasons in plain words with Try again
 - Settings: language, profile, permission status, delete my data
@@ -198,7 +198,7 @@ Run the worker and build the app with the steps in [docs/DEVELOPMENT.md](docs/DE
 | --- | --- |
 | Conversation agent: voice and text in 23 languages, Sarvam speech both ways, schema-validated | Done, live |
 | Accounts: Google or e-mail, onboarding and first-time demo | Done, live |
-| Report, read-back with "who files this", map pin, photos, hand-off to 66 channels | Done, live |
+| Report, read-back with "who files this", map pin, photos, hand-off to the 66 mapped channels | Done, live |
 | Filing agent for Bengaluru potholes: fill, ask, live picture, approval, OTP, submit | Done in rehearsal mode; live mode not yet run against the real portal |
 | AI browser agent for every other portal and civic problem | Completes stand-in forms end to end; one real portal tried so far, not completed |
 | Complaint screens, My complaints, notifications, admin dashboard | Done, live |
